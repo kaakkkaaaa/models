@@ -1,6 +1,10 @@
 """Score spaCy's default Indonesian tokenizer against UD gold syntactic words.
 
-Usage: python scripts/tokenizer_check.py ASSETS_UD_DIR OUT_JSON
+Usage: python scripts/tokenizer_check.py ASSETS_UD_DIR OUT_JSON [--lexicon LEXICON_JSON] [--only SUBSTR]
+
+Without --lexicon: spaCy's default `id` tokenizer. With --lexicon: the
+UD-style tokenizer in scripts/id_tokenizer.py. --only restricts the treebank
+files (use "dev" while developing, so test sets stay unseen).
 
 Reports token precision/recall/F per treebank and the most frequent error
 types, so the Phase 1 clitic-splitting tokenizer has a number to beat.
@@ -22,10 +26,17 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import read_conllu  # noqa: E402
 
 
-def main(src: Path, out: Path) -> None:
+def main(src: Path, out: Path, lexicon: str | None = None, only: str | None = None) -> None:
     nlp = spacy.blank("id")
+    if lexicon:
+        from id_tokenizer import IndonesianUDTokenizer
+
+        nlp.tokenizer = IndonesianUDTokenizer(nlp)
+        nlp.tokenizer.initialize(lexicon_path=lexicon)
     result = {}
     for f in sorted(src.glob("*.conllu")):
+        if only and only not in f.name:
+            continue
         examples, errors, text_mismatch = [], collections.Counter(), 0
         for s in read_conllu(f):
             gold = Doc(nlp.vocab, words=s.words, spaces=s.spaces)
@@ -54,4 +65,12 @@ def main(src: Path, out: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    import argparse
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src", type=Path)
+    ap.add_argument("out", type=Path)
+    ap.add_argument("--lexicon")
+    ap.add_argument("--only")
+    a = ap.parse_args()
+    main(a.src, a.out, a.lexicon, a.only)

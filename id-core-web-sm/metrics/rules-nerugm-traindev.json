@@ -1,0 +1,256 @@
+{
+  "TIME": {
+    "gold_spans": 335,
+    "recall_overlap": 0.985,
+    "rule_spans": 552,
+    "precision_overlap": 0.618,
+    "top_misses": [
+      [
+        "Mei lalu",
+        2
+      ],
+      [
+        "akhir Mei",
+        1
+      ],
+      [
+        "Monday",
+        1
+      ],
+      [
+        "Zaman sekarang",
+        1
+      ]
+    ]
+  },
+  "QUANTITY": {
+    "gold_spans": 379,
+    "recall_overlap": 0.921,
+    "rule_spans": 644,
+    "precision_overlap": 0.568,
+    "top_misses": [
+      [
+        "40 tahun",
+        2
+      ],
+      [
+        "satu bulan",
+        2
+      ],
+      [
+        "30 tahun",
+        2
+      ],
+      [
+        "12 bulan",
+        2
+      ],
+      [
+        "53 tahun",
+        2
+      ],
+      [
+        "empat hari",
+        1
+      ],
+      [
+        "2 tahun",
+        1
+      ],
+      [
+        "30 tahun kemudian",
+        1
+      ],
+      [
+        "56 tahun",
+        1
+      ],
+      [
+        "21 hari",
+        1
+      ],
+      [
+        "7 pekan",
+        1
+      ],
+      [
+        "seperdelapan saham QVC",
+        1
+      ],
+      [
+        "20 hari",
+        1
+      ],
+      [
+        "32 bulan",
+        1
+      ],
+      [
+        "enam hari",
+        1
+      ],
+      [
+        "Rp.9.050 per dolar AS",
+        1
+      ],
+      [
+        "dua tahun",
+        1
+      ],
+      [
+        "35 juta tahun",
+        1
+      ],
+      [
+        "60 hari",
+        1
+      ],
+      [
+        "60-an tahun",
+        1
+      ],
+      [
+        "10%-15%",
+        1
+      ],
+      [
+        "32 tahun",
+        1
+      ],
+      [
+        "5%-15%",
+        1
+      ],
+      [
+        "51 tahun",
+        1
+      ],
+      [
+        "5 tahun penjara",
+        1
+      ]
+    ]
+  },
+  "date_time_spans_not_in_ugm": [
+    [
+      "DATE: 2014",
+      24
+    ],
+    [
+      "DATE: kemarin",
+      11
+    ],
+    [
+      "DATE: hari ini",
+      6
+    ],
+    [
+      "DATE: dua tahun",
+      5
+    ],
+    [
+      "DATE: besok",
+      5
+    ],
+    [
+      "DATE: tahun 2014",
+      4
+    ],
+    [
+      "DATE: tahun lalu",
+      4
+    ],
+    [
+      "DATE: 2013",
+      4
+    ],
+    [
+      "DATE: tahun ini",
+      4
+    ],
+    [
+      "TIME: malam ini",
+      4
+    ],
+    [
+      "TIME: siang ini",
+      4
+    ],
+    [
+      "TIME: malam hari",
+      4
+    ],
+    [
+      "DATE: pekan lalu",
+      3
+    ],
+    [
+      "DATE: satu bulan",
+      3
+    ],
+    [
+      "DATE: 2009",
+      3
+    ],
+    [
+      "DATE: Kemarin",
+      3
+    ],
+    [
+      "DATE: tiga bulan",
+      3
+    ],
+    [
+      "DATE: 40 tahun",
+      2
+    ],
+    [
+      "DATE: 2015",
+      2
+    ],
+    [
+      "DATE: 2004",
+      2
+    ],
+    [
+      "DATE: satu hari",
+      2
+    ],
+    [
+      "DATE: lebaran",
+      2
+    ],
+    [
+      "DATE: 2010",
+      2
+    ],
+    [
+      "DATE: satu tahun",
+      2
+    ],
+    [
+      "DATE: dua hari",
+      2
+    ],
+    [
+      "TIME: siang tadi",
+      2
+    ],
+    [
+      "DATE: delapan bulan",
+      2
+    ],
+    [
+      "DATE: 32 tahun",
+      2
+    ],
+    [
+      "DATE: lima tahun terakhir",
+      2
+    ],
+    [
+      "DATE: 30 tahun",
+      2
+    ]
+  ]
+}

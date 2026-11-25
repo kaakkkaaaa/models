@@ -17,7 +17,7 @@ Tokens are **UD syntactic words**, following revised UD Indonesian-GSD (v2.9+) a
 
 The pieces always join back into the surface word, so the original text is preserved (checked: one exception in GSD dev).
 
-**Status:** spaCy's default `id` tokenizer reaches token F ≈ 96% against these rules (`metrics/tokenizer-default.json`). Its main errors are unsplit clitics, split reduplications and some abbreviations. **Phase 1 task:** a clitic-aware tokenizer. A naive suffix rule would break `hanya`, `punya`, `tanya` and `dunia`, so splitting must be checked against a lexicon (KBBI roots and the UD vocabulary), either as tokenizer exceptions or as a custom tokenizer component.
+**Status:** implemented in [`scripts/id_tokenizer.py`](../scripts/id_tokenizer.py) (Phase 1). Token F on the test sets is 99.64 (GSD), 98.99 (CSUI) and 99.43 (PUD), against 95.7–96.6 for spaCy's default `id` tokenizer. Clitics are split only when a word list says the remainder is a word, so `hanya`, `punya`, `tanya` and `masalah` stay whole. GSD and CSUI disagree on some segmentation (hyphenated ranges, `Tbk.`, `adanya`); the tokenizer follows GSD. See [05-phase-1.md](05-phase-1.md#1-tokenizer).
 
 Sources that use surface tokens (all NER sets, IDN, POSP) are converted to text and re-tokenized by the pipeline. NER spans are kept as character offsets, so they survive re-tokenization unless an entity boundary falls inside a word (e.g. `Jakartanya`), which is rare. `ner_annotations.py to-spacy` reports such cases.
 

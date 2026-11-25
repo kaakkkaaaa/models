@@ -1,0 +1,38 @@
+{
+  "model": "qwen3:8b",
+  "n": 300,
+  "per_label": {
+    "GPE": {
+      "n": 100,
+      "agreement": 0.83,
+      "answers": {
+        "GPE": 83,
+        "LOC": 11,
+        "ORG": 1,
+        "OTHER": 5
+      }
+    },
+    "LOC": {
+      "n": 100,
+      "agreement": 0.82,
+      "answers": {
+        "GPE": 10,
+        "LOC": 82,
+        "FAC": 2,
+        "PERSON": 1,
+        "OTHER": 5
+      }
+    },
+    "FAC": {
+      "n": 100,
+      "agreement": 0.84,
+      "answers": {
+        "GPE": 2,
+        "LOC": 13,
+        "FAC": 84,
+        "OTHER": 1
+      }
+    }
+  },
+  "overall_agreement": 0.83
+}

@@ -1,63 +1,71 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors and the components tok2vec, morphologizer, trainable lemmatizer, parser, senter and ner.
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Components: UD-style tokenizer, tok2vec, morphologizer, trainable lemmatizer, parser, senter (disabled, as in English), ner, and rule-based number/date/law entities.
 
 | Field | What it records |
 | --- | --- |
-| **Language and data** | Indonesian (`ind` / spaCy `id`). Parser and tagger: UD GSD + CSUI, 5,131 sentences (~116k words). NER: NERGRIT + NER UI + NER UGM, 4,774 sentences, 3 labels. See [docs/01-data-inventory.md](docs/01-data-inventory.md). |
+| **Language and data** | Indonesian (`ind` / spaCy `id`). Parser and tagger: UD GSD + CSUI, 5,131 sentences (~116k words). NER: NERGRIT + NER UI + NER UGM + truecased NERP, about 11k sentences. See [docs/01-data-inventory.md](docs/01-data-inventory.md). |
 | **Source** | `en_core_web_sm` 3.8.0 (Explosion), trained with spaCy 3.8 on OntoNotes 5 + ClearNLP dependency conversion + WordNet 3.0. Reference code: spaCy 3.8.18 (pinned in `uv.lock`). |
-| **Result** | Phase 0 baseline below. The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
+| **Result** | GSD test (raw text): UPOS 93.1, LAS 73.5, UAS 82.6, sentence F 87.2. NER F 63–84 depending on test set (below). The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
 
-## Status: Phase 0 done
+## Status: Phase 1 done
 
-| Step | Output |
-|---|---|
-| 1. Sources pinned and licences checked | [`project.yml`](project.yml) assets, [docs/01-data-inventory.md](docs/01-data-inventory.md), [generated inventory](docs/generated/inventory.md) |
-| 2. Conventions fixed | [docs/02-conventions.md](docs/02-conventions.md), [docs/03-ner-guideline.md](docs/03-ner-guideline.md), [`mappings/`](mappings/) |
-| 3. Test sets frozen | [docs/04-test-sets.md](docs/04-test-sets.md), [`manifests/frozen-test-sets.sha256`](manifests/frozen-test-sets.sha256), NER-18 annotation batches in [`annotation/ner-test/`](annotation/ner-test/) |
-| 4. Baselines trained | [docs/generated/baseline-metrics.md](docs/generated/baseline-metrics.md) |
+| Phase | What | Report |
+|---|---|---|
+| 0 | Sources pinned, licences checked, conventions fixed, test sets frozen, baselines | [01](docs/01-data-inventory.md) · [02](docs/02-conventions.md) · [03](docs/03-ner-guideline.md) · [04](docs/04-test-sets.md) · [baseline metrics](docs/generated/baseline-metrics.md) |
+| 1 | UD-style tokenizer, rule entities, truecased NERP, PLACE → GPE/LOC/FAC, LLM labelling tried | [05-phase-1.md](docs/05-phase-1.md) |
 
-## Phase 0 baseline
+## Current results
 
-Raw-text evaluation: the pipeline tokenizes the sentence text itself, which is how `en_core_web_sm` is reported. All scores in %.
+Frozen test sets, raw text, all scores in %. Change since Phase 0 in brackets.
 
-| Test set | UPOS | Feats | Lemma | UAS | LAS | Sent F |
+| UD test set | UPOS | Feats | Lemma | UAS | LAS | Sent F |
 |---|---:|---:|---:|---:|---:|---:|
-| UD GSD test | 91.53 | 92.78 | 93.95 | 78.51 | 70.75 | 86.91 |
-| UD CSUI test | 91.43 | 91.74 | 86.51 | 73.90 | 61.11 | 89.66 |
-| UD PUD test | 89.96 | 88.08 | 79.06 | 75.99 | 61.06 | 92.31 |
+| GSD | 93.11 (+1.58) | 94.59 (+1.81) | 95.73 (+1.78) | 82.63 (+4.12) | 73.45 (+2.70) | 87.21 (+0.30) |
+| CSUI | 92.26 (+0.83) | 92.39 (+0.65) | 86.51 (±0) | 77.79 (+3.89) | 64.84 (+3.74) | 85.98 (−3.68) |
+| PUD | 91.48 (+1.52) | 89.44 (+1.36) | 79.54 (+0.47) | 80.13 (+4.14) | 63.75 (+2.68) | 91.56 (−0.75) |
 
-| NER test set (PERSON / ORG / PLACE) | P | R | F |
+| NER test set | F scored as PERSON/ORG/PLACE | F split labels\* | Phase 0 F |
 |---|---:|---:|---:|
-| NER UI | 88.54 | 80.83 | 84.51 |
-| NER UGM | 75.14 | 77.04 | 76.08 |
-| NERGRIT | 71.00 | 62.65 | 66.56 |
-| Luthfi et al. (2014) Wikipedia gold | 73.71 | 60.64 | 66.54 |
-| NERP (lowercase; not in training) | 67.59 | 6.20 | 11.35 |
+| NER UI | 83.65 | 86.48 | 84.51 |
+| NER UGM | 75.58 | 77.90 | 76.08 |
+| NERGRIT | 62.67 | 72.54 | 66.56 |
+| Luthfi et al. (2014) Wikipedia gold | 66.92 | 69.13 | 66.54 |
+| NERP (truecased) | 74.61 | – | 11.35 |
 
-The gold-token scores, which remove tokenizer errors, are in [baseline-metrics.md](docs/generated/baseline-metrics.md). The tokenizer accounts for about 2–4 LAS points.
+\* PERSON/ORG/GPE/LOC/FAC, scored only on place spans the rules can resolve (optimistic). The rule entities (DATE, TIME, MONEY, PERCENT, QUANTITY, ORDINAL, CARDINAL, LAW) have no test set until the NER-18 annotation is done.
 
-## What the baseline shows
+**Main trade-off:** splitting PLACE into GPE/LOC/FAC leaves 15–30% of training place spans unlabelled, which costs 1–5 F when scored as PLACE. An earlier model that kept one PLACE label scored NERGRIT 67.8 and NER UI 85.0. LLM labels for those spans were tried and not adopted ([why](docs/05-phase-1.md#5-llm-labels-for-the-remaining-place-spans-not-adopted)).
 
-- **The tokenizer is the first fix.** spaCy's default `id` tokenizer reaches token F 95.7–96.6 against UD words. Its main errors are clitics left attached (`dirinya`, `Apakah`) and reduplications split at the hyphen (`konsep-konsep`). Giving the model gold tokens raises LAS by 2.0 (GSD), 2.4 (CSUI) and 2.9 (PUD).
-- **The parser is limited by data.** LAS 61–71 against English's 89.9 matches the gap in training size: about 116k words here against OntoNotes' roughly 1.5M.
-- **Lemmas don't transfer across treebanks.** Lemma accuracy is 94.0 on GSD but 86.5 on CSUI and 79.1 on PUD. GSD's lemmas came from MorphInd and CSUI's from Aksara. One likely cause is different conventions between the treebanks, which should be checked before adding silver lemmas.
-- **Casing matters for NER.** On lowercased NERP the cased model recovers only 6% of entities. NERP needs truecasing before it can be used.
-- **ORG is the weakest NER label** (F 47–82). Organisation names overlap with places and persons and vary the most.
+## Use it
+
+```python
+import sys; sys.path.insert(0, "scripts")
+import id_tokenizer, id_rules  # register the custom tokenizer and rule component
+import spacy
+
+nlp = spacy.load("training/id_core_web_sm")
+doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo pada 28 Agustus 2020.")
+print([(e.text, e.label_) for e in doc.ents])
+# [('Joko Widodo', 'PERSON'), ('Bandara Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'), ('28 Agustus 2020', 'DATE')]
+```
+
+About 17k words/s on an M3 Pro CPU, 16 MB on disk.
 
 ## Run it
 
 ```bash
 uv sync
 uv run weasel assets           # download pinned sources (~40 MB)
-uv run weasel run phase0       # inventory, mappings, conversion, frozen check, tokenizer check, training, evaluation
+uv run weasel run phase0       # inventory, conversion, frozen check, baselines
+uv run weasel run phase1       # tokenizer, rules, truecasing, PLACE split, final NER, assembled pipeline
 ```
 
-On an 11-core laptop CPU, NER trained in about 4 minutes and UD in about 11 (early stopping). `freeze` is a one-time command and isn't part of the workflow ([why](docs/04-test-sets.md)).
+`freeze` and `gazetteer` are one-time commands outside the workflows. `freeze` must not be re-run casually ([why](docs/04-test-sets.md)), and `gazetteer` needs network access; its output is committed. The LLM step is optional (`llm-validate`, `llm-label`) and needs Ollama with `qwen3:8b`.
 
-## Next (Phase 1)
+## Next
 
-1. Annotate the NER-18 test set (batches 1–2, 931 sentences) by following [docs/04-test-sets.md](docs/04-test-sets.md).
-2. Build a clitic-aware tokenizer: the target is token F ≥ 99 on UD.
-3. Add NER rules for DATE, TIME, MONEY, PERCENT, CARDINAL, ORDINAL, QUANTITY and LAW. Then split PLACE into GPE/LOC/FAC on the existing NER data with an LLM, measured against the NER-18 test set.
-4. Silver trees from several parsers that agree with each other. POS from IDN (only if the model will be non-commercial) and POSP through the mapping tables.
+1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
+2. Recover place recall: two-model LLM agreement, or a person checking the 1,643 unresolved span names.
+3. More ORG data. ORG is the weakest label (43–82 F).
+4. Parser: silver trees from several parsers that agree, and resolving the GSD/CSUI segmentation conflict.
