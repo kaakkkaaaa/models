@@ -1,0 +1,30 @@
+# IDN Tagged Corpus (Dinakaramani et al. 2014) tag -> UD UPOS default.
+# Evidence: mappings/generated/idn_upos_empirical.tsv (13,988 tokens aligned
+# with UD Indonesian-CSUI train). Apply mappings/generated/idn_upos_word_exceptions.tsv
+# first, then this table. "share" = how often the default is right on aligned tokens
+# (before word exceptions, except for SC as noted).
+# confidence: high >= 0.9, medium 0.75-0.9, low < 0.75 (spot-check before use).
+idn_tag	default_upos	share	confidence	notes
+NN	NOUN	0.971	high	acronyms of institutions/programmes (APBN, BUMN, PDB) are PROPN in UD; see word exceptions
+NNP	PROPN	0.945	high	title/common words inside names (Gubernur, Menteri Keuangan, Badan) are NOUN in UD - systematic convention difference
+VB	VERB	0.983	high	adalah -> AUX
+IN	ADP	0.973	high	sekitar -> ADV, mengingat -> VERB
+CD	NUM	0.789	medium	persen/sebanyak/sejumlah -> NOUN; beberapa/seluruh/semua/setiap/berbagai -> DET
+SC	SCONJ	0.938	high	share is 0.475 over all SC tokens but 0.938 once yang is excluded; tag-level majority is PRON only because of "yang" (PRON in UD Indonesian, 5,628 tokens in IDN). With yang -> PRON as an exception, SCONJ is correct for untuk, dengan, karena, bahwa, ...
+JJ	ADJ	0.853	medium	sebesar/seluas -> NOUN; terutama -> ADV
+CC	CCONJ	0.857	medium	lalu -> VERB (UD GSD splits SCONJ/VERB/ADV), kemudian -> ADV
+PRP	PRON	0.829	medium	possessive -nya is DET in UD when it marks definiteness; masing-masing/sendiri -> DET
+MD	AUX	0.780	medium	masih/baru/pernah -> ADV; mulai/perlu -> VERB
+RB	ADV	0.946	high	ingin -> VERB
+PR	DET	0.805	medium	demikian -> PRON
+FW	X	0.869	medium	foreign acronyms used as names (CPO, NPL) -> PROPN
+SYM	NOUN	0.930	high	in this corpus SYM is mostly currency/unit words (Rp, %, US$); true symbols -> SYM
+NEG	PART	0.986	high
+NND	NOUN	0.779	medium	classifiers sebuah/seorang -> DET
+OD	ADJ	1.000	high	ordinals (pertama, ke-3) are ADJ in UD Indonesian
+DT	DET	0.882	medium
+RP	PART	0.857	medium
+WH	PRON	0.500	low	apa/siapa/mana -> PRON, bagaimana -> ADV (decide per word)
+UH	INTJ	1.000	high
+X	X	1.000	high
+Z	PUNCT	-	high	not aligned (punctuation-only); by definition

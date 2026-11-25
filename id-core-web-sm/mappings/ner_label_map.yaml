@@ -1,0 +1,103 @@
+# Source NER label -> labels used by this project.
+#
+# baseline: the 3-label schema every gold source shares (PERSON, ORG, PLACE).
+#           "missing" = the span is an entity of a type outside the baseline
+#           schema. Its tokens are marked as unknown (spaCy missing-value "-"),
+#           not as O, so the model is neither taught it is an entity nor that it
+#           is not one.
+#           "O" = by OntoNotes rules this is not a named entity at all.
+# target:   candidate OntoNotes-18 labels for the Phase 1 relabelling pass.
+#           More than one candidate means a per-span decision is needed
+#           (rules, gazetteer, LLM, or a person). See docs/03-ner-guideline.md.
+#
+# Source label sets were checked against the pinned assets (docs/generated/inventory.md).
+
+sources:
+  nergrit:
+    scheme: BIO
+    cased: true
+    role: gold
+    splits: {train: train.txt, dev: dev.txt, test: test.txt}
+    labels:
+      PERSON:       {baseline: PERSON, target: [PERSON]}
+      ORGANISATION: {baseline: ORG,    target: [ORG]}
+      PLACE:        {baseline: PLACE,  target: [GPE, LOC, FAC]}
+
+  nerp:
+    scheme: BIO
+    cased: false        # entire corpus is lowercased; excluded from baseline training until truecased
+    role: gold-uncased
+    splits: {train: train.txt, dev: dev.txt, test: test.txt}
+    labels:
+      PPL: {baseline: PERSON,  target: [PERSON]}
+      PLC: {baseline: PLACE,   target: [GPE, LOC, FAC]}
+      # Mix of organisations (detikcom, chelsea, google) and products/platforms
+      # (android, ios, instagram). OntoNotes: companies ORG, software/devices PRODUCT.
+      IND: {baseline: missing, target: [ORG, PRODUCT]}
+      # Named events (piala dunia, olimpiade) but also generic nouns (konser,
+      # wisuda, pemilu) and holidays (paskah, imlek -> DATE in OntoNotes).
+      EVT: {baseline: missing, target: [EVENT, DATE, "O"]}
+      # Generic food names (rendang, nasi goreng, kopi). Not named entities under
+      # OntoNotes; only branded products would be PRODUCT.
+      FNB: {baseline: "O",     target: ["O", PRODUCT]}
+
+  nerui:
+    scheme: BIO
+    cased: true
+    role: gold
+    splits: {train: train.tsv, dev: dev.tsv, test: test.tsv}
+    labels:
+      PERSON:       {baseline: PERSON, target: [PERSON]}
+      ORGANIZATION: {baseline: ORG,    target: [ORG]}
+      LOCATION:     {baseline: PLACE,  target: [GPE, LOC, FAC]}
+
+  nerugm:
+    scheme: BIO
+    cased: true
+    role: gold
+    splits: {train: train.tsv, dev: dev.tsv, test: test.tsv}
+    labels:
+      PERSON:       {baseline: PERSON,  target: [PERSON]}
+      ORGANIZATION: {baseline: ORG,     target: [ORG]}
+      LOCATION:     {baseline: PLACE,   target: [GPE, LOC, FAC]}
+      # Days, dates, years ("Minggu ( 24/8 )", "2014") -> mostly DATE; clock times -> TIME.
+      TIME:         {baseline: missing, target: [DATE, TIME]}
+      # Spans include the counted noun ("12 kota", "dua orang"); OntoNotes keeps
+      # only the number for CARDINAL, so boundaries must be re-cut.
+      QUANTITY:     {baseline: missing, target: [CARDINAL, QUANTITY, PERCENT, MONEY]}
+
+  singgalang:
+    scheme: IO          # no B- prefix: adjacent same-type entities are merged
+    cased: true
+    role: silver        # labelled automatically from DBpedia; never used for evaluation
+    splits: {train: SINGGALANG.tsv}
+    labels:
+      Person:       {baseline: PERSON, target: [PERSON]}
+      Organisation: {baseline: ORG,    target: [ORG]}
+      Place:        {baseline: PLACE,  target: [GPE, LOC, FAC]}
+
+  singgalang-gold:
+    # Luthfi et al. (2014) manually annotated Wikipedia sentences, distributed
+    # alongside SINGGALANG. Used only as an extra out-of-domain test set.
+    scheme: IO
+    cased: true
+    role: gold-eval
+    splits: {test: goldstandard-0811.txt}
+    dir: singgalang
+    labels:
+      Person:       {baseline: PERSON, target: [PERSON]}
+      Organisation: {baseline: ORG,    target: [ORG]}
+      Place:        {baseline: PLACE,  target: [GPE, LOC, FAC]}
+
+  wikiann:
+    scheme: BIO
+    cased: true
+    role: silver
+    splits: {train: train.parquet, dev: validation.parquet, test: test.parquet}
+    labels:
+      PER: {baseline: PERSON, target: [PERSON]}
+      ORG: {baseline: ORG,    target: [ORG]}
+      LOC: {baseline: PLACE,  target: [GPE, LOC, FAC]}
+
+# Sources whose train splits form the Phase 0 baseline NER training set.
+baseline_train: [nergrit, nerui, nerugm]

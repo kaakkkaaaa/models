@@ -1,0 +1,662 @@
+{
+  "id_csui-ud-test": {
+    "sentences": 374,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9817,
+    "token_p": 0.9715,
+    "token_r": 0.9602,
+    "token_f": 0.9658,
+    "top_errors": [
+      [
+        "katanya -> kata nya",
+        20
+      ],
+      [
+        "-nya -> - nya",
+        7
+      ],
+      [
+        "pihaknya -> pihak nya",
+        6
+      ],
+      [
+        "lainnya -> lain nya",
+        6
+      ],
+      [
+        "adanya -> ada nya",
+        6
+      ],
+      [
+        "ujarnya -> ujar nya",
+        5
+      ],
+      [
+        "pernyataannya -> pernyataan nya",
+        5
+      ],
+      [
+        "sahamnya -> saham nya",
+        4
+      ],
+      [
+        "laporannya -> laporan nya",
+        4
+      ],
+      [
+        "apakah -> apa kah",
+        4
+      ],
+      [
+        "tingginya -> tinggi nya",
+        4
+      ],
+      [
+        "rasio -> rasio-rasio",
+        4
+      ],
+      [
+        "walaupun -> walau pun",
+        3
+      ],
+      [
+        "Menurutnya -> Menurut nya",
+        3
+      ],
+      [
+        "APBN -> APBN-P",
+        3
+      ],
+      [
+        "- -> APBN-P",
+        3
+      ],
+      [
+        "non -> non-migas",
+        3
+      ],
+      [
+        "- -> non-migas",
+        3
+      ],
+      [
+        "migas -> non-migas",
+        3
+      ],
+      [
+        "kantor -> kantor-kantor",
+        2
+      ],
+      [
+        "meskipun -> meski pun",
+        2
+      ],
+      [
+        "melakukannya -> melakukan nya",
+        2
+      ],
+      [
+        "sayapnya -> sayap nya",
+        2
+      ],
+      [
+        "masuknya -> masuk nya",
+        2
+      ],
+      [
+        "antaranya -> antara nya",
+        2
+      ]
+    ]
+  },
+  "id_csui-ud-train": {
+    "sentences": 656,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9818,
+    "token_p": 0.9677,
+    "token_r": 0.9592,
+    "token_f": 0.9634,
+    "top_errors": [
+      [
+        "katanya -> kata nya",
+        55
+      ],
+      [
+        "adanya -> ada nya",
+        14
+      ],
+      [
+        "\" -> \";\"",
+        12
+      ],
+      [
+        "tambahnya -> tambah nya",
+        10
+      ],
+      [
+        "Menurutnya -> Menurut nya",
+        9
+      ],
+      [
+        "ujarnya -> ujar nya",
+        9
+      ],
+      [
+        "laporannya -> laporan nya",
+        9
+      ],
+      [
+        "membaiknya -> membaik nya",
+        7
+      ],
+      [
+        "; -> \";\"",
+        6
+      ],
+      [
+        "jelasnya -> jelas nya",
+        5
+      ],
+      [
+        "pihaknya -> pihak nya",
+        5
+      ],
+      [
+        "lainnya -> lain nya",
+        5
+      ],
+      [
+        "APBN -> APBN-P",
+        5
+      ],
+      [
+        "- -> APBN-P",
+        5
+      ],
+      [
+        "non -> non-keuangan",
+        5
+      ],
+      [
+        "- -> non-keuangan",
+        5
+      ],
+      [
+        "keuangan -> non-keuangan",
+        5
+      ],
+      [
+        "naiknya -> naik nya",
+        4
+      ],
+      [
+        "bersihnya -> bersih nya",
+        4
+      ],
+      [
+        "Ltd -> Ltd.",
+        4
+      ],
+      [
+        ". -> Ltd.",
+        4
+      ],
+      [
+        "AA -> AA-idn",
+        4
+      ],
+      [
+        "- -> AA-idn",
+        4
+      ],
+      [
+        "idn -> AA-idn",
+        4
+      ],
+      [
+        "peringkat -> peringkat-peringkat",
+        4
+      ]
+    ]
+  },
+  "id_gsd-ud-dev": {
+    "sentences": 558,
+    "skipped_text_mismatch": 1,
+    "token_acc": 0.9784,
+    "token_p": 0.965,
+    "token_r": 0.9526,
+    "token_f": 0.9588,
+    "top_errors": [
+      [
+        "` -> ``",
+        20
+      ],
+      [
+        "Apakah -> Apa kah",
+        9
+      ],
+      [
+        "R. -> R .",
+        6
+      ],
+      [
+        "apakah -> apa kah",
+        5
+      ],
+      [
+        "namanya -> nama nya",
+        4
+      ],
+      [
+        "Dr. -> Dr .",
+        3
+      ],
+      [
+        "ataupun -> atau pun",
+        3
+      ],
+      [
+        "semuanya -> semua nya",
+        3
+      ],
+      [
+        "Drs. -> Drs .",
+        3
+      ],
+      [
+        "dirinya -> diri nya",
+        3
+      ],
+      [
+        "kakaknya -> kakak nya",
+        3
+      ],
+      [
+        "kalinya -> kali nya",
+        3
+      ],
+      [
+        "ke -> ke-5",
+        2
+      ],
+      [
+        "- -> ke-5",
+        2
+      ],
+      [
+        "5 -> ke-5",
+        2
+      ],
+      [
+        "sistem -> sistem-sistem",
+        2
+      ],
+      [
+        "kepadanya -> kepada nya",
+        2
+      ],
+      [
+        "usahanya -> usaha nya",
+        2
+      ],
+      [
+        "ayahnya -> ayah nya",
+        2
+      ],
+      [
+        "album -> album-album",
+        2
+      ],
+      [
+        "pesawatnya -> pesawat nya",
+        2
+      ],
+      [
+        "aktor -> aktor-aktor",
+        2
+      ],
+      [
+        "keluarga -> keluarga-keluarga",
+        2
+      ],
+      [
+        "umatnya -> umat nya",
+        2
+      ],
+      [
+        "1960 -> 1960-an",
+        2
+      ]
+    ]
+  },
+  "id_gsd-ud-test": {
+    "sentences": 557,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.98,
+    "token_p": 0.9683,
+    "token_r": 0.9565,
+    "token_f": 0.9624,
+    "top_errors": [
+      [
+        "` -> ``",
+        10
+      ],
+      [
+        "Apakah -> Apa kah",
+        8
+      ],
+      [
+        "apakah -> apa kah",
+        5
+      ],
+      [
+        "dirinya -> diri nya",
+        5
+      ],
+      [
+        "ayahnya -> ayah nya",
+        4
+      ],
+      [
+        "utamanya -> utama nya",
+        4
+      ],
+      [
+        "konsep -> konsep-konsep",
+        4
+      ],
+      [
+        "kalinya -> kali nya",
+        4
+      ],
+      [
+        "teks -> teks-teks",
+        4
+      ],
+      [
+        "karakter -> karakter-karakter",
+        4
+      ],
+      [
+        "Siapakah -> Siapa kah",
+        3
+      ],
+      [
+        "Akankah -> Akan kah",
+        3
+      ],
+      [
+        "siapakah -> siapa kah",
+        3
+      ],
+      [
+        "kepadanya -> kepada nya",
+        3
+      ],
+      [
+        "No. -> No .",
+        3
+      ],
+      [
+        "berdirinya -> berdiri nya",
+        2
+      ],
+      [
+        "... -> . . .",
+        2
+      ],
+      [
+        "bagaimanakah -> bagaimana kah",
+        2
+      ],
+      [
+        "terjadinya -> terjadi nya",
+        2
+      ],
+      [
+        "keganjilan -> keganjilan-keganjilan",
+        2
+      ],
+      [
+        "rawa -> rawa-rawa",
+        2
+      ],
+      [
+        "lahan -> lahan-lahan",
+        2
+      ],
+      [
+        "mulutnya -> mulut nya",
+        2
+      ],
+      [
+        "radio -> radio-radio",
+        2
+      ],
+      [
+        "halnya -> hal nya",
+        2
+      ]
+    ]
+  },
+  "id_gsd-ud-train": {
+    "sentences": 4482,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9802,
+    "token_p": 0.968,
+    "token_r": 0.9566,
+    "token_f": 0.9623,
+    "top_errors": [
+      [
+        "` -> ``",
+        118
+      ],
+      [
+        "Apakah -> Apa kah",
+        56
+      ],
+      [
+        "apakah -> apa kah",
+        41
+      ],
+      [
+        "ayahnya -> ayah nya",
+        21
+      ],
+      [
+        "dirinya -> diri nya",
+        20
+      ],
+      [
+        "namanya -> nama nya",
+        17
+      ],
+      [
+        "antaranya -> antara nya",
+        16
+      ],
+      [
+        "Akankah -> Akan kah",
+        16
+      ],
+      [
+        "anaknya -> anak nya",
+        16
+      ],
+      [
+        "M. -> M .",
+        15
+      ],
+      [
+        "pertamanya -> pertama nya",
+        15
+      ],
+      [
+        "penduduknya -> penduduk nya",
+        13
+      ],
+      [
+        "Dr. -> Dr .",
+        13
+      ],
+      [
+        "keduanya -> kedua nya",
+        12
+      ],
+      [
+        "No. -> No .",
+        12
+      ],
+      [
+        "artinya -> arti nya",
+        12
+      ],
+      [
+        "utamanya -> utama nya",
+        12
+      ],
+      [
+        "sebagainya -> sebagai nya",
+        11
+      ],
+      [
+        "satu-satunya -> satu-satu nya",
+        11
+      ],
+      [
+        "H. -> H .",
+        11
+      ],
+      [
+        "ataupun -> atau pun",
+        10
+      ],
+      [
+        "ibunya -> ibu nya",
+        10
+      ],
+      [
+        "- -> --",
+        10
+      ],
+      [
+        "Bukankah -> Bukan kah",
+        10
+      ],
+      [
+        ";) -> ; )",
+        10
+      ]
+    ]
+  },
+  "id_pud-ud-test": {
+    "sentences": 1000,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9779,
+    "token_p": 0.9631,
+    "token_r": 0.9512,
+    "token_f": 0.9571,
+    "top_errors": [
+      [
+        "- -> --",
+        14
+      ],
+      [
+        "apakah -> apa kah",
+        10
+      ],
+      [
+        "lainnya -> lain nya",
+        8
+      ],
+      [
+        "dirinya -> diri nya",
+        7
+      ],
+      [
+        "kalinya -> kali nya",
+        6
+      ],
+      [
+        "bagian -> bagian-bagian",
+        6
+      ],
+      [
+        "istrinya -> istri nya",
+        5
+      ],
+      [
+        "semuanya -> semua nya",
+        5
+      ],
+      [
+        "kepadanya -> kepada nya",
+        4
+      ],
+      [
+        "terakhirnya -> terakhir nya",
+        4
+      ],
+      [
+        "terjadinya -> terjadi nya",
+        4
+      ],
+      [
+        "Meskipun -> Meski pun",
+        4
+      ],
+      [
+        "katanya -> kata nya",
+        4
+      ],
+      [
+        "pertanyaan -> pertanyaan-pertanyaan",
+        4
+      ],
+      [
+        "ujarnya -> ujar nya",
+        4
+      ],
+      [
+        "menyebutnya -> menyebut nya",
+        4
+      ],
+      [
+        "hidupnya -> hidup nya",
+        4
+      ],
+      [
+        "partikel -> partikel-partikel",
+        4
+      ],
+      [
+        "Tn -> Tn.",
+        3
+      ],
+      [
+        ". -> Tn.",
+        3
+      ],
+      [
+        "kemampuannya -> kemampuan nya",
+        3
+      ],
+      [
+        "Nn -> Nn.",
+        3
+      ],
+      [
+        ". -> Nn.",
+        3
+      ],
+      [
+        "dengannya -> dengan nya",
+        3
+      ],
+      [
+        "jabatannya -> jabatan nya",
+        3
+      ]
+    ]
+  }
+}

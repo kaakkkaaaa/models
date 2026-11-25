@@ -1,0 +1,222 @@
+title: "Indonesian core pipeline modelled on en_core_web_sm"
+description: >
+  Phase 0: pinned data sources, licence inventory, conventions, frozen test
+  sets and baselines for an Indonesian spaCy pipeline (tok2vec, morphologizer,
+  trainable lemmatizer, parser, senter, ner). See README.md and docs/.
+
+vars:
+  lang: "id"
+  name: "core_web_sm"
+  version: "0.0.1"
+  ud_release: "r2.19"
+  ner_fold: "01"          # IndoLEM 5-fold splits; baseline uses fold 01
+  gpu: -1
+  seed: 0
+
+directories: ["assets", "corpus", "configs", "training", "metrics", "scripts", "docs", "mappings", "manifests", "annotation"]
+
+# Every asset is pinned to a commit (GitHub) or revision (Hugging Face).
+# Raw data is never committed: several sources forbid redistribution
+# (see docs/01-data-inventory.md).
+assets:
+  # --- Universal Dependencies r2.19 -------------------------------------
+  - dest: "assets/ud/id_gsd-ud-train.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/50630b97c8c87b39747a5920f3e75d5e067b6997/id_gsd-ud-train.conllu"
+    description: "UD Indonesian-GSD train (CC BY-SA 4.0)"
+  - dest: "assets/ud/id_gsd-ud-dev.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/50630b97c8c87b39747a5920f3e75d5e067b6997/id_gsd-ud-dev.conllu"
+    description: "UD Indonesian-GSD dev (CC BY-SA 4.0)"
+  - dest: "assets/ud/id_gsd-ud-test.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-GSD/50630b97c8c87b39747a5920f3e75d5e067b6997/id_gsd-ud-test.conllu"
+    description: "UD Indonesian-GSD test (CC BY-SA 4.0) - FROZEN"
+  - dest: "assets/ud/id_csui-ud-train.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-CSUI/9ef97815ff9a5f1a3434678ad0f0770602d46856/id_csui-ud-train.conllu"
+    description: "UD Indonesian-CSUI train (CC BY-SA 4.0)"
+  - dest: "assets/ud/id_csui-ud-test.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-CSUI/9ef97815ff9a5f1a3434678ad0f0770602d46856/id_csui-ud-test.conllu"
+    description: "UD Indonesian-CSUI test (CC BY-SA 4.0) - FROZEN"
+  - dest: "assets/ud/id_pud-ud-test.conllu"
+    url: "https://raw.githubusercontent.com/UniversalDependencies/UD_Indonesian-PUD/0b217909f5e0ed6779d064e34c6a5b2d61d8f552/id_pud-ud-test.conllu"
+    description: "UD Indonesian-PUD test (CC BY-SA 3.0) - FROZEN"
+
+  # --- NER: IndoNLU (NERGRIT, NERP) -------------------------------------
+  - dest: "assets/ner/nergrit/train.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nergrit_ner-grit/train_preprocess.txt"
+    description: "NERGRIT train (IndoNLU split; licence not stated)"
+  - dest: "assets/ner/nergrit/dev.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nergrit_ner-grit/valid_preprocess.txt"
+    description: "NERGRIT valid"
+  - dest: "assets/ner/nergrit/test.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nergrit_ner-grit/test_preprocess.txt"
+    description: "NERGRIT test - FROZEN"
+  - dest: "assets/ner/nerp/train.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nerp_ner-prosa/train_preprocess.txt"
+    description: "NERP train (IndoNLU split; licence not stated)"
+  - dest: "assets/ner/nerp/dev.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nerp_ner-prosa/valid_preprocess.txt"
+    description: "NERP valid"
+  - dest: "assets/ner/nerp/test.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/nerp_ner-prosa/test_preprocess.txt"
+    description: "NERP test - FROZEN"
+
+  # --- NER: IndoLEM (NER UI, NER UGM), fold 01 --------------------------
+  - dest: "assets/ner/nerui/train.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerui/train.01.tsv"
+    description: "NER UI train fold 01 (licence not stated)"
+  - dest: "assets/ner/nerui/dev.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerui/dev.01.tsv"
+    description: "NER UI dev fold 01"
+  - dest: "assets/ner/nerui/test.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerui/test.01.tsv"
+    description: "NER UI test fold 01 - FROZEN"
+  - dest: "assets/ner/nerugm/train.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerugm/train.01.tsv"
+    description: "NER UGM train fold 01 (licence not stated)"
+  - dest: "assets/ner/nerugm/dev.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerugm/dev.01.tsv"
+    description: "NER UGM dev fold 01"
+  - dest: "assets/ner/nerugm/test.tsv"
+    url: "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/ner/data/nerugm/test.01.tsv"
+    description: "NER UGM test fold 01 - FROZEN"
+
+  # --- NER: silver ------------------------------------------------------
+  - dest: "assets/ner/singgalang/SINGGALANG.tsv"
+    url: "https://raw.githubusercontent.com/ialfina/ner-dataset-modified-dee/8adeaa83523ba5fb0e91587b71467b30591886c8/singgalang/SINGGALANG.tsv"
+    description: "SINGGALANG silver NER, IO tags, Wikipedia (licence not stated)"
+  - dest: "assets/ner/singgalang/goldstandard-0811.txt"
+    url: "https://raw.githubusercontent.com/ialfina/ner-dataset-modified-dee/8adeaa83523ba5fb0e91587b71467b30591886c8/goldstandard-0811.txt"
+    description: "Luthfi et al. (2014) gold standard, Wikipedia, IO tags"
+  - dest: "assets/ner/wikiann/train.parquet"
+    url: "https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/f0a3be6dc5564c0cc4150bb660144800a1f539d4/id/train-00000-of-00001.parquet"
+    description: "WikiANN id train (silver; licence listed as unknown)"
+  - dest: "assets/ner/wikiann/validation.parquet"
+    url: "https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/f0a3be6dc5564c0cc4150bb660144800a1f539d4/id/validation-00000-of-00001.parquet"
+    description: "WikiANN id validation"
+  - dest: "assets/ner/wikiann/test.parquet"
+    url: "https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/f0a3be6dc5564c0cc4150bb660144800a1f539d4/id/test-00000-of-00001.parquet"
+    description: "WikiANN id test"
+
+  # --- POS --------------------------------------------------------------
+  - dest: "assets/pos/idn/Indonesian_Manually_Tagged_Corpus.tsv"
+    url: "https://raw.githubusercontent.com/ir-nlp-csui/idn-tagged-corpus-CSUI/f9c436342b65677c76081a0d882d77384b49b43b/Indonesian_Manually_Tagged_Corpus.tsv"
+    description: "IDN Tagged Corpus (CC BY-NC-SA 4.0 - NON-COMMERCIAL, no public copies)"
+  - dest: "assets/pos/idn/kmkurn-splits.tar.gz"
+    url: "https://raw.githubusercontent.com/kmkurn/id-pos-tagging/b25c9de7686a7fc1a5823745f2d8836bbb12e483/data/dataset.tar.gz"
+    description: "Kurniawan & Aji (2018) 5-fold split indices for the IDN Tagged Corpus (MIT)"
+  - dest: "assets/pos/posp/train.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/posp_pos-prosa/train_preprocess.txt"
+    description: "POSP train (IndoNLU; licence not stated)"
+  - dest: "assets/pos/posp/dev.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/posp_pos-prosa/valid_preprocess.txt"
+    description: "POSP valid"
+  - dest: "assets/pos/posp/test.txt"
+    url: "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset/posp_pos-prosa/test_preprocess.txt"
+    description: "POSP test"
+
+workflows:
+  phase0:
+    - inventory
+    - pos-mapping
+    - convert-ud
+    - convert-ner
+    - export-ner-test-batch
+    - check-frozen
+    - tokenizer-check
+    - train-ud
+    - evaluate-ud
+    - train-ner
+    - evaluate-ner
+
+commands:
+  - name: inventory
+    help: "Count sentences/tokens/labels per source, check cross-source overlap and leakage"
+    script:
+      - "python scripts/inventory.py assets manifests/inventory.json docs/generated/inventory.md"
+    deps: ["assets"]
+    outputs: ["manifests/inventory.json", "docs/generated/inventory.md"]
+
+  - name: pos-mapping
+    help: "Measure IDN-tagset -> UPOS on sentences shared with UD CSUI train"
+    script:
+      - "python scripts/derive_pos_mapping.py assets mappings/generated/idn_upos_empirical.tsv"
+    deps: ["assets/pos/idn", "assets/ud/id_csui-ud-train.conllu"]
+    outputs: ["mappings/generated/idn_upos_empirical.tsv", "mappings/generated/idn_upos_word_exceptions.tsv"]
+
+  - name: convert-ud
+    help: "Convert UD CoNLL-U to .spacy (train = GSD train + CSUI train)"
+    script:
+      - "python scripts/convert_ud.py assets/ud corpus/ud"
+    deps: ["assets/ud", "scripts/convert_ud.py"]
+    outputs: ["corpus/ud"]
+
+  - name: convert-ner
+    help: "Convert NER sources to .spacy in the baseline schema (PERSON/ORG/PLACE), out-of-schema spans marked missing"
+    script:
+      - "python scripts/convert_ner.py assets/ner mappings/ner_label_map.yaml corpus/ner"
+    deps: ["assets/ner", "mappings/ner_label_map.yaml", "scripts/convert_ner.py"]
+    outputs: ["corpus/ner"]
+
+  - name: freeze
+    help: "ONE-TIME: record SHA-256 of every frozen test file. Not part of the workflow; re-running overwrites the manifest and must be a deliberate, reviewed change."
+    script:
+      - "python scripts/freeze.py write manifests/frozen-test-sets.sha256"
+    deps: ["assets/ud", "assets/ner", "annotation/ner-test"]
+    outputs: ["manifests/frozen-test-sets.sha256"]
+
+  - name: check-frozen
+    help: "Fail if any frozen test file changed since it was frozen"
+    script:
+      - "python scripts/freeze.py check manifests/frozen-test-sets.sha256"
+    deps: ["manifests/frozen-test-sets.sha256"]
+
+  - name: tokenizer-check
+    help: "Score spaCy's default Indonesian tokenizer against UD gold words on raw text"
+    script:
+      - "python scripts/tokenizer_check.py assets/ud metrics/tokenizer-default.json"
+    deps: ["assets/ud", "scripts/tokenizer_check.py"]
+    outputs: ["metrics/tokenizer-default.json"]
+
+  - name: export-ner-test-batch
+    help: "Export UD test sentences (GSD, CSUI, PUD) as JSONL for manual 18-label NER annotation. Run before `freeze`; never edit the batch files - annotators write to annotation/ner-test/annotated/"
+    script:
+      - "python scripts/export_ner_test_batch.py assets/ud annotation/ner-test"
+    deps: ["assets/ud", "scripts/export_ner_test_batch.py"]
+    outputs: ["annotation/ner-test"]
+
+  - name: train-ud
+    help: "Baseline: tok2vec + morphologizer + trainable_lemmatizer + parser (senter via parser) on GSD+CSUI"
+    script:
+      - "python -m spacy train configs/ud.cfg --output training/ud --paths.train corpus/ud/train.spacy --paths.dev corpus/ud/gsd-dev.spacy --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ud.cfg", "corpus/ud/train.spacy", "corpus/ud/gsd-dev.spacy"]
+    outputs: ["training/ud/model-best"]
+
+  - name: evaluate-ud
+    help: "Evaluate the UD baseline on each frozen UD test set"
+    script:
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/gsd-test.spacy --output metrics/ud-gsd-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/csui-test.spacy --output metrics/ud-csui-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/pud-test.spacy --output metrics/ud-pud-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/gsd-test.spacy --output metrics/ud-gsd-test-goldtok.json --gold-preproc --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/csui-test.spacy --output metrics/ud-csui-test-goldtok.json --gold-preproc --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud/model-best corpus/ud/pud-test.spacy --output metrics/ud-pud-test-goldtok.json --gold-preproc --gpu-id ${vars.gpu}"
+    deps: ["training/ud/model-best"]
+    outputs: ["metrics/ud-gsd-test.json", "metrics/ud-csui-test.json", "metrics/ud-pud-test.json", "metrics/ud-gsd-test-goldtok.json", "metrics/ud-csui-test-goldtok.json", "metrics/ud-pud-test-goldtok.json"]
+
+  - name: train-ner
+    help: "Baseline NER (PERSON/ORG/PLACE) on NERGRIT + NERP + NER UI + NER UGM train"
+    script:
+      - "python -m spacy train configs/ner.cfg --output training/ner --paths.train corpus/ner/gold-train.spacy --paths.dev corpus/ner/gold-dev.spacy --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ner.cfg", "corpus/ner/gold-train.spacy", "corpus/ner/gold-dev.spacy"]
+    outputs: ["training/ner/model-best"]
+
+  - name: evaluate-ner
+    help: "Evaluate the NER baseline on each source's frozen test split"
+    script:
+      - "python -m spacy evaluate training/ner/model-best corpus/ner/nergrit-test.spacy --output metrics/ner-nergrit-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ner/model-best corpus/ner/nerp-test.spacy --output metrics/ner-nerp-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ner/model-best corpus/ner/nerui-test.spacy --output metrics/ner-nerui-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ner/model-best corpus/ner/nerugm-test.spacy --output metrics/ner-nerugm-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ner/model-best corpus/ner/singgalang-gold-test.spacy --output metrics/ner-singgalang-gold.json --gpu-id ${vars.gpu}"
+      - "python scripts/summarize_metrics.py metrics docs/generated/baseline-metrics.md"
+    deps: ["training/ner/model-best"]
+    outputs: ["metrics/ner-nergrit-test.json", "metrics/ner-nerp-test.json", "metrics/ner-nerui-test.json", "metrics/ner-nerugm-test.json", "metrics/ner-singgalang-gold.json", "docs/generated/baseline-metrics.md"]
