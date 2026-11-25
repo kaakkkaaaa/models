@@ -1,0 +1,35 @@
+# Manual corrections applied after places.tsv (scripts/split_place.py). One decision per row, with the reason.
+name	label	reason
+Amerika	GPE	In Indonesian news usually the United States, not the continent (Wikidata: continent)
+Amerika Serikat	GPE	United States
+AS	GPE	United States (abbreviation)
+Inggris	GPE	United Kingdom / England: GPE either way
+Tiongkok	GPE	China
+Cina	GPE	China
+Korsel	GPE	South Korea (abbreviation)
+Korut	GPE	North Korea (abbreviation)
+Jabodetabek	LOC	Metropolitan region, not an administrative unit
+Jawa	LOC	Island; Jawa Barat/Tengah/Timur are GPE via the province list
+Timur Tengah	LOC	Region
+Korea	GPE	In news usually South Korea (Wikidata: peninsula)
+China	GPE	Spelling not in Wikidata's Indonesian labels (Tiongkok is)
+Perancis	GPE	Spelling variant of Prancis
+Libanon	GPE	Spelling variant of Lebanon
+Republik Indonesia	GPE	Country
+DKI	GPE	Daerah Khusus Ibukota (Jakarta)
+Daerah Istimewa Yogyakarta	GPE	Province
+Jabar	GPE	Jawa Barat (abbreviation)
+Jateng	GPE	Jawa Tengah (abbreviation)
+Jatim	GPE	Jawa Timur (abbreviation)
+Jaksel	GPE	Jakarta Selatan (abbreviation)
+Jakpus	GPE	Jakarta Pusat (abbreviation)
+Jakbar	GPE	Jakarta Barat (abbreviation)
+Jaktim	GPE	Jakarta Timur (abbreviation)
+Jakut	GPE	Jakarta Utara (abbreviation)
+Afsel	GPE	Afrika Selatan (abbreviation)
+PNG	GPE	Papua Nugini (abbreviation)
+Solo	GPE	Surakarta (common name)
+Sabah	GPE	Malaysian state
+Hindia Belanda	GPE	Dutch East Indies (historical polity)
+Madura	LOC	Island (the regencies have their own names)
+Antartika	LOC	Continent

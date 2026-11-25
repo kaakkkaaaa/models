@@ -126,6 +126,19 @@ workflows:
     - evaluate-ud
     - train-ner
     - evaluate-ner
+  phase1:
+    - build-tokenizer-lexicon
+    - tokenizer-check-ud
+    - train-ud-udtok
+    - evaluate-ud-udtok
+    - test-rules
+    - eval-rules-ugm
+    - truecase
+    - prepare-nerp
+    - split-place
+    - train-ner-final
+    - evaluate-ner-final
+    - assemble
 
 commands:
   - name: inventory
@@ -220,3 +233,115 @@ commands:
       - "python scripts/summarize_metrics.py metrics docs/generated/baseline-metrics.md"
     deps: ["training/ner/model-best"]
     outputs: ["metrics/ner-nergrit-test.json", "metrics/ner-nerp-test.json", "metrics/ner-nerui-test.json", "metrics/ner-nerugm-test.json", "metrics/ner-singgalang-gold.json", "docs/generated/baseline-metrics.md"]
+
+  # ---------------------------------------------------------------- Phase 1
+  - name: build-tokenizer-lexicon
+    help: "Word list for the clitic splitter (UD train+dev words + spaCy lookup tables)"
+    script:
+      - "python scripts/build_tokenizer_lexicon.py assets/ud corpus/tokenizer/lexicon.json"
+    deps: ["assets/ud", "scripts/build_tokenizer_lexicon.py", "scripts/id_tokenizer.py"]
+    outputs: ["corpus/tokenizer/lexicon.json"]
+
+  - name: tokenizer-check-ud
+    help: "Score the UD-style tokenizer against UD gold words"
+    script:
+      - "python scripts/tokenizer_check.py assets/ud metrics/tokenizer-ud.json --lexicon corpus/tokenizer/lexicon.json"
+    deps: ["corpus/tokenizer/lexicon.json", "scripts/id_tokenizer.py"]
+    outputs: ["metrics/tokenizer-ud.json"]
+
+  - name: train-ud-udtok
+    help: "UD pipeline with the UD-style tokenizer"
+    script:
+      - "python -m spacy train configs/ud-udtok.cfg --code scripts/id_tokenizer.py --output training/ud-udtok --paths.train corpus/ud/train.spacy --paths.dev corpus/ud/gsd-dev.spacy --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ud-udtok.cfg", "corpus/ud/train.spacy", "corpus/ud/gsd-dev.spacy", "corpus/tokenizer/lexicon.json"]
+    outputs: ["training/ud-udtok/model-best"]
+
+  - name: evaluate-ud-udtok
+    help: "Evaluate the UD pipeline (UD-style tokenizer) on the frozen UD test sets"
+    script:
+      - "python -m spacy evaluate training/ud-udtok/model-best corpus/ud/gsd-test.spacy --code scripts/id_tokenizer.py --output metrics/udtok/ud-gsd-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud-udtok/model-best corpus/ud/csui-test.spacy --code scripts/id_tokenizer.py --output metrics/udtok/ud-csui-test.json --gpu-id ${vars.gpu}"
+      - "python -m spacy evaluate training/ud-udtok/model-best corpus/ud/pud-test.spacy --code scripts/id_tokenizer.py --output metrics/udtok/ud-pud-test.json --gpu-id ${vars.gpu}"
+    deps: ["training/ud-udtok/model-best"]
+    outputs: ["metrics/udtok/ud-gsd-test.json", "metrics/udtok/ud-csui-test.json", "metrics/udtok/ud-pud-test.json"]
+
+  - name: test-rules
+    help: "Guideline examples for the DATE/TIME/MONEY/PERCENT/QUANTITY/ORDINAL/CARDINAL/LAW rules"
+    script:
+      - "python scripts/test_rules.py corpus/tokenizer/lexicon.json"
+    deps: ["scripts/id_rules.py", "scripts/test_rules.py", "corpus/tokenizer/lexicon.json"]
+
+  - name: eval-rules-ugm
+    help: "Overlap of rule entities with NER UGM TIME/QUANTITY (train+dev only)"
+    script:
+      - "python scripts/eval_rules_ugm.py assets/ner corpus/tokenizer/lexicon.json metrics/rules-nerugm-traindev.json"
+    deps: ["scripts/id_rules.py", "corpus/tokenizer/lexicon.json"]
+    outputs: ["metrics/rules-nerugm-traindev.json"]
+
+  - name: truecase
+    help: "Build the frequency truecaser from cased training text and score it on lowercased dev splits"
+    script:
+      - "python scripts/truecase.py build corpus/truecase/model.json"
+      - "python scripts/truecase.py eval corpus/truecase/model.json"
+      - "python scripts/truecase.py apply corpus/truecase/model.json corpus/ner/nerp-test.spacy corpus/ner/nerp-test.truecased.spacy"
+    deps: ["corpus/ud/train.spacy", "corpus/ner"]
+    outputs: ["corpus/truecase/model.json", "corpus/ner/nerp-test.truecased.spacy"]
+
+  - name: prepare-nerp
+    help: "Truecase NERP train/dev and set ORG spans predicted by the Phase 0 NER model to missing"
+    script:
+      - "python scripts/prepare_nerp.py corpus/truecase/model.json training/ner/model-best corpus/ner/nerp-train.spacy corpus/ner/nerp-train.prepared.spacy"
+      - "python scripts/prepare_nerp.py corpus/truecase/model.json training/ner/model-best corpus/ner/nerp-dev.spacy corpus/ner/nerp-dev.prepared.spacy"
+    deps: ["corpus/truecase/model.json", "training/ner/model-best"]
+    outputs: ["corpus/ner/nerp-train.prepared.spacy", "corpus/ner/nerp-dev.prepared.spacy"]
+
+  - name: gazetteer
+    help: "MANUAL, needs network: rebuild mappings/gazetteer/places.tsv from Wikidata (committed; ~20 min when WDQS rate-limits)"
+    script:
+      - "python scripts/build_gazetteer.py mappings/gazetteer/places.tsv"
+    outputs: ["mappings/gazetteer/places.tsv"]
+
+  - name: split-place
+    help: "Split PLACE into GPE/LOC/FAC (head words + Wikidata); unresolved spans become missing"
+    script:
+      - "python scripts/split_place.py corpus/ner mappings/gazetteer/places.tsv corpus/ner-split"
+    deps: ["corpus/ner", "mappings/gazetteer/places.tsv", "scripts/split_place.py"]
+    outputs: ["corpus/ner-split"]
+
+  - name: train-ner-final
+    help: "NER: PERSON/ORG/GPE/LOC/FAC on NERGRIT + NER UI + NER UGM + truecased NERP (UD-style tokenizer)"
+    script:
+      - "python scripts/stage_files.py corpus/ner-final/train corpus/ner-split/nergrit-train.spacy corpus/ner-split/nerui-train.spacy corpus/ner-split/nerugm-train.spacy corpus/ner-split/nerp-train.prepared.spacy"
+      - "python scripts/stage_files.py corpus/ner-final/dev corpus/ner-split/nergrit-dev.spacy corpus/ner-split/nerui-dev.spacy corpus/ner-split/nerugm-dev.spacy"
+      - "python -m spacy train configs/ner-udtok.cfg --code scripts/id_tokenizer.py --output training/ner-final --paths.train corpus/ner-final/train --paths.dev corpus/ner-final/dev --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ner-udtok.cfg", "corpus/ner-split"]
+    outputs: ["training/ner-final/model-best"]
+
+  - name: evaluate-ner-final
+    help: "Final NER on the frozen 3-label test sets (GPE/LOC/FAC collapsed to PLACE) and on split-label versions"
+    script:
+      - "python scripts/evaluate_ner.py training/ner-final/model-best metrics/final/ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/ner-final/model-best metrics/final/ner-split.json corpus/ner-split/nergrit-test.spacy corpus/ner-split/nerui-test.spacy corpus/ner-split/nerugm-test.spacy corpus/ner-split/singgalang-gold-test.spacy --keep PERSON,ORG,GPE,LOC,FAC"
+    deps: ["training/ner-final/model-best"]
+    outputs: ["metrics/final/ner-collapsed.json", "metrics/final/ner-split.json"]
+
+  - name: assemble
+    help: "Combine UD pipeline + final NER + rule entities into one pipeline: training/id_core_web_sm"
+    script:
+      - "python scripts/assemble.py training/ud-udtok/model-best training/ner-final/model-best training/id_core_web_sm"
+    deps: ["training/ud-udtok/model-best", "training/ner-final/model-best"]
+    outputs: ["training/id_core_web_sm"]
+
+  - name: llm-validate
+    help: "OPTIONAL, needs Ollama + qwen3:8b: LLM agreement with rule-resolved PLACE spans (training files only)"
+    script:
+      - "python scripts/llm_place.py validate corpus/ner mappings/gazetteer/places.tsv metrics/llm-place-validation.json --n 300"
+    deps: ["corpus/ner", "mappings/gazetteer/places.tsv"]
+    outputs: ["metrics/llm-place-validation.json"]
+
+  - name: llm-label
+    help: "OPTIONAL, needs Ollama + qwen3:8b: label unresolved training PLACE spans (~2 h on an M3 Pro). Not used by the final model."
+    script:
+      - "python scripts/llm_place.py label corpus/ner-split/unresolved.jsonl corpus/ner-split/llm-decisions.jsonl"
+    deps: ["corpus/ner-split"]
+    outputs: ["corpus/ner-split/llm-decisions.jsonl"]
