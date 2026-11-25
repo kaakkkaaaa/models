@@ -1,2 +1,29 @@
 # models
-Reproduce Models
+
+Reproductions of published models on low-resource languages.
+
+Most papers report their headline numbers on high-resource languages. This repository checks whether those results hold up when the data is scarce, and records exactly what it took to get there.
+
+## What counts as low-resource
+
+A language is low-resource here when the size of its training or evaluation set is what limits the result. Typical cases:
+
+- a few thousand labeled examples
+- a small parallel corpus (bitext)
+- a few hours of transcribed speech
+- a noisy web crawl
+
+## Experiments
+
+None yet. Each experiment will live in its own directory, with a README that states:
+
+| Field | What it records |
+| --- | --- |
+| **Language and data** | The language, and how much data was used |
+| **Source** | The paper, and the reference code pinned to a specific commit |
+| **Result** | The metric the paper reports for that language, next to the number this run produced |
+
+## Naming
+
+- **One language:** `<language>-<model>`, e.g. `jav-nllb-600m`
+- **Several languages sharing one setup:** named after the model alone, e.g. `nllb-distilled-600m`
