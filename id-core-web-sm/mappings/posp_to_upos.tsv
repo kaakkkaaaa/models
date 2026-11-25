@@ -1,0 +1,33 @@
+# POSP (IndoNLU, Prosa.ai tagset) tag -> UD UPOS default.
+# POSP has no sentences in common with any UD treebank, so this table is based on
+# the most frequent words per POSP tag (assets/pos/posp/train.txt) checked against
+# their UPOS in UD GSD+CSUI train. Confidence is a judgement, not a measured share.
+# POSP is fully lowercased and is the same text as NERP; it also attaches clitics
+# (pihaknya tagged PRK) and has multi-word tokens (salah satu, selain itu).
+posp_tag	default_upos	confidence	word_overrides (word=UPOS)	notes
+NNO	NOUN	high	atas=ADP saat=SCONJ	common noun
+NNP	PROPN	medium		lowercased text: cannot use capitalisation to check
+PRN	PRON	high	ini=DET itu=DET masing-masing=DET	personal/demonstrative pronoun
+PRR	PRON	high	tempat=NOUN	relative pronoun: yang
+PRK	PRON	low	nya=PRON mu=PRON	clitic pronoun; host-attached tokens (pihaknya) must be split first
+PRI	PRON	medium	apakah=PART bagaimana=ADV kenapa=ADV mengapa=ADV kapan=ADV berapa=NUM	interrogatives
+VBT	VERB	high	kata=VERB	transitive verb
+VBI	VERB	high		intransitive verb
+VBP	VERB	high	termasuk=ADP terkait=ADP	passive verb
+VBL	AUX	medium	menjadi=VERB merupakan=VERB yaitu=ADP yakni=ADP ternyata=ADV	copula: adalah/ialah -> AUX
+VBE	VERB	high	tiada=PART	existential ada
+ADJ	ADJ	high	lebih=ADV sendiri=DET
+ADV	ADV	medium	bisa=AUX dapat=AUX harus=AUX ingin=VERB	modals are AUX in UD Indonesian
+ADK	AUX	medium	masih=ADV belum=PART segera=ADV mau=AUX bakal=AUX pernah=ADV lagi=ADV	aspect markers akan/telah/sudah/sedang -> AUX
+NUM	NUM	medium	sebuah=DET seorang=DET pertama=ADJ kedua=ADJ juta=NUM	ordinals -> ADJ, classifiers -> DET
+KUA	DET	medium	banyak=ADV sebanyak=NOUN sebagian=NOUN	quantifiers; salah satu is a multi-word token
+ART	DET	medium	nya=DET	ini/itu/tersebut/para/sang/si; noisy (partainya, keanggotaan)
+PPO	ADP	high		preposition
+CCN	CCONJ	medium	kemudian=ADV namun=CCONJ selanjutnya=ADV	multi-word: selain itu, sementara itu
+CSN	SCONJ	high	lalu=SCONJ sebelumnya=ADV bahkan=ADV
+NEG	PART	high	enggan=VERB
+PAR	PART	medium	per=ADP para=DET	contains noise token b-ppl
+INT	INTJ	high
+SYM	PUNCT	high		true symbols (&, %) -> SYM
+UNS	NOUN	high		units of measure (km, persen, ton)
+$$$	NOUN	high		currency (rp, dollar)

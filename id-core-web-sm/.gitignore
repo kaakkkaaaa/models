@@ -1,0 +1,9 @@
+# Raw data: several sources forbid redistribution (docs/01-data-inventory.md).
+assets/
+# Derived from assets.
+corpus/
+training/
+logs/
+.venv/
+__pycache__/
+project.lock

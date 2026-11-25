@@ -1,0 +1,1171 @@
+{
+  "splits": [
+    {
+      "source": "ud-csui",
+      "split": "test",
+      "kind": "ud",
+      "sentences": 374,
+      "tokens": 10041,
+      "labels": {
+        "NOUN": 2693,
+        "PROPN": 1413,
+        "PUNCT": 1246,
+        "VERB": 1050,
+        "ADP": 775,
+        "NUM": 601,
+        "PRON": 457,
+        "ADJ": 432,
+        "ADV": 301,
+        "DET": 263,
+        "CCONJ": 255,
+        "SCONJ": 212,
+        "AUX": 152,
+        "X": 118,
+        "PART": 70,
+        "SYM": 2,
+        "INTJ": 1
+      },
+      "xpos_tagset_size": 28,
+      "cased": 0.246
+    },
+    {
+      "source": "ud-csui",
+      "split": "train",
+      "kind": "ud",
+      "sentences": 656,
+      "tokens": 18222,
+      "labels": {
+        "NOUN": 4959,
+        "PROPN": 2422,
+        "PUNCT": 2285,
+        "VERB": 1931,
+        "ADP": 1459,
+        "NUM": 1256,
+        "PRON": 741,
+        "ADJ": 738,
+        "DET": 480,
+        "ADV": 470,
+        "CCONJ": 453,
+        "SCONJ": 368,
+        "AUX": 293,
+        "X": 260,
+        "PART": 89,
+        "SYM": 15,
+        "INTJ": 3
+      },
+      "xpos_tagset_size": 26,
+      "cased": 0.239
+    },
+    {
+      "source": "ud-gsd",
+      "split": "dev",
+      "kind": "ud",
+      "sentences": 559,
+      "tokens": 12661,
+      "labels": {
+        "NOUN": 2798,
+        "PROPN": 2322,
+        "PUNCT": 1858,
+        "VERB": 1272,
+        "ADP": 1183,
+        "PRON": 657,
+        "ADJ": 513,
+        "NUM": 405,
+        "CCONJ": 357,
+        "DET": 356,
+        "ADV": 330,
+        "AUX": 241,
+        "SCONJ": 227,
+        "PART": 99,
+        "X": 26,
+        "SYM": 15,
+        "INTJ": 2
+      },
+      "xpos_tagset_size": 34,
+      "cased": 0.267
+    },
+    {
+      "source": "ud-gsd",
+      "split": "test",
+      "kind": "ud",
+      "sentences": 557,
+      "tokens": 11756,
+      "labels": {
+        "NOUN": 2509,
+        "PROPN": 2162,
+        "PUNCT": 1614,
+        "VERB": 1256,
+        "ADP": 1114,
+        "PRON": 644,
+        "ADJ": 487,
+        "NUM": 385,
+        "CCONJ": 364,
+        "ADV": 341,
+        "DET": 338,
+        "AUX": 229,
+        "SCONJ": 194,
+        "PART": 89,
+        "X": 24,
+        "SYM": 6
+      },
+      "xpos_tagset_size": 36,
+      "cased": 0.264
+    },
+    {
+      "source": "ud-gsd",
+      "split": "train",
+      "kind": "ud",
+      "sentences": 4482,
+      "tokens": 97602,
+      "labels": {
+        "NOUN": 21129,
+        "PROPN": 17932,
+        "PUNCT": 13857,
+        "VERB": 9915,
+        "ADP": 9078,
+        "PRON": 5107,
+        "ADJ": 3787,
+        "NUM": 3478,
+        "DET": 2934,
+        "CCONJ": 2876,
+        "ADV": 2829,
+        "AUX": 1784,
+        "SCONJ": 1663,
+        "PART": 837,
+        "X": 261,
+        "SYM": 132,
+        "INTJ": 3
+      },
+      "xpos_tagset_size": 46,
+      "cased": 0.264
+    },
+    {
+      "source": "ud-pud",
+      "split": "test",
+      "kind": "ud",
+      "sentences": 1000,
+      "tokens": 19446,
+      "labels": {
+        "NOUN": 4688,
+        "VERB": 2395,
+        "PUNCT": 2384,
+        "PROPN": 2113,
+        "ADP": 1898,
+        "PRON": 1330,
+        "ADJ": 1026,
+        "DET": 739,
+        "ADV": 678,
+        "CCONJ": 564,
+        "NUM": 501,
+        "SCONJ": 414,
+        "AUX": 405,
+        "PART": 225,
+        "X": 44,
+        "SYM": 38,
+        "INTJ": 4
+      },
+      "xpos_tagset_size": 1,
+      "cased": 0.189
+    },
+    {
+      "source": "nergrit",
+      "split": "train",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 1672,
+      "tokens": 56210,
+      "labels": {
+        "PLACE": 2688,
+        "PERSON": 1618,
+        "ORGANISATION": 1015
+      },
+      "unmapped_labels": {},
+      "cased": 0.369,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nergrit",
+      "split": "dev",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 209,
+      "tokens": 6983,
+      "labels": {
+        "PLACE": 328,
+        "PERSON": 213,
+        "ORGANISATION": 121
+      },
+      "unmapped_labels": {},
+      "cased": 0.371,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nergrit",
+      "split": "test",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 209,
+      "tokens": 6854,
+      "labels": {
+        "PLACE": 357,
+        "PERSON": 207,
+        "ORGANISATION": 124
+      },
+      "unmapped_labels": {},
+      "cased": 0.372,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerp",
+      "split": "train",
+      "kind": "ner",
+      "role": "gold-uncased",
+      "sentences": 6720,
+      "tokens": 156409,
+      "labels": {
+        "PPL": 4863,
+        "PLC": 4404,
+        "IND": 3089,
+        "EVT": 1049,
+        "FNB": 549
+      },
+      "unmapped_labels": {},
+      "cased": 0.0,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerp",
+      "split": "dev",
+      "kind": "ner",
+      "role": "gold-uncased",
+      "sentences": 840,
+      "tokens": 19629,
+      "labels": {
+        "PPL": 644,
+        "PLC": 523,
+        "IND": 373,
+        "EVT": 130,
+        "FNB": 95
+      },
+      "unmapped_labels": {},
+      "cased": 0.0,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerp",
+      "split": "test",
+      "kind": "ner",
+      "role": "gold-uncased",
+      "sentences": 840,
+      "tokens": 19952,
+      "labels": {
+        "PPL": 624,
+        "PLC": 554,
+        "IND": 383,
+        "EVT": 137,
+        "FNB": 77
+      },
+      "unmapped_labels": {},
+      "cased": 0.0,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerui",
+      "split": "train",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 1530,
+      "tokens": 33435,
+      "labels": {
+        "ORGANIZATION": 1417,
+        "PERSON": 1389,
+        "LOCATION": 886
+      },
+      "unmapped_labels": {},
+      "cased": 0.325,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerui",
+      "split": "dev",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 170,
+      "tokens": 3620,
+      "labels": {
+        "ORGANIZATION": 167,
+        "PERSON": 137,
+        "LOCATION": 94
+      },
+      "unmapped_labels": {},
+      "cased": 0.316,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerui",
+      "split": "test",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 426,
+      "tokens": 9135,
+      "labels": {
+        "ORGANIZATION": 365,
+        "PERSON": 344,
+        "LOCATION": 256
+      },
+      "unmapped_labels": {},
+      "cased": 0.301,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerugm",
+      "split": "train",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 1687,
+      "tokens": 37293,
+      "labels": {
+        "PERSON": 1045,
+        "LOCATION": 749,
+        "ORGANIZATION": 591,
+        "QUANTITY": 349,
+        "TIME": 306
+      },
+      "unmapped_labels": {},
+      "cased": 0.253,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerugm",
+      "split": "dev",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 187,
+      "tokens": 3905,
+      "labels": {
+        "PERSON": 152,
+        "LOCATION": 69,
+        "ORGANIZATION": 58,
+        "QUANTITY": 30,
+        "TIME": 29
+      },
+      "unmapped_labels": {},
+      "cased": 0.285,
+      "untagged_lines": 0
+    },
+    {
+      "source": "nerugm",
+      "split": "test",
+      "kind": "ner",
+      "role": "gold",
+      "sentences": 469,
+      "tokens": 10383,
+      "labels": {
+        "PERSON": 299,
+        "LOCATION": 202,
+        "ORGANIZATION": 174,
+        "QUANTITY": 102,
+        "TIME": 98
+      },
+      "unmapped_labels": {},
+      "cased": 0.253,
+      "untagged_lines": 0
+    },
+    {
+      "source": "singgalang",
+      "split": "train",
+      "kind": "ner",
+      "role": "silver",
+      "sentences": 48957,
+      "tokens": 1478268,
+      "labels": {
+        "Place": 62435,
+        "Person": 28438,
+        "Organisation": 7336
+      },
+      "unmapped_labels": {},
+      "cased": 0.373,
+      "untagged_lines": 0
+    },
+    {
+      "source": "singgalang-gold",
+      "split": "test",
+      "kind": "ner",
+      "role": "gold-eval",
+      "sentences": 100,
+      "tokens": 14430,
+      "labels": {
+        "Person": 569,
+        "Place": 510,
+        "Organisation": 354
+      },
+      "unmapped_labels": {},
+      "cased": 0.291,
+      "untagged_lines": 3
+    },
+    {
+      "source": "wikiann",
+      "split": "train",
+      "kind": "ner",
+      "role": "silver",
+      "sentences": 20000,
+      "tokens": 124125,
+      "labels": {
+        "PER": 8051,
+        "LOC": 7541,
+        "ORG": 7334
+      },
+      "unmapped_labels": {},
+      "cased": 0.688,
+      "untagged_lines": 0
+    },
+    {
+      "source": "wikiann",
+      "split": "dev",
+      "kind": "ner",
+      "role": "silver",
+      "sentences": 10000,
+      "tokens": 61913,
+      "labels": {
+        "PER": 3975,
+        "ORG": 3760,
+        "LOC": 3707
+      },
+      "unmapped_labels": {},
+      "cased": 0.689,
+      "untagged_lines": 0
+    },
+    {
+      "source": "wikiann",
+      "split": "test",
+      "kind": "ner",
+      "role": "silver",
+      "sentences": 10000,
+      "tokens": 61834,
+      "labels": {
+        "PER": 3969,
+        "LOC": 3745,
+        "ORG": 3733
+      },
+      "unmapped_labels": {},
+      "cased": 0.692,
+      "untagged_lines": 0
+    },
+    {
+      "source": "idn-tagged",
+      "split": "all",
+      "kind": "pos",
+      "sentences": 10030,
+      "tokens": 256622,
+      "labels": {
+        "NN": 61940,
+        "NNP": 34649,
+        "VB": 31733,
+        "Z": 26347,
+        "IN": 21311,
+        "CD": 17819,
+        "SC": 13080,
+        "JJ": 9724,
+        "PRP": 7583,
+        "CC": 7438,
+        "PR": 5348,
+        "MD": 5248,
+        "RB": 4903,
+        "FW": 2365,
+        "SYM": 2210,
+        "NEG": 1520,
+        "NND": 1414,
+        "OD": 738,
+        "X": 397,
+        "DT": 381,
+        "WH": 260,
+        "RP": 183,
+        "UH": 30,
+        "fw": 1
+      },
+      "cased": 0.217
+    },
+    {
+      "source": "posp",
+      "split": "train",
+      "kind": "pos",
+      "sentences": 6720,
+      "tokens": 156409,
+      "labels": {
+        "NNO": 38316,
+        "NNP": 28573,
+        "SYM": 23421,
+        "PPO": 12480,
+        "VBT": 7629,
+        "NUM": 6634,
+        "ADJ": 4900,
+        "VBI": 4515,
+        "VBP": 4375,
+        "CCN": 3805,
+        "ADV": 3760,
+        "PRR": 3371,
+        "ART": 2889,
+        "CSN": 2479,
+        "ADK": 2168,
+        "PRN": 2054,
+        "VBL": 1176,
+        "NEG": 1175,
+        "KUA": 1109,
+        "VBE": 513,
+        "PAR": 353,
+        "PRI": 263,
+        "PRK": 245,
+        "UNS": 141,
+        "$$$": 52,
+        "INT": 13
+      },
+      "cased": 0.0
+    },
+    {
+      "source": "posp",
+      "split": "dev",
+      "kind": "pos",
+      "sentences": 840,
+      "tokens": 19629,
+      "labels": {
+        "NNO": 4735,
+        "NNP": 3693,
+        "SYM": 2956,
+        "PPO": 1591,
+        "VBT": 900,
+        "NUM": 791,
+        "ADJ": 633,
+        "VBI": 553,
+        "VBP": 541,
+        "CCN": 484,
+        "ADV": 478,
+        "PRR": 439,
+        "ART": 365,
+        "CSN": 301,
+        "ADK": 300,
+        "PRN": 257,
+        "NEG": 143,
+        "VBL": 138,
+        "KUA": 129,
+        "VBE": 70,
+        "PAR": 47,
+        "PRI": 28,
+        "PRK": 27,
+        "UNS": 15,
+        "$$$": 13,
+        "INT": 2
+      },
+      "cased": 0.0
+    },
+    {
+      "source": "posp",
+      "split": "test",
+      "kind": "pos",
+      "sentences": 840,
+      "tokens": 19952,
+      "labels": {
+        "NNO": 4919,
+        "NNP": 3566,
+        "SYM": 3014,
+        "PPO": 1584,
+        "VBT": 1010,
+        "NUM": 878,
+        "ADJ": 616,
+        "VBI": 573,
+        "VBP": 544,
+        "ADV": 516,
+        "CCN": 479,
+        "ART": 390,
+        "PRR": 387,
+        "CSN": 344,
+        "ADK": 285,
+        "PRN": 247,
+        "VBL": 130,
+        "KUA": 130,
+        "NEG": 125,
+        "VBE": 68,
+        "PAR": 52,
+        "PRK": 36,
+        "PRI": 27,
+        "UNS": 24,
+        "$$$": 6,
+        "INT": 2
+      },
+      "cased": 0.0
+    }
+  ],
+  "overlap": [
+    {
+      "a": "nerp/train",
+      "b": "posp/train",
+      "shared_sentences": 6390
+    },
+    {
+      "a": "wikiann/train",
+      "b": "wikiann/dev",
+      "shared_sentences": 1485
+    },
+    {
+      "a": "wikiann/train",
+      "b": "wikiann/test",
+      "shared_sentences": 1466
+    },
+    {
+      "a": "wikiann/dev",
+      "b": "wikiann/test",
+      "shared_sentences": 939
+    },
+    {
+      "a": "nergrit/train",
+      "b": "singgalang/train",
+      "shared_sentences": 916
+    },
+    {
+      "a": "nerp/test",
+      "b": "posp/test",
+      "shared_sentences": 835
+    },
+    {
+      "a": "nerp/dev",
+      "b": "posp/dev",
+      "shared_sentences": 833
+    },
+    {
+      "a": "nerp/train",
+      "b": "nerugm/train",
+      "shared_sentences": 672
+    },
+    {
+      "a": "nerugm/train",
+      "b": "posp/train",
+      "shared_sentences": 672
+    },
+    {
+      "a": "ud-csui/train",
+      "b": "idn-tagged/all",
+      "shared_sentences": 617
+    },
+    {
+      "a": "ud-csui/test",
+      "b": "idn-tagged/all",
+      "shared_sentences": 358
+    },
+    {
+      "a": "nerp/train",
+      "b": "nerugm/test",
+      "shared_sentences": 175
+    },
+    {
+      "a": "nerugm/test",
+      "b": "posp/train",
+      "shared_sentences": 175
+    },
+    {
+      "a": "nergrit/dev",
+      "b": "singgalang/train",
+      "shared_sentences": 117
+    },
+    {
+      "a": "nerugm/train",
+      "b": "idn-tagged/all",
+      "shared_sentences": 110
+    },
+    {
+      "a": "nergrit/test",
+      "b": "singgalang/train",
+      "shared_sentences": 107
+    },
+    {
+      "a": "nerp/test",
+      "b": "nerugm/train",
+      "shared_sentences": 94
+    },
+    {
+      "a": "nerugm/train",
+      "b": "posp/test",
+      "shared_sentences": 94
+    },
+    {
+      "a": "nerp/train",
+      "b": "nerp/dev",
+      "shared_sentences": 81
+    },
+    {
+      "a": "nerp/train",
+      "b": "posp/dev",
+      "shared_sentences": 81
+    },
+    {
+      "a": "nerp/dev",
+      "b": "nerugm/train",
+      "shared_sentences": 81
+    },
+    {
+      "a": "nerp/dev",
+      "b": "posp/train",
+      "shared_sentences": 81
+    },
+    {
+      "a": "nerugm/train",
+      "b": "posp/dev",
+      "shared_sentences": 81
+    },
+    {
+      "a": "posp/train",
+      "b": "posp/dev",
+      "shared_sentences": 81
+    },
+    {
+      "a": "nerp/train",
+      "b": "nerugm/dev",
+      "shared_sentences": 72
+    },
+    {
+      "a": "nerugm/dev",
+      "b": "posp/train",
+      "shared_sentences": 72
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "singgalang/train",
+      "shared_sentences": 69
+    },
+    {
+      "a": "nerp/train",
+      "b": "nerp/test",
+      "shared_sentences": 69
+    },
+    {
+      "a": "nerp/train",
+      "b": "posp/test",
+      "shared_sentences": 69
+    },
+    {
+      "a": "nerp/test",
+      "b": "posp/train",
+      "shared_sentences": 69
+    },
+    {
+      "a": "posp/train",
+      "b": "posp/test",
+      "shared_sentences": 69
+    },
+    {
+      "a": "nerugm/test",
+      "b": "idn-tagged/all",
+      "shared_sentences": 27
+    },
+    {
+      "a": "nerp/dev",
+      "b": "nerugm/test",
+      "shared_sentences": 22
+    },
+    {
+      "a": "nerugm/test",
+      "b": "posp/dev",
+      "shared_sentences": 22
+    },
+    {
+      "a": "nerp/test",
+      "b": "nerugm/test",
+      "shared_sentences": 17
+    },
+    {
+      "a": "nerugm/test",
+      "b": "posp/test",
+      "shared_sentences": 17
+    },
+    {
+      "a": "nerui/train",
+      "b": "nerui/test",
+      "shared_sentences": 16
+    },
+    {
+      "a": "singgalang/train",
+      "b": "wikiann/train",
+      "shared_sentences": 14
+    },
+    {
+      "a": "nerugm/dev",
+      "b": "idn-tagged/all",
+      "shared_sentences": 13
+    },
+    {
+      "a": "nerp/dev",
+      "b": "nerp/test",
+      "shared_sentences": 12
+    },
+    {
+      "a": "nerp/dev",
+      "b": "posp/test",
+      "shared_sentences": 12
+    },
+    {
+      "a": "nerp/test",
+      "b": "posp/dev",
+      "shared_sentences": 12
+    },
+    {
+      "a": "posp/dev",
+      "b": "posp/test",
+      "shared_sentences": 12
+    },
+    {
+      "a": "nerp/dev",
+      "b": "nerugm/dev",
+      "shared_sentences": 8
+    },
+    {
+      "a": "nerp/test",
+      "b": "nerugm/dev",
+      "shared_sentences": 8
+    },
+    {
+      "a": "nerugm/dev",
+      "b": "posp/dev",
+      "shared_sentences": 8
+    },
+    {
+      "a": "nerugm/dev",
+      "b": "posp/test",
+      "shared_sentences": 8
+    },
+    {
+      "a": "ud-gsd/test",
+      "b": "singgalang/train",
+      "shared_sentences": 7
+    },
+    {
+      "a": "ud-gsd/dev",
+      "b": "singgalang/train",
+      "shared_sentences": 6
+    },
+    {
+      "a": "singgalang/train",
+      "b": "wikiann/test",
+      "shared_sentences": 6
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "wikiann/train",
+      "shared_sentences": 4
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "wikiann/test",
+      "shared_sentences": 4
+    },
+    {
+      "a": "nerui/train",
+      "b": "nerui/dev",
+      "shared_sentences": 4
+    },
+    {
+      "a": "singgalang/train",
+      "b": "wikiann/dev",
+      "shared_sentences": 4
+    },
+    {
+      "a": "ud-gsd/test",
+      "b": "ud-gsd/train",
+      "shared_sentences": 3
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "nergrit/train",
+      "shared_sentences": 3
+    },
+    {
+      "a": "nerugm/train",
+      "b": "nerugm/test",
+      "shared_sentences": 3
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "nergrit/test",
+      "shared_sentences": 2
+    },
+    {
+      "a": "ud-csui/test",
+      "b": "ud-csui/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/dev",
+      "b": "ud-gsd/test",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/dev",
+      "b": "ud-gsd/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/dev",
+      "b": "nergrit/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/test",
+      "b": "nergrit/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/test",
+      "b": "wikiann/test",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "nergrit/dev",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "nerugm/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "ud-gsd/train",
+      "b": "wikiann/dev",
+      "shared_sentences": 1
+    },
+    {
+      "a": "nergrit/train",
+      "b": "nergrit/test",
+      "shared_sentences": 1
+    },
+    {
+      "a": "nergrit/train",
+      "b": "nerugm/train",
+      "shared_sentences": 1
+    },
+    {
+      "a": "nergrit/train",
+      "b": "wikiann/test",
+      "shared_sentences": 1
+    },
+    {
+      "a": "nerui/dev",
+      "b": "nerui/test",
+      "shared_sentences": 1
+    },
+    {
+      "a": "nerugm/dev",
+      "b": "nerugm/test",
+      "shared_sentences": 1
+    }
+  ],
+  "leakage": [
+    {
+      "test": "wikiann/test",
+      "train": "wikiann/train",
+      "shared_sentences": 1466,
+      "share_of_test": 0.2
+    },
+    {
+      "test": "wikiann/test",
+      "train": "wikiann/dev",
+      "shared_sentences": 939,
+      "share_of_test": 0.128
+    },
+    {
+      "test": "ud-csui/test",
+      "train": "idn-tagged/all",
+      "shared_sentences": 358,
+      "share_of_test": 0.957
+    },
+    {
+      "test": "nerugm/test",
+      "train": "nerp/train",
+      "shared_sentences": 175,
+      "share_of_test": 0.373
+    },
+    {
+      "test": "nerugm/test",
+      "train": "posp/train",
+      "shared_sentences": 175,
+      "share_of_test": 0.373
+    },
+    {
+      "test": "nergrit/test",
+      "train": "singgalang/train",
+      "shared_sentences": 107,
+      "share_of_test": 0.512
+    },
+    {
+      "test": "nerp/test",
+      "train": "nerugm/train",
+      "shared_sentences": 94,
+      "share_of_test": 0.113
+    },
+    {
+      "test": "posp/test",
+      "train": "nerugm/train",
+      "shared_sentences": 94,
+      "share_of_test": 0.113
+    },
+    {
+      "test": "nerp/test",
+      "train": "nerp/train",
+      "shared_sentences": 69,
+      "share_of_test": 0.083
+    },
+    {
+      "test": "nerp/test",
+      "train": "posp/train",
+      "shared_sentences": 69,
+      "share_of_test": 0.083
+    },
+    {
+      "test": "posp/test",
+      "train": "nerp/train",
+      "shared_sentences": 69,
+      "share_of_test": 0.083
+    },
+    {
+      "test": "posp/test",
+      "train": "posp/train",
+      "shared_sentences": 69,
+      "share_of_test": 0.083
+    },
+    {
+      "test": "nerugm/test",
+      "train": "idn-tagged/all",
+      "shared_sentences": 27,
+      "share_of_test": 0.058
+    },
+    {
+      "test": "nerugm/test",
+      "train": "nerp/dev",
+      "shared_sentences": 22,
+      "share_of_test": 0.047
+    },
+    {
+      "test": "nerugm/test",
+      "train": "posp/dev",
+      "shared_sentences": 22,
+      "share_of_test": 0.047
+    },
+    {
+      "test": "nerui/test",
+      "train": "nerui/train",
+      "shared_sentences": 16,
+      "share_of_test": 0.038
+    },
+    {
+      "test": "nerp/test",
+      "train": "nerp/dev",
+      "shared_sentences": 12,
+      "share_of_test": 0.014
+    },
+    {
+      "test": "nerp/test",
+      "train": "posp/dev",
+      "shared_sentences": 12,
+      "share_of_test": 0.014
+    },
+    {
+      "test": "posp/test",
+      "train": "nerp/dev",
+      "shared_sentences": 12,
+      "share_of_test": 0.014
+    },
+    {
+      "test": "posp/test",
+      "train": "posp/dev",
+      "shared_sentences": 12,
+      "share_of_test": 0.014
+    },
+    {
+      "test": "nerp/test",
+      "train": "nerugm/dev",
+      "shared_sentences": 8,
+      "share_of_test": 0.01
+    },
+    {
+      "test": "posp/test",
+      "train": "nerugm/dev",
+      "shared_sentences": 8,
+      "share_of_test": 0.01
+    },
+    {
+      "test": "ud-gsd/test",
+      "train": "singgalang/train",
+      "shared_sentences": 7,
+      "share_of_test": 0.013
+    },
+    {
+      "test": "wikiann/test",
+      "train": "singgalang/train",
+      "shared_sentences": 6,
+      "share_of_test": 0.001
+    },
+    {
+      "test": "wikiann/test",
+      "train": "ud-gsd/train",
+      "shared_sentences": 4,
+      "share_of_test": 0.001
+    },
+    {
+      "test": "ud-gsd/test",
+      "train": "ud-gsd/train",
+      "shared_sentences": 3,
+      "share_of_test": 0.005
+    },
+    {
+      "test": "nerugm/test",
+      "train": "nerugm/train",
+      "shared_sentences": 3,
+      "share_of_test": 0.006
+    },
+    {
+      "test": "nergrit/test",
+      "train": "ud-gsd/train",
+      "shared_sentences": 2,
+      "share_of_test": 0.01
+    },
+    {
+      "test": "ud-csui/test",
+      "train": "ud-csui/train",
+      "shared_sentences": 1,
+      "share_of_test": 0.003
+    },
+    {
+      "test": "ud-gsd/test",
+      "train": "ud-gsd/dev",
+      "shared_sentences": 1,
+      "share_of_test": 0.002
+    },
+    {
+      "test": "ud-gsd/test",
+      "train": "nergrit/train",
+      "shared_sentences": 1,
+      "share_of_test": 0.002
+    },
+    {
+      "test": "nergrit/test",
+      "train": "nergrit/train",
+      "shared_sentences": 1,
+      "share_of_test": 0.005
+    },
+    {
+      "test": "nerui/test",
+      "train": "nerui/dev",
+      "shared_sentences": 1,
+      "share_of_test": 0.002
+    },
+    {
+      "test": "nerugm/test",
+      "train": "nerugm/dev",
+      "shared_sentences": 1,
+      "share_of_test": 0.002
+    },
+    {
+      "test": "wikiann/test",
+      "train": "nergrit/train",
+      "shared_sentences": 1,
+      "share_of_test": 0.0
+    }
+  ]
+}
