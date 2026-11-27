@@ -1,0 +1,84 @@
+"""Checks for scripts/id_rules.py, using examples from docs/03-ner-guideline.md.
+
+Usage: python scripts/test_rules.py [LEXICON_JSON]
+Exits non-zero if any case fails. Runs on the UD-style tokenizer when a
+lexicon is given (the pipeline's real tokenization), else spaCy's default.
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import spacy
+
+sys.path.insert(0, str(Path(__file__).parent))
+import id_rules  # noqa: E402,F401  (registers the factory)
+
+CASES = [
+    ("Ia lahir pada 17 Agustus 1945 di Blitar.", [("17 Agustus 1945", "DATE")]),
+    ("Rapat digelar Senin (24/8/2014) di Jakarta.", [("Senin (24/8/2014)", "DATE")]),
+    ("Pada tahun 2014 harga naik.", [("tahun 2014", "DATE")]),
+    ("Periode 2014-2019 sudah berakhir.", [("2014-2019", "DATE")]),
+    ("Musik tahun 1990-an sangat populer.", [("tahun 1990-an", "DATE")]),
+    ("Ia datang kemarin dan pergi pekan depan.", [("kemarin", "DATE"), ("pekan depan", "DATE")]),
+    ("Saat Lebaran banyak orang mudik.", [("Lebaran", "DATE")]),
+    ("Acara dimulai pukul 10.00 WIB.", [("pukul 10.00 WIB", "TIME")]),
+    ("Gempa terjadi dini hari tadi.", [("dini hari", "TIME")]),
+    ("Perjalanan memakan waktu dua jam.", [("dua jam", "TIME")]),
+    ("Inflasi naik 5 persen tahun ini.", [("5 persen", "PERCENT"), ("tahun ini", "DATE")]),
+    ("Suku bunga turun 0,25% bulan lalu.", [("0,25%", "PERCENT"), ("bulan lalu", "DATE")]),
+    ("Ia membayar Rp 5 juta.", [("Rp 5 juta", "MONEY")]),
+    ("Harganya Rp5 juta per unit.", [("Rp5 juta", "MONEY")]),
+    ("Investasi senilai US$ 10 miliar masuk.", [("US$ 10 miliar", "MONEY")]),
+    ("Biayanya 500 ribu rupiah.", [("500 ribu rupiah", "MONEY")]),
+    ("Jaraknya 5 km dari pusat kota.", [("5 km", "QUANTITY")]),
+    ("Lahan seluas 2.000 hektare terbakar.", [("2.000 hektare", "QUANTITY")]),
+    ("Suhu mencapai 40 derajat Celsius.", [("40 derajat Celsius", "QUANTITY")]),
+    ("Ini adalah kunjungan pertama ke Bali.", [("pertama", "ORDINAL")]),
+    ("Ia finis di posisi ke-3.", [("ke-3", "ORDINAL")]),
+    ("Sebanyak dua orang tewas.", [("dua", "CARDINAL")]),
+    ("Ada 12 kota yang terdampak.", [("12", "CARDINAL")]),
+    ("Ratusan warga berkumpul.", [("Ratusan", "CARDINAL")]),
+    ("Ia dijerat UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik.",
+     [("UU No. 11 Tahun 2008 tentang Informasi dan Transaksi Elektronik", "LAW")]),
+    ("Kasus itu terkait UU ITE.", [("UU ITE", "LAW")]),
+    ("Hal itu diatur dalam UUD 1945 dan KUHP.", [("UUD 1945", "LAW"), ("KUHP", "LAW")]),
+    ("Aturan tercantum dalam Perpres No. 54/2018.", [("Perpres No. 54/2018", "LAW")]),
+    ("Joko Widodo meresmikan jalan tol.", []),
+    # Phase 2 labels
+    ("Ia fasih berbahasa Inggris dan bahasa Jawa.", [("Inggris", "LANGUAGE"), ("Jawa", "LANGUAGE")]),
+    ("Pelajaran bahasa Indonesia dimulai pukul 07.00 WIB.", [("Indonesia", "LANGUAGE"), ("pukul 07.00 WIB", "TIME")]),
+    ("Suku Batak dan warga Tionghoa merayakan bersama.", [("Batak", "NORP"), ("Tionghoa", "NORP")]),
+    ("Umat Muslim menjalankan ibadah.", [("Muslim", "NORP")]),
+    ("Warga Desa Sukamaju mengungsi.", []),
+    ("Indonesia lolos ke Piala Dunia 2026.", [("Piala Dunia 2026", "EVENT")]),
+    ("Atlet bersiap menghadapi Asian Games 2018.", [("Asian Games 2018", "EVENT")]),
+    ("Ia kalah pada Pilkada DKI 2017.", [("Pilkada DKI 2017", "EVENT")]),
+    ("Kota itu hancur saat Perang Dunia II.", [("Perang Dunia II", "EVENT")]),
+    ("Ia membintangi film Laskar Pelangi.", [("Laskar Pelangi", "WORK_OF_ART")]),
+    ('Lagu "Indonesia Raya" dinyanyikan bersama.', [("Indonesia Raya", "WORK_OF_ART")]),
+    ("Ia suka film Indonesia.", []),
+]
+
+
+def main(lexicon: str | None) -> None:
+    nlp = spacy.blank("id")
+    if lexicon:
+        from id_tokenizer import IndonesianUDTokenizer
+
+        nlp.tokenizer = IndonesianUDTokenizer(nlp)
+        nlp.tokenizer.initialize(lexicon_path=lexicon)
+    nlp.add_pipe("id_rule_ner")
+    fails = 0
+    for text, expected in CASES:
+        got = [(e.text, e.label_) for e in nlp(text).ents]
+        if got != expected:
+            fails += 1
+            print(f"FAIL  {text}\n      expected {expected}\n      got      {got}  tokens={[t.text for t in nlp.make_doc(text)]}")
+    print(f"{len(CASES) - fails}/{len(CASES)} cases pass")
+    sys.exit(1 if fails else 0)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

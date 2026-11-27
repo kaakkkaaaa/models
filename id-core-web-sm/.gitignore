@@ -1,0 +1,11 @@
+# Raw data: several sources forbid redistribution (docs/01-data-inventory.md).
+assets/
+# Derived from assets.
+corpus/
+training/
+logs/
+.venv/
+__pycache__/
+project.lock
+# Built wheels and Hugging Face upload staging (published to firqaaa/id_core_news_sm).
+packages/

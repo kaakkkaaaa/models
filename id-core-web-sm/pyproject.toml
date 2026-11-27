@@ -1,0 +1,16 @@
+[project]
+name = "id-core-web-sm"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pyarrow>=26.0.1",
+    "pyyaml>=6.0.4",
+    "spacy>=3.8,<3.9",
+    "spacy-lookups-data>=1.0.5",
+    "stanza>=1.15.1",
+]
+
+[dependency-groups]
+dev = [
+    "build>=1.6.1",
+]

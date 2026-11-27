@@ -15,7 +15,11 @@ A language is low-resource here when the size of its training or evaluation set 
 
 ## Experiments
 
-None yet. Each experiment will live in its own directory, with a README that states:
+| Directory | Language | Model | Status |
+| --- | --- | --- | --- |
+| [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | Phase 2 done; published as [firqaaa/id_core_news_sm](https://huggingface.co/firqaaa/id_core_news_sm) |
+
+Each experiment lives in its own directory, with a README that states:
 
 | Field | What it records |
 | --- | --- |

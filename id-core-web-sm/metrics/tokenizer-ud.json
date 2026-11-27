@@ -1,0 +1,662 @@
+{
+  "id_csui-ud-test": {
+    "sentences": 374,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9953,
+    "token_p": 0.9923,
+    "token_r": 0.9875,
+    "token_f": 0.9899,
+    "top_errors": [
+      [
+        "-nya -> - nya",
+        7
+      ],
+      [
+        "lainnya -> lain nya",
+        6
+      ],
+      [
+        "adanya -> ada nya",
+        6
+      ],
+      [
+        "walaupun -> walau pun",
+        3
+      ],
+      [
+        "meskipun -> meski pun",
+        2
+      ],
+      [
+        "idA -> idA-",
+        2
+      ],
+      [
+        "- -> idA-",
+        2
+      ],
+      [
+        "Pte -> Pte.",
+        2
+      ],
+      [
+        ". -> Pte.",
+        2
+      ],
+      [
+        "Ltd -> Ltd.",
+        2
+      ],
+      [
+        ". -> Ltd.",
+        2
+      ],
+      [
+        "Januari-Oktober -> Januari - Oktober",
+        2
+      ],
+      [
+        "pasti -> pastinya",
+        1
+      ],
+      [
+        "nya -> pastinya",
+        1
+      ],
+      [
+        "30-35 -> 30 - 35",
+        1
+      ],
+      [
+        "IDR -> IDRs",
+        1
+      ],
+      [
+        "s -> IDRs",
+        1
+      ],
+      [
+        "BB -> BB-",
+        1
+      ],
+      [
+        "- -> BB-",
+        1
+      ],
+      [
+        "40-50 -> 40 - 50",
+        1
+      ],
+      [
+        "karenanya -> karena nya",
+        1
+      ],
+      [
+        "APBN-P. -> APBN-P .",
+        1
+      ],
+      [
+        "Bapepam-LK -> Bapepam - LK",
+        1
+      ],
+      [
+        "9,6-13,8 -> 9,6 - 13,8",
+        1
+      ],
+      [
+        "Co -> Co.",
+        1
+      ]
+    ]
+  },
+  "id_csui-ud-train": {
+    "sentences": 656,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9958,
+    "token_p": 0.9905,
+    "token_r": 0.9872,
+    "token_f": 0.9888,
+    "top_errors": [
+      [
+        "adanya -> ada nya",
+        14
+      ],
+      [
+        "\" -> \";\"",
+        12
+      ],
+      [
+        "Bapepam-LK -> Bapepam - LK",
+        7
+      ],
+      [
+        "; -> \";\"",
+        6
+      ],
+      [
+        "lainnya -> lain nya",
+        5
+      ],
+      [
+        "Ltd -> Ltd.",
+        4
+      ],
+      [
+        ". -> Ltd.",
+        4
+      ],
+      [
+        "Januari-September -> Januari - September",
+        3
+      ],
+      [
+        "No -> No.",
+        3
+      ],
+      [
+        ". -> No.",
+        3
+      ],
+      [
+        "US$ -> US $",
+        3
+      ],
+      [
+        "Januari-Oktober -> Januari - Oktober",
+        3
+      ],
+      [
+        "Tbk -> Tbk.",
+        2
+      ],
+      [
+        ". -> Tbk.",
+        2
+      ],
+      [
+        "-nya -> - nya",
+        2
+      ],
+      [
+        "Pte -> Pte.",
+        2
+      ],
+      [
+        ". -> Pte.",
+        2
+      ],
+      [
+        "/ -> 34/PMK.011/2007",
+        2
+      ],
+      [
+        "LLC -> LLC.",
+        2
+      ],
+      [
+        ". -> LLC.",
+        2
+      ],
+      [
+        "/ -> Kep-176/KM.10/7",
+        2
+      ],
+      [
+        "APBN-P. -> APBN-P .",
+        2
+      ],
+      [
+        "S -> S.",
+        2
+      ],
+      [
+        ". -> S.",
+        2
+      ],
+      [
+        "meskipun -> meski pun",
+        2
+      ]
+    ]
+  },
+  "id_gsd-ud-dev": {
+    "sentences": 558,
+    "skipped_text_mismatch": 1,
+    "token_acc": 0.9989,
+    "token_p": 0.998,
+    "token_r": 0.9972,
+    "token_f": 0.9976,
+    "top_errors": [
+      [
+        "Lloyd -> Lloyd's",
+        1
+      ],
+      [
+        "'s -> Lloyd's",
+        1
+      ],
+      [
+        "Awalnya -> Awal nya",
+        1
+      ],
+      [
+        "alami -> alaminya",
+        1
+      ],
+      [
+        "nya -> alaminya",
+        1
+      ],
+      [
+        "p(x -> p ( x",
+        1
+      ],
+      [
+        "awalnya -> awal nya",
+        1
+      ],
+      [
+        ".... -> . . . .",
+        1
+      ],
+      [
+        "40′ -> 40 ′",
+        1
+      ],
+      [
+        "10′ -> 10 ′",
+        1
+      ],
+      [
+        "& -> &amp;nbsp",
+        1
+      ],
+      [
+        "amp;nbsp -> &amp;nbsp",
+        1
+      ],
+      [
+        "hamba -> hamba-",
+        1
+      ],
+      [
+        "-Ku -> hamba- Ku",
+        1
+      ],
+      [
+        ".. -> . .",
+        1
+      ],
+      [
+        "Bird -> Bird's",
+        1
+      ],
+      [
+        "'s -> Bird's",
+        1
+      ],
+      [
+        "#bawel -> # bawel",
+        1
+      ],
+      [
+        "#pondok -> # pondok",
+        1
+      ],
+      [
+        "#indo -> # indo",
+        1
+      ],
+      [
+        "#puncak -> # puncak",
+        1
+      ],
+      [
+        "melakukan -> melakukan-",
+        1
+      ],
+      [
+        "-Nya -> melakukan- Nya",
+        1
+      ],
+      [
+        "kopian -> kopian-",
+        1
+      ],
+      [
+        "-ku -> kopian- ku",
+        1
+      ]
+    ]
+  },
+  "id_gsd-ud-test": {
+    "sentences": 557,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9992,
+    "token_p": 0.9963,
+    "token_r": 0.9965,
+    "token_f": 0.9964,
+    "top_errors": [
+      [
+        "... -> . . .",
+        2
+      ],
+      [
+        "Robert -> Robert's",
+        1
+      ],
+      [
+        "'s -> Robert's",
+        1
+      ],
+      [
+        "sarjana -> sarjananya",
+        1
+      ],
+      [
+        "nya -> sarjananya",
+        1
+      ],
+      [
+        "awalnya -> awal nya",
+        1
+      ],
+      [
+        "asli -> aslinya",
+        1
+      ],
+      [
+        "nya -> aslinya",
+        1
+      ],
+      [
+        "Manga -> Manganya",
+        1
+      ],
+      [
+        "nya -> Manganya",
+        1
+      ],
+      [
+        "pra-bayar -> pra - bayar",
+        1
+      ],
+      [
+        "seo -> seolah",
+        1
+      ],
+      [
+        "lah -> seolah",
+        1
+      ],
+      [
+        "ciptaan -> ciptaan-",
+        1
+      ],
+      [
+        "-Nya -> ciptaan- Nya",
+        1
+      ],
+      [
+        "Sesampai -> Sesampainya",
+        1
+      ],
+      [
+        "nya -> Sesampainya",
+        1
+      ],
+      [
+        "Menurut -> Menurutnya",
+        1
+      ],
+      [
+        "nya -> Menurutnya",
+        1
+      ],
+      [
+        "Heaven -> Heaven's",
+        1
+      ],
+      [
+        "'s -> Heaven's",
+        1
+      ],
+      [
+        "Gepeng -> Gepenglah",
+        1
+      ],
+      [
+        "lah -> Gepenglah",
+        1
+      ],
+      [
+        "Sugok-seong -> Sugok - seong",
+        1
+      ],
+      [
+        "seyogya -> seyogyanya",
+        1
+      ]
+    ]
+  },
+  "id_gsd-ud-train": {
+    "sentences": 4482,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9994,
+    "token_p": 0.998,
+    "token_r": 0.998,
+    "token_f": 0.998,
+    "top_errors": [
+      [
+        ";) -> ; )",
+        10
+      ],
+      [
+        "tepat -> tepatnya",
+        6
+      ],
+      [
+        "nya -> tepatnya",
+        6
+      ],
+      [
+        ".. -> . .",
+        4
+      ],
+      [
+        "(; -> ( ;",
+        4
+      ],
+      [
+        "... -> . . .",
+        3
+      ],
+      [
+        "8) -> 8 )",
+        3
+      ],
+      [
+        "Akibat -> Akibatnya",
+        3
+      ],
+      [
+        "nya -> Akibatnya",
+        3
+      ],
+      [
+        "antara -> antaranya",
+        2
+      ],
+      [
+        "nya -> antaranya",
+        2
+      ],
+      [
+        "nanti -> nantinya",
+        2
+      ],
+      [
+        "nya -> nantinya",
+        2
+      ],
+      [
+        "): -> ) :",
+        2
+      ],
+      [
+        "awalnya -> awal nya",
+        2
+      ],
+      [
+        "Rubik -> Rubik's",
+        2
+      ],
+      [
+        "'s -> Rubik's",
+        2
+      ],
+      [
+        "Moody -> Moody's",
+        2
+      ],
+      [
+        "'s -> Moody's",
+        2
+      ],
+      [
+        "ibu -> ibunya",
+        2
+      ],
+      [
+        "nya -> ibunya",
+        2
+      ],
+      [
+        "/ -> //www.anayasa.gen.tr/1961constitution-text.pdf",
+        2
+      ],
+      [
+        "Pepper -> Pepper's",
+        1
+      ],
+      [
+        "'s -> Pepper's",
+        1
+      ],
+      [
+        "She -> She's",
+        1
+      ]
+    ]
+  },
+  "id_pud-ud-test": {
+    "sentences": 1000,
+    "skipped_text_mismatch": 0,
+    "token_acc": 0.9978,
+    "token_p": 0.995,
+    "token_r": 0.9937,
+    "token_f": 0.9943,
+    "top_errors": [
+      [
+        "lainnya -> lain nya",
+        8
+      ],
+      [
+        "Meskipun -> Meski pun",
+        4
+      ],
+      [
+        "Tn -> Tn.",
+        3
+      ],
+      [
+        ". -> Tn.",
+        3
+      ],
+      [
+        "Nn -> Nn.",
+        3
+      ],
+      [
+        ". -> Nn.",
+        3
+      ],
+      [
+        "-nya -> - nya",
+        3
+      ],
+      [
+        "tentu -> tentunya",
+        3
+      ],
+      [
+        "nya -> tentunya",
+        3
+      ],
+      [
+        "No -> No.",
+        3
+      ],
+      [
+        ". -> No.",
+        3
+      ],
+      [
+        "St -> St.",
+        3
+      ],
+      [
+        ". -> St.",
+        3
+      ],
+      [
+        "misalnya -> misal nya",
+        2
+      ],
+      [
+        "akhirnya -> akhir nya",
+        2
+      ],
+      [
+        "adanya -> ada nya",
+        2
+      ],
+      [
+        "kurangnya -> kurang nya",
+        2
+      ],
+      [
+        "Ms -> Ms.",
+        2
+      ],
+      [
+        ". -> Ms.",
+        2
+      ],
+      [
+        "jauhnya -> jauh nya",
+        1
+      ],
+      [
+        "Tentu -> Tentunya",
+        1
+      ],
+      [
+        "nya -> Tentunya",
+        1
+      ],
+      [
+        "Untung -> Untungnya",
+        1
+      ],
+      [
+        "nya -> Untungnya",
+        1
+      ],
+      [
+        "2013-2014 -> 2013 - 2014",
+        1
+      ]
+    ]
+  }
+}
