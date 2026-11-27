@@ -1,0 +1,2998 @@
+{"text": "hut", "label": "EVENT"}
+{"text": "s. h. i. e. l. d", "label": "ORG"}
+{"text": "vigilante", "label": "OTHER"}
+{"text": "daredevil", "label": "WORK_OF_ART"}
+{"text": "jessica jones", "label": "WORK_OF_ART"}
+{"text": "the punisher", "label": "WORK_OF_ART"}
+{"text": "luke cage", "label": "WORK_OF_ART"}
+{"text": "iron fist-", "label": "WORK_OF_ART"}
+{"text": "bandung great sale 2017", "label": "EVENT"}
+{"text": "the godfather ii", "label": "WORK_OF_ART"}
+{"text": "the godfather iii", "label": "WORK_OF_ART"}
+{"text": "asosiasi industri", "label": "ORG"}
+{"text": "pln", "label": "ORG"}
+{"text": "nme", "label": "ORG"}
+{"text": "pemilu 2014", "label": "EVENT"}
+{"text": "pdi perjuangan", "label": "ORG"}
+{"text": "cctv", "label": "PRODUCT"}
+{"text": "pt kereta api indonesia", "label": "ORG"}
+{"text": "kai", "label": "ORG"}
+{"text": "kai serba 70", "label": "PRODUCT"}
+{"text": "dre 2", "label": "PRODUCT"}
+{"text": "datsun indonesia", "label": "ORG"}
+{"text": "porsche", "label": "ORG"}
+{"text": "kroasia", "label": "WORK_OF_ART"}
+{"text": "latvia", "label": "ORG"}
+{"text": "hari kanker sedunia", "label": "EVENT"}
+{"text": "jogjarockarta", "label": "ORG"}
+{"text": "micom", "label": "OTHER"}
+{"text": "andromax r2", "label": "PRODUCT"}
+{"text": "e2", "label": "PRODUCT"}
+{"text": "lte", "label": "PRODUCT"}
+{"text": "pt smartfren telecom", "label": "ORG"}
+{"text": "pks", "label": "ORG"}
+{"text": "freeport", "label": "ORG"}
+{"text": "mcmoran", "label": "ORG"}
+{"text": "fi", "label": "PRODUCT"}
+{"text": "test event asian games", "label": "EVENT"}
+{"text": "pt pertamina (persero)", "label": "ORG"}
+{"text": "seventeen", "label": "ORG"}
+{"text": "real madrid", "label": "ORG"}
+{"text": "ac milan", "label": "ORG"}
+{"text": "juventus", "label": "ORG"}
+{"text": "partai demokrat", "label": "ORG"}
+{"text": "bank century", "label": "ORG"}
+{"text": "century", "label": "ORG"}
+{"text": "pilpres 2009", "label": "EVENT"}
+{"text": "cavaliers", "label": "ORG"}
+{"text": "fraksi pkb", "label": "ORG"}
+{"text": "pileg", "label": "EVENT"}
+{"text": "pilpres", "label": "EVENT"}
+{"text": "chili", "label": "ORG"}
+{"text": "barcelona", "label": "ORG"}
+{"text": "bayern", "label": "ORG"}
+{"text": "ojk", "label": "ORG"}
+{"text": "merdeka.com", "label": "ORG"}
+{"text": "apple watch", "label": "PRODUCT"}
+{"text": "charts", "label": "OTHER"}
+{"text": "fifa 16", "label": "PRODUCT"}
+{"text": "call of duty: black ops iii", "label": "WORK_OF_ART"}
+{"text": "ppp", "label": "ORG"}
+{"text": "valencia gp", "label": "WORK_OF_ART"}
+{"text": "ruang waktu music lab dan demajors", "label": "ORG"}
+{"text": "umi", "label": "OTHER"}
+{"text": "gnr", "label": "ORG"}
+{"text": "blackberry", "label": "ORG"}
+{"text": "cipika.co.id", "label": "PRODUCT"}
+{"text": "dapurpacu.com", "label": "ORG"}
+{"text": "tokyo motor show 2015", "label": "EVENT"}
+{"text": "mt-09", "label": "PRODUCT"}
+{"text": "renault", "label": "ORG"}
+{"text": "ditjen bea", "label": "ORG"}
+{"text": "kementerian keuangan dan kementerian perindustrian", "label": "ORG"}
+{"text": "united", "label": "ORG"}
+{"text": "nato", "label": "ORG"}
+{"text": "yak", "label": "OTHER"}
+{"text": "beritagar.id", "label": "ORG"}
+{"text": "taad", "label": "OTHER"}
+{"text": "indonesia", "label": "ORG"}
+{"text": "pameran foto the backstage", "label": "WORK_OF_ART"}
+{"text": "itb day", "label": "EVENT"}
+{"text": "himpunan mahasiswa", "label": "ORG"}
+{"text": "kompas.com", "label": "ORG"}
+{"text": "bank mandiri", "label": "ORG"}
+{"text": "mandiri pekan raya indonesia 2017", "label": "EVENT"}
+{"text": "hari anak", "label": "EVENT"}
+{"text": "komnas ham", "label": "ORG"}
+{"text": "obat-obatan terlarang", "label": "PRODUCT"}
+{"text": "kppu", "label": "ORG"}
+{"text": "indonesia corruption watch", "label": "ORG"}
+{"text": "fatwa dan canda gusdur", "label": "WORK_OF_ART"}
+{"text": "2014", "label": "DATE"}
+{"text": "semen padang", "label": "ORG"}
+{"text": "bhayangkara fc", "label": "ORG"}
+{"text": "arema", "label": "ORG"}
+{"text": "sfc", "label": "ORG"}
+{"text": "ayat", "label": "OTHER"}
+{"text": "ayat cinta", "label": "WORK_OF_ART"}
+{"text": "meet", "label": "EVENT"}
+{"text": "greet", "label": "EVENT"}
+{"text": "dewan perwakilan rakyat", "label": "ORG"}
+{"text": "kejaksaan agung", "label": "ORG"}
+{"text": "paskah", "label": "DATE"}
+{"text": "misa kamis putih", "label": "EVENT"}
+{"text": "psv eindhoven", "label": "ORG"}
+{"text": "liga champions", "label": "EVENT"}
+{"text": "bff", "label": "ORG"}
+{"text": "ioc", "label": "ORG"}
+{"text": "kpk", "label": "ORG"}
+{"text": "pt pembangunan perumahan", "label": "ORG"}
+{"text": "pp", "label": "ORG"}
+{"text": "persero", "label": "ORG"}
+{"text": "arsenal", "label": "ORG"}
+{"text": "inter milan", "label": "ORG"}
+{"text": "eatboss", "label": "PRODUCT"}
+{"text": "my story", "label": "PRODUCT"}
+{"text": "instagram", "label": "PRODUCT"}
+{"text": "gbs", "label": "ORG"}
+{"text": "pandal", "label": "OTHER"}
+{"text": "voor dilan", "label": "WORK_OF_ART"}
+{"text": "dengan telur dan daging panggang. perch", "label": "PRODUCT"}
+{"text": "htc asia utara", "label": "ORG"}
+{"text": "pemilihan umum legislatif", "label": "EVENT"}
+{"text": "rapat paripurna", "label": "OTHER"}
+{"text": "pemilihan umum", "label": "EVENT"}
+{"text": "festival tidore", "label": "EVENT"}
+{"text": "cia", "label": "ORG"}
+{"text": "pdip", "label": "ORG"}
+{"text": "piala presiden 2017", "label": "EVENT"}
+{"text": "hamas", "label": "ORG"}
+{"text": "kpu", "label": "ORG"}
+{"text": "support group and resource center on sexuality studies", "label": "ORG"}
+{"text": "sgrc", "label": "ORG"}
+{"text": "chelsea", "label": "ORG"}
+{"text": "liga inggris", "label": "PRODUCT"}
+{"text": "the telegraph", "label": "ORG"}
+{"text": "nike", "label": "PRODUCT"}
+{"text": "pon", "label": "EVENT"}
+{"text": "blonde ambition", "label": "WORK_OF_ART"}
+{"text": "viva.co.id", "label": "ORG"}
+{"text": "pemilihan presiden 2014", "label": "EVENT"}
+{"text": "mahkamah konstitusi", "label": "ORG"}
+{"text": "mk", "label": "ORG"}
+{"text": "twitter", "label": "PRODUCT"}
+{"text": "soraya intercine films", "label": "ORG"}
+{"text": "miss universe 2015", "label": "EVENT"}
+{"text": "partai keadilan sejahtera", "label": "ORG"}
+{"text": "komisi iii dpr ri", "label": "ORG"}
+{"text": "gerindra", "label": "ORG"}
+{"text": "hbo", "label": "ORG"}
+{"text": "motogp", "label": "PRODUCT"}
+{"text": "hardiknas 2017", "label": "EVENT"}
+{"text": "pt imms", "label": "ORG"}
+{"text": "imms", "label": "PRODUCT"}
+{"text": "rapat kerja komisi iii dpr", "label": "OTHER"}
+{"text": "pesta rakyat datsun galak loen", "label": "EVENT"}
+{"text": "suzuki", "label": "ORG"}
+{"text": "the all-new baleno", "label": "PRODUCT"}
+{"text": "the 66th iaa frankfurt motor show", "label": "EVENT"}
+{"text": "carscoops.com", "label": "PRODUCT"}
+{"text": "all new baleno", "label": "PRODUCT"}
+{"text": "geneva motor show", "label": "EVENT"}
+{"text": "musyawarah kerja nasional", "label": "EVENT"}
+{"text": "mukernas", "label": "EVENT"}
+{"text": "dpp ppp", "label": "ORG"}
+{"text": "youtube", "label": "PRODUCT"}
+{"text": "leicester", "label": "ORG"}
+{"text": "liga premier inggris", "label": "EVENT"}
+{"text": "the economist", "label": "ORG"}
+{"text": "the new yorker", "label": "ORG"}
+{"text": "pakistan", "label": "ORG"}
+{"text": "phonearena", "label": "ORG"}
+{"text": "meizu pro 5", "label": "PRODUCT"}
+{"text": "samsung", "label": "ORG"}
+{"text": "exynos 7420", "label": "PRODUCT"}
+{"text": "galaxy note 5", "label": "PRODUCT"}
+{"text": "galaxy s6 edge+", "label": "PRODUCT"}
+{"text": "bnn", "label": "ORG"}
+{"text": "university of glasgow", "label": "ORG"}
+{"text": "university of massachusetts lowell", "label": "ORG"}
+{"text": "jasa marga", "label": "ORG"}
+{"text": "tribunnews. com", "label": "ORG"}
+{"text": "piala presiden 2018", "label": "EVENT"}
+{"text": "timnas", "label": "WORK_OF_ART"}
+{"text": "topsy", "label": "OTHER"}
+{"text": "nymag", "label": "ORG"}
+{"text": "uber", "label": "PRODUCT"}
+{"text": "grabtaxi", "label": "PRODUCT"}
+{"text": "media indonesia", "label": "ORG"}
+{"text": "partai demokrat (pd", "label": "ORG"}
+{"text": "pt freeport indonesia", "label": "ORG"}
+{"text": "ptfi", "label": "ORG"}
+{"text": "pk entertainment", "label": "ORG"}
+{"text": "asean-us summit", "label": "EVENT"}
+{"text": "piala", "label": "EVENT"}
+{"text": "incubus", "label": "WORK_OF_ART"}
+{"text": "indosat", "label": "ORG"}
+{"text": "advan", "label": "PRODUCT"}
+{"text": "barca", "label": "ORG"}
+{"text": "superball", "label": "PRODUCT"}
+{"text": "fifa", "label": "ORG"}
+{"text": "apple", "label": "PRODUCT"}
+{"text": "exxonmobil", "label": "ORG"}
+{"text": "kineria", "label": "PRODUCT"}
+{"text": "viddsee", "label": "PRODUCT"}
+{"text": "vimeo", "label": "PRODUCT"}
+{"text": "golkar", "label": "ORG"}
+{"text": "partai golkar", "label": "ORG"}
+{"text": "sahur on the road", "label": "EVENT"}
+{"text": "bulan ramadhan", "label": "DATE"}
+{"text": "eca", "label": "ORG"}
+{"text": "piala dunia", "label": "EVENT"}
+{"text": "etihad airways", "label": "ORG"}
+{"text": "direktorat jenderal perhubungan udara", "label": "ORG"}
+{"text": "anugerah musik indonesia 2000", "label": "EVENT"}
+{"text": "rcti", "label": "ORG"}
+{"text": "dme asia", "label": "ORG"}
+{"text": "incubus live in jakarta", "label": "WORK_OF_ART"}
+{"text": "intermot", "label": "EVENT"}
+{"text": "kongres luar biasa", "label": "EVENT"}
+{"text": "klb", "label": "EVENT"}
+{"text": "fjb", "label": "EVENT"}
+{"text": "acara sarasehan satu dasawarsa partai demokrat", "label": "ORG"}
+{"text": "gkppd", "label": "ORG"}
+{"text": "world tour", "label": "EVENT"}
+{"text": "juve", "label": "ORG"}
+{"text": "atletico madrid", "label": "ORG"}
+{"text": "merdeka", "label": "OTHER"}
+{"text": "com", "label": "ORG"}
+{"text": "dream", "label": "PRODUCT"}
+{"text": "borneo", "label": "ORG"}
+{"text": "liga 1", "label": "EVENT"}
+{"text": "liga sirkus", "label": "EVENT"}
+{"text": "roma", "label": "PRODUCT"}
+{"text": "wolfsburg", "label": "ORG"}
+{"text": "engadget", "label": "ORG"}
+{"text": "acara ces 2014", "label": "EVENT"}
+{"text": "business insider", "label": "ORG"}
+{"text": "balenciaga", "label": "PRODUCT"}
+{"text": "usd206,84", "label": "PRODUCT"}
+{"text": "dinas pu", "label": "ORG"}
+{"text": "pb djarum", "label": "ORG"}
+{"text": "indonesian idol", "label": "WORK_OF_ART"}
+{"text": "panasonic awards", "label": "EVENT"}
+{"text": "akademi fantasi indosiar", "label": "ORG"}
+{"text": "kdi", "label": "ORG"}
+{"text": "dewan perwakilan rakyat daerah", "label": "ORG"}
+{"text": "persija", "label": "ORG"}
+{"text": "piala afc", "label": "EVENT"}
+{"text": "johor darul ta'zim", "label": "ORG"}
+{"text": "bandung fashion weekend", "label": "EVENT"}
+{"text": "the guardian", "label": "ORG"}
+{"text": "bom bali tahun 2002", "label": "EVENT"}
+{"text": "bom bali i", "label": "EVENT"}
+{"text": "polda metro jaya kombes", "label": "ORG"}
+{"text": "polda metro jaya", "label": "ORG"}
+{"text": "garuda muda", "label": "WORK_OF_ART"}
+{"text": "komisi", "label": "ORG"}
+{"text": "zte", "label": "ORG"}
+{"text": "tribunnews", "label": "ORG"}
+{"text": "desember", "label": "DATE"}
+{"text": "lp", "label": "ORG"}
+{"text": "city", "label": "ORG"}
+{"text": "cdc", "label": "ORG"}
+{"text": "complex 40", "label": "OTHER"}
+{"text": "titan iiic", "label": "PRODUCT"}
+{"text": "hari pendidikan nasional", "label": "EVENT"}
+{"text": "balmain", "label": "ORG"}
+{"text": "h&amp;m", "label": "ORG"}
+{"text": "android", "label": "PRODUCT"}
+{"text": "tab s2", "label": "PRODUCT"}
+{"text": "bake", "label": "OTHER"}
+{"text": "a", "label": "OTHER"}
+{"text": "boo", "label": "OTHER"}
+{"text": "sop", "label": "OTHER"}
+{"text": "standard ob-pplational ocedure", "label": "OTHER"}
+{"text": "wisuda", "label": "OTHER"}
+{"text": "supersport", "label": "PRODUCT"}
+{"text": "partai keadilan sejahtera (pks)", "label": "ORG"}
+{"text": "fraksi", "label": "OTHER"}
+{"text": "jdc", "label": "OTHER"}
+{"text": "idc", "label": "ORG"}
+{"text": "matrix", "label": "WORK_OF_ART"}
+{"text": "warner", "label": "ORG"}
+{"text": "monaco", "label": "ORG"}
+{"text": "reuters", "label": "ORG"}
+{"text": "manchester city", "label": "ORG"}
+{"text": "liga primer inggris", "label": "EVENT"}
+{"text": "epl", "label": "PRODUCT"}
+{"text": "perang paregreg", "label": "EVENT"}
+{"text": "kjri", "label": "ORG"}
+{"text": "ktt asia-afrika 2015", "label": "EVENT"}
+{"text": "spotify", "label": "PRODUCT"}
+{"text": "amazon prime music", "label": "PRODUCT"}
+{"text": "deezer", "label": "PRODUCT"}
+{"text": "apple music", "label": "PRODUCT"}
+{"text": "mahmamah agung", "label": "OTHER"}
+{"text": "rotten tomatoes", "label": "ORG"}
+{"text": "perang dunia", "label": "EVENT"}
+{"text": "the seven samurai", "label": "WORK_OF_ART"}
+{"text": "ke-207", "label": "DATE"}
+{"text": "bandung light fest", "label": "EVENT"}
+{"text": "hut kota bandung", "label": "EVENT"}
+{"text": "ktm", "label": "ORG"}
+{"text": "pemilu 2009", "label": "EVENT"}
+{"text": "buk 9m38m1", "label": "PRODUCT"}
+{"text": "buzzfeed", "label": "PRODUCT"}
+{"text": "detikcom", "label": "ORG"}
+{"text": "vogue", "label": "PRODUCT"}
+{"text": "jagongan wagen", "label": "PRODUCT"}
+{"text": "padepokan seni bagong kussudiardja", "label": "ORG"}
+{"text": "psbk", "label": "ORG"}
+{"text": "hibah seni jagongan wagen", "label": "PRODUCT"}
+{"text": "atletico", "label": "ORG"}
+{"text": "ylki", "label": "ORG"}
+{"text": "bank central asia", "label": "ORG"}
+{"text": "bca", "label": "ORG"}
+{"text": "pocketnow", "label": "PRODUCT"}
+{"text": "aff 2012", "label": "EVENT"}
+{"text": "pandangan pertama", "label": "WORK_OF_ART"}
+{"text": "judi", "label": "WORK_OF_ART"}
+{"text": "kopi dangdut", "label": "WORK_OF_ART"}
+{"text": "hello dangdut", "label": "WORK_OF_ART"}
+{"text": "rif", "label": "OTHER"}
+{"text": "ea sports", "label": "PRODUCT"}
+{"text": "yamaha", "label": "PRODUCT"}
+{"text": "honda", "label": "PRODUCT"}
+{"text": "bmw motorrad", "label": "PRODUCT"}
+{"text": "jawapos. com", "label": "ORG"}
+{"text": "sabtu suci", "label": "DATE"}
+{"text": "misa malam paskah", "label": "EVENT"}
+{"text": "ibadat kebangkitan", "label": "EVENT"}
+{"text": "kemenangan paskah", "label": "EVENT"}
+{"text": "new york comic con 2016", "label": "EVENT"}
+{"text": "comicbook.com", "label": "PRODUCT"}
+{"text": "agents of s. h. i. e. l. d", "label": "WORK_OF_ART"}
+{"text": "marvel", "label": "WORK_OF_ART"}
+{"text": "netflix", "label": "PRODUCT"}
+{"text": "gsm", "label": "PRODUCT"}
+{"text": "s7 edge", "label": "PRODUCT"}
+{"text": "820 exynos 8890 octa-core", "label": "PRODUCT"}
+{"text": "s7", "label": "PRODUCT"}
+{"text": "west ham united", "label": "ORG"}
+{"text": "tottenham hotspurs", "label": "ORG"}
+{"text": "pt emtk", "label": "ORG"}
+{"text": "sctv", "label": "PRODUCT"}
+{"text": "indosiar", "label": "PRODUCT"}
+{"text": "amnesty international", "label": "ORG"}
+{"text": "london midland", "label": "ORG"}
+{"text": "ikea", "label": "ORG"}
+{"text": "hani group", "label": "ORG"}
+{"text": "siberian mining group", "label": "ORG"}
+{"text": "pga", "label": "ORG"}
+{"text": "favorite", "label": "OTHER"}
+{"text": "partai persatuan pembangunan (ppp)", "label": "ORG"}
+{"text": "pbb", "label": "ORG"}
+{"text": "gap", "label": "ORG"}
+{"text": "brest cancer research foundation", "label": "ORG"}
+{"text": "unnes", "label": "ORG"}
+{"text": "tni", "label": "ORG"}
+{"text": "moto3", "label": "PRODUCT"}
+{"text": "aprilia", "label": "ORG"}
+{"text": "acer", "label": "ORG"}
+{"text": "predator frostcore", "label": "PRODUCT"}
+{"text": "dw.com", "label": "ORG"}
+{"text": "ipad pro", "label": "PRODUCT"}
+{"text": "surface pro 4", "label": "PRODUCT"}
+{"text": "meizu", "label": "ORG"}
+{"text": "borussia dortmund", "label": "ORG"}
+{"text": "organisasi pemuda", "label": "ORG"}
+{"text": "cnnindonesia.com", "label": "ORG"}
+{"text": "universitas indonesia", "label": "ORG"}
+{"text": "universitas gadjah mada", "label": "ORG"}
+{"text": "universitas islam indonesia jogjakarta", "label": "ORG"}
+{"text": "universitas kristen indonesia", "label": "ORG"}
+{"text": "akademi informatika", "label": "ORG"}
+{"text": "polri", "label": "ORG"}
+{"text": "akademi militer", "label": "OTHER"}
+{"text": "komite aksi jaminan sosial", "label": "ORG"}
+{"text": "grand launching", "label": "OTHER"}
+{"text": "holy blood dan the holy grail", "label": "WORK_OF_ART"}
+{"text": "partai demorat", "label": "ORG"}
+{"text": "the japan times", "label": "ORG"}
+{"text": "inspiration mars foundation", "label": "ORG"}
+{"text": "pos kota", "label": "OTHER"}
+{"text": "balkang insight", "label": "ORG"}
+{"text": "im3 ooredoo", "label": "PRODUCT"}
+{"text": "koran jakarta", "label": "ORG"}
+{"text": "kawasaki", "label": "ORG"}
+{"text": "z1", "label": "PRODUCT"}
+{"text": "ninja900r", "label": "PRODUCT"}
+{"text": "ninja zx-9r", "label": "WORK_OF_ART"}
+{"text": "tahun baru 2018", "label": "EVENT"}
+{"text": "panggung gempita 2018", "label": "EVENT"}
+{"text": "pesta kembang api", "label": "OTHER"}
+{"text": "wimbledon", "label": "WORK_OF_ART"}
+{"text": "as monaco", "label": "ORG"}
+{"text": "kontan.co.id", "label": "ORG"}
+{"text": "icdx logistik berikat", "label": "ORG"}
+{"text": "ilb", "label": "ORG"}
+{"text": "smrc", "label": "ORG"}
+{"text": "dooney", "label": "PRODUCT"}
+{"text": "burke pink ribbon shopper", "label": "PRODUCT"}
+{"text": "dooney.com", "label": "PRODUCT"}
+{"text": "project 2&amp;4", "label": "PRODUCT"}
+{"text": "baleno", "label": "PRODUCT"}
+{"text": "bold xperience", "label": "EVENT"}
+{"text": "sandia band", "label": "WORK_OF_ART"}
+{"text": "up to you band", "label": "PRODUCT"}
+{"text": "lada band", "label": "WORK_OF_ART"}
+{"text": "kazan band", "label": "WORK_OF_ART"}
+{"text": "armada band", "label": "WORK_OF_ART"}
+{"text": "meet and greet", "label": "EVENT"}
+{"text": "ayat-ayat cinta 2", "label": "WORK_OF_ART"}
+{"text": "australian army skill at arms meeting", "label": "EVENT"}
+{"text": "aasam", "label": "EVENT"}
+{"text": "petronas carigali", "label": "ORG"}
+{"text": "petrovietnam exploration production corporation", "label": "ORG"}
+{"text": "lbh", "label": "ORG"}
+{"text": "hainan airlines", "label": "ORG"}
+{"text": "bakmi 68", "label": "PRODUCT"}
+{"text": "asia next top model", "label": "EVENT"}
+{"text": "transj", "label": "PRODUCT"}
+{"text": "pilkada", "label": "EVENT"}
+{"text": "dpr", "label": "ORG"}
+{"text": "nissan", "label": "ORG"}
+{"text": "hmi", "label": "ORG"}
+{"text": "blibli.com kejurnas badminton 2016", "label": "EVENT"}
+{"text": "plaza indonesia", "label": "ORG"}
+{"text": "shopping rewards", "label": "PRODUCT"}
+{"text": "triple points", "label": "PRODUCT"}
+{"text": "mobil kecil", "label": "PRODUCT"}
+{"text": "celerio", "label": "PRODUCT"}
+{"text": "swift", "label": "PRODUCT"}
+{"text": "esteem", "label": "PRODUCT"}
+{"text": "sx4", "label": "PRODUCT"}
+{"text": "ciaz", "label": "PRODUCT"}
+{"text": "prambors", "label": "ORG"}
+{"text": "google", "label": "ORG"}
+{"text": "parkit film", "label": "WORK_OF_ART"}
+{"text": "persari film", "label": "WORK_OF_ART"}
+{"text": "ppfn", "label": "ORG"}
+{"text": "uefa", "label": "ORG"}
+{"text": "chanel", "label": "ORG"}
+{"text": "car free night", "label": "EVENT"}
+{"text": "badan kehormatan", "label": "ORG"}
+{"text": "imdb", "label": "PRODUCT"}
+{"text": "black panther", "label": "WORK_OF_ART"}
+{"text": "sony", "label": "ORG"}
+{"text": "xperia m5", "label": "PRODUCT"}
+{"text": "xperia m4 aqua", "label": "PRODUCT"}
+{"text": "starbucks", "label": "PRODUCT"}
+{"text": "insiden tiananmen", "label": "EVENT"}
+{"text": "jaya raya jakarta", "label": "ORG"}
+{"text": "mattel", "label": "ORG"}
+{"text": "pt astra honda motor", "label": "ORG"}
+{"text": "ahm", "label": "ORG"}
+{"text": "motor", "label": "PRODUCT"}
+{"text": "skuter matik", "label": "PRODUCT"}
+{"text": "skutik", "label": "PRODUCT"}
+{"text": "honda sh150i", "label": "PRODUCT"}
+{"text": "iims 2017", "label": "EVENT"}
+{"text": "tim nasional", "label": "ORG"}
+{"text": "tribunnews.com", "label": "ORG"}
+{"text": "complex", "label": "OTHER"}
+{"text": "titan iv", "label": "PRODUCT"}
+{"text": "the new straits times", "label": "ORG"}
+{"text": "xiaomi", "label": "PRODUCT"}
+{"text": "xiaomi redmi note 5", "label": "PRODUCT"}
+{"text": "fight of the century", "label": "EVENT"}
+{"text": "bank", "label": "ORG"}
+{"text": "mltr", "label": "WORK_OF_ART"}
+{"text": "itv network", "label": "ORG"}
+{"text": "the guys", "label": "WORK_OF_ART"}
+{"text": "tahun baru imlek", "label": "EVENT"}
+{"text": "pt toyota asrra motor", "label": "ORG"}
+{"text": "tam", "label": "ORG"}
+{"text": "espanyol", "label": "ORG"}
+{"text": "cinderella", "label": "WORK_OF_ART"}
+{"text": "pasar seni", "label": "OTHER"}
+{"text": "the post", "label": "OTHER"}
+{"text": "tempo", "label": "ORG"}
+{"text": "dinas perhubungan dan kementerian", "label": "ORG"}
+{"text": "apresiasi pendidikan islam", "label": "OTHER"}
+{"text": "international islamic education expo", "label": "WORK_OF_ART"}
+{"text": "iiee", "label": "ORG"}
+{"text": "pameran pendidikan islam international 2017", "label": "EVENT"}
+{"text": "yamaha mwt-9", "label": "PRODUCT"}
+{"text": "filipina", "label": "ORG"}
+{"text": "malaysia", "label": "ORG"}
+{"text": "brunei darussalam", "label": "OTHER"}
+{"text": "vietnam", "label": "ORG"}
+{"text": "bursa", "label": "EVENT"}
+{"text": "the straits times", "label": "ORG"}
+{"text": "hermes", "label": "PRODUCT"}
+{"text": "lv", "label": "PRODUCT"}
+{"text": "christian loubutin", "label": "PRODUCT"}
+{"text": "partai", "label": "ORG"}
+{"text": "bpr", "label": "ORG"}
+{"text": "hyundai securities", "label": "ORG"}
+{"text": "pinterest", "label": "ORG"}
+{"text": "pinterest global", "label": "WORK_OF_ART"}
+{"text": "comscore", "label": "ORG"}
+{"text": "emarketer", "label": "ORG"}
+{"text": "mcdonald's", "label": "PRODUCT"}
+{"text": "barasuara", "label": "WORK_OF_ART"}
+{"text": "dead squad", "label": "WORK_OF_ART"}
+{"text": "the sigit", "label": "WORK_OF_ART"}
+{"text": "dare to rock 2017", "label": "EVENT"}
+{"text": "kukar", "label": "ORG"}
+{"text": "telkom", "label": "ORG"}
+{"text": "acer predator", "label": "PRODUCT"}
+{"text": "kementerian perdagangan", "label": "ORG"}
+{"text": "ptun", "label": "ORG"}
+{"text": "demokrat", "label": "ORG"}
+{"text": "the brandals", "label": "ORG"}
+{"text": "pengumuman pemenang doorprice", "label": "EVENT"}
+{"text": "docmart", "label": "PRODUCT"}
+{"text": "dr. martens indonesia", "label": "ORG"}
+{"text": "dinas kelautan", "label": "ORG"}
+{"text": "nasa", "label": "ORG"}
+{"text": "paguyuban sekar", "label": "ORG"}
+{"text": "kia motors america", "label": "ORG"}
+{"text": "mobil superman", "label": "PRODUCT"}
+{"text": "chicago auto show 2013", "label": "EVENT"}
+{"text": "bostech", "label": "PRODUCT"}
+{"text": "omron", "label": "PRODUCT"}
+{"text": "celta vigo", "label": "ORG"}
+{"text": "la liga", "label": "WORK_OF_ART"}
+{"text": "sevilla", "label": "ORG"}
+{"text": "london post", "label": "PRODUCT"}
+{"text": "dyandratiket", "label": "PRODUCT"}
+{"text": "hari ulang tahun bhayangkara ke-69", "label": "EVENT"}
+{"text": "the 3rd nbpc", "label": "EVENT"}
+{"text": "bangkok post", "label": "ORG"}
+{"text": "uni eropa", "label": "ORG"}
+{"text": "partai persatuan pembangunan", "label": "ORG"}
+{"text": "satpol pp", "label": "ORG"}
+{"text": "star wars", "label": "WORK_OF_ART"}
+{"text": "lucasfilm", "label": "ORG"}
+{"text": "star trek", "label": "WORK_OF_ART"}
+{"text": "dc extended universe", "label": "PRODUCT"}
+{"text": "kong: skull island", "label": "WORK_OF_ART"}
+{"text": "godzilla", "label": "PRODUCT"}
+{"text": "kutner", "label": "OTHER"}
+{"text": "galaxy s7", "label": "PRODUCT"}
+{"text": "the thick of it", "label": "WORK_OF_ART"}
+{"text": "jack u", "label": "PRODUCT"}
+{"text": "major lazer", "label": "PRODUCT"}
+{"text": "bionixxx", "label": "OTHER"}
+{"text": "dwp", "label": "OTHER"}
+{"text": "gravity", "label": "PRODUCT"}
+{"text": "app store", "label": "PRODUCT"}
+{"text": "iphone 6s", "label": "PRODUCT"}
+{"text": "macrumors", "label": "PRODUCT"}
+{"text": "majalah time", "label": "PRODUCT"}
+{"text": "faina", "label": "ORG"}
+{"text": "seri nasional liga santri nusantara", "label": "EVENT"}
+{"text": "pemilihan umum presiden", "label": "EVENT"}
+{"text": "wakil presiden", "label": "OTHER"}
+{"text": "awd news", "label": "ORG"}
+{"text": "bau nyale", "label": "WORK_OF_ART"}
+{"text": "the guest", "label": "WORK_OF_ART"}
+{"text": "it follows", "label": "WORK_OF_ART"}
+{"text": "20th century fox", "label": "ORG"}
+{"text": "independence day", "label": "WORK_OF_ART"}
+{"text": "reuni mini gnr", "label": "EVENT"}
+{"text": "velvet revolver", "label": "ORG"}
+{"text": "hiv", "label": "WORK_OF_ART"}
+{"text": "daily nation", "label": "ORG"}
+{"text": "lion air", "label": "ORG"}
+{"text": "aviastar", "label": "PRODUCT"}
+{"text": "mba", "label": "ORG"}
+{"text": "kaskus", "label": "ORG"}
+{"text": "p9 plus", "label": "PRODUCT"}
+{"text": "p9", "label": "PRODUCT"}
+{"text": "p10", "label": "PRODUCT"}
+{"text": "z800", "label": "PRODUCT"}
+{"text": "idn", "label": "ORG"}
+{"text": "smartfren", "label": "ORG"}
+{"text": "hisense", "label": "ORG"}
+{"text": "qualcomm snapdragon 415 octa core", "label": "PRODUCT"}
+{"text": "ika", "label": "WORK_OF_ART"}
+{"text": "titan iii", "label": "PRODUCT"}
+{"text": "gresik", "label": "PRODUCT"}
+{"text": "sidang paripurna", "label": "EVENT"}
+{"text": "lebaran", "label": "DATE"}
+{"text": "madrid", "label": "ORG"}
+{"text": "manchester evening news", "label": "ORG"}
+{"text": "baby powder", "label": "PRODUCT"}
+{"text": "shower to shower", "label": "PRODUCT"}
+{"text": "johnson", "label": "PRODUCT"}
+{"text": "bahu", "label": "OTHER"}
+{"text": "bank dunia", "label": "ORG"}
+{"text": "ibrd", "label": "ORG"}
+{"text": "dwp 2015", "label": "EVENT"}
+{"text": "gbn 2017", "label": "EVENT"}
+{"text": "muri", "label": "OTHER"}
+{"text": "putra putri batik nusantara", "label": "WORK_OF_ART"}
+{"text": "the matrix", "label": "WORK_OF_ART"}
+{"text": "natal", "label": "DATE"}
+{"text": "dilan 1990", "label": "WORK_OF_ART"}
+{"text": "dilan 1991", "label": "WORK_OF_ART"}
+{"text": "milea", "label": "WORK_OF_ART"}
+{"text": "suara dari dilan", "label": "WORK_OF_ART"}
+{"text": "dprd", "label": "ORG"}
+{"text": "aljazeera", "label": "ORG"}
+{"text": "sedap", "label": "OTHER"}
+{"text": "the da vinci code", "label": "WORK_OF_ART"}
+{"text": "tni au", "label": "ORG"}
+{"text": "shazamshazam", "label": "PRODUCT"}
+{"text": "tiong hoa", "label": "OTHER"}
+{"text": "bawaslu", "label": "ORG"}
+{"text": "escapemonos", "label": "WORK_OF_ART"}
+{"text": "the handmaid's tale", "label": "WORK_OF_ART"}
+{"text": "konferensi tingkat tinggi", "label": "EVENT"}
+{"text": "ktt", "label": "EVENT"}
+{"text": "asean", "label": "ORG"}
+{"text": "digitaltrends", "label": "ORG"}
+{"text": "market & museum", "label": "ORG"}
+{"text": "direktorat jenderal pajak", "label": "ORG"}
+{"text": "djp", "label": "ORG"}
+{"text": "google indonesia", "label": "ORG"}
+{"text": "wikipedia", "label": "WORK_OF_ART"}
+{"text": "olimpiade", "label": "EVENT"}
+{"text": "mashable", "label": "ORG"}
+{"text": "cb650f", "label": "PRODUCT"}
+{"text": "naked big bike honda cb650f", "label": "PRODUCT"}
+{"text": "big bike", "label": "PRODUCT"}
+{"text": "tragedi trisakti-semanggi i", "label": "EVENT"}
+{"text": "ii", "label": "OTHER"}
+{"text": "pn jakarta pusat", "label": "ORG"}
+{"text": "ppatk", "label": "ORG"}
+{"text": "liputan6", "label": "PRODUCT"}
+{"text": "video vanguard award", "label": "WORK_OF_ART"}
+{"text": "lifetime achievement award", "label": "EVENT"}
+{"text": "social message award", "label": "PRODUCT"}
+{"text": "partai demokrasi indonesia perjuangan", "label": "ORG"}
+{"text": "greet with cast", "label": "EVENT"}
+{"text": "ayat cinta 2", "label": "WORK_OF_ART"}
+{"text": "the bling ring", "label": "WORK_OF_ART"}
+{"text": "labor day", "label": "WORK_OF_ART"}
+{"text": "pkb", "label": "ORG"}
+{"text": "diesel", "label": "PRODUCT"}
+{"text": "@andiarief_aa", "label": "PRODUCT"}
+{"text": "republika", "label": "ORG"}
+{"text": "htc", "label": "ORG"}
+{"text": "qualcomm", "label": "ORG"}
+{"text": "chipset", "label": "PRODUCT"}
+{"text": "mediatek", "label": "PRODUCT"}
+{"text": "m9+", "label": "PRODUCT"}
+{"text": "traveller", "label": "OTHER"}
+{"text": "racing the planet", "label": "EVENT"}
+{"text": "metrotvnews.com", "label": "ORG"}
+{"text": "gam", "label": "ORG"}
+{"text": "motorsport.com", "label": "ORG"}
+{"text": "bpjs", "label": "ORG"}
+{"text": "komisi pemilihan umum (kpu)", "label": "ORG"}
+{"text": "aisi", "label": "ORG"}
+{"text": "yimm", "label": "OTHER"}
+{"text": "skuter", "label": "PRODUCT"}
+{"text": "armada", "label": "OTHER"}
+{"text": "wali", "label": "WORK_OF_ART"}
+{"text": "kotak", "label": "PRODUCT"}
+{"text": "five minute", "label": "PRODUCT"}
+{"text": "kwangmyongsong", "label": "PRODUCT"}
+{"text": "hari", "label": "OTHER"}
+{"text": "afp", "label": "ORG"}
+{"text": "bank indonesia", "label": "ORG"}
+{"text": "sidang paripurna dpr", "label": "EVENT"}
+{"text": "thailand", "label": "ORG"}
+{"text": "pssi", "label": "ORG"}
+{"text": "pt nissan motor indonesia (nmi)", "label": "ORG"}
+{"text": "nissan trade-in test drive festival", "label": "EVENT"}
+{"text": "badland", "label": "PRODUCT"}
+{"text": "mudik lebaran", "label": "DATE"}
+{"text": "honda racing corporation", "label": "ORG"}
+{"text": "liga 2", "label": "WORK_OF_ART"}
+{"text": "grand slam", "label": "EVENT"}
+{"text": "facebook", "label": "PRODUCT"}
+{"text": "psm", "label": "ORG"}
+{"text": "box office", "label": "PRODUCT"}
+{"text": "hari ulang tahun gp ansor ke-80", "label": "EVENT"}
+{"text": "detik finance", "label": "PRODUCT"}
+{"text": "padi reborn-welcome home concert", "label": "EVENT"}
+{"text": "universitas airlangga", "label": "ORG"}
+{"text": "unair", "label": "ORG"}
+{"text": "the cure", "label": "WORK_OF_ART"}
+{"text": "dinas", "label": "ORG"}
+{"text": "the australian", "label": "ORG"}
+{"text": "liga film mahasiswa itb", "label": "WORK_OF_ART"}
+{"text": "kine club komunikasi ugm", "label": "ORG"}
+{"text": "kineklub fisip uns", "label": "WORK_OF_ART"}
+{"text": "jamaah cinema mahasiswa", "label": "WORK_OF_ART"}
+{"text": "indonesia international education dan training expo 2018", "label": "EVENT"}
+{"text": "kejuaraan nasional", "label": "EVENT"}
+{"text": "hari raya idul fitri", "label": "DATE"}
+{"text": "kompas", "label": "ORG"}
+{"text": "letter of", "label": "PRODUCT"}
+{"text": "dinas tata air jakarta", "label": "ORG"}
+{"text": "java jazz festival", "label": "EVENT"}
+{"text": "hari raya imlek", "label": "DATE"}
+{"text": "recode", "label": "ORG"}
+{"text": "aksi 112", "label": "EVENT"}
+{"text": "indonesia u-19", "label": "ORG"}
+{"text": "global", "label": "OTHER"}
+{"text": "pt telekomunikasi indonesia tbk", "label": "ORG"}
+{"text": "halloween", "label": "DATE"}
+{"text": "dugderan", "label": "EVENT"}
+{"text": "bulan puasa", "label": "DATE"}
+{"text": "kota", "label": "OTHER"}
+{"text": "the groove", "label": "WORK_OF_ART"}
+{"text": "the 90", "label": "EVENT"}
+{"text": "s festival", "label": "EVENT"}
+{"text": "bri prioritas", "label": "ORG"}
+{"text": "rapat harian", "label": "OTHER"}
+{"text": "gue", "label": "OTHER"}
+{"text": "sports illustrated", "label": "PRODUCT"}
+{"text": "ami awards 2012", "label": "EVENT"}
+{"text": "antara news", "label": "ORG"}
+{"text": "padi", "label": "OTHER"}
+{"text": "konser eksklusif", "label": "OTHER"}
+{"text": "konser pulang kampung", "label": "OTHER"}
+{"text": "ipm", "label": "OTHER"}
+{"text": "fsrd", "label": "ORG"}
+{"text": "itb", "label": "ORG"}
+{"text": "pasar seni itb 2014", "label": "EVENT"}
+{"text": "xxi epicentrum walk", "label": "OTHER"}
+{"text": "baby back", "label": "WORK_OF_ART"}
+{"text": "pemilu presiden", "label": "EVENT"}
+{"text": "ami", "label": "ORG"}
+{"text": "minnesota twins", "label": "ORG"}
+{"text": "world series 1987", "label": "EVENT"}
+{"text": "final nba 2001", "label": "EVENT"}
+{"text": "mandala", "label": "PRODUCT"}
+{"text": "konser", "label": "EVENT"}
+{"text": "oledcomm", "label": "ORG"}
+{"text": "indotelko.com", "label": "ORG"}
+{"text": "digicert", "label": "ORG"}
+{"text": "verisign", "label": "ORG"}
+{"text": "xl", "label": "PRODUCT"}
+{"text": "telkomsel", "label": "ORG"}
+{"text": "pt telkom", "label": "ORG"}
+{"text": "bakrie telecom", "label": "ORG"}
+{"text": "pt mobile-8", "label": "ORG"}
+{"text": "smart telecom", "label": "ORG"}
+{"text": "liverpool", "label": "ORG"}
+{"text": "tea cold", "label": "PRODUCT"}
+{"text": "general", "label": "OTHER"}
+{"text": "air uganda", "label": "OTHER"}
+{"text": "amerika serikat", "label": "ORG"}
+{"text": "as", "label": "ORG"}
+{"text": "vixion", "label": "PRODUCT"}
+{"text": "pt yamaha indonesia motor manufacturing", "label": "ORG"}
+{"text": "all new yamaha v-ixion", "label": "WORK_OF_ART"}
+{"text": "yamaha v-ixion r", "label": "PRODUCT"}
+{"text": "dish nation", "label": "PRODUCT"}
+{"text": "ifw", "label": "EVENT"}
+{"text": "prosesor snapdragon 212 quad core", "label": "PRODUCT"}
+{"text": "fleetwood town", "label": "ORG"}
+{"text": "rocketnews24", "label": "ORG"}
+{"text": "new england revolution", "label": "ORG"}
+{"text": "yamaha yzf-m1", "label": "PRODUCT"}
+{"text": "zhejiang jinke entertainment culture co. ltd", "label": "ORG"}
+{"text": "bayern muenchen", "label": "ORG"}
+{"text": "semifinal liga champions", "label": "EVENT"}
+{"text": "mtv video music awards", "label": "EVENT"}
+{"text": "vmas", "label": "EVENT"}
+{"text": "susah sinyal", "label": "OTHER"}
+{"text": "isaf", "label": "ORG"}
+{"text": "hijau atas biru", "label": "EVENT"}
+{"text": "taliban", "label": "ORG"}
+{"text": "dilan", "label": "WORK_OF_ART"}
+{"text": "partai demokratik kosovo (pdk)", "label": "ORG"}
+{"text": "piala dunia 2018", "label": "EVENT"}
+{"text": "wonton noodle soup", "label": "PRODUCT"}
+{"text": "ny eater", "label": "ORG"}
+{"text": "cannes", "label": "ORG"}
+{"text": "kurosawa production", "label": "ORG"}
+{"text": "man city", "label": "ORG"}
+{"text": "manchester united (mu)", "label": "ORG"}
+{"text": "wwf-malaysia", "label": "ORG"}
+{"text": "drive", "label": "OTHER"}
+{"text": "trans jakarta", "label": "ORG"}
+{"text": "the godfather", "label": "WORK_OF_ART"}
+{"text": "swansea", "label": "ORG"}
+{"text": "new zealand herald", "label": "ORG"}
+{"text": "huawei", "label": "ORG"}
+{"text": "south pacific", "label": "OTHER"}
+{"text": "mediaindonesia.com", "label": "ORG"}
+{"text": "olimpiade 2012", "label": "EVENT"}
+{"text": "paralimpik musim panas 1984", "label": "EVENT"}
+{"text": "paralimpik musim panas 2000", "label": "EVENT"}
+{"text": "paralimpik musim panas 2008", "label": "EVENT"}
+{"text": "direktorat jendral", "label": "PRODUCT"}
+{"text": "indonesia diaspora network", "label": "ORG"}
+{"text": "diaspora indonesia", "label": "ORG"}
+{"text": "the gunners", "label": "ORG"}
+{"text": "sunderland", "label": "ORG"}
+{"text": "pilgub", "label": "OTHER"}
+{"text": "isis", "label": "WORK_OF_ART"}
+{"text": "islamic state of iraq and syria", "label": "WORK_OF_ART"}
+{"text": "jumat agung", "label": "DATE"}
+{"text": "examiner", "label": "PRODUCT"}
+{"text": "gauri", "label": "PRODUCT"}
+{"text": "grand opening", "label": "EVENT"}
+{"text": "ct corp", "label": "ORG"}
+{"text": "pt trans retail indonesia", "label": "ORG"}
+{"text": "rapat setgab", "label": "OTHER"}
+{"text": "kbri", "label": "ORG"}
+{"text": "dailymail", "label": "ORG"}
+{"text": "pdi-p.", "label": "ORG"}
+{"text": "golden globes", "label": "EVENT"}
+{"text": "nyonya meener", "label": "OTHER"}
+{"text": "pon riau", "label": "EVENT"}
+{"text": "carfresh.net.", "label": "ORG"}
+{"text": "piala presiden", "label": "EVENT"}
+{"text": "asian games", "label": "EVENT"}
+{"text": "metro news", "label": "ORG"}
+{"text": "v-ixion", "label": "PRODUCT"}
+{"text": "tipe r", "label": "PRODUCT"}
+{"text": "lsi", "label": "ORG"}
+{"text": "viacom", "label": "ORG"}
+{"text": "mobile world congress", "label": "EVENT"}
+{"text": "legoland", "label": "PRODUCT"}
+{"text": "bigbang jakarta", "label": "ORG"}
+{"text": "pemilu legislatif", "label": "EVENT"}
+{"text": "fjgs 2012", "label": "EVENT"}
+{"text": "peluncuran buku biografi", "label": "WORK_OF_ART"}
+{"text": "sepanjang jalan dakwah tifatul sembiring", "label": "WORK_OF_ART"}
+{"text": "theguardian", "label": "ORG"}
+{"text": "cerdas frisian flag indonesia", "label": "WORK_OF_ART"}
+{"text": "manchester united", "label": "ORG"}
+{"text": "everton", "label": "ORG"}
+{"text": "champions league", "label": "EVENT"}
+{"text": "kementerian pendidikan nasional", "label": "ORG"}
+{"text": "ec225", "label": "PRODUCT"}
+{"text": "ptdi", "label": "ORG"}
+{"text": "c212 - 400", "label": "PRODUCT"}
+{"text": "twitter counter", "label": "PRODUCT"}
+{"text": "mi bunny", "label": "PRODUCT"}
+{"text": "android 4.2", "label": "PRODUCT"}
+{"text": "iphone", "label": "PRODUCT"}
+{"text": "ios 8", "label": "PRODUCT"}
+{"text": "kick andy", "label": "ORG"}
+{"text": "live science", "label": "PRODUCT"}
+{"text": "ibtimes", "label": "ORG"}
+{"text": "southampton", "label": "ORG"}
+{"text": "piala liga", "label": "EVENT"}
+{"text": "piala efl", "label": "EVENT"}
+{"text": "islamiyyah", "label": "OTHER"}
+{"text": "nusantara", "label": "OTHER"}
+{"text": "iphone 7", "label": "PRODUCT"}
+{"text": "pg&e", "label": "ORG"}
+{"text": "munas", "label": "EVENT"}
+{"text": "pixel c", "label": "PRODUCT"}
+{"text": "smart keyboard", "label": "PRODUCT"}
+{"text": "gsmarena", "label": "ORG"}
+{"text": "munas ix", "label": "EVENT"}
+{"text": "bei", "label": "ORG"}
+{"text": "tokopedia", "label": "PRODUCT"}
+{"text": "reserve bank of india", "label": "ORG"}
+{"text": "serangan 11 september 2001", "label": "EVENT"}
+{"text": "tragedi berdarah", "label": "EVENT"}
+{"text": "jelaga", "label": "WORK_OF_ART"}
+{"text": "honda cb650f", "label": "PRODUCT"}
+{"text": "big bike honda", "label": "PRODUCT"}
+{"text": "icad 2016 film convention", "label": "EVENT"}
+{"text": "perbarindo", "label": "OTHER"}
+{"text": "pix", "label": "PRODUCT"}
+{"text": "the next web", "label": "ORG"}
+{"text": "rp3,50", "label": "OTHER"}
+{"text": "el matador", "label": "OTHER"}
+{"text": "nikah massal", "label": "EVENT"}
+{"text": "online24", "label": "ORG"}
+{"text": "motorbot version 1 concept</merk>. yamaha", "label": "PRODUCT"}
+{"text": "piala thomas", "label": "EVENT"}
+{"text": "microsoft research", "label": "ORG"}
+{"text": "microsoft", "label": "ORG"}
+{"text": "microsoft pix", "label": "PRODUCT"}
+{"text": "aerosmith", "label": "ORG"}
+{"text": "ada apa dengan cinta 2", "label": "WORK_OF_ART"}
+{"text": "pegatron", "label": "ORG"}
+{"text": "iphone 5c", "label": "PRODUCT"}
+{"text": "the club", "label": "PRODUCT"}
+{"text": "komisi d.", "label": "ORG"}
+{"text": "fraksi demokrat", "label": "ORG"}
+{"text": "pan", "label": "ORG"}
+{"text": "synchronize fest", "label": "EVENT"}
+{"text": "naik-turun", "label": "EVENT"}
+{"text": "bank danamon", "label": "ORG"}
+{"text": "liputan6.com", "label": "ORG"}
+{"text": "bank perkreditan rakyat", "label": "ORG"}
+{"text": "bakso baper miss judes", "label": "WORK_OF_ART"}
+{"text": "polda", "label": "ORG"}
+{"text": "dki jakarta", "label": "OTHER"}
+{"text": "sekolah perwira militer suka relawan polri", "label": "OTHER"}
+{"text": "pandan wangi", "label": "WORK_OF_ART"}
+{"text": "gho$$", "label": "OTHER"}
+{"text": "pbsi", "label": "ORG"}
+{"text": "all england", "label": "EVENT"}
+{"text": "kejagung", "label": "ORG"}
+{"text": "institut kesenian jakarta", "label": "ORG"}
+{"text": "ikj", "label": "ORG"}
+{"text": "ffi 2015", "label": "EVENT"}
+{"text": "cnn indonesia", "label": "ORG"}
+{"text": "ffi", "label": "ORG"}
+{"text": "hijab", "label": "WORK_OF_ART"}
+{"text": "pt duta graha indah", "label": "ORG"}
+{"text": "dgi", "label": "ORG"}
+{"text": "pt nindya karya", "label": "ORG"}
+{"text": "pengadilan negeri medan", "label": "ORG"}
+{"text": "memasak", "label": "OTHER"}
+{"text": "the independent", "label": "ORG"}
+{"text": "mkd", "label": "ORG"}
+{"text": "pbnu", "label": "ORG"}
+{"text": "honda vario", "label": "PRODUCT"}
+{"text": "masing-masing satuan", "label": "OTHER"}
+{"text": "timnas inggris", "label": "ORG"}
+{"text": "dyan mas entertainment asia", "label": "ORG"}
+{"text": "dmeasia", "label": "ORG"}
+{"text": "koala kumal", "label": "WORK_OF_ART"}
+{"text": "hangout", "label": "PRODUCT"}
+{"text": "gugun blues shelter", "label": "ORG"}
+{"text": "tim nasional indonesia u-19", "label": "ORG"}
+{"text": "rcd espanyol", "label": "ORG"}
+{"text": "era entertainment", "label": "OTHER"}
+{"text": "cnbc", "label": "ORG"}
+{"text": "random house", "label": "ORG"}
+{"text": "sea games", "label": "EVENT"}
+{"text": "ifa 2015", "label": "EVENT"}
+{"text": "asia resources holdings limited", "label": "ORG"}
+{"text": "bauhaus", "label": "PRODUCT"}
+{"text": "republika.co.id", "label": "ORG"}
+{"text": "pemilu", "label": "EVENT"}
+{"text": "honda versa 150", "label": "PRODUCT"}
+{"text": "liga olahraga", "label": "OTHER"}
+{"text": "persela lamongan", "label": "ORG"}
+{"text": "jagongan wagen edisi november tahun 2017", "label": "PRODUCT"}
+{"text": "watford", "label": "ORG"}
+{"text": "pt global tiket network", "label": "ORG"}
+{"text": "tiket.com", "label": "PRODUCT"}
+{"text": "lintasan waktu", "label": "WORK_OF_ART"}
+{"text": "telisik", "label": "WORK_OF_ART"}
+{"text": "kontan", "label": "PRODUCT"}
+{"text": "pandawa group", "label": "ORG"}
+{"text": "tahlilan hari ketujuh", "label": "EVENT"}
+{"text": "kapal wilton fijenoord", "label": "ORG"}
+{"text": "pacific wrecks", "label": "WORK_OF_ART"}
+{"text": "bhinneka lug", "label": "PRODUCT"}
+{"text": "kompetisi bricks lego", "label": "PRODUCT"}
+{"text": "udinese", "label": "ORG"}
+{"text": "lawfest", "label": "EVENT"}
+{"text": "universitas diponegoro", "label": "ORG"}
+{"text": "tory burch", "label": "ORG"}
+{"text": "breast cancer research foundation", "label": "ORG"}
+{"text": "tory burch kerrington zip continental", "label": "PRODUCT"}
+{"text": "toryburch.com", "label": "PRODUCT"}
+{"text": "the disaster artist", "label": "WORK_OF_ART"}
+{"text": "djakarta warehouse project", "label": "PRODUCT"}
+{"text": "persija jakarta", "label": "ORG"}
+{"text": "bakti sosial", "label": "EVENT"}
+{"text": "hari imlek", "label": "DATE"}
+{"text": "amanjiwo", "label": "PRODUCT"}
+{"text": "the verge", "label": "ORG"}
+{"text": "kosovo", "label": "ORG"}
+{"text": "ma", "label": "ORG"}
+{"text": "who", "label": "ORG"}
+{"text": "bank bri", "label": "ORG"}
+{"text": "bri transfer lounge", "label": "PRODUCT"}
+{"text": "warriors", "label": "ORG"}
+{"text": "the inquirer", "label": "ORG"}
+{"text": "majelis hakim pengadilan tindak pidana", "label": "ORG"}
+{"text": "dpid", "label": "WORK_OF_ART"}
+{"text": "supergirl", "label": "WORK_OF_ART"}
+{"text": "cbs", "label": "ORG"}
+{"text": "the flash", "label": "WORK_OF_ART"}
+{"text": "cw", "label": "PRODUCT"}
+{"text": "dc comics", "label": "WORK_OF_ART"}
+{"text": "animalism", "label": "PRODUCT"}
+{"text": "pt patra nusa data", "label": "ORG"}
+{"text": "indonesia international wedding festifal 2018", "label": "EVENT"}
+{"text": "tmc", "label": "ORG"}
+{"text": "toyota motor corporation", "label": "ORG"}
+{"text": "oto", "label": "PRODUCT"}
+{"text": "kuis docmart", "label": "EVENT"}
+{"text": "twitter kaskus", "label": "PRODUCT"}
+{"text": "jazz goes to campus", "label": "WORK_OF_ART"}
+{"text": "jgtc", "label": "WORK_OF_ART"}
+{"text": "nbcnews.com", "label": "ORG"}
+{"text": "ai", "label": "OTHER"}
+{"text": "hold my hand", "label": "WORK_OF_ART"}
+{"text": "ss2", "label": "OTHER"}
+{"text": "ss1", "label": "OTHER"}
+{"text": "pulsa online", "label": "OTHER"}
+{"text": "gmii", "label": "ORG"}
+{"text": "bbc", "label": "ORG"}
+{"text": "partai hanura", "label": "ORG"}
+{"text": "komite teknologi antariksa korea", "label": "ORG"}
+{"text": "foxconn", "label": "ORG"}
+{"text": "focxonn", "label": "ORG"}
+{"text": "pd", "label": "ORG"}
+{"text": "bakmie 68", "label": "PRODUCT"}
+{"text": "west ham", "label": "ORG"}
+{"text": "kosmetik", "label": "PRODUCT"}
+{"text": "lipstik", "label": "PRODUCT"}
+{"text": "perona mata", "label": "PRODUCT"}
+{"text": "eyeliner", "label": "PRODUCT"}
+{"text": "puma", "label": "ORG"}
+{"text": "komisioner komnas ham", "label": "ORG"}
+{"text": "piala presiden 2015", "label": "EVENT"}
+{"text": "the new daily australia", "label": "ORG"}
+{"text": "www.mirror.co.uk", "label": "ORG"}
+{"text": "russia today tv", "label": "ORG"}
+{"text": "wikinews", "label": "ORG"}
+{"text": "beritasatu", "label": "PRODUCT"}
+{"text": "honda beat", "label": "PRODUCT"}
+{"text": "rakernas perbarindo", "label": "OTHER"}
+{"text": "otoritas jasa keuangan", "label": "ORG"}
+{"text": "gcg", "label": "OTHER"}
+{"text": "malaikat pencabut", "label": "ORG"}
+{"text": "aksi bela islam", "label": "EVENT"}
+{"text": "mu", "label": "ORG"}
+{"text": "ac/dc", "label": "PRODUCT"}
+{"text": "empire bridge assets limited", "label": "ORG"}
+{"text": "bmw", "label": "PRODUCT"}
+{"text": "ka argomuria", "label": "PRODUCT"}
+{"text": "argo sindoro", "label": "PRODUCT"}
+{"text": "fajar utama", "label": "PRODUCT"}
+{"text": "senja utama", "label": "PRODUCT"}
+{"text": "logitech", "label": "ORG"}
+{"text": "mx anywhere 2 wireless mobile mouse", "label": "PRODUCT"}
+{"text": "mouse", "label": "PRODUCT"}
+{"text": "acara thematic market bazaar", "label": "OTHER"}
+{"text": "art & sensory festivity", "label": "EVENT"}
+{"text": "highsnobiety", "label": "ORG"}
+{"text": "zdnet", "label": "ORG"}
+{"text": "intel", "label": "ORG"}
+{"text": "kapanlagi", "label": "PRODUCT"}
+{"text": "tribun-medan.com", "label": "ORG"}
+{"text": "sindonews", "label": "ORG"}
+{"text": "muktamar surabaya", "label": "EVENT"}
+{"text": "the", "label": "OTHER"}
+{"text": "bom jakarta", "label": "EVENT"}
+{"text": "bom thamrin jakarta", "label": "EVENT"}
+{"text": "body move", "label": "WORK_OF_ART"}
+{"text": "the cube guys mix", "label": "PRODUCT"}
+{"text": "pb hmi", "label": "ORG"}
+{"text": "os mac", "label": "PRODUCT"}
+{"text": "upt pusat", "label": "ORG"}
+{"text": "microsoft lumia 640", "label": "PRODUCT"}
+{"text": "reliance securities", "label": "ORG"}
+{"text": "pt reliance securities tbk (reli)", "label": "ORG"}
+{"text": "teknologi li-fi", "label": "PRODUCT"}
+{"text": "ios", "label": "PRODUCT"}
+{"text": "new agya", "label": "PRODUCT"}
+{"text": "kincir.com", "label": "ORG"}
+{"text": "kayan production & amp; communication", "label": "ORG"}
+{"text": "perayaan kebangkitan yesus kristus", "label": "EVENT"}
+{"text": "kementerian pertahanan belanda", "label": "ORG"}
+{"text": "super show 4 super junior", "label": "WORK_OF_ART"}
+{"text": "g 310 r", "label": "PRODUCT"}
+{"text": "r 1200 gs rallye", "label": "PRODUCT"}
+{"text": "r ninet racer", "label": "PRODUCT"}
+{"text": "pt pertamina", "label": "ORG"}
+{"text": "dsb", "label": "ORG"}
+{"text": "ab", "label": "ORG"}
+{"text": "partai nasdem", "label": "ORG"}
+{"text": "antaranews", "label": "ORG"}
+{"text": "frogmind", "label": "ORG"}
+{"text": "republik", "label": "ORG"}
+{"text": "new york times", "label": "ORG"}
+{"text": "ksp pandawa", "label": "ORG"}
+{"text": "bloomberg", "label": "ORG"}
+{"text": "fcx", "label": "PRODUCT"}
+{"text": "juara.net", "label": "ORG"}
+{"text": "charta politica", "label": "ORG"}
+{"text": "vox", "label": "ORG"}
+{"text": "android lollipop", "label": "PRODUCT"}
+{"text": "badan narkotika nasional", "label": "ORG"}
+{"text": "kepolisian", "label": "ORG"}
+{"text": "survei arkeologi india", "label": "ORG"}
+{"text": "6s plus", "label": "PRODUCT"}
+{"text": "liecester", "label": "ORG"}
+{"text": "bca indonesia open superseries premier 2017", "label": "EVENT"}
+{"text": "pilkada dki jakarta", "label": "EVENT"}
+{"text": "najwa", "label": "OTHER"}
+{"text": "walhi", "label": "ORG"}
+{"text": "tempo.co", "label": "ORG"}
+{"text": "press conference", "label": "EVENT"}
+{"text": "jazz earth", "label": "WORK_OF_ART"}
+{"text": "wind and fire", "label": "WORK_OF_ART"}
+{"text": "garuda indonesia", "label": "ORG"}
+{"text": "air asia", "label": "ORG"}
+{"text": "merpati", "label": "ORG"}
+{"text": "sriwijaya air", "label": "ORG"}
+{"text": "dell", "label": "ORG"}
+{"text": "temu komunitas film indonesia", "label": "EVENT"}
+{"text": "cinema poetica", "label": "WORK_OF_ART"}
+{"text": "sharp corporation", "label": "ORG"}
+{"text": "dinas pemuda", "label": "ORG"}
+{"text": "partai nomor", "label": "ORG"}
+{"text": "pt melati technofo indonesia", "label": "ORG"}
+{"text": "bni", "label": "ORG"}
+{"text": "mitra keuangan", "label": "ORG"}
+{"text": "radio prambors", "label": "ORG"}
+{"text": "trans - jakarta", "label": "PRODUCT"}
+{"text": "departemen", "label": "ORG"}
+{"text": "insiden tiananmen square", "label": "EVENT"}
+{"text": "nba asia corporation", "label": "ORG"}
+{"text": "kejuaraan nba 2k8 asia", "label": "EVENT"}
+{"text": "sumatera ekspress", "label": "PRODUCT"}
+{"text": "persebaya surabaya", "label": "ORG"}
+{"text": "pon sumatera selatan", "label": "EVENT"}
+{"text": "pon jawa barat 2016", "label": "EVENT"}
+{"text": "id", "label": "OTHER"}
+{"text": "konser one direction", "label": "EVENT"}
+{"text": "freeport indonesia", "label": "ORG"}
+{"text": "avatar", "label": "WORK_OF_ART"}
+{"text": "disney", "label": "ORG"}
+{"text": "reliance", "label": "ORG"}
+{"text": "alexa", "label": "WORK_OF_ART"}
+{"text": "final thomas cup 2002", "label": "EVENT"}
+{"text": "partai kongres", "label": "ORG"}
+{"text": "nmi", "label": "PRODUCT"}
+{"text": "brit and co", "label": "ORG"}
+{"text": "university medical centre", "label": "ORG"}
+{"text": "maraton ultra", "label": "EVENT"}
+{"text": "x-files", "label": "WORK_OF_ART"}
+{"text": "reel times. alone in the dark", "label": "WORK_OF_ART"}
+{"text": "variety", "label": "PRODUCT"}
+{"text": "pn jkt sel", "label": "ORG"}
+{"text": "mma", "label": "WORK_OF_ART"}
+{"text": "jaguar", "label": "PRODUCT"}
+{"text": "macbook air", "label": "WORK_OF_ART"}
+{"text": "prenjak", "label": "WORK_OF_ART"}
+{"text": "55th semain de la critique cannes film festival", "label": "EVENT"}
+{"text": "international", "label": "PRODUCT"}
+{"text": "pt dyan mas entertaiment asia", "label": "ORG"}
+{"text": "wolverhampton wanderers", "label": "ORG"}
+{"text": "partai liberal a s.", "label": "ORG"}
+{"text": "konvensi nasional liberal", "label": "EVENT"}
+{"text": "kemendag", "label": "ORG"}
+{"text": "ditjen pajak", "label": "ORG"}
+{"text": "windows", "label": "PRODUCT"}
+{"text": "bumd", "label": "ORG"}
+{"text": "liga", "label": "PRODUCT"}
+{"text": "dr. martens", "label": "PRODUCT"}
+{"text": "krl", "label": "PRODUCT"}
+{"text": "mui", "label": "ORG"}
+{"text": "trio promotor", "label": "OTHER"}
+{"text": "sound rhythm", "label": "ORG"}
+{"text": "dyandra entertainment", "label": "ORG"}
+{"text": "ismaya live", "label": "ORG"}
+{"text": "central intelligence agency", "label": "ORG"}
+{"text": "nsa", "label": "ORG"}
+{"text": "national security agency", "label": "ORG"}
+{"text": "club brugge", "label": "ORG"}
+{"text": "konser dream theater", "label": "EVENT"}
+{"text": "premier league", "label": "ORG"}
+{"text": "afc bournemouth", "label": "ORG"}
+{"text": "grand prix malaysia", "label": "EVENT"}
+{"text": "celine dion live 2018 tour", "label": "EVENT"}
+{"text": "my heart will go on", "label": "WORK_OF_ART"}
+{"text": "square surprising 6 periode i", "label": "PRODUCT"}
+{"text": "yamaha nmax", "label": "PRODUCT"}
+{"text": "mal kcs", "label": "PRODUCT"}
+{"text": "@sudjiwotedjo", "label": "PRODUCT"}
+{"text": "apel kesiapan kerja 2017", "label": "EVENT"}
+{"text": "lingkaran survei indonesia (lsi)", "label": "ORG"}
+{"text": "pt. liga indonesia baru", "label": "ORG"}
+{"text": "square surprising 6", "label": "OTHER"}
+{"text": "honda jazz", "label": "PRODUCT"}
+{"text": "dpd nasdem", "label": "ORG"}
+{"text": "liga champions 2016", "label": "EVENT"}
+{"text": "rogue one: a star wars story", "label": "WORK_OF_ART"}
+{"text": "hari ulang tahun republik indonesia yang ke 70", "label": "EVENT"}
+{"text": "mohajer-4", "label": "PRODUCT"}
+{"text": "irna", "label": "ORG"}
+{"text": "grammy award 2014", "label": "EVENT"}
+{"text": "hari ulang tahun kemerdekaan republik indonesia ke-72", "label": "EVENT"}
+{"text": "jagongan wagen ed. nov 2017", "label": "OTHER"}
+{"text": "marka", "label": "OTHER"}
+{"text": "assault on wall street", "label": "WORK_OF_ART"}
+{"text": "satelit galileo", "label": "PRODUCT"}
+{"text": "world street food congress", "label": "EVENT"}
+{"text": "wsfc", "label": "EVENT"}
+{"text": "gudeg yu nap", "label": "PRODUCT"}
+{"text": "a raisin in the sun", "label": "WORK_OF_ART"}
+{"text": "harry potter and the cursed child</merk>. cursed child", "label": "WORK_OF_ART"}
+{"text": "antara", "label": "ORG"}
+{"text": "bayern,", "label": "ORG"}
+{"text": "asosiasi klub eropa (eca)", "label": "ORG"}
+{"text": "cineplex", "label": "PRODUCT"}
+{"text": "cgv", "label": "PRODUCT"}
+{"text": "cinemaxx", "label": "PRODUCT"}
+{"text": "trio", "label": "WORK_OF_ART"}
+{"text": "kontras", "label": "ORG"}
+{"text": "piala asia u-16 2018 indonesia", "label": "EVENT"}
+{"text": "g.", "label": "OTHER"}
+{"text": "rue morgue", "label": "PRODUCT"}
+{"text": "thepeoplesperson.com", "label": "ORG"}
+{"text": "surface pro 3", "label": "PRODUCT"}
+{"text": "xps 12", "label": "PRODUCT"}
+{"text": "sharp", "label": "PRODUCT"}
+{"text": "winfuture", "label": "PRODUCT"}
+{"text": "union for international cancer control", "label": "ORG"}
+{"text": "ios 9", "label": "PRODUCT"}
+{"text": "windows phone", "label": "PRODUCT"}
+{"text": "petro jazz festival", "label": "EVENT"}
+{"text": "muzenergo international festival", "label": "EVENT"}
+{"text": "pon 2012", "label": "EVENT"}
+{"text": "arema fc", "label": "ORG"}
+{"text": "indosport", "label": "ORG"}
+{"text": "kejati", "label": "ORG"}
+{"text": "kapal amandira", "label": "PRODUCT"}
+{"text": "amanikan", "label": "OTHER"}
+{"text": "nba", "label": "ORG"}
+{"text": "final nba", "label": "EVENT"}
+{"text": "marca", "label": "OTHER"}
+{"text": "sebelas dua belas fedi nuril", "label": "WORK_OF_ART"}
+{"text": "sriwijaya fc", "label": "ORG"}
+{"text": "digital trends", "label": "PRODUCT"}
+{"text": "ssd", "label": "PRODUCT"}
+{"text": "seagate", "label": "ORG"}
+{"text": "flash memory summit", "label": "EVENT"}
+{"text": "zendesk", "label": "ORG"}
+{"text": "partai republik", "label": "ORG"}
+{"text": "pemilihan presiden 2016", "label": "EVENT"}
+{"text": "rosatom", "label": "ORG"}
+{"text": "sweet child omine", "label": "WORK_OF_ART"}
+{"text": "kutai timur energi", "label": "ORG"}
+{"text": "kte", "label": "ORG"}
+{"text": "fraksi partai demokrat", "label": "ORG"}
+{"text": "mv genius", "label": "WORK_OF_ART"}
+{"text": "mv faina", "label": "WORK_OF_ART"}
+{"text": "hkn", "label": "OTHER"}
+{"text": "markland manufakturing", "label": "ORG"}
+{"text": "aqmd", "label": "ORG"}
+{"text": "pameran batik", "label": "WORK_OF_ART"}
+{"text": "komisi pemberantasan", "label": "ORG"}
+{"text": "test event asian games 2018", "label": "EVENT"}
+{"text": "map indonesia", "label": "ORG"}
+{"text": "ace hardware</org>. pt mitra adiperkasa tbk map", "label": "ORG"}
+{"text": "jcf 2017", "label": "EVENT"}
+{"text": "dulu kita masih remaja", "label": "WORK_OF_ART"}
+{"text": "moschino", "label": "PRODUCT"}
+{"text": "mcdonalds", "label": "ORG"}
+{"text": "manor", "label": "ORG"}
+{"text": "f1", "label": "PRODUCT"}
+{"text": "bi", "label": "ORG"}
+{"text": "use your illusion tour", "label": "EVENT"}
+{"text": "persatuan sepak bola seluruh indonesia", "label": "ORG"}
+{"text": "kejaksaan agung ri", "label": "ORG"}
+{"text": "new asia africa youth conference", "label": "EVENT"}
+{"text": "sanggar seblang", "label": "ORG"}
+{"text": "dewan kehormatan penyelenggara pemilu", "label": "ORG"}
+{"text": "xl axiata", "label": "ORG"}
+{"text": "yonder music", "label": "ORG"}
+{"text": "musicfest", "label": "EVENT"}
+{"text": "rudal ghadir", "label": "PRODUCT"}
+{"text": "kbs", "label": "ORG"}
+{"text": "718 boxster", "label": "PRODUCT"}
+{"text": "718 cayman", "label": "PRODUCT"}
+{"text": "bpi", "label": "ORG"}
+{"text": "brit awards", "label": "WORK_OF_ART"}
+{"text": "help", "label": "WORK_OF_ART"}
+{"text": "kpi", "label": "OTHER"}
+{"text": "red bull salzburg", "label": "ORG"}
+{"text": "coachella valley music and arts festival", "label": "WORK_OF_ART"}
+{"text": "sugar factory", "label": "PRODUCT"}
+{"text": "meatpacking district", "label": "PRODUCT"}
+{"text": "festival musik edm terbesar", "label": "EVENT"}
+{"text": "djakarta warehouse project 2015", "label": "EVENT"}
+{"text": "rmol.co", "label": "ORG"}
+{"text": "gelar batik nusantara", "label": "EVENT"}
+{"text": "gbn", "label": "WORK_OF_ART"}
+{"text": "the manila times", "label": "ORG"}
+{"text": "australia", "label": "ORG"}
+{"text": "bmkg", "label": "ORG"}
+{"text": "idul fitri", "label": "DATE"}
+{"text": "south african medical research council", "label": "ORG"}
+{"text": "pt indosat tbk", "label": "ORG"}
+{"text": "isat", "label": "ORG"}
+{"text": "indosat mega media", "label": "ORG"}
+{"text": "im2", "label": "ORG"}
+{"text": "inspiring people in telco industry", "label": "WORK_OF_ART"}
+{"text": "malaga", "label": "ORG"}
+{"text": "samsung electronics", "label": "ORG"}
+{"text": "galaxy note 7", "label": "PRODUCT"}
+{"text": "detik.com", "label": "ORG"}
+{"text": "al-jazeera", "label": "ORG"}
+{"text": "matahari", "label": "ORG"}
+{"text": "totenham", "label": "ORG"}
+{"text": "miss potter", "label": "WORK_OF_ART"}
+{"text": "the royals", "label": "WORK_OF_ART"}
+{"text": "endless love", "label": "WORK_OF_ART"}
+{"text": "tomorrowland", "label": "WORK_OF_ART"}
+{"text": "majelis banding", "label": "ORG"}
+{"text": "toyota asia pasifik", "label": "ORG"}
+{"text": "kejari", "label": "ORG"}
+{"text": "bakamla", "label": "ORG"}
+{"text": "pt sal", "label": "ORG"}
+{"text": "pilkada serentak 2017", "label": "EVENT"}
+{"text": "okezone.com", "label": "ORG"}
+{"text": "one a9", "label": "PRODUCT"}
+{"text": "persib", "label": "ORG"}
+{"text": "agence france-presse", "label": "ORG"}
+{"text": "ktp", "label": "PRODUCT"}
+{"text": "tres", "label": "PRODUCT"}
+{"text": "goal.com", "label": "ORG"}
+{"text": "golden globe 2018", "label": "EVENT"}
+{"text": "harley davidson", "label": "PRODUCT"}
+{"text": "amnesty international (ai)", "label": "ORG"}
+{"text": "kaskus plus", "label": "ORG"}
+{"text": "kasads", "label": "PRODUCT"}
+{"text": "kaskus ads", "label": "PRODUCT"}
+{"text": "kobar", "label": "WORK_OF_ART"}
+{"text": "kaskus online bazaar", "label": "WORK_OF_ART"}
+{"text": "video estafet competition", "label": "WORK_OF_ART"}
+{"text": "kcna", "label": "ORG"}
+{"text": "komite", "label": "ORG"}
+{"text": "renungan paskah", "label": "EVENT"}
+{"text": "sosialisasi empat pilar kebangsaan", "label": "EVENT"}
+{"text": "gizmochina", "label": "PRODUCT"}
+{"text": "amerika", "label": "OTHER"}
+{"text": "mtv", "label": "PRODUCT"}
+{"text": "nickelodeon", "label": "PRODUCT"}
+{"text": "sharp indonesia", "label": "ORG"}
+{"text": "fish and chips", "label": "PRODUCT"}
+{"text": "olimpiade rio 2016", "label": "EVENT"}
+{"text": "mapei", "label": "PRODUCT"}
+{"text": "sassuolo", "label": "ORG"}
+{"text": "joe.co.uk", "label": "PRODUCT"}
+{"text": "the greatest snow man", "label": "WORK_OF_ART"}
+{"text": "fraksi pdip", "label": "ORG"}
+{"text": "satu indonesia: salute to guruh soekarno putra", "label": "WORK_OF_ART"}
+{"text": "bumn", "label": "ORG"}
+{"text": "pt pln", "label": "ORG"}
+{"text": "hari jadi kota bandung", "label": "EVENT"}
+{"text": "calvin klein", "label": "PRODUCT"}
+{"text": "the 90s festival", "label": "EVENT"}
+{"text": "otoritas jasa keuangan (ojk)", "label": "ORG"}
+{"text": "persiba balikpapan", "label": "ORG"}
+{"text": "barito putera", "label": "ORG"}
+{"text": "rs", "label": "OTHER"}
+{"text": "ke-60 kaa", "label": "EVENT"}
+{"text": "asian-african carnaval", "label": "EVENT"}
+{"text": "marlina the murderer in four acts", "label": "WORK_OF_ART"}
+{"text": "cinefondation latelier du festival", "label": "WORK_OF_ART"}
+{"text": "cannes film festival", "label": "WORK_OF_ART"}
+{"text": "konferensi tingkat tinggi asia–afrika 2015", "label": "EVENT"}
+{"text": "komisi perlindungan anak indonesia", "label": "ORG"}
+{"text": "kpai", "label": "ORG"}
+{"text": "natal 2017", "label": "DATE"}
+{"text": "tmmin", "label": "ORG"}
+{"text": "toyota new global architecture", "label": "PRODUCT"}
+{"text": "tnga", "label": "PRODUCT"}
+{"text": "c-hr", "label": "PRODUCT"}
+{"text": "giang cafe", "label": "ORG"}
+{"text": "grammy awards 2018", "label": "EVENT"}
+{"text": "konser incubus", "label": "OTHER"}
+{"text": "peringatan hari pendidikan nasional 2017", "label": "EVENT"}
+{"text": "kompasotomotif", "label": "ORG"}
+{"text": "nakama festival 2017", "label": "EVENT"}
+{"text": "consolidated edison", "label": "ORG"}
+{"text": "beritajakarta.com", "label": "PRODUCT"}
+{"text": "olimpiade london 1908", "label": "EVENT"}
+{"text": "tamara mellons fall boot capsule", "label": "PRODUCT"}
+{"text": "dubins breast cancer center", "label": "ORG"}
+{"text": "pt. wahyu promo citra", "label": "ORG"}
+{"text": "wpcitra", "label": "ORG"}
+{"text": "exhibition", "label": "PRODUCT"}
+{"text": "putu made", "label": "ORG"}
+{"text": "research in motion", "label": "ORG"}
+{"text": "rim", "label": "ORG"}
+{"text": "blackberry 10", "label": "PRODUCT"}
+{"text": "rmol", "label": "ORG"}
+{"text": "pt pp", "label": "ORG"}
+{"text": "edp", "label": "PRODUCT"}
+{"text": "jerusalem post", "label": "ORG"}
+{"text": "nissan concept 2020 vision gran turismo", "label": "PRODUCT"}
+{"text": "versys", "label": "PRODUCT"}
+{"text": "jakarta international djarum super mild java jazz festival", "label": "EVENT"}
+{"text": "wales", "label": "OTHER"}
+{"text": "indonesian martial arts", "label": "WORK_OF_ART"}
+{"text": "the raid", "label": "WORK_OF_ART"}
+{"text": "partai liberal", "label": "ORG"}
+{"text": "intel core i7 4th gen", "label": "PRODUCT"}
+{"text": "nvidia geforce gtx760m", "label": "PRODUCT"}
+{"text": "linux", "label": "PRODUCT"}
+{"text": "muktamar", "label": "EVENT"}
+{"text": "the holy blood and the holy grail", "label": "WORK_OF_ART"}
+{"text": "the holy blood dan the holy grail", "label": "WORK_OF_ART"}
+{"text": "atvsi", "label": "ORG"}
+{"text": "www.nissan.co.id/gotw", "label": "PRODUCT"}
+{"text": "pekan olahraga provinsi 2012", "label": "EVENT"}
+{"text": "partai demokrasi baru", "label": "ORG"}
+{"text": "mahkamah agung", "label": "ORG"}
+{"text": "godho batik", "label": "PRODUCT"}
+{"text": "indonesia fashion week", "label": "EVENT"}
+{"text": "edufair", "label": "PRODUCT"}
+{"text": "pameran karya mahasiswa itb", "label": "PRODUCT"}
+{"text": "tour laboratorium", "label": "WORK_OF_ART"}
+{"text": "seminar dan tour kampus itb ganesha", "label": "WORK_OF_ART"}
+{"text": "partai gerindra", "label": "ORG"}
+{"text": "waras", "label": "ORG"}
+{"text": "grand opening first store", "label": "EVENT"}
+{"text": "cosmopolitan", "label": "PRODUCT"}
+{"text": "berita satu", "label": "PRODUCT"}
+{"text": "academy of country music", "label": "ORG"}
+{"text": "acm", "label": "ORG"}
+{"text": "awards", "label": "EVENT"}
+{"text": "fjgs", "label": "OTHER"}
+{"text": "komite olahraga nasional indonesia", "label": "ORG"}
+{"text": "koni", "label": "ORG"}
+{"text": "leicester city", "label": "ORG"}
+{"text": "general manager marketing", "label": "ORG"}
+{"text": "pt plaza indonesia", "label": "ORG"}
+{"text": "partai demokrasi indonesia perjuangan (pdi-p)", "label": "ORG"}
+{"text": "komisi nasional hak asasi", "label": "ORG"}
+{"text": "pink pony fund the polo ralph lauren foundation", "label": "ORG"}
+{"text": "helio x10", "label": "PRODUCT"}
+{"text": "lg g4", "label": "PRODUCT"}
+{"text": "samsung galaxy s6", "label": "PRODUCT"}
+{"text": "stoke city", "label": "ORG"}
+{"text": "daesh", "label": "OTHER"}
+{"text": "washingtonpost.com", "label": "ORG"}
+{"text": "max pictures", "label": "ORG"}
+{"text": "resepsi pernikahan", "label": "EVENT"}
+{"text": "one direction", "label": "ORG"}
+{"text": "pt telekomunikasi seluler", "label": "ORG"}
+{"text": "olimpiade musim panas", "label": "EVENT"}
+{"text": "malaysia super league", "label": "PRODUCT"}
+{"text": "msl", "label": "PRODUCT"}
+{"text": "selangor fc", "label": "ORG"}
+{"text": "biography.com", "label": "ORG"}
+{"text": "alvac-hiv", "label": "WORK_OF_ART"}
+{"text": "mata najwa", "label": "WORK_OF_ART"}
+{"text": "rapat paripurna dpr", "label": "OTHER"}
+{"text": "macbook air+", "label": "PRODUCT"}
+{"text": "sbs6", "label": "OTHER"}
+{"text": "meksiko", "label": "OTHER"}
+{"text": "detiksurabaya.com", "label": "ORG"}
+{"text": "musyawarah nasional partai golkar", "label": "EVENT"}
+{"text": "patentlymobile", "label": "ORG"}
+{"text": "964eagle.co.uk", "label": "ORG"}
+{"text": "walt disney", "label": "WORK_OF_ART"}
+{"text": "kontan.co", "label": "ORG"}
+{"text": "vip", "label": "OTHER"}
+{"text": "biro humas kementerian", "label": "ORG"}
+{"text": "nasr-e-basir", "label": "PRODUCT"}
+{"text": "psms medan", "label": "ORG"}
+{"text": "independence day 2", "label": "EVENT"}
+{"text": "the police", "label": "WORK_OF_ART"}
+{"text": "the jimi hendrix experience", "label": "WORK_OF_ART"}
+{"text": "stevie ray vaughan", "label": "WORK_OF_ART"}
+{"text": "idul adha", "label": "DATE"}
+{"text": "pernikahan kahiyang-bobby", "label": "EVENT"}
+{"text": "pernikahan", "label": "EVENT"}
+{"text": "luxembourg", "label": "ORG"}
+{"text": "kiev", "label": "ORG"}
+{"text": "roadster", "label": "PRODUCT"}
+{"text": "automobili lamborghini", "label": "ORG"}
+{"text": "auto spies", "label": "PRODUCT"}
+{"text": "bk", "label": "ORG"}
+{"text": "asal kau bahagia", "label": "WORK_OF_ART"}
+{"text": "saban", "label": "OTHER"}
+{"text": "stand up comedy indonesia", "label": "WORK_OF_ART"}
+{"text": "suci", "label": "WORK_OF_ART"}
+{"text": "kompas tv", "label": "ORG"}
+{"text": "ahb", "label": "ORG"}
+{"text": "the national reform steering assembly", "label": "ORG"}
+{"text": "bank rakyat indonesia", "label": "ORG"}
+{"text": "the new york times", "label": "ORG"}
+{"text": "west", "label": "WORK_OF_ART"}
+{"text": "pt anugrah harisma barakah (ahb)", "label": "ORG"}
+{"text": "telkom grup", "label": "ORG"}
+{"text": "indihome", "label": "PRODUCT"}
+{"text": "wifi.id", "label": "PRODUCT"}
+{"text": "km bintang jaya", "label": "ORG"}
+{"text": "independent", "label": "ORG"}
+{"text": "paris couture week", "label": "EVENT"}
+{"text": "pt perusahaan listrik negara", "label": "ORG"}
+{"text": "perayaan pernikahan", "label": "EVENT"}
+{"text": "muktamar viii ppp", "label": "EVENT"}
+{"text": "agents of s. h. i. e. l. d.", "label": "WORK_OF_ART"}
+{"text": "tv guide</org>,", "label": "ORG"}
+{"text": "doctor strange", "label": "WORK_OF_ART"}
+{"text": "kementerian perhubungan", "label": "ORG"}
+{"text": "quaero", "label": "OTHER"}
+{"text": "france", "label": "ORG"}
+{"text": "world service", "label": "WORK_OF_ART"}
+{"text": "the washington post", "label": "ORG"}
+{"text": "nissan vin 2017", "label": "PRODUCT"}
+{"text": "detikinet", "label": "ORG"}
+{"text": "event media go pro", "label": "EVENT"}
+{"text": "pt bank negara indonesia tbk", "label": "ORG"}
+{"text": "bourke", "label": "ORG"}
+{"text": "hut kemerdekaan ri", "label": "EVENT"}
+{"text": "konferensi asia afrika 2015", "label": "EVENT"}
+{"text": "cuppajoe coffee", "label": "PRODUCT"}
+{"text": "universal pictures", "label": "ORG"}
+{"text": "straight outta compton", "label": "WORK_OF_ART"}
+{"text": "jakarta culinary festival", "label": "EVENT"}
+{"text": "jcf", "label": "EVENT"}
+{"text": "2017", "label": "DATE"}
+{"text": "the foxes", "label": "WORK_OF_ART"}
+{"text": "rising star", "label": "WORK_OF_ART"}
+{"text": "kementerian lingkungan", "label": "ORG"}
+{"text": "detikoto (", "label": "PRODUCT"}
+{"text": "bpp teknologi", "label": "ORG"}
+{"text": "tottenham", "label": "ORG"}
+{"text": "lsm", "label": "ORG"}
+{"text": "yonex", "label": "PRODUCT"}
+{"text": "piala indonesia 2010", "label": "EVENT"}
+{"text": "semifinal turnamen inter island cup 2012", "label": "EVENT"}
+{"text": "semifinal piala presiden 2015", "label": "EVENT"}
+{"text": "katibah nusantara", "label": "ORG"}
+{"text": "ayam bakar", "label": "PRODUCT"}
+{"text": "tunisia", "label": "ORG"}
+{"text": "predator", "label": "PRODUCT"}
+{"text": "nvidia geforce gtx980m", "label": "PRODUCT"}
+{"text": "top of the lake", "label": "WORK_OF_ART"}
+{"text": "androidauthority", "label": "PRODUCT"}
+{"text": "manor racing mercedes", "label": "ORG"}
+{"text": "mrt05", "label": "PRODUCT"}
+{"text": "formula satu", "label": "EVENT"}
+{"text": "kura sushi", "label": "PRODUCT"}
+{"text": "speedy", "label": "PRODUCT"}
+{"text": "tribun-timur. com", "label": "ORG"}
+{"text": "empat mata", "label": "WORK_OF_ART"}
+{"text": "timnas u23 indonesia", "label": "ORG"}
+{"text": "johnsons baby", "label": "PRODUCT"}
+{"text": "bedak tabur johnson & amp; johnson", "label": "PRODUCT"}
+{"text": "tragedi trisakti", "label": "EVENT"}
+{"text": "trisakti", "label": "ORG"}
+{"text": "mandiri", "label": "ORG"}
+{"text": "partai golkar rapat pleno panitia pengarah musyawarah nasional", "label": "ORG"}
+{"text": "hari jadi ke - 430", "label": "EVENT"}
+{"text": "nikah masal", "label": "EVENT"}
+{"text": "kejuaraan u-15 asia tenggara 2017", "label": "EVENT"}
+{"text": "kejuaraan u-16 asia 2017", "label": "EVENT"}
+{"text": "moroko", "label": "OTHER"}
+{"text": "mclaren", "label": "ORG"}
+{"text": "mp4-28", "label": "PRODUCT"}
+{"text": "warner bros", "label": "ORG"}
+{"text": "blibli fun festival", "label": "WORK_OF_ART"}
+{"text": "blibli.com", "label": "ORG"}
+{"text": "leicesters", "label": "ORG"}
+{"text": "press", "label": "OTHER"}
+{"text": "dallas morning news", "label": "ORG"}
+{"text": "kylie cosmetics", "label": "ORG"}
+{"text": "kejaksaan negeri", "label": "ORG"}
+{"text": "konvensi hak-hak penyandang disabilitas", "label": "WORK_OF_ART"}
+{"text": "perserikatan bangsa-bangsa (pbb)", "label": "ORG"}
+{"text": "ugm", "label": "ORG"}
+{"text": "acacemy award", "label": "EVENT"}
+{"text": "oscar", "label": "EVENT"}
+{"text": "maxim", "label": "PRODUCT"}
+{"text": "pt excelcomindo pratama tbk (xl)", "label": "ORG"}
+{"text": "pt telekomunikasi seluler (telkomsel)", "label": "ORG"}
+{"text": "pt telkom tbk (flexi)", "label": "ORG"}
+{"text": "pt bakrie telecom (esia)", "label": "ORG"}
+{"text": "pt mobile-8 telecom (smartfren)", "label": "ORG"}
+{"text": "euro 2004", "label": "EVENT"}
+{"text": "deutsch welle", "label": "ORG"}
+{"text": "borneo fc", "label": "ORG"}
+{"text": "madura united", "label": "ORG"}
+{"text": "mitra kukar", "label": "ORG"}
+{"text": "wayang orang rock ekalaya", "label": "ORG"}
+{"text": "cake in", "label": "PRODUCT"}
+{"text": "partai amanat nasional", "label": "ORG"}
+{"text": "barisan partai", "label": "ORG"}
+{"text": "sains", "label": "OTHER"}
+{"text": "universitas edinburgh", "label": "ORG"}
+{"text": "liga spanyol", "label": "EVENT"}
+{"text": "ran", "label": "WORK_OF_ART"}
+{"text": "java soundsfair 2014", "label": "EVENT"}
+{"text": "kosmetik kylie cosmetic", "label": "PRODUCT"}
+{"text": "michael learns to rock", "label": "WORK_OF_ART"}
+{"text": "romactic valentine concert mltr", "label": "WORK_OF_ART"}
+{"text": "putri indonesia", "label": "WORK_OF_ART"}
+{"text": "miss universe", "label": "WORK_OF_ART"}
+{"text": "miss world", "label": "WORK_OF_ART"}
+{"text": "repsol honda", "label": "ORG"}
+{"text": "bank dunia( international monetary fund", "label": "ORG"}
+{"text": "international bank for reconstruction and development", "label": "ORG"}
+{"text": "adb asian development bank", "label": "PRODUCT"}
+{"text": "ida (international development association", "label": "ORG"}
+{"text": "idb (islamic development bank", "label": "ORG"}
+{"text": "toyota motor manufacturing turkey", "label": "ORG"}
+{"text": "tmmt", "label": "ORG"}
+{"text": "dream theater", "label": "WORK_OF_ART"}
+{"text": "pameran ifa", "label": "EVENT"}
+{"text": "kejaksaan negeri depok", "label": "ORG"}
+{"text": "achilles", "label": "PRODUCT"}
+{"text": "pt multi arah sarana, tbk", "label": "ORG"}
+{"text": "serangan 11 september", "label": "EVENT"}
+{"text": "september 11", "label": "DATE"}
+{"text": "september 11th", "label": "DATE"}
+{"text": "9", "label": "DATE"}
+{"text": "11", "label": "DATE"}
+{"text": "perancis", "label": "ORG"}
+{"text": "venturebeat", "label": "ORG"}
+{"text": "coo", "label": "ORG"}
+{"text": "mozilla cina", "label": "ORG"}
+{"text": "mozilla", "label": "ORG"}
+{"text": "mozilla foundation", "label": "ORG"}
+{"text": "firefox os", "label": "PRODUCT"}
+{"text": "cnet", "label": "ORG"}
+{"text": "hollywood reporter", "label": "PRODUCT"}
+{"text": "blond ambition", "label": "WORK_OF_ART"}
+{"text": "panasonic gobel awards", "label": "WORK_OF_ART"}
+{"text": "2015", "label": "DATE"}
+{"text": "toyota", "label": "ORG"}
+{"text": "i-road", "label": "PRODUCT"}
+{"text": "hari santri nasional", "label": "EVENT"}
+{"text": "karnaval pesona parahyangan 2017", "label": "EVENT"}
+{"text": "premier rugby", "label": "EVENT"}
+{"text": "jinke entertainment", "label": "ORG"}
+{"text": "pt dgi", "label": "ORG"}
+{"text": "polytron", "label": "PRODUCT"}
+{"text": "promina puffs", "label": "PRODUCT"}
+{"text": "royal philips electronics", "label": "ORG"}
+{"text": "lifestyle entertainment", "label": "WORK_OF_ART"}
+{"text": "funai electric co", "label": "ORG"}
+{"text": "eich", "label": "ORG"}
+{"text": "wwf", "label": "ORG"}
+{"text": "kelas akula ii", "label": "OTHER"}
+{"text": "k - 152 nerpa", "label": "PRODUCT"}
+{"text": "ins chakra ii", "label": "WORK_OF_ART"}
+{"text": "pindad", "label": "ORG"}
+{"text": "senapan serbu ss2", "label": "PRODUCT"}
+{"text": "cas", "label": "ORG"}
+{"text": "omnivision", "label": "ORG"}
+{"text": "ov16860", "label": "PRODUCT"}
+{"text": "rapat pimpinan nasional", "label": "OTHER"}
+{"text": "tni ad", "label": "ORG"}
+{"text": "here in my heart", "label": "WORK_OF_ART"}
+{"text": "universitas negeri semarang", "label": "ORG"}
+{"text": "mabes polri", "label": "ORG"}
+{"text": "mandala airlines", "label": "ORG"}
+{"text": "pemkot", "label": "ORG"}
+{"text": "kapan lagi", "label": "OTHER"}
+{"text": "gadis sampul 2014", "label": "EVENT"}
+{"text": "peringatan sumpah pemuda", "label": "EVENT"}
+{"text": "galore", "label": "PRODUCT"}
+{"text": "granada", "label": "ORG"}
+{"text": "the electronic frontier foundation", "label": "ORG"}
+{"text": "complex 41", "label": "PRODUCT"}
+{"text": "titan", "label": "PRODUCT"}
+{"text": "all england 1994", "label": "EVENT"}
+{"text": "ghost rider", "label": "WORK_OF_ART"}
+{"text": "deloitte", "label": "ORG"}
+{"text": "liga primer", "label": "WORK_OF_ART"}
+{"text": "komisi penyelidik", "label": "ORG"}
+{"text": "global tiger day", "label": "EVENT"}
+{"text": "peringatan hari konservasi harimau sedunia 2016", "label": "EVENT"}
+{"text": "bustle", "label": "OTHER"}
+{"text": "bpkp", "label": "ORG"}
+{"text": "http://bpkp.go.id/pengaduancpns.bpkp.", "label": "OTHER"}
+{"text": "mrt", "label": "PRODUCT"}
+{"text": "lg v20", "label": "PRODUCT"}
+{"text": "fourfourtwo", "label": "ORG"}
+{"text": "macbook pro", "label": "PRODUCT"}
+{"text": "mbp", "label": "PRODUCT"}
+{"text": "retina", "label": "OTHER"}
+{"text": "mbp retina 13", "label": "PRODUCT"}
+{"text": "makemac.com", "label": "ORG"}
+{"text": "la la land", "label": "WORK_OF_ART"}
+{"text": "porsche carrera cup", "label": "PRODUCT"}
+{"text": "singapore formula 1 grand prix 2016", "label": "EVENT"}
+{"text": "anugerah musik indonesia", "label": "ORG"}
+{"text": "awards 2016", "label": "EVENT"}
+{"text": "kpud", "label": "ORG"}
+{"text": "bpk", "label": "OTHER"}
+{"text": "magnus", "label": "OTHER"}
+{"text": "forbes", "label": "ORG"}
+{"text": "pmi", "label": "ORG"}
+{"text": "34d", "label": "OTHER"}
+{"text": "iv", "label": "PRODUCT"}
+{"text": "slask", "label": "ORG"}
+{"text": "laga playoff liga europa", "label": "EVENT"}
+{"text": "virtual reality company.", "label": "ORG"}
+{"text": "the martian", "label": "WORK_OF_ART"}
+{"text": "football espana", "label": "PRODUCT"}
+{"text": "universal", "label": "ORG"}
+{"text": "newcastle", "label": "ORG"}
+{"text": "premier league fixtures", "label": "WORK_OF_ART"}
+{"text": "general manager corporate communication xl axiata", "label": "ORG"}
+{"text": "financedetik", "label": "ORG"}
+{"text": "air force one", "label": "PRODUCT"}
+{"text": "harry potter and the cursed child", "label": "WORK_OF_ART"}
+{"text": "kawasaki motor indonesia", "label": "ORG"}
+{"text": "indosat ooredoo", "label": "ORG"}
+{"text": "mobipicker", "label": "PRODUCT"}
+{"text": "bola.com", "label": "ORG"}
+{"text": "whoscored", "label": "PRODUCT"}
+{"text": "onda cero", "label": "OTHER"}
+{"text": "pemilu legislatif 2014", "label": "EVENT"}
+{"text": "nissan trade-in & test drive festival", "label": "PRODUCT"}
+{"text": "the curse child", "label": "WORK_OF_ART"}
+{"text": "kompas. com", "label": "ORG"}
+{"text": "konser celine dion live 2018 tour", "label": "EVENT"}
+{"text": "sekalian foto-foto", "label": "OTHER"}
+{"text": "bbc indonesia", "label": "ORG"}
+{"text": "indonesia hebat", "label": "PRODUCT"}
+{"text": "2016 symposium on vlsi technology and circuits", "label": "EVENT"}
+{"text": "deadline", "label": "OTHER"}
+{"text": "jaringan televisi", "label": "ORG"}
+{"text": "mtv2", "label": "PRODUCT"}
+{"text": "vh1", "label": "PRODUCT"}
+{"text": "vh1 classic", "label": "PRODUCT"}
+{"text": "cmt", "label": "PRODUCT"}
+{"text": "logo", "label": "PRODUCT"}
+{"text": "bet", "label": "PRODUCT"}
+{"text": "centric", "label": "PRODUCT"}
+{"text": "comedy central", "label": "PRODUCT"}
+{"text": "tv land", "label": "PRODUCT"}
+{"text": "the atlantic", "label": "PRODUCT"}
+{"text": "ditjen pemasyarakatan", "label": "ORG"}
+{"text": "oppo", "label": "ORG"}
+{"text": "deklarasi kanker dunia", "label": "EVENT"}
+{"text": "bayer leverkusen", "label": "ORG"}
+{"text": "ucl", "label": "WORK_OF_ART"}
+{"text": "argo bromo anggrek", "label": "PRODUCT"}
+{"text": "argo parahyangan", "label": "ORG"}
+{"text": "gajayana", "label": "PRODUCT"}
+{"text": "turangga", "label": "PRODUCT"}
+{"text": "paris fashion week 2016", "label": "EVENT"}
+{"text": "olimpiade musim panas 2016", "label": "EVENT"}
+{"text": "games of the xxxi olympiad", "label": "EVENT"}
+{"text": "ktt ke - 20 asean", "label": "EVENT"}
+{"text": "miss leading", "label": "OTHER"}
+{"text": "audiensi", "label": "EVENT"}
+{"text": "muktamar ppp", "label": "WORK_OF_ART"}
+{"text": "z10", "label": "PRODUCT"}
+{"text": "tragedi poso", "label": "EVENT"}
+{"text": "plaza indonesia cny surprise", "label": "PRODUCT"}
+{"text": "cleveland cavaliers", "label": "ORG"}
+{"text": "golden state warriors", "label": "ORG"}
+{"text": "top gear", "label": "PRODUCT"}
+{"text": "nissan concept 2020 vision gt", "label": "PRODUCT"}
+{"text": "pt ace hardware indonesia tbk", "label": "ORG"}
+{"text": "aces", "label": "ORG"}
+{"text": "lapindo", "label": "ORG"}
+{"text": "galaxy s8", "label": "PRODUCT"}
+{"text": "galaxy s9", "label": "PRODUCT"}
+{"text": "lg", "label": "PRODUCT"}
+{"text": "lg v30 plus", "label": "PRODUCT"}
+{"text": "spacex dragon", "label": "PRODUCT"}
+{"text": "k380 multi-device bluetooth keyboard", "label": "PRODUCT"}
+{"text": "m337 bluetooth mouse", "label": "PRODUCT"}
+{"text": "kikai", "label": "OTHER"}
+{"text": "hut kemerdekaan republik indonesia ke-72", "label": "EVENT"}
+{"text": "ki jaga raksa", "label": "PRODUCT"}
+{"text": "peringatan hut kemerdekaan republik indonesia", "label": "EVENT"}
+{"text": "upacara peringatan detik-detik proklamasi", "label": "EVENT"}
+{"text": "pilpres 2014", "label": "EVENT"}
+{"text": "canda tawa", "label": "OTHER"}
+{"text": "theovertunes", "label": "PRODUCT"}
+{"text": "festival film alternatif dewan kesenian jakarta 1998", "label": "EVENT"}
+{"text": "ayam", "label": "OTHER"}
+{"text": "kampanye pemilu 2014", "label": "EVENT"}
+{"text": "university", "label": "ORG"}
+{"text": "badan kehormatan dewan perwakilan rakyat", "label": "ORG"}
+{"text": "kementerian kesehatan", "label": "ORG"}
+{"text": "samsung galaxy s9", "label": "PRODUCT"}
+{"text": "panas dalam", "label": "OTHER"}
+{"text": "samsung galaxy", "label": "PRODUCT"}
+{"text": "partai libertarian", "label": "ORG"}
+{"text": "titimangsa foundation", "label": "ORG"}
+{"text": "pementasan wayang kontemporer", "label": "WORK_OF_ART"}
+{"text": "djarum", "label": "ORG"}
+{"text": "kalemdikpol", "label": "ORG"}
+{"text": "pospenas", "label": "ORG"}
+{"text": "pantone", "label": "ORG"}
+{"text": "marsala", "label": "PRODUCT"}
+{"text": "kpc", "label": "ORG"}
+{"text": "kutai timur", "label": "ORG"}
+{"text": "tenun", "label": "WORK_OF_ART"}
+{"text": "imlek", "label": "DATE"}
+{"text": "valentine", "label": "DATE"}
+{"text": "kasudin kependudukan", "label": "ORG"}
+{"text": "hari raya idul fitri 1438 h", "label": "DATE"}
+{"text": "dewan pimpinan pusat partai demokrat", "label": "ORG"}
+{"text": "junior college", "label": "ORG"}
+{"text": "pt kai", "label": "ORG"}
+{"text": "hut kereta api ke-70", "label": "EVENT"}
+{"text": "piala jenderal sudirman", "label": "EVENT"}
+{"text": "tien phong plastic cup", "label": "EVENT"}
+{"text": "university of california", "label": "ORG"}
+{"text": "sanggar seblang batik", "label": "ORG"}
+{"text": "bmw m6 convertible", "label": "PRODUCT"}
+{"text": "pt pindad", "label": "ORG"}
+{"text": "continental aviation services (cas)", "label": "ORG"}
+{"text": "pt salma arowana lestari", "label": "ORG"}
+{"text": "new york fashion week", "label": "EVENT"}
+{"text": "demonstrasi 4 november 2016", "label": "EVENT"}
+{"text": "aksi damai", "label": "EVENT"}
+{"text": "bali united", "label": "ORG"}
+{"text": "aku masuk itb 2018", "label": "EVENT"}
+{"text": "timnas indonesia u-19", "label": "ORG"}
+{"text": "hassanah bolkiah trophy", "label": "EVENT"}
+{"text": "hbt", "label": "EVENT"}
+{"text": "malaysia u-21", "label": "ORG"}
+{"text": "harimau b", "label": "WORK_OF_ART"}
+{"text": "fraksi pdi perjuangan", "label": "ORG"}
+{"text": "fair play award", "label": "EVENT"}
+{"text": "g+na", "label": "ORG"}
+{"text": "posko", "label": "OTHER"}
+{"text": "perang irak", "label": "EVENT"}
+{"text": "tripadvisor", "label": "PRODUCT"}
+{"text": "laga el clasico", "label": "EVENT"}
+{"text": "danamon", "label": "ORG"}
+{"text": "dbs", "label": "ORG"}
+{"text": "pt matahari putra prima tbk", "label": "ORG"}
+{"text": "hypermart", "label": "PRODUCT"}
+{"text": "pt semen gresik", "label": "ORG"}
+{"text": "pt semen gresik tbk", "label": "ORG"}
+{"text": "kalimantan timur", "label": "ORG"}
+{"text": "2 the independence day", "label": "EVENT"}
+{"text": "kafe giang", "label": "ORG"}
+{"text": "logitech mx anywhere 2 wireless mobile mouse", "label": "PRODUCT"}
+{"text": "mac", "label": "PRODUCT"}
+{"text": "valencia", "label": "ORG"}
+{"text": "piala intertoto uefa 1998", "label": "EVENT"}
+{"text": "piala super eropa 2004", "label": "EVENT"}
+{"text": "mnc group</org>.", "label": "ORG"}
+{"text": "vanguard", "label": "ORG"}
+{"text": "rapimnas", "label": "EVENT"}
+{"text": "omnisport", "label": "ORG"}
+{"text": "the hunger games", "label": "WORK_OF_ART"}
+{"text": "turnamen nasional 2016", "label": "EVENT"}
+{"text": "cnn", "label": "ORG"}
+{"text": "otoritas jasa keuangan (ojk) dan satgas", "label": "ORG"}
+{"text": "middlesbrough", "label": "ORG"}
+{"text": "ffi 2014", "label": "EVENT"}
+{"text": "billboard", "label": "PRODUCT"}
+{"text": "dancing astronaut", "label": "PRODUCT"}
+{"text": "mixmag", "label": "PRODUCT"}
+{"text": "legendary entertainment", "label": "ORG"}
+{"text": "fondazione prada", "label": "ORG"}
+{"text": "kanwil kemenkum riau", "label": "ORG"}
+{"text": "pilkada 2017", "label": "EVENT"}
+{"text": "pilpres 2019", "label": "EVENT"}
+{"text": "kualifikasi piala dunia", "label": "EVENT"}
+{"text": "tech crunch", "label": "ORG"}
+{"text": "iims", "label": "EVENT"}
+{"text": "powervr g62000", "label": "PRODUCT"}
+{"text": "adreno 430", "label": "PRODUCT"}
+{"text": "snapdragon 810", "label": "PRODUCT"}
+{"text": "all england club", "label": "ORG"}
+{"text": "straight", "label": "OTHER"}
+{"text": "batik", "label": "PRODUCT"}
+{"text": "hukumonline", "label": "ORG"}
+{"text": "liga champions eropa", "label": "EVENT"}
+{"text": "final nba 2000", "label": "EVENT"}
+{"text": "mq", "label": "PRODUCT"}
+{"text": "tumblr", "label": "PRODUCT"}
+{"text": "falkirk", "label": "ORG"}
+{"text": "mnc group", "label": "ORG"}
+{"text": "partai dinas", "label": "ORG"}
+{"text": "dyandra promosindo", "label": "ORG"}
+{"text": "partai kebangkitan bangsa (pkb)", "label": "ORG"}
+{"text": "partai kedaulatan", "label": "ORG"}
+{"text": "long pass", "label": "PRODUCT"}
+{"text": "bola.net", "label": "ORG"}
+{"text": "inter", "label": "ORG"}
+{"text": "pt dampar golden international", "label": "ORG"}
+{"text": "detik", "label": "ORG"}
+{"text": "ponsel g4", "label": "PRODUCT"}
+{"text": "aneka", "label": "PRODUCT"}
+{"text": "terengganu fc ii malaysia", "label": "ORG"}
+{"text": "terengganu fc ii", "label": "ORG"}
+{"text": "yahoo", "label": "ORG"}
+{"text": "msn", "label": "PRODUCT"}
+{"text": "bappenas", "label": "ORG"}
+{"text": "ylbhi", "label": "ORG"}
+{"text": "teras dewan pimpinan pusat partai nasional demokrat", "label": "ORG"}
+{"text": "festival film-video independen indonesia 2002</event>.", "label": "EVENT"}
+{"text": "mogia", "label": "OTHER"}
+{"text": "sirius star", "label": "ORG"}
+{"text": "aplikasi android", "label": "PRODUCT"}
+{"text": "ragunan zoo", "label": "WORK_OF_ART"}
+{"text": "aplikasi ragunan zoo", "label": "WORK_OF_ART"}
+{"text": "tm ragunan", "label": "WORK_OF_ART"}
+{"text": "perusahaan listrik negara", "label": "ORG"}
+{"text": "pemilihan kepala daerah", "label": "EVENT"}
+{"text": "as terbuka 2012", "label": "EVENT"}
+{"text": "metallica", "label": "WORK_OF_ART"}
+{"text": "shvs", "label": "OTHER"}
+{"text": "smart hybrid vehicle", "label": "WORK_OF_ART"}
+{"text": "city car", "label": "PRODUCT"}
+{"text": "gatranews", "label": "ORG"}
+{"text": "kemenhub", "label": "ORG"}
+{"text": "ac", "label": "PRODUCT"}
+{"text": "persipura jayapura", "label": "ORG"}
+{"text": "techtimes", "label": "ORG"}
+{"text": "jakarta dance carnival", "label": "WORK_OF_ART"}
+{"text": "playstation vita", "label": "PRODUCT"}
+{"text": "hari kesehatan nasional", "label": "EVENT"}
+{"text": "headfonia store", "label": "ORG"}
+{"text": "fiio e6 fujiyama", "label": "PRODUCT"}
+{"text": "chord hugo silver & amp", "label": "PRODUCT"}
+{"text": "tottenham hotspur", "label": "ORG"}
+{"text": "dinas b-ppltanian", "label": "ORG"}
+{"text": "pemilu kada", "label": "EVENT"}
+{"text": "microsoft band", "label": "PRODUCT"}
+{"text": "fundbike 17845", "label": "PRODUCT"}
+{"text": "merlin", "label": "ORG"}
+{"text": "myspace", "label": "ORG"}
+{"text": "btn", "label": "ORG"}
+{"text": "komite darurat fifa", "label": "ORG"}
+{"text": "take tracking", "label": "WORK_OF_ART"}
+{"text": "rolling stone indonesia", "label": "ORG"}
+{"text": "eu", "label": "ORG"}
+{"text": "gtis", "label": "ORG"}
+{"text": "pt golden traders indonesia syariah", "label": "ORG"}
+{"text": "npd", "label": "ORG"}
+{"text": "nasdem", "label": "ORG"}
+{"text": "partai demokrat dpr ri", "label": "ORG"}
+{"text": "starvision plus", "label": "ORG"}
+{"text": "ngenest", "label": "PRODUCT"}
+{"text": "kadang hidup perlu ditertawakan", "label": "OTHER"}
+{"text": "cek toko sebelah", "label": "OTHER"}
+{"text": "benn", "label": "ORG"}
+{"text": "radio bbc the now show", "label": "PRODUCT"}
+{"text": "partai demokratik", "label": "ORG"}
+{"text": "pt dyandra promosndo", "label": "ORG"}
+{"text": "taekwondo", "label": "WORK_OF_ART"}
+{"text": "kemenkum ham,", "label": "ORG"}
+{"text": "international chamber of commerce (icc)", "label": "ORG"}
+{"text": "organisasi perdagangan dunia (wto)", "label": "ORG"}
+{"text": "seminar kesehatan", "label": "EVENT"}
+{"text": "lomba masak one dish meal", "label": "PRODUCT"}
+{"text": "kumparan", "label": "PRODUCT"}
+{"text": "mentalfloss", "label": "PRODUCT"}
+{"text": "the daily mail", "label": "ORG"}
+{"text": "pertandingan nba", "label": "PRODUCT"}
+{"text": "bandung creative week", "label": "EVENT"}
+{"text": "idcreativeworld", "label": "ORG"}
+{"text": "bandung runaway 2014", "label": "EVENT"}
+{"text": "pelangi shop aceh", "label": "ORG"}
+{"text": "pt", "label": "ORG"}
+{"text": "ipad", "label": "PRODUCT"}
+{"text": "ipod touch", "label": "PRODUCT"}
+{"text": "app", "label": "PRODUCT"}
+{"text": "ios 9.1", "label": "PRODUCT"}
+{"text": "bintang.com", "label": "PRODUCT"}
+{"text": "helio", "label": "PRODUCT"}
+{"text": "helio x20", "label": "PRODUCT"}
+{"text": "helio x22", "label": "PRODUCT"}
+{"text": "helio x30", "label": "PRODUCT"}
+{"text": "screen rant", "label": "PRODUCT"}
+{"text": "usd51", "label": "OTHER"}
+{"text": "taktis", "label": "PRODUCT"}
+{"text": "huawei p9", "label": "PRODUCT"}
+{"text": "huawei indonesia", "label": "ORG"}
+{"text": "hotel raffles", "label": "ORG"}
+{"text": "uefa champions league", "label": "EVENT"}
+{"text": "wbc light middleweight championship", "label": "WORK_OF_ART"}
+{"text": "fbi", "label": "ORG"}
+{"text": "academy awards", "label": "WORK_OF_ART"}
+{"text": "pertamina", "label": "ORG"}
+{"text": "premium", "label": "PRODUCT"}
+{"text": "pertalite", "label": "PRODUCT"}
+{"text": "pertamax", "label": "PRODUCT"}
+{"text": "radio caracol kolombia", "label": "ORG"}
+{"text": "festival film-video independen indonesia", "label": "EVENT"}
+{"text": "3 cities short film festival", "label": "EVENT"}
+{"text": "festival film pendek konfiden", "label": "EVENT"}
+{"text": "bong", "label": "PRODUCT"}
+{"text": "hewlett packard", "label": "PRODUCT"}
+{"text": "motorola", "label": "PRODUCT"}
+{"text": "nokia", "label": "PRODUCT"}
+{"text": "pengkhianatan g-30s - pki", "label": "WORK_OF_ART"}
+{"text": "toyota motor manufacturing indonesia", "label": "ORG"}
+{"text": "universitas manchester", "label": "ORG"}
+{"text": "slipper clutch", "label": "PRODUCT"}
+{"text": "piala melbourne", "label": "EVENT"}
+{"text": "pt perusahaan listrik negara (pln)", "label": "ORG"}
+{"text": "hoax analyzer", "label": "PRODUCT"}
+{"text": "pt indonesia power", "label": "ORG"}
+{"text": "phiilips", "label": "ORG"}
+{"text": "huffingpost", "label": "ORG"}
+{"text": "queens park rangers", "label": "ORG"}
+{"text": "mi", "label": "PRODUCT"}
+{"text": "sindo radio", "label": "ORG"}
+{"text": "komisi iii dpr", "label": "ORG"}
+{"text": "organisasi pembela ham", "label": "ORG"}
+{"text": "pt agung podomoro land", "label": "ORG"}
+{"text": "sandwich", "label": "PRODUCT"}
+{"text": "partai dari dewan pakar hingga dewan pimpinan pusat", "label": "ORG"}
+{"text": "lcd soundsystem", "label": "WORK_OF_ART"}
+{"text": "guns n roses (gnr)", "label": "ORG"}
+{"text": "leicester citys", "label": "ORG"}
+{"text": "we love disney", "label": "WORK_OF_ART"}
+{"text": "mimpi adalah harapan", "label": "WORK_OF_ART"}
+{"text": "a dream is a wish your heart makes", "label": "WORK_OF_ART"}
+{"text": "shazam", "label": "PRODUCT"}
+{"text": "iphone 6s plus", "label": "PRODUCT"}
+{"text": "the mirror", "label": "ORG"}
+{"text": "transjakarta", "label": "ORG"}
+{"text": "aksi 212", "label": "EVENT"}
+{"text": "tweet", "label": "PRODUCT"}
+{"text": "snopes", "label": "ORG"}
+{"text": "ri", "label": "ORG"}
+{"text": "yamaha indonesia motor manufacturing", "label": "ORG"}
+{"text": "yamaha yzf r1", "label": "WORK_OF_ART"}
+{"text": "yamaha yzf r1m", "label": "PRODUCT"}
+{"text": "gaikindo indonesia international auto show", "label": "EVENT"}
+{"text": "giias", "label": "EVENT"}
+{"text": "hut bhayangkara ke 69", "label": "EVENT"}
+{"text": "universitas pancasila", "label": "ORG"}
+{"text": "pandawa mandiri group", "label": "ORG"}
+{"text": "detikoto", "label": "ORG"}
+{"text": "bobo. id", "label": "PRODUCT"}
+{"text": "bobo", "label": "PRODUCT"}
+{"text": "observer", "label": "ORG"}
+{"text": "harry potter", "label": "WORK_OF_ART"}
+{"text": "partai buruh", "label": "ORG"}
+{"text": "tim buru", "label": "ORG"}
+{"text": "universitas sam ratulangi", "label": "ORG"}
+{"text": "gearheads", "label": "OTHER"}
+{"text": "playstation 3 dan 4", "label": "PRODUCT"}
+{"text": "sugomi", "label": "PRODUCT"}
+{"text": "kmi", "label": "ORG"}
+{"text": "pt mrt jakarta", "label": "ORG"}
+{"text": "pt mrt pemrov dki", "label": "ORG"}
+{"text": "htc one m9", "label": "PRODUCT"}
+{"text": "chipset mediatek 6795t helio x10", "label": "PRODUCT"}
+{"text": "the citizens", "label": "ORG"}
+{"text": "the cursed child", "label": "WORK_OF_ART"}
+{"text": "zomato", "label": "PRODUCT"}
+{"text": "lamborghini", "label": "ORG"}
+{"text": "superveloce", "label": "PRODUCT"}
+{"text": "federasi teater indonesia", "label": "ORG"}
+{"text": "rapat kabinet", "label": "EVENT"}
+{"text": "leopard print pony soho bootie", "label": "PRODUCT"}
+{"text": "tamaramellon.com", "label": "PRODUCT"}
+{"text": "universitas", "label": "ORG"}
+{"text": "hari ulang tahun gerakan pemuda ansor ke-80", "label": "EVENT"}
+{"text": "kalamsat", "label": "WORK_OF_ART"}
+{"text": "mercedes", "label": "PRODUCT"}
+{"text": "persatuan artis penyanyi", "label": "ORG"}
+{"text": "pencipta lagu", "label": "PRODUCT"}
+{"text": "penata musik rekaman indonesia", "label": "ORG"}
+{"text": "pappri", "label": "ORG"}
+{"text": "bbc radio 5", "label": "PRODUCT"}
+{"text": "a head full of dreams tour", "label": "WORK_OF_ART"}
+{"text": "coldplay", "label": "ORG"}
+{"text": "cosmpolitan", "label": "ORG"}
+{"text": "fargat 727", "label": "ORG"}
+{"text": "bip", "label": "PRODUCT"}
+{"text": "gigi", "label": "ORG"}
+{"text": "minikino film week", "label": "WORK_OF_ART"}
+{"text": "bali", "label": "OTHER"}
+{"text": "anastasia beverly hills", "label": "PRODUCT"}
+{"text": "lawless", "label": "ORG"}
+{"text": "rayo valecano", "label": "ORG"}
+{"text": "peluncuran buku biografi tifatul sembiring", "label": "WORK_OF_ART"}
+{"text": "rapat dengar pendapat", "label": "EVENT"}
+{"text": "rdp", "label": "OTHER"}
+{"text": "ducati", "label": "ORG"}
+{"text": "perang suriah", "label": "EVENT"}
+{"text": "pt bursa efek indonesia", "label": "ORG"}
+{"text": "aliansi masyarakat adat nusantara", "label": "ORG"}
+{"text": "skysports.com", "label": "ORG"}
+{"text": "v-ixion r", "label": "PRODUCT"}
+{"text": "all new yamaha r15", "label": "PRODUCT"}
+{"text": "pt suzuki indomobil sales", "label": "ORG"}
+{"text": "sis", "label": "ORG"}
+{"text": "imos 2016", "label": "EVENT"}
+{"text": "partai liga demokratik kosovo (ldk)", "label": "ORG"}
+{"text": "miss indonesia", "label": "WORK_OF_ART"}
+{"text": "ujian nasional", "label": "EVENT"}
+{"text": "un", "label": "OTHER"}
+{"text": "pabrik kertas martapura", "label": "ORG"}
+{"text": "wto", "label": "ORG"}
+{"text": "thomson", "label": "ORG"}
+{"text": "france telecom", "label": "ORG"}
+{"text": "deutsche telekom", "label": "ORG"}
+{"text": "pesta rakyat datsun", "label": "EVENT"}
+{"text": "sky sports", "label": "ORG"}
+{"text": "kementrian pariwisata", "label": "ORG"}
+{"text": "promina", "label": "PRODUCT"}
+{"text": "indofood", "label": "ORG"}
+{"text": "nissan uefa champins league", "label": "EVENT"}
+{"text": "photo contest 2016", "label": "EVENT"}
+{"text": "pt nissan motor indonesia", "label": "ORG"}
+{"text": "pt dirgantara indonesia", "label": "ORG"}
+{"text": "lapan", "label": "ORG"}
+{"text": "hari pahlawan", "label": "DATE"}
+{"text": "rampage: president down", "label": "WORK_OF_ART"}
+{"text": "qualcomm snapdragon 820", "label": "PRODUCT"}
+{"text": "exynos 8890", "label": "PRODUCT"}
+{"text": "redmi note 5", "label": "PRODUCT"}
+{"text": "agrinex international expo 2010", "label": "EVENT"}
+{"text": "konser a head full of dreams tour-nya", "label": "WORK_OF_ART"}
+{"text": "f5", "label": "PRODUCT"}
+{"text": "fraksi pks", "label": "ORG"}
+{"text": "optima hybrid", "label": "PRODUCT"}
+{"text": "super street", "label": "ORG"}
+{"text": "dc entertainment", "label": "ORG"}
+{"text": "gaikindo", "label": "ORG"}
+{"text": "koran sindo", "label": "ORG"}
+{"text": "ombudsman", "label": "ORG"}
+{"text": "pantaucpns", "label": "PRODUCT"}
+{"text": "walk on", "label": "WORK_OF_ART"}
+{"text": "hello dangdut goyang synchronize fest 2017", "label": "EVENT"}
+{"text": "rudal 9n314m", "label": "PRODUCT"}
+{"text": "jaring project", "label": "OTHER"}
+{"text": "kementrian pertahanan belarusia", "label": "ORG"}
+{"text": "change.org", "label": "PRODUCT"}
+{"text": "jakarta culinary feastival 2017", "label": "EVENT"}
+{"text": "mpr", "label": "ORG"}
+{"text": "mebel", "label": "PRODUCT"}
+{"text": "volvo", "label": "ORG"}
+{"text": "iphone 6", "label": "PRODUCT"}
+{"text": "pt go-jek indonesia", "label": "ORG"}
+{"text": "lucky angpao", "label": "PRODUCT"}
+{"text": "fortune cookies", "label": "PRODUCT"}
+{"text": "get lucky rewards", "label": "PRODUCT"}
+{"text": "hari kemerdekaan as", "label": "DATE"}
+{"text": "perhutani", "label": "ORG"}
+{"text": "seni bandung", "label": "EVENT"}
+{"text": "pt ka", "label": "ORG"}
+{"text": "meizu m2 note", "label": "PRODUCT"}
+{"text": "real madrid</org>. city", "label": "ORG"}
+{"text": "chicago", "label": "ORG"}
+{"text": "yamaha sports ride", "label": "PRODUCT"}
+{"text": "olimpiade london", "label": "EVENT"}
+{"text": "bulog", "label": "ORG"}
+{"text": "showmaxx entertainment", "label": "ORG"}
+{"text": "konser super junior", "label": "EVENT"}
+{"text": "whatsapp", "label": "PRODUCT"}
+{"text": "olimpiade matematika", "label": "EVENT"}
+{"text": "sains indonesia", "label": "WORK_OF_ART"}
+{"text": "omsi", "label": "WORK_OF_ART"}
+{"text": "juga", "label": "OTHER"}
+{"text": "gabus botol", "label": "PRODUCT"}
+{"text": "warna angin", "label": "WORK_OF_ART"}
+{"text": "sedia", "label": "OTHER"}
+{"text": "korea yonhap news", "label": "ORG"}
+{"text": "partai komunis indonesia", "label": "ORG"}
+{"text": "pki", "label": "ORG"}
+{"text": "lfp", "label": "ORG"}
+{"text": "21cineplex", "label": "ORG"}
+{"text": "xxi short film festival", "label": "EVENT"}
+{"text": "detikfood", "label": "ORG"}
+{"text": "dpd ri", "label": "ORG"}
+{"text": "new york voices", "label": "OTHER"}
+{"text": "goo goo dolls", "label": "ORG"}
+{"text": "meizu mx5", "label": "PRODUCT"}
+{"text": "minyak mentah brent north sea", "label": "PRODUCT"}
+{"text": "suv", "label": "PRODUCT"}
+{"text": "bb10", "label": "PRODUCT"}
+{"text": "dewan perwakilan daerah", "label": "ORG"}
+{"text": "captain america", "label": "WORK_OF_ART"}
+{"text": "the winter soldier", "label": "WORK_OF_ART"}
+{"text": "abc", "label": "ORG"}
+{"text": "manchester eveningnews", "label": "ORG"}
+{"text": "dc united", "label": "ORG"}
+{"text": "figc", "label": "ORG"}
+{"text": "liga hoki ontario", "label": "EVENT"}
+{"text": "yamaha ox99-11", "label": "PRODUCT"}
+{"text": "toronto fc", "label": "ORG"}
+{"text": "snapdragon 636", "label": "PRODUCT"}
+{"text": "snapdragon 625", "label": "PRODUCT"}
+{"text": "redmi note 4", "label": "PRODUCT"}
+{"text": "russia today", "label": "ORG"}
+{"text": "tiongkok", "label": "OTHER"}
+{"text": "rocketnews", "label": "PRODUCT"}
+{"text": "karu sushi", "label": "ORG"}
+{"text": "go-jek", "label": "PRODUCT"}
+{"text": "grabcar", "label": "PRODUCT"}
+{"text": "bebek mc darmo", "label": "WORK_OF_ART"}
+{"text": "usa today", "label": "PRODUCT"}
+{"text": "fair", "label": "OTHER"}
+{"text": "polyphony digital inc.", "label": "ORG"}
+{"text": "goodwood festival of speed 2014", "label": "EVENT"}
+{"text": "game gran turismo 6", "label": "WORK_OF_ART"}
+{"text": "miami herald", "label": "ORG"}
+{"text": "lakers", "label": "ORG"}
+{"text": "celtics", "label": "ORG"}
+{"text": "the solomon key", "label": "WORK_OF_ART"}
+{"text": "java jazz festival 2018", "label": "EVENT"}
+{"text": "goo goo dols", "label": "EVENT"}
+{"text": "lauv", "label": "WORK_OF_ART"}
+{"text": "konferensi luar biasa fretilin", "label": "EVENT"}
+{"text": "bpjs ketenagakerjaan fun run 2015", "label": "EVENT"}
+{"text": "hut ke-38 bpjs ketenagakerjaan", "label": "EVENT"}
+{"text": "international business times", "label": "ORG"}
+{"text": "li-fi", "label": "WORK_OF_ART"}
+{"text": "purelifi", "label": "PRODUCT"}
+{"text": "fino 125 blue core", "label": "PRODUCT"}
+{"text": "yamaha aerox 125lc", "label": "PRODUCT"}
+{"text": "spanyol", "label": "ORG"}
+{"text": "luksemburg", "label": "EVENT"}
+{"text": "ukraina", "label": "EVENT"}
+{"text": "piala eropa 2016</event>.", "label": "EVENT"}
+{"text": "university of california davis", "label": "ORG"}
+{"text": "polda metro jaya komisaris besar", "label": "ORG"}
+{"text": "lapindo brantas", "label": "ORG"}
+{"text": "abu sayyaf", "label": "ORG"}
+{"text": "national geographic indonesia", "label": "ORG"}
+{"text": "tvs", "label": "ORG"}
+{"text": "skuter tvs dazz", "label": "PRODUCT"}
+{"text": "tvs apache 180", "label": "PRODUCT"}
+{"text": "apache 200", "label": "PRODUCT"}
+{"text": "badan meteorologi, klimatologi dan geofisika", "label": "ORG"}
+{"text": "carlist.my", "label": "PRODUCT"}
+{"text": "carwale", "label": "ORG"}
+{"text": "mitra", "label": "ORG"}
+{"text": "russian today", "label": "ORG"}
+{"text": "aec 2015", "label": "EVENT"}
+{"text": "dewan keamanan", "label": "ORG"}
+{"text": "yamaha aerox 155", "label": "PRODUCT"}
+{"text": "pekan olahraga nasional", "label": "EVENT"}
+{"text": "xvii", "label": "OTHER"}
+{"text": "komisi pemilihan", "label": "ORG"}
+{"text": "pt. gojek indonesia", "label": "ORG"}
+{"text": "ganjar", "label": "ORG"}
+{"text": "volkswagen polo", "label": "PRODUCT"}
+{"text": "hyundai i20", "label": "PRODUCT"}
+{"text": "acara pembukaan styling project exhibition", "label": "EVENT"}
+{"text": "marjin kiri", "label": "ORG"}
+{"text": "majalah loka", "label": "PRODUCT"}
+{"text": "seminar kesehatan nasional 2018", "label": "EVENT"}
+{"text": "mudik 2017", "label": "DATE"}
+{"text": "mudik", "label": "EVENT"}
+{"text": "radio antero", "label": "ORG"}
+{"text": "90min.com", "label": "ORG"}
+{"text": "falcon pictures", "label": "ORG"}
+{"text": "apple iphone", "label": "PRODUCT"}
+{"text": "tlc", "label": "WORK_OF_ART"}
+{"text": "soundwave festival australia", "label": "PRODUCT"}
+{"text": "ototainment", "label": "OTHER"}
+{"text": "jawa pos", "label": "ORG"}
+{"text": "eurogamer", "label": "PRODUCT"}
+{"text": "telegraph", "label": "ORG"}
+{"text": "slash gear", "label": "PRODUCT"}
+{"text": "dyandra mas entertaiment asia", "label": "ORG"}
+{"text": "munkee@dmeasia.com", "label": "PRODUCT"}
+{"text": "turbocharged empat silinder seri 718 boxster s", "label": "PRODUCT"}
+{"text": "718 cayman s", "label": "PRODUCT"}
+{"text": "porsche asia pasifik", "label": "ORG"}
+{"text": "the 718 challenge", "label": "WORK_OF_ART"}
+{"text": "panama", "label": "ORG"}
+{"text": "goldroom", "label": "PRODUCT"}
+{"text": "rac", "label": "ORG"}
+{"text": "blonde", "label": "OTHER"}
+{"text": "toyota fortuner", "label": "PRODUCT"}
+{"text": "mitsubishi pajero", "label": "PRODUCT"}
+{"text": "indonesia maharddhika", "label": "WORK_OF_ART"}
+{"text": "ritual dowari", "label": "EVENT"}
+{"text": "festival film pendek indonesia", "label": "EVENT"}
+{"text": "indonesian short film festival", "label": "WORK_OF_ART"}
+{"text": "king cobra", "label": "WORK_OF_ART"}
+{"text": "kejaksaan tinggi", "label": "ORG"}
+{"text": "5 seconds of summer", "label": "WORK_OF_ART"}
+{"text": "dewan pimpinan wilayah sampai dewan pimpinan pusat", "label": "ORG"}
+{"text": "thomas cup", "label": "EVENT"}
+{"text": "kemenkum ham", "label": "ORG"}
+{"text": "perayaan ekaristi", "label": "EVENT"}
+{"text": "light", "label": "PRODUCT"}
+{"text": "aff cup", "label": "EVENT"}
+{"text": "afc", "label": "ORG"}
+{"text": "new honda sonic", "label": "PRODUCT"}
+{"text": "new cb150r", "label": "PRODUCT"}
+{"text": "indobikermags", "label": "ORG"}
+{"text": "kawasaki motor indonesia kmi", "label": "ORG"}
+{"text": "indonesia motorcycle show", "label": "EVENT"}
+{"text": "imos", "label": "OTHER"}
+{"text": "detikhot", "label": "ORG"}
+{"text": "pt kaltim prima coal (kpc)", "label": "ORG"}
+{"text": "ketupat", "label": "PRODUCT"}
+{"text": "semen gresik", "label": "ORG"}
+{"text": "kejurnas pbsi", "label": "EVENT"}
+{"text": "komisi ix dpr", "label": "ORG"}
+{"text": "xiaomi mi 6", "label": "PRODUCT"}
+{"text": "chipset mediatek mt6795 helio x10", "label": "PRODUCT"}
+{"text": "bank indonesia (bi)", "label": "ORG"}
+{"text": "badan meteorologi, klimatologi, dan geofisika", "label": "ORG"}
+{"text": "clear", "label": "OTHER"}
+{"text": "thomas cup 2016", "label": "EVENT"}
+{"text": "pt plaza indonesia realty tbk", "label": "ORG"}
+{"text": "plaza indonesia chinese new year 2018", "label": "EVENT"}
+{"text": "konferensi", "label": "EVENT"}
+{"text": "60 tahun konferensi asia-afrika", "label": "EVENT"}
+{"text": "newcastle united", "label": "ORG"}
+{"text": "bebop", "label": "WORK_OF_ART"}
+{"text": "gp valencia", "label": "EVENT"}
+{"text": "eads", "label": "ORG"}
+{"text": "national geographic", "label": "PRODUCT"}
+{"text": "timnas u-19", "label": "WORK_OF_ART"}
+{"text": "partai keadilan dan persatuan indonesia (pkpi)", "label": "ORG"}
+{"text": "perusahaan listrik", "label": "ORG"}
+{"text": "gas pasific", "label": "PRODUCT"}
+{"text": "rampage", "label": "WORK_OF_ART"}
+{"text": "down", "label": "WORK_OF_ART"}
+{"text": "itunes", "label": "PRODUCT"}
+{"text": "munas bali", "label": "EVENT"}
+{"text": "good pitch2", "label": "WORK_OF_ART"}
+{"text": "reuni akbar", "label": "EVENT"}
+{"text": "reinventing lima expo 2017", "label": "EVENT"}
+{"text": "ksp", "label": "OTHER"}
+{"text": "ksp pandawa mandiri group", "label": "ORG"}
+{"text": "leica cine discovery prize", "label": "WORK_OF_ART"}
+{"text": "festival film cannes 2016", "label": "EVENT"}
+{"text": "pt melati technofo", "label": "ORG"}
+{"text": "pt merial esa</org>.", "label": "ORG"}
+{"text": "formula 1 mclaren", "label": "PRODUCT"}
+{"text": "ibm", "label": "ORG"}
+{"text": "cmos 32nm", "label": "PRODUCT"}
+{"text": "detiksport", "label": "ORG"}
+{"text": "intel core m skylake", "label": "PRODUCT"}
+{"text": "arihant", "label": "PRODUCT"}
+{"text": "eddie trunk live", "label": "EVENT"}
+{"text": "xirius fm", "label": "PRODUCT"}
+{"text": "d-tracker", "label": "PRODUCT"}
+{"text": "kementerian panrb", "label": "ORG"}
+{"text": "mea", "label": "EVENT"}
+{"text": "jpnn", "label": "ORG"}
+{"text": "galaxy s", "label": "PRODUCT"}
+{"text": "fcv plus", "label": "PRODUCT"}
+{"text": "9 spacex falconbridge", "label": "PRODUCT"}
+{"text": "acara peluncuran buku sepanjang jalan dakwah tifatul sembiring", "label": "EVENT"}
+{"text": "piala dunia 2026", "label": "EVENT"}
+{"text": "bleacherreport.com", "label": "ORG"}
+{"text": "kecap bango", "label": "PRODUCT"}
+{"text": "world superseries premier bwf", "label": "WORK_OF_ART"}
+{"text": "iphone 4", "label": "PRODUCT"}
+{"text": "ihs.com", "label": "ORG"}
+{"text": "partai berlambang", "label": "ORG"}
+{"text": "beritasatu.com", "label": "ORG"}
+{"text": "android 5.1.1 lollipop", "label": "PRODUCT"}
+{"text": "flyme 5.0", "label": "PRODUCT"}
+{"text": "batik indonesia", "label": "WORK_OF_ART"}
+{"text": "pt panggung electric citrabuana", "label": "ORG"}
+{"text": "toyota astra motor", "label": "ORG"}
+{"text": "crossover c-hr", "label": "PRODUCT"}
+{"text": "fino 125", "label": "PRODUCT"}
+{"text": "otomotifnet", "label": "PRODUCT"}
+{"text": "heroin", "label": "PRODUCT"}
+{"text": "pt freeport", "label": "ORG"}
+{"text": "all nippon airways", "label": "ORG"}
+{"text": "paralimpik", "label": "EVENT"}
+{"text": "pt indofood cbp sukses makmur tbk", "label": "ORG"}
+{"text": "nutrition", "label": "PRODUCT"}
+{"text": "udon", "label": "PRODUCT"}
+{"text": "android authority</org>. htc", "label": "ORG"}
+{"text": "flagship", "label": "PRODUCT"}
+{"text": "htc one m8", "label": "PRODUCT"}
+{"text": "m7", "label": "PRODUCT"}
+{"text": "pelantikan", "label": "EVENT"}
+{"text": "blanco coffee & books", "label": "PRODUCT"}
+{"text": "penonton", "label": "OTHER"}
+{"text": "legacy pictures", "label": "PRODUCT"}
+{"text": "partai islam", "label": "ORG"}
+{"text": "the 3rd national bussines plan competition", "label": "EVENT"}
+{"text": "management festival", "label": "EVENT"}
+{"text": "feb umy", "label": "ORG"}
+{"text": "popsugar", "label": "ORG"}
+{"text": "daily mail", "label": "ORG"}
+{"text": "american music award 2015", "label": "EVENT"}
+{"text": "roaster and bear", "label": "ORG"}
+{"text": "gresnews", "label": "ORG"}
+{"text": "dpd", "label": "ORG"}
+{"text": "grammy ke-60", "label": "EVENT"}
+{"text": "sony computer entertainment worldwide studios", "label": "ORG"}
+{"text": "wikimedia foundation", "label": "ORG"}
+{"text": "wikimedia", "label": "ORG"}
+{"text": "noah", "label": "WORK_OF_ART"}
+{"text": "noah world tour 2015", "label": "EVENT"}
+{"text": "sweet tooth hotel", "label": "WORK_OF_ART"}
+{"text": "paris saint germain", "label": "ORG"}
+{"text": "global services", "label": "ORG"}
+{"text": "datsun go + panca", "label": "PRODUCT"}
+{"text": "www.telegraph.co.uk", "label": "ORG"}
+{"text": "gap.com", "label": "PRODUCT"}
+{"text": "munas 2014", "label": "EVENT"}
+{"text": "pt tvs motor company indonesia", "label": "ORG"}
+{"text": "tvs indonesia", "label": "ORG"}
+{"text": "the now york times", "label": "ORG"}
+{"text": "munas rekonsiliasi", "label": "EVENT"}
+{"text": "anz bank", "label": "ORG"}
+{"text": "washington post", "label": "ORG"}
+{"text": "university of michigan", "label": "ORG"}
+{"text": "asian games 2018", "label": "EVENT"}
+{"text": "ap", "label": "ORG"}
+{"text": "kementerian keuangan dan direktorat jenderal", "label": "ORG"}
+{"text": "teman-teman", "label": "OTHER"}
+{"text": "lamborghini aventador lp 750-4 superveloce roadster", "label": "PRODUCT"}
+{"text": "pt yamaha indonesia motor manufacturing (yimm)", "label": "ORG"}
+{"text": "beritagar.", "label": "ORG"}
+{"text": "misionaris cinta kasih", "label": "ORG"}
+{"text": "htc one m7", "label": "PRODUCT"}
+{"text": "reinventing alumni lima expo", "label": "EVENT"}
+{"text": "bisnis.com", "label": "ORG"}
+{"text": "paripurna", "label": "OTHER"}
+{"text": "bricks lego", "label": "PRODUCT"}
+{"text": "la liga spanyol", "label": "PRODUCT"}
+{"text": "bmw indonesia", "label": "ORG"}
+{"text": "pentagon", "label": "ORG"}
+{"text": "new york comic con", "label": "EVENT"}
+{"text": "grammy", "label": "EVENT"}
+{"text": "warung tenda bang ocit", "label": "ORG"}
+{"text": "beauty and tips", "label": "ORG"}
+{"text": "timor leste", "label": "ORG"}
+{"text": "partai cnrt", "label": "ORG"}
+{"text": "hjkb", "label": "OTHER"}
+{"text": "psg", "label": "ORG"}
+{"text": "piala afrika 2017", "label": "EVENT"}
+{"text": "tom ford", "label": "ORG"}
+{"text": "tommy hilfiger", "label": "ORG"}
+{"text": "mt-03", "label": "PRODUCT"}
+{"text": "visordown", "label": "ORG"}
+{"text": "mwt-9", "label": "PRODUCT"}
+{"text": "mentorseries.net", "label": "PRODUCT"}
+{"text": "fotografer.net", "label": "PRODUCT"}
+{"text": "bintang indonesia", "label": "PRODUCT"}
+{"text": "xperia z", "label": "PRODUCT"}
+{"text": "blibli", "label": "PRODUCT"}
+{"text": "dewa", "label": "ORG"}
+{"text": "ami awards", "label": "EVENT"}
+{"text": "ami awards 2016", "label": "EVENT"}
+{"text": "baby powder johnson & amp; johnson", "label": "PRODUCT"}
+{"text": "bas", "label": "OTHER"}
+{"text": "tradisi dugderan", "label": "OTHER"}
+{"text": "bulan ramadan", "label": "DATE"}
+{"text": "casa", "label": "PRODUCT"}
+{"text": "pt nurtanio", "label": "ORG"}
+{"text": "iptn", "label": "ORG"}
+{"text": "casa 212 - 100 aviocar", "label": "PRODUCT"}
+{"text": "n219", "label": "PRODUCT"}
+{"text": "hellofest 2016", "label": "EVENT"}
+{"text": "zap2it", "label": "ORG"}
+{"text": "major league soccer", "label": "PRODUCT"}
+{"text": "mls", "label": "ORG"}
+{"text": "pengkhianatan g-30 - s-pki", "label": "WORK_OF_ART"}
+{"text": "pusat produksi film negara", "label": "ORG"}
+{"text": "perusahaan cnooc", "label": "ORG"}
+{"text": "china national offshore oil corporation", "label": "ORG"}
+{"text": "endah n rhesa", "label": "WORK_OF_ART"}
+{"text": "polisi", "label": "ORG"}
+{"text": "red hot chili peppers", "label": "WORK_OF_ART"}
+{"text": "jemari", "label": "OTHER"}
+{"text": "motion capture", "label": "PRODUCT"}
+{"text": "bandung runway 2014", "label": "EVENT"}
+{"text": "glorious asia", "label": "WORK_OF_ART"}
+{"text": "ha-2", "label": "PRODUCT"}
+{"text": "timnas u19 indonesia", "label": "ORG"}
+{"text": "www.goal.com", "label": "ORG"}
+{"text": "kolega", "label": "OTHER"}
+{"text": "manchester city</org>). liverpool", "label": "ORG"}
+{"text": "long time", "label": "WORK_OF_ART"}
+{"text": "more than a feeling", "label": "WORK_OF_ART"}
+{"text": "metrotvnews", "label": "ORG"}
+{"text": "paltalk", "label": "PRODUCT"}
+{"text": "aol", "label": "ORG"}
+{"text": "skype", "label": "PRODUCT"}
+{"text": "armenia", "label": "OTHER"}
+{"text": "pon ii 1951", "label": "EVENT"}
+{"text": "the money fight", "label": "WORK_OF_ART"}
+{"text": "the biggest fight in the combat sport history", "label": "EVENT"}
+{"text": "pilkada dki", "label": "EVENT"}
+{"text": "shifting-gear", "label": "OTHER"}
+{"text": "tricity", "label": "WORK_OF_ART"}
+{"text": "amazon", "label": "PRODUCT"}
+{"text": "dewan pertimbangan", "label": "ORG"}
+{"text": "bandung air show", "label": "EVENT"}
+{"text": "turnamen pra musim", "label": "EVENT"}
+{"text": "tour de singkarak", "label": "EVENT"}
+{"text": "tour banyuwangi", "label": "EVENT"}
+{"text": "senjata katibah nusantara", "label": "PRODUCT"}
+{"text": "danone nations cup", "label": "EVENT"}
+{"text": "perum produksi film negara", "label": "ORG"}
+{"text": "pfn", "label": "ORG"}
+{"text": "badan usaha milik negara", "label": "ORG"}
+{"text": "good pitch2 southeast asia", "label": "EVENT"}
+{"text": "kbr", "label": "ORG"}
+{"text": "hari kemerdekaan indonesia", "label": "DATE"}
+{"text": "persib bandung", "label": "ORG"}
+{"text": "the weather channel", "label": "ORG"}
+{"text": "cpns", "label": "OTHER"}
+{"text": "hari anak nasional", "label": "EVENT"}
+{"text": "ka ekonomi", "label": "PRODUCT"}
+{"text": "ralphlauren.com", "label": "PRODUCT"}
+{"text": "pertunjukan teater - jagongan wagen edisi desember 2017", "label": "OTHER"}
+{"text": "badmintonindonesia.org", "label": "PRODUCT"}
+{"text": "ampi", "label": "ORG"}
+{"text": "knpi", "label": "ORG"}
+{"text": "nasional demokrat", "label": "ORG"}
+{"text": "paripurna dpr", "label": "ORG"}
+{"text": "big bang", "label": "PRODUCT"}
+{"text": "screamer", "label": "PRODUCT"}
+{"text": "npd group", "label": "ORG"}
+{"text": "laptopmag.com", "label": "PRODUCT"}
+{"text": "saiful mujani research and consulting", "label": "ORG"}
+{"text": "4 november", "label": "DATE"}
+{"text": "hari anak sedunia", "label": "EVENT"}
+{"text": "kejaksaan", "label": "ORG"}
+{"text": "beinsports.com", "label": "ORG"}
+{"text": "festival fim cannes", "label": "EVENT"}
+{"text": "vanity fair", "label": "ORG"}
+{"text": "olimpiade rio", "label": "EVENT"}
+{"text": "kemudian ini", "label": "WORK_OF_ART"}
+{"text": "kauhlah ahlinya bagiku", "label": "WORK_OF_ART"}
+{"text": "rindu sendiri", "label": "WORK_OF_ART"}
+{"text": "pt indo modern mining sejahtera", "label": "ORG"}
+{"text": "hkn 2017", "label": "DATE"}
+{"text": "dazed digital", "label": "PRODUCT"}
+{"text": "pound", "label": "PRODUCT"}
+{"text": "ji", "label": "ORG"}
+{"text": "china eastern", "label": "ORG"}
+{"text": "rumah mode christian lacroix", "label": "ORG"}
+{"text": "fraksi pan dpr", "label": "ORG"}
+{"text": "fuji film x-e2", "label": "PRODUCT"}
+{"text": "sony alpha a6000", "label": "PRODUCT"}
+{"text": "gopro hero 4", "label": "PRODUCT"}
+{"text": "usd16", "label": "PRODUCT"}
+{"text": "nysc", "label": "ORG"}
+{"text": "delta", "label": "PRODUCT"}
+{"text": "indotelko", "label": "PRODUCT"}
+{"text": "an evening of destruction vegas residency", "label": "WORK_OF_ART"}
+{"text": "kih", "label": "ORG"}
+{"text": "kapal sirius star", "label": "WORK_OF_ART"}
+{"text": "vela international marine", "label": "ORG"}
+{"text": "ajang intermot", "label": "EVENT"}
+{"text": "banda neira", "label": "WORK_OF_ART"}
+{"text": "yang patah tumbuh, yang hilang berganti", "label": "WORK_OF_ART"}
+{"text": "nltimes", "label": "ORG"}
+{"text": "ibnlive", "label": "ORG"}
+{"text": "htc one a9", "label": "PRODUCT"}
+{"text": "android marshmallow", "label": "PRODUCT"}
+{"text": "spring festival performance", "label": "EVENT"}
+{"text": "djarum foundation", "label": "ORG"}
+{"text": "championship", "label": "WORK_OF_ART"}
+{"text": "badan keselamatan", "label": "ORG"}
+{"text": "malaysia airlines mh17", "label": "PRODUCT"}
+{"text": "bake a", "label": "PRODUCT"}
+{"text": "david silva", "label": "PRODUCT"}
+{"text": "formula 1", "label": "PRODUCT"}
+{"text": "pt bank tabungan pensiunan nasional tbk", "label": "ORG"}
+{"text": "btpn", "label": "ORG"}
+{"text": "pt bank central asia tbk", "label": "ORG"}
+{"text": "bbca", "label": "ORG"}
+{"text": "pt bank danamon indonesia tbk", "label": "ORG"}
+{"text": "bdmn", "label": "PRODUCT"}
+{"text": "pt bank mandiri tbk", "label": "ORG"}
+{"text": "bmri", "label": "ORG"}
+{"text": "bbni", "label": "ORG"}
+{"text": "pt bank rakyat indonesia tbk", "label": "ORG"}
+{"text": "bbri", "label": "ORG"}
+{"text": "pt bank tabungan negara", "label": "ORG"}
+{"text": "mwt-09", "label": "PRODUCT"}
+{"text": "powera", "label": "ORG"}
+{"text": "moga pro", "label": "PRODUCT"}
+{"text": "olimpiade 2020", "label": "EVENT"}
+{"text": "kabag", "label": "OTHER"}
+{"text": "pt pln (persero).", "label": "ORG"}
+{"text": "world economic forum", "label": "ORG"}
+{"text": "wef", "label": "ORG"}
+{"text": "bnpb", "label": "ORG"}
+{"text": "internazionale milan", "label": "ORG"}
+{"text": "xiaomi mi max", "label": "PRODUCT"}
+{"text": "kemenkeu", "label": "ORG"}
+{"text": "lomba masak", "label": "EVENT"}
+{"text": "workshop", "label": "EVENT"}
+{"text": "seminar", "label": "EVENT"}
+{"text": "simposium nasional", "label": "OTHER"}
+{"text": "pt citra mandiri batam", "label": "ORG"}
+{"text": "hut 50 golkar", "label": "EVENT"}
+{"text": "sea games 2015", "label": "EVENT"}
+{"text": "pt mobile-8 telecom", "label": "ORG"}
+{"text": "qualcomm snapdragon 810", "label": "PRODUCT"}
+{"text": "partai golongan karya", "label": "ORG"}
+{"text": "badan urusan logistik", "label": "ORG"}
+{"text": "g4", "label": "PRODUCT"}
+{"text": "seminar dan simposium nasional", "label": "EVENT"}
+{"text": "liga 1 2018", "label": "EVENT"}
+{"text": "xda-developers", "label": "ORG"}
+{"text": "the power of love", "label": "WORK_OF_ART"}
+{"text": "konser celine dion", "label": "EVENT"}
+{"text": "umy", "label": "ORG"}
+{"text": "piala fa", "label": "EVENT"}
+{"text": "journal of the american college of cardiology", "label": "PRODUCT"}
+{"text": "piala indonesia", "label": "EVENT"}
+{"text": "pt sharp electronics indonesia", "label": "ORG"}
+{"text": "seid", "label": "OTHER"}
+{"text": "thematic market bazaar", "label": "OTHER"}
+{"text": "hellofest", "label": "WORK_OF_ART"}
+{"text": "datsun", "label": "PRODUCT"}
+{"text": "dpr ri", "label": "ORG"}
+{"text": "kurosawa production co.", "label": "ORG"}
+{"text": "munas ancol", "label": "EVENT"}
+{"text": "mad max", "label": "WORK_OF_ART"}
+{"text": "fury road", "label": "WORK_OF_ART"}
+{"text": "janus 125 sss", "label": "PRODUCT"}
+{"text": "kongres persatuan advokat indonesia", "label": "ORG"}
+{"text": "peradin", "label": "ORG"}
+{"text": "ke iii", "label": "EVENT"}
+{"text": "komisi keuangan", "label": "ORG"}
+{"text": "17845 fund bike & aerobic", "label": "EVENT"}
+{"text": "manchaster city", "label": "ORG"}
+{"text": "rail box", "label": "PRODUCT"}
+{"text": "artnet news", "label": "ORG"}
+{"text": "reuters.com", "label": "ORG"}
+{"text": "slask menyerang", "label": "ORG"}
+{"text": "bank sentral", "label": "ORG"}
+{"text": "cayman", "label": "PRODUCT"}
+{"text": "take my hand", "label": "WORK_OF_ART"}
+{"text": "precious lord", "label": "WORK_OF_ART"}
+{"text": "seksualitas", "label": "WORK_OF_ART"}
+{"text": "kelapa", "label": "PRODUCT"}
+{"text": "javascript", "label": "PRODUCT"}
+{"text": "krakatau", "label": "ORG"}
+{"text": "rappler", "label": "ORG"}
+{"text": "inc", "label": "ORG"}
+{"text": "mac os x", "label": "PRODUCT"}
+{"text": "dell computer", "label": "ORG"}
+{"text": "majalah fortuner", "label": "PRODUCT"}
+{"text": "tbc", "label": "OTHER"}
+{"text": "tao", "label": "OTHER"}
+{"text": "sindonews.com", "label": "ORG"}
+{"text": "tmcblog", "label": "PRODUCT"}
+{"text": "toulon tournament", "label": "EVENT"}
+{"text": "piala aff u-18", "label": "EVENT"}
+{"text": "piala asia u-19", "label": "EVENT"}
+{"text": "community shield", "label": "EVENT"}
+{"text": "jagongan wagen edisi desember 2017", "label": "PRODUCT"}
+{"text": "sekar murka", "label": "WORK_OF_ART"}
+{"text": "tragedi pembantaian poso", "label": "EVENT"}
+{"text": "pelni", "label": "ORG"}
+{"text": "pt perkebunan nusantara", "label": "ORG"}
+{"text": "ptpn", "label": "ORG"}
+{"text": "kawasan berikat nusantara", "label": "ORG"}
+{"text": "kbn", "label": "ORG"}
+{"text": "cnnindonesia", "label": "ORG"}
+{"text": "ussf", "label": "ORG"}
+{"text": "redmi", "label": "PRODUCT"}
+{"text": "hut ke-69 korps bhayangkara", "label": "EVENT"}
+{"text": "buble jelly", "label": "PRODUCT"}
+{"text": "single", "label": "WORK_OF_ART"}
+{"text": "imac 2012", "label": "PRODUCT"}
+{"text": "front pembela islam", "label": "ORG"}
+{"text": "maliq & amp; dessentials", "label": "WORK_OF_ART"}
+{"text": "naif", "label": "WORK_OF_ART"}
+{"text": "pilkada putara pertama", "label": "EVENT"}
+{"text": "perhimpunan bank perkreditan rakyat indonesia", "label": "ORG"}
+{"text": "liga primer indonesia 2011-12", "label": "EVENT"}
+{"text": "carsifu", "label": "PRODUCT"}
+{"text": "you belong to me", "label": "WORK_OF_ART"}
+{"text": "nintendo", "label": "ORG"}
+{"text": "kementerian hukum dan hak asasi", "label": "ORG"}
+{"text": "aja", "label": "OTHER"}
+{"text": "puteri indonesia", "label": "WORK_OF_ART"}
+{"text": "pajero sport", "label": "PRODUCT"}
+{"text": "krama yudha tiga berlian motors", "label": "ORG"}
+{"text": "detasemen 88", "label": "ORG"}
+{"text": "yonhap news agency", "label": "ORG"}
+{"text": "katadata", "label": "PRODUCT"}
+{"text": "turnamen boost sports super fix cup 2018", "label": "EVENT"}
+{"text": "hyb-pplmart", "label": "PRODUCT"}
+{"text": "vellfire", "label": "PRODUCT"}
+{"text": "pemilu gubernur", "label": "EVENT"}
+{"text": "wakil gubernur", "label": "OTHER"}
+{"text": "line", "label": "EVENT"}
+{"text": "it's me bcl", "label": "WORK_OF_ART"}
+{"text": "abc news radio", "label": "ORG"}
+{"text": "gunsfnroses", "label": "OTHER"}
+{"text": "pameran rumah", "label": "OTHER"}
+{"text": "apartemen", "label": "PRODUCT"}
+{"text": "indonesia property expo", "label": "EVENT"}
+{"text": "ipex", "label": "PRODUCT"}
+{"text": "pt magnus capital", "label": "ORG"}
+{"text": "rapat koordinasi nasional", "label": "OTHER"}
+{"text": "rakornas", "label": "OTHER"}
+{"text": "gatra", "label": "WORK_OF_ART"}
+{"text": "badan pemeriksa keuangan (bpk)", "label": "ORG"}
+{"text": "partai beringin", "label": "ORG"}
+{"text": "dari sebuah mimpi buruk", "label": "WORK_OF_ART"}
+{"text": "pemilihan pimpinan mpr", "label": "EVENT"}
+{"text": "olimpiade musim dingin 2018", "label": "EVENT"}
+{"text": "the nation", "label": "WORK_OF_ART"}
+{"text": "indopos", "label": "ORG"}
+{"text": "fox news", "label": "ORG"}
+{"text": "paralimpik papua new guinea 2012", "label": "EVENT"}
+{"text": "london fish+chips", "label": "PRODUCT"}
+{"text": "spikysmooth ice cream", "label": "PRODUCT"}
+{"text": "bt sport", "label": "ORG"}
+{"text": "manutd.com", "label": "ORG"}
+{"text": "harian ylki", "label": "ORG"}
+{"text": "appleinsider", "label": "ORG"}
+{"text": "light fidelity", "label": "PRODUCT"}
+{"text": "centers for disease control and prevention (cdc)", "label": "ORG"}
+{"text": "nakama festival", "label": "EVENT"}
+{"text": "indro hardjodikoro and the fingers", "label": "WORK_OF_ART"}
+{"text": "los merengues", "label": "ORG"}
+{"text": "z1000", "label": "PRODUCT"}
+{"text": "z900", "label": "PRODUCT"}
+{"text": "crystal palace", "label": "ORG"}
+{"text": "norwich city", "label": "ORG"}
+{"text": "pasar seni 2014", "label": "EVENT"}
+{"text": "ke-18", "label": "OTHER"}
+{"text": "pt indofarma tbk", "label": "ORG"}
+{"text": "miniso", "label": "PRODUCT"}
+{"text": "torico", "label": "PRODUCT"}
+{"text": "fisik sport & apparels", "label": "PRODUCT"}
+{"text": "osuushi", "label": "OTHER"}
+{"text": "iphone 5s", "label": "PRODUCT"}
+{"text": "yang muda yang bercinta", "label": "WORK_OF_ART"}
+{"text": "egx 2015", "label": "EVENT"}
+{"text": "no trickery!", "label": "EVENT"}
+{"text": "hgst", "label": "ORG"}
+{"text": "western digital", "label": "PRODUCT"}
+{"text": "bukan empat mata", "label": "WORK_OF_ART"}
+{"text": "argentina", "label": "OTHER"}
+{"text": "global digital prima", "label": "ORG"}
+{"text": "pss sleman", "label": "ORG"}
+{"text": "tea party", "label": "ORG"}
+{"text": "bank syariah", "label": "ORG"}
+{"text": "tike jne", "label": "OTHER"}
+{"text": "kai acess", "label": "PRODUCT"}
+{"text": "poskotanews.com", "label": "ORG"}
+{"text": "2018", "label": "DATE"}
+{"text": "time", "label": "ORG"}
+{"text": "journal clinical of sport medicine", "label": "PRODUCT"}
+{"text": "stanford university school of medicine", "label": "ORG"}
+{"text": "okezone", "label": "ORG"}
+{"text": "milestone award", "label": "WORK_OF_ART"}
+{"text": "lazio", "label": "ORG"}
+{"text": "serie a", "label": "WORK_OF_ART"}
+{"text": "kementerian kesehatan inggris", "label": "ORG"}
+{"text": "elpiji", "label": "PRODUCT"}
+{"text": "piala sudirman", "label": "EVENT"}
+{"text": "bwf world championships", "label": "EVENT"}
+{"text": "pengadilan negeri", "label": "ORG"}
+{"text": "mie bihun", "label": "OTHER"}
+{"text": "piala super spanyol", "label": "EVENT"}
+{"text": "mls all stars", "label": "PRODUCT"}
+{"text": "karrar-4", "label": "PRODUCT"}
+{"text": "rapimnas v", "label": "EVENT"}
+{"text": "mic", "label": "PRODUCT"}
+{"text": "huawei indoensia", "label": "ORG"}
+{"text": "car", "label": "ORG"}
+{"text": "aston villa", "label": "ORG"}
+{"text": "bournemouths", "label": "ORG"}
+{"text": "screen crush", "label": "PRODUCT"}
+{"text": "west bromwich albion", "label": "ORG"}
+{"text": "citizens", "label": "ORG"}
+{"text": "badan pusat statistik", "label": "ORG"}
+{"text": "pesawat garuda indonesia", "label": "ORG"}
+{"text": "bu surani", "label": "OTHER"}
+{"text": "pak sabar", "label": "OTHER"}
+{"text": "bcw", "label": "EVENT"}
+{"text": "tradisi bau nyale", "label": "EVENT"}
+{"text": "tribun news", "label": "ORG"}
+{"text": "wahana lingkungan", "label": "ORG"}
+{"text": "psm makassar", "label": "ORG"}
+{"text": "hari raya idulfitri", "label": "DATE"}
+{"text": "go-jek traveloka liga 1", "label": "PRODUCT"}
+{"text": "university of exeter", "label": "ORG"}
+{"text": "partai kebangkitan bangsa", "label": "ORG"}
+{"text": "tasty", "label": "OTHER"}
+{"text": "psv", "label": "ORG"}
+{"text": "bandung berisik 2012", "label": "DATE"}
+{"text": "grammy awards 2015", "label": "EVENT"}
+{"text": "dpp", "label": "ORG"}
+{"text": "independent.co.uk", "label": "ORG"}
+{"text": "marie claire", "label": "PRODUCT"}
+{"text": "marvel cinematic universe", "label": "WORK_OF_ART"}
+{"text": "facebooknya", "label": "PRODUCT"}
+{"text": "secret showcase", "label": "EVENT"}
+{"text": "bali save mangrove", "label": "EVENT"}
+{"text": "save earth", "label": "WORK_OF_ART"}
+{"text": "taman hutan raya ngurah rai", "label": "ORG"}
+{"text": "hollywood gang productions", "label": "ORG"}
+{"text": "xiaomi redmi note 2", "label": "PRODUCT"}
+{"text": "acm awards", "label": "EVENT"}
+{"text": "nice", "label": "ORG"}
+{"text": "piala domestik inggris", "label": "EVENT"}
+{"text": "liga champions</event>.", "label": "EVENT"}
+{"text": "city square", "label": "ORG"}
+{"text": "square surprising 6 periode ii", "label": "EVENT"}
+{"text": "jus lemon", "label": "PRODUCT"}
+{"text": "arema cronus", "label": "ORG"}
+{"text": "liga qnb 2015", "label": "EVENT"}
+{"text": "himpunan mahasiswa islam (hmi)", "label": "ORG"}
+{"text": "championships", "label": "EVENT"}
+{"text": "west bromwich", "label": "ORG"}
+{"text": "liga premier skotlandia", "label": "WORK_OF_ART"}
+{"text": "spl", "label": "ORG"}
+{"text": "borussia monchengladbach last month", "label": "OTHER"}
+{"text": "wong bersaudara", "label": "WORK_OF_ART"}
+{"text": "olimpiade paralimpik musim panas 2012", "label": "EVENT"}
+{"text": "detikfinance", "label": "ORG"}
+{"text": "jesus vr", "label": "WORK_OF_ART"}
+{"text": "the story of christ", "label": "WORK_OF_ART"}
+{"text": "festival", "label": "EVENT"}
+{"text": "rapat koordinasi", "label": "OTHER"}
+{"text": "indonesia young fashion designer competition", "label": "WORK_OF_ART"}
+{"text": "iyfdc", "label": "EVENT"}
+{"text": "spurs", "label": "ORG"}
+{"text": "partai fa", "label": "EVENT"}
+{"text": "hull city", "label": "ORG"}
+{"text": "regency pacific nursing", "label": "ORG"}
+{"text": "perusahaan marumiya", "label": "ORG"}
+{"text": "kawasaki z900", "label": "PRODUCT"}
+{"text": "konser suju", "label": "EVENT"}
+{"text": "maccabi tel-aviv", "label": "ORG"}
+{"text": "maccabi haifa", "label": "ORG"}
+{"text": "hipwee news & feature", "label": "PRODUCT"}
+{"text": "mata gibran", "label": "WORK_OF_ART"}
+{"text": "yonex all england open", "label": "EVENT"}
+{"text": "hari santri 2016", "label": "DATE"}
+{"text": "pekan olahraga", "label": "EVENT"}
+{"text": "seni antar pondok pesantren", "label": "WORK_OF_ART"}
+{"text": "ke-vii", "label": "OTHER"}
+{"text": "jdc 2017", "label": "EVENT"}
+{"text": "dewan kesenian jakarta", "label": "ORG"}
+{"text": "blitz production", "label": "PRODUCT"}
+{"text": "muktamar viii", "label": "EVENT"}
+{"text": "htc one m9+", "label": "PRODUCT"}
+{"text": "the express tribune", "label": "ORG"}
+{"text": "tahun baru", "label": "OTHER"}
+{"text": "chinese new year", "label": "DATE"}
+{"text": "seminar kontribusi tempe", "label": "EVENT"}
+{"text": "spains squad", "label": "WORK_OF_ART"}
+{"text": "euro 2016", "label": "EVENT"}
+{"text": "pasar seni pertama", "label": "EVENT"}
+{"text": "nobu malibu", "label": "PRODUCT"}
+{"text": "color of the wind", "label": "WORK_OF_ART"}
+{"text": "pocahontas", "label": "WORK_OF_ART"}
+{"text": "n4bb", "label": "OTHER"}
+{"text": "h810", "label": "PRODUCT"}
+{"text": "h812", "label": "PRODUCT"}
+{"text": "h815", "label": "PRODUCT"}
+{"text": "h818", "label": "PRODUCT"}
+{"text": "pemilu 2007", "label": "EVENT"}
+{"text": "yamaha mt-09", "label": "PRODUCT"}
+{"text": "festival film cannes", "label": "EVENT"}
+{"text": "djarum superliga badminton 2017", "label": "EVENT"}
+{"text": "winner internasional", "label": "ORG"}
+{"text": "indomaret", "label": "PRODUCT"}
+{"text": "alfamart", "label": "PRODUCT"}
+{"text": "alfamidi", "label": "PRODUCT"}
+{"text": "alfa express", "label": "PRODUCT"}
+{"text": "lawson", "label": "PRODUCT"}
+{"text": "7 - eleven", "label": "PRODUCT"}
+{"text": "pt pos", "label": "ORG"}
+{"text": "pegadaian", "label": "ORG"}
+{"text": "tiket", "label": "PRODUCT"}
+{"text": "pt sg", "label": "ORG"}
+{"text": "squawka", "label": "PRODUCT"}
+{"text": "dinamo zagreb", "label": "ORG"}
+{"text": "super music id", "label": "ORG"}
+{"text": "dare to rock", "label": "WORK_OF_ART"}
+{"text": "widodo", "label": "OTHER"}
+{"text": "sni", "label": "OTHER"}
+{"text": "windows 10", "label": "PRODUCT"}
+{"text": "festival film pariwisata solo", "label": "EVENT"}
+{"text": "festival film pendek ika brawijaya", "label": "EVENT"}
+{"text": "bloodrayne", "label": "WORK_OF_ART"}
+{"text": "partai demokrat (pd)", "label": "ORG"}
+{"text": "porsche model s", "label": "PRODUCT"}
+{"text": "galaxy note7", "label": "PRODUCT"}
+{"text": "aerox", "label": "PRODUCT"}
+{"text": "motogp movistar yamaha", "label": "ORG"}
+{"text": "fraksi demokrat dpr", "label": "ORG"}
+{"text": "partai dan fraksi", "label": "ORG"}
+{"text": "thomas cup 2002", "label": "EVENT"}
+{"text": "festival jakarta great sale", "label": "EVENT"}
+{"text": "pt kawasaki motor indonesia", "label": "ORG"}
+{"text": "kompastekno", "label": "ORG"}
+{"text": "timesonline", "label": "ORG"}
+{"text": "lgbt", "label": "OTHER"}
+{"text": "n. w. a", "label": "WORK_OF_ART"}
+{"text": "niggaz wit attirudes", "label": "WORK_OF_ART"}
+{"text": "consumer electronics show", "label": "EVENT"}
+{"text": "wall street journal", "label": "ORG"}
+{"text": "festival kebudayaan jepang", "label": "EVENT"}
+{"text": "hut bhayangkara ke-69", "label": "EVENT"}
+{"text": "tahun baru imlek 2018", "label": "DATE"}
+{"text": "anti corruption summit", "label": "EVENT"}
+{"text": "ptn", "label": "ORG"}
+{"text": "9to5mac", "label": "ORG"}
+{"text": "cake", "label": "PRODUCT"}
+{"text": "gp meksiko", "label": "EVENT"}
+{"text": "motorsport", "label": "PRODUCT"}
+{"text": "gp jerez", "label": "EVENT"}
+{"text": "tim advokasi anti diskriminasi (taad)", "label": "ORG"}
+{"text": "lembaga bantuan hukum (lbh)", "label": "ORG"}
+{"text": "institute for criminal justice reform (icjr)", "label": "ORG"}
+{"text": "human rights working group (hrwg)", "label": "ORG"}
+{"text": "tour de flores", "label": "EVENT"}
+{"text": "beritagar", "label": "ORG"}
+{"text": "astana", "label": "ORG"}
+{"text": "fast search", "label": "PRODUCT"}
+{"text": "transfer", "label": "PRODUCT"}
+{"text": "palme dor", "label": "WORK_OF_ART"}
+{"text": "grand prix", "label": "WORK_OF_ART"}
+{"text": "prix du jury", "label": "WORK_OF_ART"}
+{"text": "bandung berisik", "label": "WORK_OF_ART"}
+{"text": "lifenews", "label": "PRODUCT"}
+{"text": "asosiasi e-commerce indonesia", "label": "ORG"}
+{"text": "idea", "label": "ORG"}
+{"text": "rapat konsultasi", "label": "OTHER"}
+{"text": "iphone 5+", "label": "PRODUCT"}
+{"text": "ipad 2 + air", "label": "PRODUCT"}
+{"text": "chrome for ios 8.1", "label": "PRODUCT"}
+{"text": "webgl compatible browser with gpu acceleration", "label": "PRODUCT"}
+{"text": "samsung galaxy 6+", "label": "PRODUCT"}
+{"text": "galaxy tab s2+ min", "label": "PRODUCT"}
+{"text": "susilo bambang yudhoyono", "label": "ORG"}
+{"text": "sby", "label": "ORG"}
+{"text": "bmw group", "label": "ORG"}
+{"text": "bmw g 310 r", "label": "PRODUCT"}
+{"text": "r nine t racer", "label": "PRODUCT"}
+{"text": "ppad", "label": "ORG"}
+{"text": "how to manage your project creatively", "label": "WORK_OF_ART"}
+{"text": "olimpiade paralimpik", "label": "EVENT"}
+{"text": "wakil ketua fraksi partai demokrat", "label": "ORG"}
+{"text": "the goodness blessing of chinese new year 2018", "label": "EVENT"}
+{"text": "kilocore", "label": "PRODUCT"}
+{"text": "twilite orchestra", "label": "ORG"}
+{"text": "chopin larunk", "label": "WORK_OF_ART"}
+{"text": "liga spanyol barca", "label": "EVENT"}
+{"text": "scunci", "label": "PRODUCT"}
+{"text": "club", "label": "ORG"}
+{"text": "partai hijau", "label": "ORG"}
+{"text": "sports mole", "label": "PRODUCT"}
+{"text": "electronic industry citizenship coalition", "label": "ORG"}
+{"text": "eicc", "label": "ORG"}
+{"text": "mailonline travel", "label": "PRODUCT"}
+{"text": "dies natalies 68 universitas indonesia", "label": "EVENT"}
+{"text": "bkpm", "label": "ORG"}
+{"text": "fabrique nationale (fn)", "label": "ORG"}
+{"text": "warkop", "label": "PRODUCT"}
+{"text": "waroeng kopi", "label": "PRODUCT"}
+{"text": "fraksi golkar", "label": "ORG"}
+{"text": "adidas", "label": "PRODUCT"}
+{"text": "8", "label": "WORK_OF_ART"}
+{"text": "majelis hakim pengadilan tipikor", "label": "ORG"}
+{"text": "iron man", "label": "WORK_OF_ART"}
+{"text": "aventador lp 700-4 roadster", "label": "PRODUCT"}
+{"text": "pt amman mineral nusa tenggara", "label": "ORG"}
+{"text": "pt newmont nusa tenggara", "label": "ORG"}
+{"text": "tokyo motor show", "label": "EVENT"}
+{"text": "bbc.com", "label": "ORG"}
+{"text": "pendaftaran calon pegawai negeri sipil", "label": "OTHER"}
+{"text": "ricoh theta s", "label": "PRODUCT"}
+{"text": "samsung gear 360", "label": "PRODUCT"}
+{"text": "pt kawasaki motor indonesia (kmi)", "label": "ORG"}
+{"text": "cinemacon", "label": "EVENT"}
+{"text": "katadata.co.id", "label": "ORG"}
+{"text": "instyle", "label": "PRODUCT"}
+{"text": "andy warhol foundation", "label": "ORG"}
+{"text": "universitas negeri jakarta (unj)", "label": "ORG"}
+{"text": "universitas deakin", "label": "ORG"}
+{"text": "australi", "label": "OTHER"}
+{"text": "cnnindonesia.com)", "label": "ORG"}
+{"text": "korea selatan", "label": "ORG"}
+{"text": "synchronize festival 2018", "label": "EVENT"}
+{"text": "metro tv", "label": "ORG"}
+{"text": "wilayatul hisbah", "label": "ORG"}
+{"text": "wh", "label": "OTHER"}
+{"text": "dinas syariat islam", "label": "ORG"}
+{"text": "nu", "label": "ORG"}
+{"text": "badan nasional penanggulangan", "label": "ORG"}
+{"text": "the register", "label": "PRODUCT"}
+{"text": "ssd 60 tb", "label": "PRODUCT"}
+{"text": "kementerian hukum dan ham", "label": "ORG"}
+{"text": "patch", "label": "PRODUCT"}
+{"text": "microsoft lumia 535", "label": "PRODUCT"}
+{"text": "windows phone 8.1", "label": "PRODUCT"}
+{"text": "festival dance music", "label": "EVENT"}
+{"text": "mogla", "label": "OTHER"}
+{"text": "aneka talkshow", "label": "EVENT"}
+{"text": "sbmptn", "label": "WORK_OF_ART"}
+{"text": "onechinatimes.com", "label": "ORG"}
+{"text": "indianapolis grand prix", "label": "EVENT"}
+{"text": "focus group", "label": "EVENT"}
+{"text": "kementerian bumn", "label": "ORG"}
+{"text": "blue bird", "label": "PRODUCT"}
+{"text": "associated press", "label": "ORG"}
+{"text": "unesco", "label": "ORG"}
+{"text": "konser boys band", "label": "OTHER"}
+{"text": "sold out", "label": "OTHER"}
+{"text": "bootloop", "label": "OTHER"}
+{"text": "dailysocial.id", "label": "ORG"}
+{"text": "mahkamah konstitusi dan dewan kehormatan penyelenggara pemilu", "label": "ORG"}
+{"text": "pt merial esa", "label": "ORG"}
+{"text": "reli", "label": "OTHER"}
+{"text": "pt dampar", "label": "ORG"}
+{"text": "mighty kingdom investments limited", "label": "ORG"}

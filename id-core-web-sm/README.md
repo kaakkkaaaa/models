@@ -68,7 +68,6 @@ uv sync
 uv run weasel assets           # download pinned sources (~40 MB)
 uv run weasel run phase0       # inventory, conversion, frozen check, baselines
 uv run weasel run phase1       # tokenizer, rules, truecasing, PLACE split
-uv run weasel run llm-classify-nerp   # needs Ollama + qwen3:8b (~30 min)
 uv run weasel run phase2       # IDN POS, 18-label NER, assembled pipeline, wheel
 uv run weasel run push-hf      # manual: needs `hf auth login`
 ```
@@ -76,6 +75,7 @@ uv run weasel run push-hf      # manual: needs `hf auth login`
 A few commands sit outside the workflows:
 - `freeze` and `gazetteer` are one-time. `freeze` must not be re-run casually ([why](docs/04-test-sets.md)), and `gazetteer` needs the network; its output is committed.
 - `silver-trees`, `llm-validate` and `llm-label` are experiments the published model doesn't use.
+- `llm-classify-nerp` (Ollama + `qwen3:8b`) is optional: its output, the LLM labels the published model was trained with, is committed as [`mappings/llm/nerp-classified-qwen3-8b.jsonl`](mappings/llm/nerp-classified-qwen3-8b.jsonl), because a rerun with a newer model may give different labels.
 
 ## Next
 
