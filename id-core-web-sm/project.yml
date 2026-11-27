@@ -139,6 +139,13 @@ workflows:
     - train-ner-final
     - evaluate-ner-final
     - assemble
+  phase2:
+    - convert-idn-pos
+    - train-ud-phase2
+    - build-ner18
+    - train-ner18
+    - assemble-phase2
+    - package
 
 commands:
   - name: inventory
@@ -345,3 +352,82 @@ commands:
       - "python scripts/llm_place.py label corpus/ner-split/unresolved.jsonl corpus/ner-split/llm-decisions.jsonl"
     deps: ["corpus/ner-split"]
     outputs: ["corpus/ner-split/llm-decisions.jsonl"]
+
+  # ---------------------------------------------------------------- Phase 2
+  - name: convert-idn-pos
+    help: "IDN Tagged Corpus -> UPOS + features, tagger-only (RESEARCH ONLY: CC BY-NC-SA 4.0)"
+    script:
+      - "python scripts/derive_pos_mapping.py assets mappings/generated/idn_upos_empirical.tsv"
+      - "python scripts/convert_idn_pos.py assets corpus/tokenizer/lexicon.json corpus/pos/idn-train.spacy"
+    deps: ["assets/pos/idn", "corpus/tokenizer/lexicon.json", "mappings/idn_to_upos.tsv"]
+    outputs: ["corpus/pos/idn-train.spacy"]
+
+  - name: train-ud-phase2
+    help: "UD pipeline on UD train + IDN POS data (the Phase 2 UD model)"
+    script:
+      - "python scripts/stage_files.py corpus/ud-exp/idn corpus/ud/train.spacy corpus/pos/idn-train.spacy"
+      - "python -m spacy train configs/ud-udtok.cfg --code scripts/id_tokenizer.py --output training/ud-idn2 --paths.train corpus/ud-exp/idn --paths.dev corpus/ud/gsd-dev.spacy --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ud-udtok.cfg", "corpus/ud/train.spacy", "corpus/pos/idn-train.spacy"]
+    outputs: ["training/ud-idn2/model-best"]
+
+  - name: silver-trees
+    help: "OPTIONAL (not in the final model): spaCy + Stanza agreement-filtered partial trees on SINGGALANG text"
+    script:
+      - "python scripts/silver_ud.py prepare corpus/tokenizer/lexicon.json corpus/silver/raw.jsonl"
+      - "python scripts/silver_ud.py spacy-parse training/ud-udtok/model-best corpus/silver/raw.jsonl corpus/silver/spacy.jsonl"
+      - "python scripts/stanza_parse.py parse corpus/silver/raw.jsonl corpus/silver/stanza.jsonl"
+      - "python scripts/silver_ud.py select corpus/silver/spacy.jsonl corpus/silver/stanza.jsonl corpus/silver/agreed90.spacy --min-agree 0.9"
+    deps: ["training/ud-udtok/model-best", "corpus/ner/singgalang-train.spacy"]
+    outputs: ["corpus/silver/agreed90.spacy"]
+
+  - name: llm-classify-nerp
+    help: "Needs Ollama + qwen3:8b (~30 min): classify NERP's marked-but-missing spans as ORG/PRODUCT/EVENT/WORK_OF_ART/DATE/OTHER"
+    script:
+      - "python scripts/llm_ner.py classify-missing corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner/nerp-dev.prepared.spacy"
+    deps: ["corpus/ner/nerp-train.prepared.spacy", "corpus/ner/nerp-dev.prepared.spacy"]
+    outputs: ["corpus/ner18/nerp-classified.jsonl"]
+
+  - name: build-ner18
+    help: "18-label NER data: gold + classified NERP spans + rule entities (train and silver dev)"
+    script:
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18/nerp-train.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-dev.prepared.spacy corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-dev.prepared.spacy corpus/ner18/nerp-dev.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-train.spacy corpus/ner18/nergrit-train.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-dev.spacy corpus/ner18/nergrit-dev.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-train.spacy corpus/ner18/nerui-train.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-dev.spacy corpus/ner18/nerui-dev.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-train.spacy corpus/ner18/nerugm-train.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-dev.spacy corpus/ner18/nerugm-dev.spacy"
+    deps: ["corpus/ner-split", "corpus/ner18/nerp-classified.jsonl", "scripts/id_rules.py"]
+    outputs: ["corpus/ner18"]
+
+  - name: train-ner18
+    help: "18-label NER model (dev = silver dev)"
+    script:
+      - "python scripts/stage_files.py corpus/ner18-exp/train corpus/ner18/nergrit-train.spacy corpus/ner18/nerui-train.spacy corpus/ner18/nerugm-train.spacy corpus/ner18/nerp-train.spacy"
+      - "python scripts/stage_files.py corpus/ner18-exp/dev corpus/ner18/nergrit-dev.spacy corpus/ner18/nerui-dev.spacy corpus/ner18/nerugm-dev.spacy corpus/ner18/nerp-dev.spacy"
+      - "python -m spacy train configs/ner-udtok.cfg --code scripts/id_tokenizer.py --output training/ner18 --paths.train corpus/ner18-exp/train --paths.dev corpus/ner18-exp/dev --gpu-id ${vars.gpu} --system.seed ${vars.seed}"
+    deps: ["configs/ner-udtok.cfg", "corpus/ner18"]
+    outputs: ["training/ner18/model-best"]
+
+  - name: assemble-phase2
+    help: "id_core_news_sm 0.2.0: UD (with IDN) + 18-label NER + rules; evaluate on frozen tests"
+    script:
+      - "python scripts/assemble.py training/ud-idn2/model-best training/ner18/model-best training/id_core_news_sm --with-idn"
+      - "python -m spacy evaluate training/id_core_news_sm corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/phase2/pipeline-gsd-test.json"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm metrics/phase2/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+    deps: ["training/ud-idn2/model-best", "training/ner18/model-best"]
+    outputs: ["training/id_core_news_sm", "metrics/phase2/pipeline-gsd-test.json"]
+
+  - name: package
+    help: "Build the id_core_news_sm wheel (custom tokenizer + rules bundled)"
+    script:
+      - "python scripts/package_hf.py build training/id_core_news_sm 0.2.0"
+    deps: ["training/id_core_news_sm"]
+    outputs: ["packages/id_core_news_sm-0.2.0"]
+
+  - name: push-hf
+    help: "MANUAL, needs `hf auth login`: replace firqaaa/id_core_news_sm with this version (history kept on the Hub)"
+    script:
+      - "python scripts/package_hf.py push training/id_core_news_sm 0.2.0 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.2.0", "model-card/README.md"]

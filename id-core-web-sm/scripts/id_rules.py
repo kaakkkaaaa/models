@@ -56,7 +56,30 @@ LAW_HEADS = ["uu", "undang-undang", "pp", "perpres", "perppu", "perpu", "permen"
 LAW_FIXED = [["uud", "1945"], ["uud", "nri", "1945"], ["undang-undang", "dasar", "1945"], ["kuhp"], ["kuhap"],
              ["kuh", "perdata"], ["kuhperdata"], ["kuhd"]]
 
-LABEL_PRIORITY = ["LAW", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME", "ORDINAL", "CARDINAL"]
+# Phase 2: names the gold NER sources do not annotate.
+NORP_HEADS = ["suku", "warga", "orang", "bangsa", "umat", "kaum", "etnis", "etnik", "rakyat", "keturunan",
+              "masyarakat", "penganut", "pemeluk", "imigran", "pengungsi", "turis", "wisatawan"]
+NORP_WORDS = ["Muslim", "Muslimah", "Kristen", "Katolik", "Protestan", "Hindu", "Buddha", "Buddhis", "Yahudi",
+              "Sunni", "Syiah", "Ahmadiyah", "Konghucu", "Tionghoa", "WNI", "WNA", "Nahdliyin", "Rohingya",
+              "Uighur", "Uyghur", "Kurdi", "Badui", "Baduy", "Nasrani", "Islami"]
+# The token after a NORP head must not start a place name ("warga Desa X" is not NORP).
+PLACE_STARTS = ["desa", "kota", "kabupaten", "kecamatan", "provinsi", "kampung", "dusun", "dukuh", "kelurahan", "rt", "rw",
+                "perumahan", "jalan", "jl", "kompleks", "pulau", "negara", "daerah", "kawasan", "sekitar"]
+EVENT_HEADS = ["Piala", "Liga", "Olimpiade", "Paralimpiade", "Festival", "Konferensi", "KTT", "Perang",
+               "Pertempuran", "Kongres", "Muktamar", "Munas", "Kejuaraan", "Turnamen", "Tragedi", "Peristiwa",
+               "Revolusi", "Pekan", "Grand", "Tour", "Konser", "Pameran", "Sidang", "Rapat", "Musyawarah",
+               "Sumpah", "Proklamasi", "Gempa", "Tsunami", "Expo", "World"]
+ELECTIONS = ["pemilu", "pilpres", "pileg", "pilkada", "pilgub", "pilwalkot", "pilbup", "pemilihan"]
+# not cues: program/acara/game (mostly programme, event and match names, not works of art)
+WOA_CUES = ["film", "lagu", "novel", "buku", "album", "single", "singel", "sinetron", "serial", "drama",
+            "lukisan", "puisi", "cerpen", "komik", "opera", "lakon", "tayangan", "judul",
+            "karya", "kitab", "majalah_"]  # majalah (magazine) is ORG in OntoNotes
+TITLE_SMALL = ["dan", "di", "ke", "dari", "yang", "dengan", "untuk", "the", "of", "and", "a", "in", "si", "sang"]
+
+RULE_LABELS = {"LAW", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME", "ORDINAL", "CARDINAL"}
+
+LABEL_PRIORITY = ["LAW", "EVENT", "WORK_OF_ART", "LANGUAGE", "NORP", "MONEY", "PERCENT", "QUANTITY", "DATE", "TIME",
+                  "ORDINAL", "CARDINAL"]
 
 DIGITS = {"TEXT": {"REGEX": r"^\d+([.,]\d+)*([.,]\d+)?$"}}
 DIGIT_RANGE = {"TEXT": {"REGEX": r"^\d+([.,]\d+)*-\d+([.,]\d+)*$"}}
@@ -186,6 +209,35 @@ def _patterns() -> list[tuple[str, list, int, int]]:
     P.append(("LAW", [{"LOWER": {"IN": ["uu", "undang-undang"]}}, {"IS_TITLE": True, "OP": "+"}], 0, 0))
     for f in LAW_FIXED:
         P.append(("LAW", [{"LOWER": w} for w in f], 0, 0))
+
+    # LANGUAGE: bahasa + Name (the word "bahasa" is excluded, guideline rule 5)
+    P.append(("LANGUAGE", [{"LOWER": {"IN": ["bahasa", "berbahasa"]}}, {"IS_TITLE": True, "LOWER": {"NOT_IN": ["yang", "daerah", "asing", "resmi", "ibu", "nasional", "isyarat"]}},
+                           {"IS_TITLE": True, "OP": "?"}], 1, 0))
+    # NORP: head + Name, or a known religious/ethnic word
+    # the head must be lowercase: a capitalised head is usually inside an organisation name ("Rakyat Indonesia")
+    P.append(("NORP", [{"LOWER": {"IN": NORP_HEADS}, "IS_LOWER": True},
+                       {"IS_TITLE": True, "LOWER": {"NOT_IN": PLACE_STARTS}}, {"IS_TITLE": True, "OP": "?"}], 1, 0))
+    P.append(("NORP", [{"LOWER": {"IN": NORP_HEADS}, "IS_LOWER": True},
+                       {"IS_UPPER": True, "LENGTH": {">=": 2}, "LOWER": {"NOT_IN": PLACE_STARTS}}], 1, 0))
+    # ... unless it is capitalised only because it starts the sentence ("Suku Batak ...")
+    P.append(("NORP", [{"LOWER": {"IN": NORP_HEADS}, "IS_SENT_START": True},
+                       {"IS_TITLE": True, "LOWER": {"NOT_IN": PLACE_STARTS}}, {"IS_TITLE": True, "OP": "?"}], 1, 0))
+    P.append(("NORP", [{"ORTH": {"IN": NORP_WORDS}}], 0, 0))
+    # EVENT: capitalised event head + name/year, or election + (region) + year
+    name_tok = {"IS_TITLE": True}
+    tail = [{"TEXT": {"REGEX": r"^([A-Z][\w'-]*|\d{4}|[IVX]+|ke-\d+)$"}, "OP": "+"}]
+    P.append(("EVENT", [{"ORTH": {"IN": EVENT_HEADS}}] + tail, 0, 0))
+    P.append(("EVENT", [{"ORTH": {"IN": ["Asian", "SEA", "Sea", "Commonwealth", "Olympic", "Pan"]}},
+                        {"ORTH": "Games"}, {"TEXT": {"REGEX": r"^\d{4}$"}, "OP": "?"}], 0, 0))
+    P.append(("EVENT", [{"LOWER": {"IN": ELECTIONS}}, {"TEXT": {"REGEX": r"^[A-Z]"}, "OP": "*"},
+                        {"TEXT": {"REGEX": r"^(19|20)\d\d$"}}], 0, 0))
+    # WORK_OF_ART: cue word + title; without quotes the title needs >= 2 capitalised words
+    title = [name_tok, {"LOWER": {"IN": TITLE_SMALL}, "OP": "?"}, name_tok, {"IS_TITLE": True, "OP": "*"}]
+    cues = {"LOWER": {"IN": [c for c in WOA_CUES if not c.endswith("_")]}}
+    P.append(("WORK_OF_ART", [cues] + title, 1, 0))
+    for q_open, q_close in [('"', '"'), ("“", "”"), ("'", "'")]:
+        P.append(("WORK_OF_ART", [cues, {"ORTH": q_open}, {"ORTH": {"NOT_IN": [q_close]}, "OP": "+"},
+                                  {"ORTH": q_close}], 2, 1))
     return P
 
 
@@ -214,6 +266,15 @@ class RuleNER:
     def __call__(self, doc: Doc) -> Doc:
         found = self.find(doc)
         existing = [] if self.overwrite else list(doc.ents)
+        # A longer rule span may replace model entities it fully covers, but only
+        # rule-type ones (UU No. + 2 Tahun + 2012 -> one LAW); names are never overridden.
+        replaced = set()
+        for s in found:
+            inside = [e for e in existing if e.start < s.end and s.start < e.end]
+            if inside and all(s.start <= e.start and e.end <= s.end and e.label_ in RULE_LABELS for e in inside) \
+                    and (s.end - s.start) > max(e.end - e.start for e in inside):
+                replaced.update(id(e) for e in inside)
+        existing = [e for e in existing if id(e) not in replaced]
         taken = set()
         for e in existing:
             taken.update(range(e.start, e.end))
