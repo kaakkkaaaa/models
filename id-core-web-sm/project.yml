@@ -381,7 +381,7 @@ commands:
     outputs: ["corpus/silver/agreed90.spacy"]
 
   - name: llm-classify-nerp
-    help: "Needs Ollama + qwen3:8b (~30 min): classify NERP's marked-but-missing spans as ORG/PRODUCT/EVENT/WORK_OF_ART/DATE/OTHER"
+    help: "OPTIONAL, needs Ollama + qwen3:8b (~30 min): re-classify NERP's marked-but-missing spans. The published model used the committed mappings/llm/nerp-classified-qwen3-8b.jsonl (qwen3:8b digest 500a1f067a9f); a rerun may differ, so copy the new file there only on purpose"
     script:
       - "python scripts/llm_ner.py classify-missing corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner/nerp-dev.prepared.spacy"
     deps: ["corpus/ner/nerp-train.prepared.spacy", "corpus/ner/nerp-dev.prepared.spacy"]
@@ -390,15 +390,15 @@ commands:
   - name: build-ner18
     help: "18-label NER data: gold + classified NERP spans + rule entities (train and silver dev)"
     script:
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18/nerp-train.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-dev.prepared.spacy corpus/ner18/nerp-classified.jsonl corpus/ner/nerp-dev.prepared.spacy corpus/ner18/nerp-dev.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18/nerp-train.spacy"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-dev.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-dev.prepared.spacy corpus/ner18/nerp-dev.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-train.spacy corpus/ner18/nergrit-train.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-dev.spacy corpus/ner18/nergrit-dev.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-train.spacy corpus/ner18/nerui-train.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-dev.spacy corpus/ner18/nerui-dev.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-train.spacy corpus/ner18/nerugm-train.spacy"
       - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-dev.spacy corpus/ner18/nerugm-dev.spacy"
-    deps: ["corpus/ner-split", "corpus/ner18/nerp-classified.jsonl", "scripts/id_rules.py"]
+    deps: ["corpus/ner-split", "mappings/llm/nerp-classified-qwen3-8b.jsonl", "scripts/id_rules.py"]
     outputs: ["corpus/ner18"]
 
   - name: train-ner18

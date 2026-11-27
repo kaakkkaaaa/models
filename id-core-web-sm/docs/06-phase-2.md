@@ -64,7 +64,7 @@ Added to [`scripts/id_rules.py`](../scripts/id_rules.py):
 
 Asking Qwen3 8B to *find* NORP/PRODUCT/EVENT/WORK_OF_ART/LANGUAGE in raw sentences was mostly wrong (countries as NORP, `teknologi` as PRODUCT, a ministry as WORK_OF_ART), so it was dropped.
 
-Instead, the LLM classifies spans that NERP's annotators already marked but our schema had left missing: its IND and EVT spans, and the ORG spans neutralised in Phase 1 ([`scripts/llm_ner.py`](../scripts/llm_ner.py) `classify-missing`). It handled 2,998 distinct spans in about 30 minutes: 1,266 ORG, 695 PRODUCT, 487 EVENT, 312 WORK_OF_ART, 40 DATE and 198 OTHER. OTHER answers stay missing. From a sample, about 70–80% are right; the typical errors are companies or bands as WORK_OF_ART and cinema chains as PRODUCT.
+Instead, the LLM classifies spans that NERP's annotators already marked but our schema had left missing: its IND and EVT spans, and the ORG spans neutralised in Phase 1 ([`scripts/llm_ner.py`](../scripts/llm_ner.py) `classify-missing`). Model: Ollama `qwen3:8b`, digest `500a1f067a9f`, temperature 0, thinking off. The labels the published model was trained with are committed as [`mappings/llm/nerp-classified-qwen3-8b.jsonl`](../mappings/llm/nerp-classified-qwen3-8b.jsonl) (span text + label only), so the NER data can be rebuilt exactly without rerunning the LLM. It handled 2,998 distinct spans in about 30 minutes: 1,266 ORG, 695 PRODUCT, 487 EVENT, 312 WORK_OF_ART, 40 DATE and 198 OTHER. OTHER answers stay missing. From a sample, about 70–80% are right; the typical errors are companies or bands as WORK_OF_ART and cinema chains as PRODUCT.
 
 ## 6. 18-label NER
 
