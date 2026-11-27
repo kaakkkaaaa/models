@@ -7,4 +7,10 @@ dependencies = [
     "pyyaml>=6.0.4",
     "spacy>=3.8,<3.9",
     "spacy-lookups-data>=1.0.5",
+    "stanza>=1.15.1",
+]
+
+[dependency-groups]
+dev = [
+    "build>=1.6.1",
 ]

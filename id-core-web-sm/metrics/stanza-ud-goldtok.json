@@ -1,0 +1,17 @@
+{
+  "id_gsd-ud-test.conllu": {
+    "upos": 0.9466,
+    "uas": 0.8785,
+    "las": 0.8102
+  },
+  "id_csui-ud-test.conllu": {
+    "upos": 0.8872,
+    "uas": 0.7198,
+    "las": 0.5477
+  },
+  "id_pud-ud-test.conllu": {
+    "upos": 0.9324,
+    "uas": 0.8404,
+    "las": 0.6973
+  }
+}

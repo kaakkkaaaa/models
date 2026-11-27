@@ -86,6 +86,14 @@ def main(assets: Path, out: Path) -> None:
         top, n = d.most_common(1)[0]
         if top != tag_major[tag] and total >= 3 and n / total >= 0.7:
             exc.append(f"{tag}\t{w}\t{top}\t{n / total:.2f}\t{total}")
+    # Full word table (any UPOS) for the IDN converter: majority >= 70%, seen >= 3 times.
+    table = ["idn_tag\tword\tupos\tshare\tcount"]
+    for (tag, w), d in sorted(by_word.items()):
+        total = sum(d.values())
+        top, n = d.most_common(1)[0]
+        if total >= 3 and n / total >= 0.7:
+            table.append(f"{tag}\t{w}\t{top}\t{n / total:.2f}\t{total}")
+    out.with_name(out.stem.replace("_empirical", "") + "_word_table.tsv").write_text("\n".join(table) + "\n")
     exc_path = out.with_name(out.stem.replace("_empirical", "") + "_word_exceptions.tsv")
     exc_path.write_text("\n".join(exc) + "\n")
     print(f"\n{len(exc) - 1} word-level exceptions -> {exc_path}")

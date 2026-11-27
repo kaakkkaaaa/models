@@ -46,6 +46,19 @@ CASES = [
     ("Hal itu diatur dalam UUD 1945 dan KUHP.", [("UUD 1945", "LAW"), ("KUHP", "LAW")]),
     ("Aturan tercantum dalam Perpres No. 54/2018.", [("Perpres No. 54/2018", "LAW")]),
     ("Joko Widodo meresmikan jalan tol.", []),
+    # Phase 2 labels
+    ("Ia fasih berbahasa Inggris dan bahasa Jawa.", [("Inggris", "LANGUAGE"), ("Jawa", "LANGUAGE")]),
+    ("Pelajaran bahasa Indonesia dimulai pukul 07.00 WIB.", [("Indonesia", "LANGUAGE"), ("pukul 07.00 WIB", "TIME")]),
+    ("Suku Batak dan warga Tionghoa merayakan bersama.", [("Batak", "NORP"), ("Tionghoa", "NORP")]),
+    ("Umat Muslim menjalankan ibadah.", [("Muslim", "NORP")]),
+    ("Warga Desa Sukamaju mengungsi.", []),
+    ("Indonesia lolos ke Piala Dunia 2026.", [("Piala Dunia 2026", "EVENT")]),
+    ("Atlet bersiap menghadapi Asian Games 2018.", [("Asian Games 2018", "EVENT")]),
+    ("Ia kalah pada Pilkada DKI 2017.", [("Pilkada DKI 2017", "EVENT")]),
+    ("Kota itu hancur saat Perang Dunia II.", [("Perang Dunia II", "EVENT")]),
+    ("Ia membintangi film Laskar Pelangi.", [("Laskar Pelangi", "WORK_OF_ART")]),
+    ('Lagu "Indonesia Raya" dinyanyikan bersama.', [("Indonesia Raya", "WORK_OF_ART")]),
+    ("Ia suka film Indonesia.", []),
 ]
 
 
