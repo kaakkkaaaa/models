@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
 import random
 import sys
 import time
@@ -32,7 +33,10 @@ from spacy.tokens import DocBin
 sys.path.insert(0, str(Path(__file__).parent))
 from split_place import LLM_FILES, decide, load_gazetteer  # noqa: E402
 
-OLLAMA = "http://localhost:11434/api/chat"
+# Ollama server: OLLAMA_HOST as the ollama CLI reads it (host:port or a URL).
+# Default is the local server; `pixi run colab-tunnel` serves Colab's on 127.0.0.1:11435.
+_HOST = os.environ.get("OLLAMA_HOST", "127.0.0.1:11434")
+OLLAMA = (_HOST if "://" in _HOST else f"http://{_HOST}").rstrip("/") + "/api/chat"
 LABELS = ["GPE", "LOC", "FAC", "ORG", "PERSON", "OTHER"]
 SCHEMA = {"type": "object", "properties": {"label": {"type": "string", "enum": LABELS}}, "required": ["label"]}
 

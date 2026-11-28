@@ -18,6 +18,7 @@ import id_rules  # noqa: E402,F401  (registers the factory)
 CASES = [
     ("Ia lahir pada 17 Agustus 1945 di Blitar.", [("17 Agustus 1945", "DATE")]),
     ("Rapat digelar Senin (24/8/2014) di Jakarta.", [("Senin (24/8/2014)", "DATE")]),
+    ("Kata Tjahjo, Jumat lalu (10/2/2017).", [("Jumat lalu", "DATE"), ("10/2/2017", "DATE")]),
     ("Pada tahun 2014 harga naik.", [("tahun 2014", "DATE")]),
     ("Periode 2014-2019 sudah berakhir.", [("2014-2019", "DATE")]),
     ("Musik tahun 1990-an sangat populer.", [("tahun 1990-an", "DATE")]),

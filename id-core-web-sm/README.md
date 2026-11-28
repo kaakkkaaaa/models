@@ -23,10 +23,11 @@ Components:
 | 0 | Sources pinned, licences checked, conventions fixed, test sets frozen, baselines | [01](docs/01-data-inventory.md) · [02](docs/02-conventions.md) · [03](docs/03-ner-guideline.md) · [04](docs/04-test-sets.md) · [baseline metrics](docs/generated/baseline-metrics.md) |
 | 1 | UD-style tokenizer, rule entities, truecased NERP, PLACE → GPE/LOC/FAC, LLM place labels tried | [05-phase-1.md](docs/05-phase-1.md) |
 | 2 | IDN POS data, silver trees tried, 18 NER labels, pipeline published | [06-phase-2.md](docs/06-phase-2.md) · [model card](model-card/README.md) |
+| – | Run-to-run noise over 3 seeds; rule tokenization fix in the NER data | [07-noise-and-rule-fix.md](docs/07-noise-and-rule-fix.md) · [3-seed scores](metrics/seeds/summary.md) |
 
 ## Current results (id_core_news_sm 0.2.0)
 
-Frozen test sets, raw text, all scores in %.
+Frozen test sets, raw text, all scores in %. Single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
 
 | UD test set | Token F | UPOS | Feats | Lemma | UAS | LAS | Sent F |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -73,13 +74,39 @@ uv run weasel run push-hf      # manual: needs `hf auth login`
 ```
 
 A few commands sit outside the workflows:
+- `seeds` (manual, ~1 h) retrains with 3 seeds and writes mean ± sd to [`metrics/seeds/summary.md`](metrics/seeds/summary.md).
 - `freeze` and `gazetteer` are one-time. `freeze` must not be re-run casually ([why](docs/04-test-sets.md)), and `gazetteer` needs the network; its output is committed.
 - `silver-trees`, `llm-validate` and `llm-label` are experiments the published model doesn't use.
 - `llm-classify-nerp` (Ollama + `qwen3:8b`) is optional: its output, the LLM labels the published model was trained with, is committed as [`mappings/llm/nerp-classified-qwen3-8b.jsonl`](mappings/llm/nerp-classified-qwen3-8b.jsonl), because a rerun with a newer model may give different labels.
 
+### LLM steps on a Colab GPU
+
+The LLM commands send requests to Ollama at `OLLAMA_HOST`; without it they use the local Ollama (`127.0.0.1:11434`). To use a Colab GPU instead, the [Pixi](https://pixi.sh) environment in this folder installs the [Google Colab CLI](https://developers.googleblog.com/en/introducing-the-google-colab-cli/). Ollama then runs on the Colab GPU, and an SSH tunnel serves it on your Mac at `127.0.0.1:11435`. The scripts still run locally.
+
+```bash
+pixi install                   # once
+pixi run colab-up              # T4 + qwen3:8b; or: pixi run colab-up T4 qwen3:14b
+pixi run colab-tunnel          # leave running in its own terminal
+
+# in a second terminal
+pixi run colab-check           # server version and loaded models, through the tunnel
+export OLLAMA_HOST=127.0.0.1:11435
+uv run weasel run llm-classify-nerp
+
+pixi run colab-down            # stop the machine; a running one keeps using quota
+```
+
+- The first `colab` command asks you to sign in to Google. Tick every permission, and if macOS asks whether `python` may use the keychain, choose *Always Allow*.
+- A T4 is about as fast as an M3 Pro for one request at a time, and the scripts send one at a time. It helps most with a larger model: `qwen3:14b` fits in its 16 GB.
+- A Colab run can label a few spans differently from a Mac run, even with the same model and temperature 0. `llm-classify-nerp` writes to `corpus/ner18/nerp-classified.jsonl`, and the labels the published model used stay untouched in `mappings/llm/`. The script resumes from spans already in its output, so delete that file first for a clean Colab run.
+
+More tasks and details: [colab/README.md](colab/README.md).
+
 ## Next
 
 1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
-2. Re-tokenize before applying rules when building NER data, then retrain ([known issue](docs/06-phase-2.md#7-known-issue-rules-ran-on-source-tokens-when-building-training-data)).
+2. Pretrain tok2vec on raw Indonesian text (`spacy pretrain`).
 3. Get the silver-tree LAS gain (+2.8) without the sentence-F loss.
 4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
+
+Compare changes over 3 seeds (`uv run weasel run seeds`); a single run can't separate gains under ~2 NER F points from noise.
