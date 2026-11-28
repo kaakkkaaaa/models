@@ -1,0 +1,46 @@
+# Pixi environment for running the LLM steps against Ollama on a Google Colab GPU.
+# The NLP pipeline itself stays in uv (pyproject.toml / uv.lock); this file only
+# provides the Colab CLI and the tasks below. Usage: colab/README.md.
+[workspace]
+name = "id-core-web-sm-colab"
+channels = ["conda-forge"]
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[dependencies]
+python = "3.12.*"            # needed by google-colab-cli
+
+[pypi-dependencies]
+google-colab-cli = ">=0.8"   # provides the `colab` command
+
+[tasks]
+# Check the tunnel and what the remote server has loaded.
+colab-check = "curl -sf http://127.0.0.1:11435/api/version && echo && curl -sf http://127.0.0.1:11435/api/ps"
+
+# Server log and GPU use on the Colab machine.
+colab-log = "colab ssh -s ollama -- 'tail -n 30 /content/ollama.log; nvidia-smi'"
+
+# Running machines and compute units left.
+colab-status = "colab sessions && colab usage"
+
+# Shut the machine down when finished (otherwise it keeps using quota).
+colab-down = "colab stop -s ollama"
+
+# 1. Start a Colab GPU machine, install Ollama on it, pull the model.
+#    pixi run colab-up                       (T4, qwen3:8b)
+#    pixi run colab-up T4 qwen3:14b
+[tasks.colab-up]
+args = [{ arg = "gpu", default = "T4" }, { arg = "model", default = "qwen3:8b" }]
+cmd = """
+colab new --gpu {{ gpu }} -s ollama &&
+colab upload -s ollama colab/setup_ollama.sh /content/setup_ollama.sh &&
+colab ssh -s ollama -- bash /content/setup_ollama.sh {{ model }}
+"""
+
+# 2. Forward Colab's Ollama to 127.0.0.1:11435 on this Mac (11434 stays the local Ollama).
+#    Keep it running in its own terminal; Ctrl-C closes the tunnel.
+[tasks.colab-tunnel]
+cmd = """
+echo 'Colab Ollama on 127.0.0.1:11435 - in another terminal: export OLLAMA_HOST=127.0.0.1:11435' &&
+ssh -N -L 11435:127.0.0.1:11434 -o ProxyCommand='colab ssh --proxy-mode -s ollama' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes root@colab-ollama
+"""

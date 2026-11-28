@@ -388,17 +388,18 @@ commands:
     outputs: ["corpus/ner18/nerp-classified.jsonl"]
 
   - name: build-ner18
-    help: "18-label NER data: gold + classified NERP spans + rule entities (train and silver dev)"
+    help: "18-label NER data: gold + classified NERP spans + rule entities (train and silver dev); rules run on the pipeline tokenization"
     script:
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18/nerp-train.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-dev.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-dev.prepared.spacy corpus/ner18/nerp-dev.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-train.spacy corpus/ner18/nergrit-train.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-dev.spacy corpus/ner18/nergrit-dev.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-train.spacy corpus/ner18/nerui-train.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-dev.spacy corpus/ner18/nerui-dev.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-train.spacy corpus/ner18/nerugm-train.spacy"
-      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-dev.spacy corpus/ner18/nerugm-dev.spacy"
-    deps: ["corpus/ner-split", "mappings/llm/nerp-classified-qwen3-8b.jsonl", "scripts/id_rules.py"]
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18/nerp-train.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-dev.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-dev.prepared.spacy corpus/ner18/nerp-dev.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-train.spacy corpus/ner18/nergrit-train.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-dev.spacy corpus/ner18/nergrit-dev.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-train.spacy corpus/ner18/nerui-train.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-dev.spacy corpus/ner18/nerui-dev.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-train.spacy corpus/ner18/nerugm-train.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-dev.spacy corpus/ner18/nerugm-dev.spacy --lexicon corpus/tokenizer/lexicon.json"
+      - "python scripts/concat_docbins.py corpus/ner18/silverdev.spacy corpus/ner18/nergrit-dev.spacy corpus/ner18/nerui-dev.spacy corpus/ner18/nerugm-dev.spacy corpus/ner18/nerp-dev.spacy"
+    deps: ["corpus/ner-split", "mappings/llm/nerp-classified-qwen3-8b.jsonl", "scripts/id_rules.py", "scripts/id_tokenizer.py", "corpus/tokenizer/lexicon.json"]
     outputs: ["corpus/ner18"]
 
   - name: train-ner18
@@ -418,6 +419,17 @@ commands:
       - "python scripts/evaluate_ner.py training/id_core_news_sm metrics/phase2/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
     deps: ["training/ud-idn2/model-best", "training/ner18/model-best"]
     outputs: ["training/id_core_news_sm", "metrics/phase2/pipeline-gsd-test.json"]
+
+  - name: seeds
+    help: "MANUAL, ~1 h on CPU: train the Phase 2 UD and NER models with seeds 0-2, assemble a pipeline per seed, score frozen tests + silver dev, write mean +/- sd to metrics/seeds/summary.md (pipe-v020 = the 0.2.0 recipe, kept from the first run)"
+    script:
+      - "python scripts/seed_runs.py train ud-idn2 configs/ud-udtok.cfg corpus/ud-exp/idn corpus/ud/gsd-dev.spacy --jobs 2"
+      - "python scripts/seed_runs.py train ner18-fixed configs/ner-udtok.cfg corpus/ner18-exp/train corpus/ner18-exp/dev --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-fixed ud-idn2 ner18-fixed"
+      - "python scripts/seed_runs.py evaluate pipe-fixed"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary.md pipe-v020 pipe-fixed"
+    deps: ["corpus/ud-exp/idn", "corpus/ner18-exp/train", "corpus/ner18-exp/dev", "corpus/ner18/silverdev.spacy", "scripts/seed_runs.py"]
+    outputs: ["metrics/seeds/summary.md"]
 
   - name: package
     help: "Build the id_core_news_sm wheel (custom tokenizer + rules bundled)"

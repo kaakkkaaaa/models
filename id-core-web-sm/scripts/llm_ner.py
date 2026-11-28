@@ -8,12 +8,14 @@ Usage:
       Spans that a source marked but our schema left missing (NERP IND/EVT,
       ORG spans neutralised by prepare_nerp.py) are classified once per
       distinct lowercased text as ORG / PRODUCT / EVENT / WORK_OF_ART / DATE / OTHER.
-  python scripts/llm_ner.py merge-v2 IN.spacy [CLASSIFIED_JSONL PRESPLIT.spacy] OUT.spacy
+  python scripts/llm_ner.py merge-v2 IN.spacy [CLASSIFIED_JSONL PRESPLIT.spacy] OUT.spacy [--lexicon LEXICON_JSON]
       Fills classified missing spans (OTHER stays missing), then adds rule
       spans (scripts/id_rules.py) on O/missing tokens. PRESPLIT is the same
       file before split_place.py (same docs, same order): runs that were PLACE
       there are unresolved places, never filled with a classified label.
       Classify from the PRESPLIT files, where places are still entities.
+      With --lexicon the rules run on the pipeline's own tokenization of each
+      sentence (as at runtime) and are mapped back to the source tokens.
   python scripts/llm_ner.py merge IN.spacy LLM_JSONL LEXICON_JSON OUT.spacy
       Adds LLM spans and rule spans (scripts/id_rules.py) to tokens that are O
       or missing; existing gold entities are never changed. A source span that
@@ -30,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -42,7 +45,10 @@ from spacy.util import filter_spans
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-OLLAMA = "http://localhost:11434/api/chat"
+# Ollama server: OLLAMA_HOST as the ollama CLI reads it (host:port or a URL).
+# Default is the local server; `pixi run colab-tunnel` serves Colab's on 127.0.0.1:11435.
+_HOST = os.environ.get("OLLAMA_HOST", "127.0.0.1:11434")
+OLLAMA = (_HOST if "://" in _HOST else f"http://{_HOST}").rstrip("/") + "/api/chat"
 NEW_LABELS = ["NORP", "PRODUCT", "EVENT", "WORK_OF_ART", "LANGUAGE"]
 SCHEMA = {"type": "object", "properties": {"entities": {"type": "array", "items": {
     "type": "object", "properties": {"text": {"type": "string"}, "label": {"type": "string", "enum": NEW_LABELS}},
@@ -122,7 +128,29 @@ def classify_missing(out: Path, srcs: list[Path], model: str) -> None:
     print(f"classified {len(todo)} distinct spans -> {out}")
 
 
-def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | None = None) -> None:
+def rule_spans_retokenized(rules, tokenizer, doc, counts):
+    """Rule spans for `doc`, found on the pipeline's tokenization of its text.
+
+    The rules are written for the UD-style tokenizer the pipeline uses at
+    runtime. The NER sources keep their own tokens (`23/3/2016` as one token,
+    so `Senin (23/3/2016)` could not match). Spans are mapped back to the
+    source tokens by character offsets; a span that does not start and end on
+    source token boundaries is skipped and counted.
+    """
+    if tokenizer is None:
+        return rules.find(doc)
+    spans = []
+    for s in rules.find(tokenizer(doc.text)):
+        mapped = doc.char_span(s.start_char, s.end_char, label=s.label_)
+        if mapped is None:
+            counts["rule-misaligned"] = counts.get("rule-misaligned", 0) + 1
+        else:
+            spans.append(mapped)
+    return filter_spans(spans)
+
+
+def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | None = None,
+             lexicon: str | None = None) -> None:
     import id_rules
 
     labels = {}
@@ -133,6 +161,11 @@ def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | Non
                 labels[r["text"]] = r["label"]
     nlp = spacy.blank("id")
     rules = id_rules.RuleNER(nlp)
+    tokenizer = None
+    if lexicon:
+        from id_tokenizer import IndonesianUDTokenizer
+        tokenizer = IndonesianUDTokenizer(nlp)
+        tokenizer.initialize(lexicon_path=lexicon)
     db, counts = DocBin(), {}
     pre_docs = list(DocBin().from_disk(presplit).get_docs(nlp.vocab)) if presplit else None
     for n, doc in enumerate(DocBin().from_disk(src).get_docs(nlp.vocab)):
@@ -149,7 +182,8 @@ def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | Non
                 filled.append(doc.char_span(run.start_char, run.end_char, label=lab))
                 counts[f"llm:{lab}"] = counts.get(f"llm:{lab}", 0) + 1
         taken = {t for e in ents + filled for t in range(e.start, e.end)}
-        rule_spans = [s for s in rules.find(doc) if not taken.intersection(range(s.start, s.end))]
+        rule_spans = [s for s in rule_spans_retokenized(rules, tokenizer, doc, counts)
+                      if not taken.intersection(range(s.start, s.end))]
         for s in rule_spans:
             counts[s.label_] = counts.get(s.label_, 0) + 1
         new = ents + filled + rule_spans
@@ -240,6 +274,7 @@ if __name__ == "__main__":
     ap.add_argument("args", nargs="+")
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--lexicon", help="merge-v2: tokenizer lexicon; rules then run on the pipeline's tokenization")
     a = ap.parse_args()
     if a.cmd == "annotate":
         annotate(Path(a.args[0]), Path(a.args[1]), a.model, a.limit)
@@ -247,8 +282,8 @@ if __name__ == "__main__":
         classify_missing(Path(a.args[0]), [Path(x) for x in a.args[1:]], a.model)
     elif a.cmd == "merge-v2":
         if len(a.args) == 4:
-            merge_v2(Path(a.args[0]), Path(a.args[1]), Path(a.args[3]), Path(a.args[2]))
+            merge_v2(Path(a.args[0]), Path(a.args[1]), Path(a.args[3]), Path(a.args[2]), a.lexicon)
         else:
-            merge_v2(Path(a.args[0]), None, Path(a.args[-1]))
+            merge_v2(Path(a.args[0]), None, Path(a.args[-1]), lexicon=a.lexicon)
     else:
         merge(Path(a.args[0]), Path(a.args[1]), a.args[2], Path(a.args[3]))

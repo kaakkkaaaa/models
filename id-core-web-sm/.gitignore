@@ -2,10 +2,15 @@
 assets/
 # Derived from assets.
 corpus/
-training/
+training
+training.nosync/
 logs/
 .venv/
 __pycache__/
 project.lock
 # Built wheels and Hugging Face upload staging (published to firqaaa/id_core_news_sm).
 packages/
+# Pixi environment (Colab CLI).
+.pixi/
+# Intermediate per-seed scores (summarised in metrics/seeds/*.json).
+metrics/seeds/tmp/

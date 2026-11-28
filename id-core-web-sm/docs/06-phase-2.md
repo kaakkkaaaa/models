@@ -6,7 +6,7 @@ Decisions recorded with the user:
 - **The model is research-only**, so the non-commercial IDN Tagged Corpus may be used. The published model is CC BY-NC-SA 4.0.
 - **The new NER labels were developed against a *silver* dev set** (gold PERSON/ORG/place spans plus rule and LLM labels), because no human-annotated 18-label test set exists yet. Silver-dev scores are a guide for development, not results.
 
-All other numbers are on the frozen test sets ([04](04-test-sets.md)), from single training runs. Differences of about 1 point are within run-to-run noise.
+All other numbers are on the frozen test sets ([04](04-test-sets.md)), from single training runs. A later 3-seed check ([07](07-noise-and-rule-fix.md#1-run-to-run-noise)) measured the noise: about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F per test set.
 
 ## Summary
 
@@ -96,7 +96,7 @@ The NERP drop is expected. The model now predicts ORG on NERP text, and the NERP
 
 ## 7. Known issue: rules ran on source tokens when building training data
 
-When the 18-label data was built, the rules ran on each NER source's original tokens. In those, `23/3/2016` is one token, so the bracketed-date pattern `Senin (23/3/2016)` never matched, and the silver labels have `Senin` alone. At runtime the UD-style tokenizer splits the date and the rule matches. That is why the final pipeline lets a longer rule span replace rule-type entities it fully covers: it fixes `UU No. 2 Tahun 2012` (previously LAW + DATE + DATE) and `Senin (23/3/2016)`. **Next:** re-tokenize with the pipeline tokenizer before applying rules in `merge-v2`, then retrain.
+When the 18-label data was built, the rules ran on each NER source's original tokens. In those, `23/3/2016` is one token, so the bracketed-date pattern `Senin (23/3/2016)` never matched, and the silver labels have `Senin` alone. At runtime the UD-style tokenizer splits the date and the rule matches. That is why the final pipeline lets a longer rule span replace rule-type entities it fully covers: it fixes `UU No. 2 Tahun 2012` (previously LAW + DATE + DATE) and `Senin (23/3/2016)`. **Fixed after release** ([07](07-noise-and-rule-fix.md#2-rule-tokenization-fix)): `merge-v2` now runs the rules on the pipeline tokenization. Over 3 seeds the retrained model is within noise of 0.2.0.
 
 ## Published model
 
@@ -108,6 +108,6 @@ When the 18-label data was built, the rules ran on each NER source's original to
 ## Next
 
 1. **A human-annotated NER-18 test set** ([04](04-test-sets.md)). It's the only way to report 18-label results.
-2. Fix the rule tokenization issue (section 7) and retrain the NER model.
+2. ~~Fix the rule tokenization issue (section 7) and retrain the NER model.~~ Done ([07](07-noise-and-rule-fix.md)).
 3. Get the silver-tree LAS gain (+2.8) without losing sentence F.
 4. More, and cleaner, PRODUCT / EVENT / WORK_OF_ART data. These are the weakest labels.
