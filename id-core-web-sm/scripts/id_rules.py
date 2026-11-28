@@ -139,8 +139,9 @@ def _patterns() -> list[tuple[str, list, int, int]]:
                   {"LOWER": {"IN": [m for m in MONTHS if len(m) > 3 and m != "sept"]}},
                   {"LOWER": {"IN": ["lalu", "depan", "ini", "mendatang", "silam"]}, "OP": "?"}], 0, 0),
         # Bracketed day/month as used in news datelines: (22/3), (9/2/2014)
+        # (the brackets are matched but not part of the entity)
         ("DATE", [{"ORTH": "("}, DAY_NUM, {"ORTH": "/"}, {"TEXT": {"REGEX": r"^(1[0-2]|0?[1-9])$"}},
-                  {"ORTH": "/", "OP": "?"}, {"TEXT": {"REGEX": r"^\d{2,4}$"}, "OP": "?"}, {"ORTH": ")"}], 0, 0),
+                  {"ORTH": "/", "OP": "?"}, {"TEXT": {"REGEX": r"^\d{2,4}$"}, "OP": "?"}, {"ORTH": ")"}], 1, 1),
         # Years before/after the common era
         ("DATE", [{"LOWER": "tahun", "OP": "?"}, {"TEXT": {"REGEX": r"^\d{1,4}(-\d{1,4})?$"}},
                   {"ORTH": "-", "OP": "?"}, {"TEXT": {"REGEX": r"^\d{1,4}$"}, "OP": "?"},
