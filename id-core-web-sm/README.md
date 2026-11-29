@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Published on Hugging Face as **[`firqaaa/id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm)** 0.2.0.
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.2.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -47,8 +47,10 @@ The other 13 NER labels have **no human-annotated test set** yet. On the silver 
 
 ## Use it
 
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl):
+
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl
+pip install <wheel URL>
 ```
 
 ```python

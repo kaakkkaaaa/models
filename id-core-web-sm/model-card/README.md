@@ -71,8 +71,10 @@ Components:
 
 ## Install and use
 
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl):
+
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl
+pip install <wheel URL>
 ```
 
 ```python
