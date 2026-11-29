@@ -16,6 +16,16 @@ model-index:
   results:
   - task:
       type: token-classification
+      name: Tokenization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-GSD r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.9964
+      name: Token F1
+  - task:
+      type: token-classification
       name: POS (UPOS)
     dataset:
       type: universal_dependencies
@@ -26,17 +36,182 @@ model-index:
       name: UPOS accuracy
   - task:
       type: token-classification
+      name: Morphological features
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-GSD r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9432
+      name: Feats accuracy
+  - task:
+      type: token-classification
+      name: Lemmatization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-GSD r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.8012
+      name: Lemma accuracy
+    - type: accuracy
+      value: 0.9764
+      name: Lemma accuracy (case-insensitive)
+  - task:
+      type: token-classification
       name: Dependency parsing
     dataset:
       type: universal_dependencies
       name: UD Indonesian-GSD r2.19 (test)
     metrics:
-    - type: las
-      value: 0.7540
-      name: LAS
     - type: uas
       value: 0.8427
       name: UAS
+    - type: las
+      value: 0.7540
+      name: LAS
+  - task:
+      type: token-classification
+      name: Sentence segmentation
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-GSD r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.8842
+      name: Sentence F1
+  - task:
+      type: token-classification
+      name: Tokenization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.9899
+      name: Token F1
+  - task:
+      type: token-classification
+      name: POS (UPOS)
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9455
+      name: UPOS accuracy
+  - task:
+      type: token-classification
+      name: Morphological features
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9459
+      name: Feats accuracy
+  - task:
+      type: token-classification
+      name: Lemmatization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9245
+      name: Lemma accuracy
+    - type: accuracy
+      value: 0.9673
+      name: Lemma accuracy (case-insensitive)
+  - task:
+      type: token-classification
+      name: Dependency parsing
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: uas
+      value: 0.7885
+      name: UAS
+    - type: las
+      value: 0.6889
+      name: LAS
+  - task:
+      type: token-classification
+      name: Sentence segmentation
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-CSUI r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.8544
+      name: Sentence F1
+  - task:
+      type: token-classification
+      name: Tokenization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.9943
+      name: Token F1
+  - task:
+      type: token-classification
+      name: POS (UPOS)
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9316
+      name: UPOS accuracy
+  - task:
+      type: token-classification
+      name: Morphological features
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9123
+      name: Feats accuracy
+  - task:
+      type: token-classification
+      name: Lemmatization
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: accuracy
+      value: 0.9008
+      name: Lemma accuracy
+    - type: accuracy
+      value: 0.9174
+      name: Lemma accuracy (case-insensitive)
+  - task:
+      type: token-classification
+      name: Dependency parsing
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: uas
+      value: 0.8179
+      name: UAS
+    - type: las
+      value: 0.6682
+      name: LAS
+  - task:
+      type: token-classification
+      name: Sentence segmentation
+    dataset:
+      type: universal_dependencies
+      name: UD Indonesian-PUD r2.19 (test)
+    metrics:
+    - type: f1
+      value: 0.9079
+      name: Sentence F1
   - task:
       type: token-classification
       name: NER (PERSON/ORG/PLACE)
