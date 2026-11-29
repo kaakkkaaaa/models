@@ -12,6 +12,7 @@ vars:
   ner_fold: "01"          # IndoLEM 5-fold splits; baseline uses fold 01
   gpu: -1
   seed: 0
+  init_tok2vec: "training/pretrain/wiki-indo4b-pass1.bin"   # variant B: Wikipedia + truecased Indo4B, 1 pass
 
 directories: ["assets", "corpus", "configs", "training", "metrics", "scripts", "docs", "mappings", "manifests", "annotation"]
 
@@ -95,6 +96,26 @@ assets:
   - dest: "assets/ner/wikiann/test.parquet"
     url: "https://huggingface.co/datasets/unimelb-nlp/wikiann/resolve/f0a3be6dc5564c0cc4150bb660144800a1f539d4/id/test-00000-of-00001.parquet"
     description: "WikiANN id test"
+
+  # --- Raw text for tok2vec pretraining (extra: `weasel assets --extra`) ---
+  - dest: "assets/pretrain/wikipedia-id/train-00000-of-00003.parquet"
+    url: "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.id/train-00000-of-00003.parquet"
+    description: "Indonesian Wikipedia 2023-11-01 dump, part 1/3 (CC BY-SA 3.0 / GFDL)"
+    extra: true
+  - dest: "assets/pretrain/wikipedia-id/train-00001-of-00003.parquet"
+    url: "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.id/train-00001-of-00003.parquet"
+    description: "Indonesian Wikipedia 2023-11-01 dump, part 2/3 (CC BY-SA 3.0 / GFDL)"
+    extra: true
+  - dest: "assets/pretrain/wikipedia-id/train-00002-of-00003.parquet"
+    url: "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.id/train-00002-of-00003.parquet"
+    description: "Indonesian Wikipedia 2023-11-01 dump, part 3/3 (CC BY-SA 3.0 / GFDL)"
+    extra: true
+
+  - dest: "assets/pretrain/indo4b/dataset_wot_uncased_blanklines.tar.xz"
+    url: "https://drive.usercontent.google.com/download?id=1WDphb60lXzspY1dBA0lLJWV4jx4VZR8u&export=download&confirm=t"
+    checksum: "945dcbe06bf983af0e8461173262cf28"
+    description: "Indo4B (IndoNLU), 6.0 GB, lowercased; SEACrowd states CC0 but contents are third-party text. The SEACrowd/indo4b loader URL is dead"
+    extra: true
 
   # --- POS --------------------------------------------------------------
   - dest: "assets/pos/idn/Indonesian_Manually_Tagged_Corpus.tsv"
@@ -430,6 +451,35 @@ commands:
       - "python scripts/seed_runs.py summarize metrics/seeds/summary.md pipe-v020 pipe-fixed"
     deps: ["corpus/ud-exp/idn", "corpus/ner18-exp/train", "corpus/ner18-exp/dev", "corpus/ner18/silverdev.spacy", "scripts/seed_runs.py"]
     outputs: ["metrics/seeds/summary.md"]
+
+  - name: prepare-pretrain
+    help: "Raw text for tok2vec pretraining (needs `weasel assets --extra`): filtered Wikipedia, a Wikipedia casing table, a truecased Indo4B sample, and their shuffled mix (variant B)"
+    script:
+      - "python scripts/prepare_pretrain.py wikipedia assets/pretrain/wikipedia-id.jsonl assets/pretrain/wikipedia-id/train-00000-of-00003.parquet assets/pretrain/wikipedia-id/train-00001-of-00003.parquet assets/pretrain/wikipedia-id/train-00002-of-00003.parquet"
+      - "python scripts/prepare_pretrain.py casing assets/pretrain/casing-wikipedia.json assets/pretrain/wikipedia-id.jsonl"
+      - "python scripts/prepare_pretrain.py indo4b assets/pretrain/indo4b-truecased.jsonl assets/pretrain/indo4b/dataset_wot_uncased_blanklines.tar.xz assets/pretrain/casing-wikipedia.json"
+      - "python scripts/prepare_pretrain.py mix assets/pretrain/wiki-indo4b.jsonl assets/pretrain/wikipedia-id.jsonl assets/pretrain/indo4b-truecased.jsonl --seed 0"
+    deps: ["assets/pretrain/wikipedia-id", "assets/pretrain/indo4b/dataset_wot_uncased_blanklines.tar.xz", "scripts/prepare_pretrain.py"]
+    outputs: ["assets/pretrain/wiki-indo4b.jsonl"]
+
+  - name: pretrain
+    help: "MANUAL, ~2.5 h on an Apple-silicon Mac (or a Colab T4, see colab/README.md): spacy pretrain, 1 pass over variant B's text -> ${vars.init_tok2vec}. Uses thinc-apple-ops only here, via uv --with"
+    script:
+      - "uv run --with thinc-apple-ops python -m spacy pretrain configs/pretrain.cfg training/pretrain/wiki-indo4b --code scripts/id_tokenizer.py --paths.raw_text assets/pretrain/wiki-indo4b.jsonl --pretraining.max_epochs 1"
+      - "cp training/pretrain/wiki-indo4b/model0.bin ${vars.init_tok2vec}"
+    deps: ["assets/pretrain/wiki-indo4b.jsonl", "configs/pretrain.cfg"]
+    outputs: ["training/pretrain/wiki-indo4b/model0.bin"]
+
+  - name: seeds-pretrain
+    help: "MANUAL, ~1 h: UD + NER from the pretrained tok2vec with seeds 0-2, scored like `seeds`; adds the pipe-wikib column to metrics/seeds/summary-pretrain.md"
+    script:
+      - "python scripts/seed_runs.py train ud-wikib configs/ud-udtok.cfg corpus/ud-exp/idn corpus/ud/gsd-dev.spacy --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py train ner18-wikib configs/ner-udtok.cfg corpus/ner18-exp/train corpus/ner18-exp/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-wikib ud-wikib ner18-wikib"
+      - "python scripts/seed_runs.py evaluate pipe-wikib"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-pretrain.md pipe-fixed pipe-wiki1 pipe-wiki2 pipe-wikib"
+    deps: ["corpus/ud-exp/idn", "corpus/ner18-exp/train", "corpus/ner18/silverdev.spacy", "scripts/seed_runs.py"]
+    outputs: ["metrics/seeds/summary-pretrain.md"]
 
   - name: package
     help: "Build the id_core_news_sm wheel (custom tokenizer + rules bundled)"

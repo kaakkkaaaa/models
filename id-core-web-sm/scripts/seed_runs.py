@@ -3,8 +3,9 @@ the mean and standard deviation, so that differences can be told apart from
 run-to-run noise.
 
 Usage:
-  python scripts/seed_runs.py train NAME CONFIG TRAIN DEV [--seeds 0 1 2] [--jobs 3] [--reuse SEED=DIR ...]
+  python scripts/seed_runs.py train NAME CONFIG TRAIN DEV [--seeds 0 1 2] [--jobs 3] [--reuse SEED=DIR ...] [--init-tok2vec BIN]
       spacy train CONFIG once per seed -> training/seeds/NAME-sSEED.
+      --init-tok2vec starts tok2vec from `spacy pretrain` weights.
       --reuse links an existing run (same data, config and seed) instead of training it.
   python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2]
       scripts/assemble.py --with-idn: UD_NAME-sSEED + NER_NAME-sSEED -> NAME-sSEED.
@@ -55,6 +56,13 @@ def run(cmd: list[str], log: Path) -> None:
 
 
 def train(a) -> None:
+    if a.init_tok2vec:
+        from spacy.util import load_config
+
+        # spaCy loads [initialize] init_tok2vec only when [pretraining] is filled in;
+        # with an empty section it ignores the weights without a warning.
+        if not load_config(a.config, interpolate=False).get("pretraining"):
+            raise SystemExit(f"{a.config} has an empty [pretraining] section; --init-tok2vec would be ignored")
     reuse = dict(kv.split("=", 1) for kv in a.reuse)
     jobs = []
     for s in a.seeds:
@@ -72,7 +80,8 @@ def train(a) -> None:
         s, out = job
         print(f"train   {out}", flush=True)
         run([PY, "-m", "spacy", "train", a.config, "--code", "scripts/id_tokenizer.py", "--output", str(out),
-             "--paths.train", a.train, "--paths.dev", a.dev, "--system.seed", str(s), "--gpu-id", "-1"],
+             "--paths.train", a.train, "--paths.dev", a.dev, "--system.seed", str(s), "--gpu-id", "-1",
+             *(["--paths.init_tok2vec", a.init_tok2vec] if a.init_tok2vec else [])],
             LOGS / f"train-{a.name}-s{s}.log")
         print(f"done    {out}", flush=True)
 
@@ -155,6 +164,7 @@ def main() -> None:
     p = sub.add_parser("train")
     p.add_argument("name"); p.add_argument("config"); p.add_argument("train"); p.add_argument("dev")
     p.add_argument("--reuse", nargs="*", default=[])
+    p.add_argument("--init-tok2vec", help="pretrained tok2vec weights (spacy pretrain output)")
     p = sub.add_parser("assemble")
     p.add_argument("name"); p.add_argument("ud"); p.add_argument("ner")
     p = sub.add_parser("evaluate")

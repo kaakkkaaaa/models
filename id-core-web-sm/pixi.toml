@@ -29,6 +29,23 @@ colab-down = "colab stop -s ollama"
 # 1. Start a Colab GPU machine, install Ollama on it, pull the model.
 #    pixi run colab-up                       (T4, qwen3:8b)
 #    pixi run colab-up T4 qwen3:14b
+
+# --- tok2vec pretraining on a Colab GPU (session "pretrain") -------------
+# Progress: last log lines and GPU use.
+pretrain-log = "colab ssh -s pretrain -- 'tail -n 8 /content/pretrain/pretrain.log; ls /content/pretrain/out; nvidia-smi --query-gpu=name,utilization.gpu,memory.used --format=csv'"
+
+# Download the latest weights to training/pretrain/ (spaCy names them model{epoch}.bin / model-last.bin).
+pretrain-fetch = "mkdir -p training/pretrain && colab download -s pretrain /content/pretrain/out/model-last.bin training/pretrain/model-last.bin && colab download -s pretrain /content/pretrain/pretrain.log logs/pretrain-colab.log && ls -la training/pretrain"
+
+# Copy checkpoints to the Mac every 5 minutes until the run ends:  pixi run pretrain-watch [remote_out] [local_dir]
+# Runs under `caffeinate -is`: if the Mac idle-sleeps, its connection drops and free Colab
+# reclaims the runtime (all three cut-offs on 2026-11-29 followed an idle sleep).
+# Closing the lid still sleeps the Mac unless it is on power with an external display.
+pretrain-watch = { cmd = "COLAB=colab caffeinate -is colab/fetch_checkpoints.sh pretrain /content/pretrain/{{ remote }} {{ local }}", args = [{ arg = "remote", default = "out" }, { arg = "local", default = "training/pretrain/colab" }] }
+
+# Stop the machine (download the weights first).
+pretrain-down = "colab stop -s pretrain"
+
 [tasks.colab-up]
 args = [{ arg = "gpu", default = "T4" }, { arg = "model", default = "qwen3:8b" }]
 cmd = """
@@ -44,3 +61,26 @@ cmd = """
 echo 'Colab Ollama on 127.0.0.1:11435 - in another terminal: export OLLAMA_HOST=127.0.0.1:11435' &&
 ssh -N -L 11435:127.0.0.1:11434 -o ProxyCommand='colab ssh --proxy-mode -s ollama' -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR -o ServerAliveInterval=30 -o ExitOnForwardFailure=yes root@colab-ollama
 """
+
+# 1. Start a GPU machine for pretraining:  pixi run pretrain-up   (or: pixi run pretrain-up L4)
+[tasks.pretrain-up]
+args = [{ arg = "gpu", default = "T4" }]
+cmd = "colab new --gpu {{ gpu }} -s pretrain"
+
+# 2. Upload config, tokenizer and raw text (~300 MB gzipped) to /content/pretrain.
+#    The text goes over SSH: `colab upload` fails with HTTP 500 on files this large.
+[tasks.pretrain-upload]
+cmd = """
+test -f assets/pretrain/wikipedia-id.jsonl.gz || gzip -k assets/pretrain/wikipedia-id.jsonl &&
+colab ssh -s pretrain -- mkdir -p /content/pretrain &&
+colab upload -s pretrain configs/pretrain.cfg /content/pretrain/pretrain.cfg &&
+colab upload -s pretrain scripts/id_tokenizer.py /content/pretrain/id_tokenizer.py &&
+colab upload -s pretrain corpus/tokenizer/lexicon.json /content/pretrain/lexicon.json &&
+colab upload -s pretrain colab/setup_pretrain.sh /content/pretrain/setup_pretrain.sh &&
+colab ssh -s pretrain -- "cat > /content/pretrain/wikipedia-id.jsonl.gz" < assets/pretrain/wikipedia-id.jsonl.gz
+"""
+
+# 3. Install spaCy and start pretraining in the background:  pixi run pretrain-start [epochs]
+[tasks.pretrain-start]
+args = [{ arg = "epochs", default = "3" }]
+cmd = "colab ssh -s pretrain -- bash /content/pretrain/setup_pretrain.sh {{ epochs }}"

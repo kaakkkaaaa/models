@@ -14,3 +14,5 @@ packages/
 .pixi/
 # Intermediate per-seed scores (summarised in metrics/seeds/*.json).
 metrics/seeds/tmp/
+# Staging folder for the private Hugging Face dataset repo.
+hf-data.nosync/

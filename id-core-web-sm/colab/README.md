@@ -39,3 +39,23 @@ pixi run colab-down               # stop the machine; a running one keeps using 
 - **Speed.** A single request on a T4 runs at about the same speed as on an M3 Pro. The scripts send one request at a time, so a T4 only helps with a larger model (`qwen3:14b`, ~9 GB, fits in the T4's 16 GB) or after making the scripts send parallel requests.
 - **Reproducibility.** With the same model digest and temperature 0, CUDA can still give a few different answers from Apple's GPU. The published model's labels are committed in [`mappings/llm/nerp-classified-qwen3-8b.jsonl`](../mappings/llm/nerp-classified-qwen3-8b.jsonl). Write a Colab run to a new file and check `ollama list` for the digest.
 - **Data.** Only span text and sentences from training files go to the VM, never frozen test sets (see the scripts' docstrings). Free Colab machines stop after about 90 minutes idle and 12 hours at most. The scripts write one line per result and resume from where they stopped.
+
+## tok2vec pretraining on a Colab GPU
+
+The same CLI runs `spacy pretrain` on a Colab GPU (session `pretrain`); see [docs/08](../docs/08-pretraining.md).
+
+```bash
+pixi run pretrain-up                  # T4 (paid GPUs: pixi run pretrain-up L4)
+pixi run pretrain-upload              # config, tokenizer, lexicon, setup script, Wikipedia text
+pixi run pretrain-start 2             # passes; runs in the background on the VM
+pixi run pretrain-watch               # copy checkpoints to training/pretrain/colab every 5 min (keep running)
+pixi run pretrain-log                 # progress and GPU use
+pixi run pretrain-down                # stop the VM once the weights are downloaded
+```
+
+`colab/setup_pretrain.sh EPOCHS TEXT OUT [RESUME_BIN]` runs on the VM; other texts go to `/content/pretrain/TEXT.jsonl.gz` with `colab ssh -s pretrain -- "cat > FILE" < FILE`.
+
+- **Keep the Mac awake.** Free Colab reclaims a runtime soon after its client disconnects, and an idle-sleeping Mac disconnects. `pretrain-watch` runs under `caffeinate -is`; the lid must stay open, or the Mac must be on power with an external display.
+- **Expect cut-offs anyway on the free tier,** and a 503 after a few GPU hours a day. To resume, upload the last checkpoint as `resume/model0.bin` (spaCy then starts at the next pass), and give it only the unread part of the shuffled text, so no text is read twice.
+- **Speed:** the T4 is CPU-bound by the Python tokenizer (~30k words/s, GPU ~35% busy). An Apple-silicon Mac with `thinc-apple-ops` is as fast; see `weasel run pretrain`.
+- **Large files:** `colab upload` fails with HTTP 500 on files of a few hundred MB, so the text goes over `colab ssh`.

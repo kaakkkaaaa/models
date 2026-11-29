@@ -24,6 +24,7 @@ Components:
 | 1 | UD-style tokenizer, rule entities, truecased NERP, PLACE → GPE/LOC/FAC, LLM place labels tried | [05-phase-1.md](docs/05-phase-1.md) |
 | 2 | IDN POS data, silver trees tried, 18 NER labels, pipeline published | [06-phase-2.md](docs/06-phase-2.md) · [model card](model-card/README.md) |
 | – | Run-to-run noise over 3 seeds; rule tokenization fix in the NER data | [07-noise-and-rule-fix.md](docs/07-noise-and-rule-fix.md) · [3-seed scores](metrics/seeds/summary.md) |
+| – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7 (not yet released) | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
 
 ## Current results (id_core_news_sm 0.2.0)
 
@@ -77,6 +78,7 @@ uv run weasel run push-hf      # manual: needs `hf auth login`
 
 A few commands sit outside the workflows:
 - `seeds` (manual, ~1 h) retrains with 3 seeds and writes mean ± sd to [`metrics/seeds/summary.md`](metrics/seeds/summary.md).
+- `prepare-pretrain`, `pretrain` (manual, ~2.5 h) and `seeds-pretrain` build the pretraining text, pretrain tok2vec and score it over 3 seeds; they need `weasel assets --extra` (Wikipedia + the 6 GB Indo4B archive). Pretraining can also run on a Colab GPU ([colab/README.md](colab/README.md)).
 - `freeze` and `gazetteer` are one-time. `freeze` must not be re-run casually ([why](docs/04-test-sets.md)), and `gazetteer` needs the network; its output is committed.
 - `silver-trees`, `llm-validate` and `llm-label` are experiments the published model doesn't use.
 - `llm-classify-nerp` (Ollama + `qwen3:8b`) is optional: its output, the LLM labels the published model was trained with, is committed as [`mappings/llm/nerp-classified-qwen3-8b.jsonl`](mappings/llm/nerp-classified-qwen3-8b.jsonl), because a rerun with a newer model may give different labels.
@@ -107,7 +109,7 @@ More tasks and details: [colab/README.md](colab/README.md).
 ## Next
 
 1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
-2. Pretrain tok2vec on raw Indonesian text (`spacy pretrain`).
+2. Release 0.3.0 with the pretrained tok2vec ([08](docs/08-pretraining.md)).
 3. Get the silver-tree LAS gain (+2.8) without the sentence-F loss.
 4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
 
