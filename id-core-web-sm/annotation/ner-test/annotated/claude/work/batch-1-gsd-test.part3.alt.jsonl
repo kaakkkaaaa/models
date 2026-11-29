@@ -1,0 +1,3 @@
+{"id": "test-s287", "second_annotator_entities": [{"text": "Buddha", "label": "NORP"}, {"text": "Korea", "label": "NORP"}, {"text": "Amerika", "label": "GPE"}, {"text": "Chogye", "label": "NORP"}]}
+{"id": "test-s298", "second_annotator_entities": [{"text": "Farragut", "label": "PERSON"}, {"text": "18", "label": "CARDINAL"}, {"text": "Union", "label": "ORG"}, {"text": "4", "label": "CARDINAL"}, {"text": "14", "label": "CARDINAL"}, {"text": "konfederasi", "label": "NORP"}, {"text": "Teluk Mobile", "label": "LOC"}]}
+{"id": "test-s319", "second_annotator_entities": [{"text": "Taurat", "label": "LAW"}]}

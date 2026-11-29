@@ -294,6 +294,76 @@ model-index:
       name: NER F1
   - task:
       type: token-classification
+      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+    dataset:
+      type: ner18-test
+      name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
+    metrics:
+    - type: precision
+      value: 0.6908
+      name: NER precision, all labels
+    - type: recall
+      value: 0.6273
+      name: NER recall, all labels
+    - type: f1
+      value: 0.6575
+      name: NER F1, all labels
+    - type: f1
+      value: 0.6571
+      name: PERSON F1
+    - type: f1
+      value: 0.3415
+      name: NORP F1
+    - type: f1
+      value: 0.4694
+      name: FAC F1
+    - type: f1
+      value: 0.5642
+      name: ORG F1
+    - type: f1
+      value: 0.6856
+      name: GPE F1
+    - type: f1
+      value: 0.4944
+      name: LOC F1
+    - type: f1
+      value: 0.2222
+      name: PRODUCT F1
+    - type: f1
+      value: 0.2187
+      name: EVENT F1
+    - type: f1
+      value: 0.1687
+      name: WORK_OF_ART F1
+    - type: f1
+      value: 0.1905
+      name: LAW F1
+    - type: f1
+      value: 0.3636
+      name: LANGUAGE F1
+    - type: f1
+      value: 0.7521
+      name: DATE F1
+    - type: f1
+      value: 0.4444
+      name: TIME F1
+    - type: f1
+      value: 0.9191
+      name: PERCENT F1
+    - type: f1
+      value: 0.8167
+      name: MONEY F1
+    - type: f1
+      value: 0.5714
+      name: QUANTITY F1
+    - type: f1
+      value: 0.7833
+      name: ORDINAL F1
+    - type: f1
+      value: 0.7571
+      name: CARDINAL F1
+  - task:
+      type: token-classification
       name: NER, 18 OntoNotes labels (silver dev, not a test set)
     dataset:
       type: silver-dev
@@ -390,7 +460,7 @@ Components:
 pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.4.1-py3-none-any.whl
 ```
 
-Earlier wheels are still in this repo: `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
+Earlier wheels are still in this repo: `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
 
 ```python
 import spacy
@@ -449,14 +519,19 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 
 Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 83.18, NER UGM 76.55, NERGRIT 65.38, Luthfi 69.32 and NERP 73.56.
 
-**The full 18-label NER has no human-annotated Indonesian test set yet.** For development it was scored on a *silver* dev set: gold person, organisation and place spans, plus rule and LLM labels for the others. These numbers show tendencies and are **not** accuracy results:
+**All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by Claude (Anthropic's model), not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
 
-| Label group | Silver dev F1 |
-|---|---|
-| Numbers, dates, times (PERCENT, TIME, QUANTITY, CARDINAL, ORDINAL, DATE, MONEY) | 81–98. Optimistic, because the same rules produced the labels. |
-| LAW, NORP, GPE, LOC, PERSON, FAC, ORG | 72–100 (LAW has few examples) |
-| WORK_OF_ART, PRODUCT, EVENT | **40–55: unreliable** |
-| LANGUAGE | Too few examples to estimate |
+| | F1 |
+|---|---:|
+| **All labels** | **65.75** (precision 69.08, recall 62.73; 3 seeds of this recipe: 65.09 ± 0.58) |
+| PERCENT, MONEY, ORDINAL, CARDINAL, DATE | 91.9, 81.7, 78.3, 75.7, 75.2 |
+| GPE, PERSON, ORG | 68.6, 65.7, 56.4 |
+| QUANTITY, LOC, FAC, TIME | 57.1, 49.4, 46.9, 44.4 |
+| LANGUAGE, NORP, PRODUCT, EVENT, LAW, WORK_OF_ART | 36.4, 34.1, 22.2, 21.9, 19.0, 16.9: **unreliable** |
+
+LANGUAGE, LAW and TIME have fewer than 20 mentions each.
+
+**Silver dev set** (development only, listed separately in the evaluation results). It has gold person, organisation and place spans plus rule and LLM labels, made the same way as the training data. It scored this pipeline at 80.8 overall, 15 points above the NER-18 test, and overstated the rare labels most (LAW and LANGUAGE 100, NORP 88). Don't read its numbers as accuracy.
 
 ## Training data and licences
 
@@ -475,7 +550,7 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Limitations
 
-- **ORG is the weakest of the gold-backed labels.** PRODUCT, EVENT and WORK_OF_ART come from rules and LLM-classified spans of about 70–80% accuracy, and are unreliable.
+- **ORG is the weakest of the frequent labels** (56 F on the NER-18 test). PRODUCT, EVENT, WORK_OF_ART, LAW and NORP come from rules and LLM-classified spans and score under 35 F: don't rely on them.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.

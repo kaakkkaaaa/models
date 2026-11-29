@@ -13,7 +13,8 @@ Usage:
       standalone senter before the parser).
   python scripts/seed_runs.py evaluate NAME [--seeds 0 1 2] [--jobs 3]
       Frozen tests (UD: GSD/CSUI/PUD; NER: the five sets, scored as
-      PERSON/ORG/PLACE) and the silver dev set -> metrics/seeds/NAME-sSEED.json.
+      PERSON/ORG/PLACE; the NER-18 test, all 18 labels, if built) and the silver
+      dev set -> metrics/seeds/NAME-sSEED.json.
       UD sets also get a case-insensitive lemma accuracy (scripts/evaluate_lemma.py).
   python scripts/seed_runs.py lemma-ci NAME [--seeds 0 1 2]
       Adds the case-insensitive lemma accuracy to existing metrics/seeds/NAME-sSEED.json.
@@ -43,6 +44,7 @@ UD_TESTS = {"gsd": "corpus/ud/gsd-test.spacy", "csui": "corpus/ud/csui-test.spac
 NER_TESTS = ["corpus/ner/nergrit-test.spacy", "corpus/ner/nerui-test.spacy", "corpus/ner/nerugm-test.spacy",
              "corpus/ner/singgalang-gold-test.spacy", "corpus/ner/nerp-test.truecased.spacy"]
 SILVER_DEV = "corpus/ner18/silverdev.spacy"
+NER18_TEST = "corpus/ner/ner18-test.spacy"  # Claude-annotated, not human-verified (docs/11)
 UD_KEYS = {"pos_acc": "UPOS", "morph_acc": "Feats", "lemma_acc": "Lemma", "lemma_acc_ci": "Lemma (case-insensitive)",
            "dep_uas": "UAS", "dep_las": "LAS", "sents_f": "Sent F"}
 NER_NAMES = {"nergrit-test": "NERGRIT", "nerui-test": "NER UI", "nerugm-test": "NER UGM",
@@ -152,6 +154,11 @@ def evaluate(a) -> None:
             LOGS / f"eval-{a.name}-s{s}-silverdev.log")
         sd = json.loads((tmp / "silverdev.json").read_text())["silverdev"]
         res["silverdev"] = {"ALL": sd["ents_f"], **{k: v["f"] for k, v in (sd["ents_per_type"] or {}).items()}}
+        if Path(NER18_TEST).exists():
+            run([PY, "scripts/evaluate_ner.py", str(model), str(tmp / "ner18.json"), NER18_TEST],
+                LOGS / f"eval-{a.name}-s{s}-ner18.log")
+            t = json.loads((tmp / "ner18.json").read_text())["ner18-test"]
+            res["ner18"] = {"ALL": t["ents_f"], **{k: v["f"] for k, v in (t["ents_per_type"] or {}).items()}}
         out.write_text(json.dumps(res, indent=2))
         print(f"scored  {out}", flush=True)
 
@@ -179,6 +186,9 @@ def summarize(a) -> None:
     lines.append("\n### NER frozen tests (scored as PERSON/ORG/PLACE)\n\n" + head)
     for k, label in NER_NAMES.items():
         lines.append(f"| {label} | " + " | ".join(cell([r['ner'].get(k) for r in data[n]]) for n in a.names) + " |\n")
+    lines.append("\n### NER-18 test (18 labels; Claude-annotated, not human-verified)\n\n" + head)
+    for k in ["ALL", *SILVER_LABELS]:
+        lines.append(f"| {k} | " + " | ".join(cell([r.get('ner18', {}).get(k) for r in data[n]]) for n in a.names) + " |\n")
     lines.append("\n### Silver dev (a development guide, not a result)\n\n" + head)
     for k in ["ALL", *SILVER_LABELS]:
         lines.append(f"| {k} | " + " | ".join(cell([r['silverdev'].get(k) for r in data[n]]) for n in a.names) + " |\n")

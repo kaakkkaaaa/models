@@ -1,0 +1,4 @@
+{"id": "csui-test-130", "second_annotator_entities": [{"text": "RAPBN 2008", "label": "LAW"}, {"text": "DPR", "label": "ORG"}, {"text": "Jakarta", "label": "GPE"}, {"text": "Kamis", "label": "DATE"}]}
+{"id": "csui-test-164", "second_annotator_entities": [{"text": "2007", "label": "DATE"}, {"text": "400", "label": "CARDINAL"}, {"text": "2650", "label": "CARDINAL"}, {"text": "Indonesia", "label": "GPE"}, {"text": "25.000", "label": "CARDINAL"}, {"text": "21.500", "label": "CARDINAL"}]}
+{"id": "csui-test-222", "second_annotator_entities": [{"text": "Tim Koordinasi Pinjaman Komersial Luar Negeri", "label": "ORG"}]}
+{"id": "csui-test-228", "second_annotator_entities": [{"text": "LPS", "label": "ORG"}, {"text": "BI", "label": "ORG"}, {"text": "BI", "label": "ORG"}, {"text": "9 persen", "label": "PERCENT"}, {"text": "awal pekan lalu", "label": "DATE"}, {"text": "BI", "label": "ORG"}, {"text": "BI", "label": "ORG"}]}

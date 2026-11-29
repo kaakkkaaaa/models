@@ -1,0 +1,3 @@
+{"id": "test-s503", "second_annotator_entities": [{"text": "Husein", "label": "PERSON"}]}
+{"id": "test-s533", "second_annotator_entities": [{"text": "THE B1A4 I: IGNITION", "label": "WORK_OF_ART"}, {"text": "IGNITION", "label": "WORK_OF_ART"}, {"text": "14 Maret", "label": "DATE"}, {"text": "Mnet", "label": "ORG"}, {"text": "M!", "label": "WORK_OF_ART"}]}
+{"id": "test-s557", "second_annotator_entities": [{"text": "Abram", "label": "PERSON"}]}

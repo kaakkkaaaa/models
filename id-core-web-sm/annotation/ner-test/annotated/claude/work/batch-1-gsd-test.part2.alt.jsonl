@@ -1,0 +1,3 @@
+{"id": "test-s198", "second_annotator_entities": [{"text": "gunung Nollo", "label": "LOC"}, {"text": "LATUSOPACUA", "label": "PERSON"}]}
+{"id": "test-s208", "second_annotator_entities": [{"text": "Partha", "label": "PERSON"}, {"text": "Dyah Kebi", "label": "PERSON"}, {"text": "Dyah Wawa", "label": "PERSON"}, {"text": "Dyah Srawana", "label": "PERSON"}, {"text": "Dyah Kebi", "label": "PERSON"}, {"text": "Kerajaan Medang", "label": "GPE"}, {"text": "Mataram", "label": "GPE"}, {"text": "Yogyakarta", "label": "GPE"}]}
+{"id": "test-s263", "second_annotator_entities": [{"text": "Sumbawa", "label": "GPE"}]}

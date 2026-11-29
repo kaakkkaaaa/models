@@ -1,0 +1,140 @@
+{"id": "test-s141", "entities": [{"text": "3", "label": "CARDINAL", "n": 1}, {"text": "ke-4", "label": "ORDINAL", "n": 1}]}
+{"id": "test-s142", "entities": []}
+{"id": "test-s143", "entities": [{"text": "1978", "label": "DATE", "n": 1}, {"text": "Bandar Udara Ngloram", "label": "FAC", "n": 1}, {"text": "PPT Migas", "label": "ORG", "n": 1}]}
+{"id": "test-s144", "entities": [{"text": "Karangmojo", "label": "GPE", "n": 1}, {"text": "Klego", "label": "GPE", "n": 1}, {"text": "Boyolali", "label": "GPE", "n": 1}, {"text": "Jawa Tengah", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}], "note": "lowercase 'kecamatan' treated as non-name head and excluded"}
+{"id": "test-s145", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "Tiber", "label": "LOC", "n": 1}], "note": "lowercase 'sungai' excluded; 'Paus' as title -> O"}
+{"id": "test-s146", "entities": [{"text": "Perancis", "label": "NORP", "n": 1}, {"text": "Le Drapeau Noir", "label": "ORG", "n": 1}, {"text": "The Black Flag", "label": "ORG", "n": 1}, {"text": "tahun 1882", "label": "DATE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}], "note": "Perancis adjectival (French) -> NORP; bracketed English translation of newspaper name tagged ORG too"}
+{"id": "test-s147", "entities": [{"text": "Zip drive", "label": "PRODUCT", "n": 1}, {"text": "Zip drive", "label": "PRODUCT", "n": 2}], "note": "Zip drive (Iomega product) -> PRODUCT; USB/SCSI as standards left O"}
+{"id": "test-s148", "entities": [{"text": "Delisa", "label": "PERSON", "n": 1}]}
+{"id": "test-s149", "entities": [{"text": "Taejong", "label": "PERSON", "n": 1}, {"text": "Jeong Dojeon", "label": "PERSON", "n": 1}], "note": "'Jeong Dojeondengan' is a typo for 'Jeong Dojeon dengan'; span cut inside the token"}
+{"id": "test-s150", "entities": []}
+{"id": "test-s151", "entities": [{"text": "Kamonji B", "label": "GPE", "n": 1}, {"text": "Balaesang", "label": "GPE", "n": 1}, {"text": "Donggala", "label": "GPE", "n": 1}, {"text": "Sulawesi Tengah", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "test-s152", "entities": [{"text": "Kota Tulungagung", "label": "GPE", "n": 1}, {"text": "Kali Ngrowo", "label": "LOC", "n": 1}, {"text": "Kali Brantas", "label": "LOC", "n": 1}, {"text": "Kota Tulungagung", "label": "GPE", "n": 2}, {"text": "dua", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s153", "entities": []}
+{"id": "test-s154", "entities": [{"text": "India", "label": "GPE", "n": 1}]}
+{"id": "test-s155", "entities": [{"text": "Israel", "label": "GPE", "n": 1}, {"text": "Golda Meir", "label": "PERSON", "n": 1}, {"text": "tahun 1972", "label": "DATE", "n": 1}, {"text": "lebih dari 20 tahun", "label": "DATE", "n": 1}]}
+{"id": "test-s156", "entities": [{"text": "Aldo", "label": "PERSON", "n": 1}]}
+{"id": "test-s157", "entities": [{"text": "Gereja Advent", "label": "ORG", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}, {"text": "Austria", "label": "GPE", "n": 1}, {"text": "tahun 2005", "label": "DATE", "n": 1}, {"text": "Perang Dunia II", "label": "EVENT", "n": 1}]}
+{"id": "test-s158", "entities": [{"text": "Johanna", "label": "PERSON", "n": 1}, {"text": "71", "label": "CARDINAL", "n": 1}, {"text": "Kongres Pemuda Kedua", "label": "EVENT", "n": 1}, {"text": "Oktober 1928", "label": "DATE", "n": 1}, {"text": "Sumpah Pemuda", "label": "EVENT", "n": 1}, {"text": "Jalan Kramat Raya", "label": "FAC", "n": 1}]}
+{"id": "test-s159", "entities": [{"text": "Lebih dari 110.000", "label": "CARDINAL", "n": 1}, {"text": "10", "label": "CARDINAL", "n": 2}]}
+{"id": "test-s160", "entities": []}
+{"id": "test-s161", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Bartimaeus", "label": "PERSON", "n": 1}]}
+{"id": "test-s162", "entities": [{"text": "Allah", "label": "PERSON", "n": 1}], "note": "Allah (name of God) -> PERSON following OntoNotes practice for named deities"}
+{"id": "test-s163", "entities": [{"text": "Wachter", "label": "PERSON", "n": 1}]}
+{"id": "test-s164", "entities": [{"text": "hari kedua", "label": "DATE", "n": 1}], "note": "'hari kedua' (the second day) -> DATE as in OntoNotes; alternative ORDINAL 'kedua'"}
+{"id": "test-s165", "entities": [{"text": "Yaksa", "label": "PERSON", "n": 1}, {"text": "Nakula", "label": "PERSON", "n": 1}]}
+{"id": "test-s166", "entities": []}
+{"id": "test-s167", "entities": [{"text": "Bandar Udara Internasional Astana", "label": "FAC", "n": 1}, {"text": "Astana", "label": "GPE", "n": 2}, {"text": "Kazakhstan", "label": "GPE", "n": 1}, {"text": "14 km", "label": "QUANTITY", "n": 1}, {"text": "Astana", "label": "GPE", "n": 3}], "note": "IATA code TSE left O"}
+{"id": "test-s168", "entities": [{"text": "Arnaud Clement", "label": "PERSON", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}, {"text": "Michael Berrer", "label": "PERSON", "n": 1}]}
+{"id": "test-s169", "entities": [{"text": "Kreta", "label": "LOC", "n": 1}], "note": "Crete in ancient context as island -> LOC (could be GPE as Greek region)"}
+{"id": "test-s170", "entities": [{"text": "Universitas Sjakhyakirti", "label": "ORG", "n": 1}, {"text": "Palembang", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "tahun 1980", "label": "DATE", "n": 1}]}
+{"id": "test-s171", "entities": [{"text": "Jepang", "label": "GPE", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s172", "entities": [{"text": "Sawerigading", "label": "PERSON", "n": 1}, {"text": "Nili Nayo", "label": "PERSON", "n": 1}, {"text": "I La Galigo", "label": "PERSON", "n": 1}, {"text": "Sigi", "label": "GPE", "n": 1}, {"text": "Ganti", "label": "GPE", "n": 1}], "note": "Raja Sigi / (Raja) Ganti read as kings of the kingdoms Sigi and Ganti -> GPE; Ganti could be a person"}
+{"id": "test-s173", "entities": [{"text": "Time Force", "label": "WORK_OF_ART", "n": 1}, {"text": "Power Rangers", "label": "WORK_OF_ART", "n": 1}, {"text": "ke-7", "label": "ORDINAL", "n": 1}, {"text": "Power Rangers", "label": "WORK_OF_ART", "n": 2}]}
+{"id": "test-s174", "entities": [{"text": "Indonesia", "label": "NORP", "n": 1}, {"text": "SAME SAME", "label": "ORG", "n": 1}, {"text": "Audy", "label": "PERSON", "n": 1}, {"text": "Dave", "label": "PERSON", "n": 1}, {"text": "akhir tahun 2007", "label": "DATE", "n": 1}], "note": "'rilisan Indonesianya' (its Indonesian release): clitic -nya excluded, adjectival -> NORP"}
+{"id": "test-s175", "entities": [{"text": "Vincent Enyeama", "label": "PERSON", "n": 1}, {"text": "Nigeria", "label": "NORP", "n": 1}]}
+{"id": "test-s176", "entities": [{"text": "Minogue", "label": "PERSON", "n": 1}, {"text": "BB", "label": "PERSON", "n": 1}]}
+{"id": "test-s177", "entities": [{"text": "뭘봐 (Close Your Mouth Song)", "label": "WORK_OF_ART", "n": 1}, {"text": "22 Juni 2011", "label": "DATE", "n": 1}, {"text": "Korea Selatan", "label": "GPE", "n": 1}]}
+{"id": "test-s178", "entities": [{"text": "Bali", "label": "GPE", "n": 1}, {"text": "Anak Agung Bagus Sutedja", "label": "PERSON", "n": 1}], "note": "Balinese noble title 'Anak Agung' kept inside PERSON as part of the name; could be excluded under rule 4"}
+{"id": "test-s179", "entities": [{"text": "tanggal 28 November", "label": "DATE", "n": 1}, {"text": "2 - 0", "label": "CARDINAL", "n": 1}, {"text": "Ipatinga", "label": "ORG", "n": 1}]}
+{"id": "test-s180", "entities": [{"text": "tahun 2011", "label": "DATE", "n": 1}, {"text": "Human Rights Watch", "label": "ORG", "n": 1}, {"text": "India", "label": "GPE", "n": 1}]}
+{"id": "test-s181", "entities": [{"text": "Andi Meriem", "label": "PERSON", "n": 1}, {"text": "Bambang Hertasning", "label": "PERSON", "n": 1}, {"text": "Dania", "label": "PERSON", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}, {"text": "Hendra Pribadi", "label": "PERSON", "n": 1}]}
+{"id": "test-s182", "entities": [{"text": "Saxon", "label": "NORP", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Britania", "label": "LOC", "n": 1}, {"text": "Briton", "label": "NORP", "n": 1}, {"text": "Pikt", "label": "NORP", "n": 1}, {"text": "Gael", "label": "NORP", "n": 1}]}
+{"id": "test-s183", "entities": [{"text": "Balun Ijuk", "label": "GPE", "n": 1}, {"text": "Pulau Bangka", "label": "LOC", "n": 1}]}
+{"id": "test-s184", "entities": [{"text": "Buddhisme", "label": "NORP", "n": 1}], "note": "religion name -> NORP (OntoNotes practice); Dharmacakra (symbol) O"}
+{"id": "test-s185", "entities": [{"text": "Pagaran Tonga", "label": "GPE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Padang Bolak", "label": "GPE", "n": 1}, {"text": "Padang Lawas Utara", "label": "GPE", "n": 1}, {"text": "Sumatera Utara", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "test-s186", "entities": [{"text": "Sunda", "label": "NORP", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s187", "entities": []}
+{"id": "test-s188", "entities": [{"text": "Xuanwu", "label": "PERSON", "n": 1}]}
+{"id": "test-s189", "entities": [{"text": "Adachigahara", "label": "PERSON", "n": 1}, {"text": "Fukushima", "label": "GPE", "n": 1}], "note": "Adachigahara is the name of the demon (oni) in the legend -> PERSON"}
+{"id": "test-s190", "entities": []}
+{"id": "test-s191", "entities": [{"text": "Peter dari Torres", "label": "PERSON", "n": 1}, {"text": "Cagliari", "label": "GPE", "n": 1}, {"text": "Konstantinus", "label": "PERSON", "n": 1}, {"text": "Pisa", "label": "NORP", "n": 1}, {"text": "Genoa", "label": "GPE", "n": 1}, {"text": "Peter dari Arborea", "label": "PERSON", "n": 1}], "note": "'Peter dari Torres/Arborea' kept whole as PERSON (Peter of X); 'warga Pisa' -> NORP per rule 5"}
+{"id": "test-s192", "entities": []}
+{"id": "test-s193", "entities": [{"text": "Serber", "label": "PERSON", "n": 1}, {"text": "Oppenheimer", "label": "PERSON", "n": 1}, {"text": "Arthur Compton", "label": "PERSON", "n": 1}]}
+{"id": "test-s194", "entities": [{"text": "Tangguh", "label": "PERSON", "n": 1}, {"text": "Sembrani", "label": "PERSON", "n": 1}]}
+{"id": "test-s195", "entities": []}
+{"id": "test-s196", "entities": [{"text": "Glinda", "label": "PERSON", "n": 1}, {"text": "Oscar", "label": "PERSON", "n": 1}, {"text": "Oz", "label": "GPE", "n": 1}, {"text": "Winkie", "label": "NORP", "n": 1}, {"text": "Evanora", "label": "PERSON", "n": 1}]}
+{"id": "test-s197", "entities": [{"text": "Limpasu", "label": "GPE", "n": 1}, {"text": "Kabupaten Hulu Sungai Tengah", "label": "GPE", "n": 1}, {"text": "Kalimantan Selatan", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "test-s198", "entities": [{"text": "Nollo", "label": "LOC", "n": 1}, {"text": "LATUSOPACUA", "label": "PERSON", "n": 1}]}
+{"id": "test-s199", "entities": [{"text": "M1 Garand", "label": "PRODUCT", "n": 1}, {"text": "M1", "label": "PRODUCT", "n": 2}]}
+{"id": "test-s200", "entities": [{"text": "Bank of America", "label": "ORG", "n": 1}, {"text": "Merrill Lynch", "label": "ORG", "n": 1}, {"text": "Bank of America", "label": "ORG", "n": 2}, {"text": "Januari 2009", "label": "DATE", "n": 1}]}
+{"id": "test-s201", "entities": []}
+{"id": "test-s202", "entities": [{"text": "12 juta", "label": "CARDINAL", "n": 1}, {"text": "18 juta", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s203", "entities": [{"text": "Allah", "label": "PERSON", "n": 1}]}
+{"id": "test-s204", "entities": []}
+{"id": "test-s205", "entities": [{"text": "sehari kemudian", "label": "DATE", "n": 1}]}
+{"id": "test-s206", "entities": [{"text": "lima", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s207", "entities": [{"text": "Florence", "label": "PERSON", "n": 1}]}
+{"id": "test-s208", "entities": [{"text": "Partha", "label": "PERSON", "n": 1}, {"text": "Dyah Kebi", "label": "PERSON", "n": 1}, {"text": "Dyah Wawa", "label": "PERSON", "n": 1}, {"text": "Dyah Srawana", "label": "PERSON", "n": 1}, {"text": "Dyah Kebi", "label": "PERSON", "n": 2}, {"text": "Kerajaan Medang", "label": "GPE", "n": 1}, {"text": "Mataram", "label": "LOC", "n": 1}, {"text": "Yogyakarta", "label": "GPE", "n": 1}], "note": "'Mpu' and 'Rakryan Bawang' treated as titles; 'Dyah' kept as part of names; 'daerah Mataram' as region -> LOC"}
+{"id": "test-s209", "entities": []}
+{"id": "test-s210", "entities": []}
+{"id": "test-s211", "entities": [{"text": "Love Indonesia", "label": "PRODUCT", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 1}], "note": "Love Indonesia read as an app/service providing search filters -> PRODUCT (could be ORG)"}
+{"id": "test-s212", "entities": [{"text": "Pres. Manuel A. Roxas", "label": "GPE", "n": 1}, {"text": "Zamboanga del Norte", "label": "GPE", "n": 1}, {"text": "Filipina", "label": "GPE", "n": 1}]}
+{"id": "test-s213", "entities": [{"text": "Naruto", "label": "PERSON", "n": 1}, {"text": "Sakura", "label": "PERSON", "n": 1}, {"text": "Shikamaru", "label": "PERSON", "n": 1}, {"text": "Sasuke", "label": "PERSON", "n": 1}, {"text": "Gaara", "label": "PERSON", "n": 1}, {"text": "Otogakure", "label": "GPE", "n": 1}, {"text": "Sunagakure", "label": "GPE", "n": 1}, {"text": "Konohagakure", "label": "GPE", "n": 1}]}
+{"id": "test-s214", "entities": [{"text": "Taishi Ci", "label": "PERSON", "n": 1}, {"text": "Wu", "label": "GPE", "n": 1}]}
+{"id": "test-s215", "entities": [{"text": "BMKG", "label": "ORG", "n": 1}]}
+{"id": "test-s216", "entities": [{"text": "Paul", "label": "PERSON", "n": 1}]}
+{"id": "test-s217", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "test-s218", "entities": [{"text": "Padaherang", "label": "GPE", "n": 1}, {"text": "Padaherang", "label": "GPE", "n": 2}, {"text": "Pangandaran", "label": "GPE", "n": 1}, {"text": "Jawa Barat", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "test-s219", "entities": [{"text": "Gelimer", "label": "PERSON", "n": 1}]}
+{"id": "test-s220", "entities": [{"text": "Mohamed Camara", "label": "PERSON", "n": 1}, {"text": "Guinea", "label": "NORP", "n": 1}, {"text": "Troyes", "label": "ORG", "n": 1}]}
+{"id": "test-s221", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "1987", "label": "DATE", "n": 1}, {"text": "Appetite for Destruction", "label": "WORK_OF_ART", "n": 1}, {"text": "Sweet Child O 'Mine", "label": "WORK_OF_ART", "n": 1}, {"text": "Paradise City", "label": "WORK_OF_ART", "n": 1}, {"text": "Welcome To The Jungle", "label": "WORK_OF_ART", "n": 1}, {"text": "GN' R Lies", "label": "WORK_OF_ART", "n": 1}, {"text": "Patience", "label": "WORK_OF_ART", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Use Your Illusion I", "label": "WORK_OF_ART", "n": 1}, {"text": "Use Your Illusion II", "label": "WORK_OF_ART", "n": 1}, {"text": "Don 't Cry", "label": "WORK_OF_ART", "n": 1}, {"text": "November Rain", "label": "WORK_OF_ART", "n": 1}, {"text": "Civil War", "label": "WORK_OF_ART", "n": 1}, {"text": "Knockin' on Heaven's Door", "label": "WORK_OF_ART", "n": 1}, {"text": "Estranged", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "test-s222", "entities": []}
+{"id": "test-s223", "entities": [{"text": "Kuburan Keling", "label": "FAC", "n": 1}, {"text": "Minangkabau", "label": "LOC", "n": 1}], "note": "'Kuburan Keling' (a burial site) -> FAC; Minangkabau as cultural region -> LOC"}
+{"id": "test-s224", "entities": [{"text": "Viola", "label": "PERSON", "n": 1}]}
+{"id": "test-s225", "entities": [{"text": "Persib", "label": "ORG", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}, {"text": "tahun 1950", "label": "DATE", "n": 1}, {"text": "1959", "label": "DATE", "n": 1}, {"text": "1966", "label": "DATE", "n": 1}, {"text": "1983", "label": "DATE", "n": 1}, {"text": "1985", "label": "DATE", "n": 1}]}
+{"id": "test-s226", "entities": [{"text": "20", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s227", "entities": [{"text": "Belanda", "label": "GPE", "n": 1}, {"text": "Zarina", "label": "PERSON", "n": 1}, {"text": "Amsterdam", "label": "GPE", "n": 1}, {"text": "Pelabuhan Rotterdam", "label": "FAC", "n": 1}]}
+{"id": "test-s228", "entities": []}
+{"id": "test-s229", "entities": []}
+{"id": "test-s230", "entities": [{"text": "5 hari", "label": "DATE", "n": 1}, {"text": "8000", "label": "CARDINAL", "n": 1}, {"text": "Muslim Bosnia", "label": "NORP", "n": 1}], "note": "'Muslim Bosnia' (Bosnian Muslims/Bosniaks) as one NORP span"}
+{"id": "test-s231", "entities": [{"text": "100 m²", "label": "QUANTITY", "n": 1}]}
+{"id": "test-s232", "entities": [{"text": "Rodgers", "label": "PERSON", "n": 1}, {"text": "Buck Rodgers", "label": "PERSON", "n": 1}]}
+{"id": "test-s233", "entities": [{"text": "1950-an", "label": "DATE", "n": 1}, {"text": "1960-an", "label": "DATE", "n": 1}]}
+{"id": "test-s234", "entities": [{"text": "Bulan April sebelumnya", "label": "DATE", "n": 1}, {"text": "David Coulthard", "label": "PERSON", "n": 1}, {"text": "RBR", "label": "ORG", "n": 1}]}
+{"id": "test-s235", "entities": []}
+{"id": "test-s236", "entities": [{"text": "Gardu", "label": "GPE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Kecamatan Arga Makmur", "label": "GPE", "n": 1}, {"text": "Kabupaten Bengkulu Utara", "label": "GPE", "n": 1}, {"text": "Bengkulu", "label": "GPE", "n": 2}]}
+{"id": "test-s237", "entities": []}
+{"id": "test-s238", "entities": []}
+{"id": "test-s239", "entities": []}
+{"id": "test-s240", "entities": [{"text": "29 Maret 1941", "label": "DATE", "n": 1}, {"text": "1450 kHz", "label": "QUANTITY", "n": 1}]}
+{"id": "test-s241", "entities": []}
+{"id": "test-s242", "entities": []}
+{"id": "test-s243", "entities": []}
+{"id": "test-s244", "entities": [{"text": "SMP Kristen Virgo Fidelis", "label": "ORG", "n": 1}]}
+{"id": "test-s245", "entities": []}
+{"id": "test-s246", "entities": [{"text": "Islam", "label": "NORP", "n": 1}, {"text": "Muhammad", "label": "PERSON", "n": 1}]}
+{"id": "test-s247", "entities": [{"text": "Douw", "label": "PERSON", "n": 1}, {"text": "PILKADA Nabire", "label": "EVENT", "n": 1}], "note": "'PILKADA Nabire' as a specific named election -> EVENT (alternative: Nabire GPE only)"}
+{"id": "test-s248", "entities": [{"text": "Surabaya", "label": "GPE", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}, {"text": "Johannes Emde", "label": "PERSON", "n": 1}, {"text": "Jawa", "label": "NORP", "n": 1}, {"text": "Kam", "label": "PERSON", "n": 1}, {"text": "Emde", "label": "PERSON", "n": 2}, {"text": "Kam", "label": "PERSON", "n": 2}, {"text": "Orang-orang Saleh Surabaya", "label": "ORG", "n": 1}], "note": "'Orang-orang Saleh Surabaya' read as the name of a community -> ORG"}
+{"id": "test-s249", "entities": []}
+{"id": "test-s250", "entities": [{"text": "Raga", "label": "PERSON", "n": 1}, {"text": "Al", "label": "PERSON", "n": 1}]}
+{"id": "test-s251", "entities": [{"text": "Oz Casino", "label": "FAC", "n": 1}, {"text": "Emerald City Gift Shop", "label": "FAC", "n": 1}, {"text": "Oz Buffet", "label": "FAC", "n": 1}], "note": "casino, gift shop and buffet as venues -> FAC (could be ORG)"}
+{"id": "test-s252", "entities": [{"text": "528 tahun cahaya", "label": "QUANTITY", "n": 1}, {"text": "Bumi", "label": "LOC", "n": 1}, {"text": "5.16", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s253", "entities": [{"text": "kedua", "label": "ORDINAL", "n": 1}, {"text": "Thallo", "label": "PERSON", "n": 1}, {"text": "Auxo", "label": "PERSON", "n": 1}, {"text": "Karpo", "label": "PERSON", "n": 1}, {"text": "Afrodit", "label": "PERSON", "n": 1}]}
+{"id": "test-s254", "entities": [{"text": "Kali Anget", "label": "LOC", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Gunungwuled", "label": "GPE", "n": 1}]}
+{"id": "test-s255", "entities": []}
+{"id": "test-s256", "entities": [{"text": "Muadz bin Jabal bin Amr bin Aus al - Khazraji", "label": "PERSON", "n": 1}, {"text": "Abu Abdurahman", "label": "PERSON", "n": 1}, {"text": "Madinah", "label": "GPE", "n": 1}, {"text": "Islam", "label": "NORP", "n": 1}, {"text": "18 tahun", "label": "DATE", "n": 1}]}
+{"id": "test-s257", "entities": [{"text": "John Hick", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "test-s258", "entities": [{"text": "Pasukan Akhemeniyah", "label": "ORG", "n": 1}], "note": "Achaemenid army as a named force -> ORG (alternative: Akhemeniyah NORP)"}
+{"id": "test-s259", "entities": [{"text": "Dien Tamaela", "label": "PERSON", "n": 1}]}
+{"id": "test-s260", "entities": [{"text": "tahun 2001", "label": "DATE", "n": 1}, {"text": "Bank Dunia", "label": "ORG", "n": 1}, {"text": "46 %", "label": "PERCENT", "n": 1}, {"text": "21 persen", "label": "PERCENT", "n": 1}]}
+{"id": "test-s261", "entities": [{"text": "Obito", "label": "PERSON", "n": 1}, {"text": "uchiha", "label": "PERSON", "n": 1}, {"text": "Itachi", "label": "PERSON", "n": 1}, {"text": "Sasuke", "label": "PERSON", "n": 1}], "note": "'klan uchiha' -> family name as PERSON (like keluarga Cendana)"}
+{"id": "test-s262", "entities": []}
+{"id": "test-s263", "entities": [{"text": "Sumbawa", "label": "LOC", "n": 1}]}
+{"id": "test-s264", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Imam Samudera", "label": "PERSON", "n": 1}, {"text": "Polda Metro Jaya", "label": "ORG", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 2}]}
+{"id": "test-s265", "entities": [{"text": "LED", "label": "EVENT", "n": 1}, {"text": "Indonesia", "label": "NORP", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 2}], "note": "'Acara LED' read as a named event (competition) -> EVENT; 'bangsa Indonesia' -> NORP"}
+{"id": "test-s266", "entities": [{"text": "Upson", "label": "PERSON", "n": 1}, {"text": "Piala Dunia 2010", "label": "EVENT", "n": 1}]}
+{"id": "test-s267", "entities": [{"text": "Herakles", "label": "PERSON", "n": 1}, {"text": "Kiknos", "label": "PERSON", "n": 1}, {"text": "Ares", "label": "PERSON", "n": 1}]}
+{"id": "test-s268", "entities": []}
+{"id": "test-s269", "entities": [{"text": "Songgon", "label": "GPE", "n": 1}, {"text": "Songgon", "label": "GPE", "n": 2}, {"text": "Kabupaten Banyuwangi", "label": "GPE", "n": 1}, {"text": "Provinsi Jawa Timur", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "test-s270", "entities": []}
+{"id": "test-s271", "entities": [{"text": "Gunung Selili", "label": "LOC", "n": 1}]}
+{"id": "test-s272", "entities": [{"text": "Undang-Undang Nomor 27 Tahun 2008", "label": "LAW", "n": 1}, {"text": "Kabupaten Donggala", "label": "GPE", "n": 1}]}
+{"id": "test-s273", "entities": [{"text": "10", "label": "CARDINAL", "n": 1}, {"text": "Wilson", "label": "PERSON", "n": 1}]}
+{"id": "test-s274", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Hallé Orchestra", "label": "ORG", "n": 1}]}
+{"id": "test-s275", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Richard Dawkins", "label": "PERSON", "n": 1}]}
+{"id": "test-s276", "entities": [{"text": "bertiga", "label": "CARDINAL", "n": 1}, {"text": "Rajo Tigo Selo", "label": "ORG", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 2}], "note": "'Rajo Tigo Selo' (the triple kingship institution) -> ORG, uncertain; 'bertiga' (the three of them) -> CARDINAL"}
+{"id": "test-s277", "entities": [{"text": "Himne untuk Poseidon", "label": "WORK_OF_ART", "n": 1}, {"text": "Himne Homeros", "label": "WORK_OF_ART", "n": 1}, {"text": "tujuh", "label": "CARDINAL", "n": 1}, {"text": "Poseidon", "label": "PERSON", "n": 2}, {"text": "Gunung Helikon", "label": "LOC", "n": 1}, {"text": "Aegae", "label": "GPE", "n": 1}]}
+{"id": "test-s278", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Boardmeeting", "label": "WORK_OF_ART", "n": 1}, {"text": "tahun 2007", "label": "DATE", "n": 1}, {"text": "Timbaland Presents Shock Value", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "test-s279", "entities": [{"text": "Athena", "label": "GPE", "n": 1}, {"text": "Argos", "label": "GPE", "n": 1}, {"text": "Olimpia", "label": "GPE", "n": 1}]}
+{"id": "test-s280", "entities": [{"text": "Hesiod", "label": "PERSON", "n": 1}, {"text": "Pegasus", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Bellerofon", "label": "PERSON", "n": 1}]}

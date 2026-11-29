@@ -555,6 +555,16 @@ commands:
     deps: ["corpus/lemma/lemma_data.json", "scripts/id_lemma.py", "training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best"]
     outputs: ["metrics/seeds/summary-redup.md"]
 
+  - name: ner18-test
+    help: "NER-18 test set (Claude-annotated, not human-verified; docs/11-ner18-test.md): convert the final annotations with the release's tokenizer and score the release on all 18 labels"
+    script:
+      - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-1-gsd-test.claude.final.jsonl"
+      - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-2-csui-test.claude.final.jsonl"
+      - "python scripts/ner_annotations.py to-spacy annotation/ner-test/annotated/batch-1-gsd-test.claude.final.jsonl annotation/ner-test/annotated/batch-2-csui-test.claude.final.jsonl corpus/ner/ner18-test.spacy --tokenizer training/id_core_news_sm-0.4.1"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.1 metrics/v0.4.1/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
+    deps: ["annotation/ner-test/annotated/batch-1-gsd-test.claude.final.jsonl", "annotation/ner-test/annotated/batch-2-csui-test.claude.final.jsonl", "training/id_core_news_sm-0.4.1"]
+    outputs: ["corpus/ner/ner18-test.spacy", "metrics/v0.4.1/pipeline-ner18-test.json"]
+
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
     script:

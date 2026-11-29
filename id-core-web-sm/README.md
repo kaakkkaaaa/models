@@ -27,6 +27,7 @@ Components:
 | – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7; released as 0.3.0 | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
 | – | Lemmatizer: one casing convention + fallback for unseen words; case-insensitive lemma +0.6 to +1.4, PUD lemma 80 → 90; released as 0.4.0 | [09-lemmatizer.md](docs/09-lemmatizer.md) · [3-seed scores](metrics/seeds/summary-lemma.md) |
 | – | Silver trees + standalone sentence splitter: GSD LAS +1.9 but CSUI −3.9; not adopted | [10-silver-trees.md](docs/10-silver-trees.md) · [3-seed scores](metrics/seeds/summary-silver.md) |
+| – | NER-18 test set annotated by Claude (931 sentences, agreement 0.963, every sentence reviewed); 0.4.1 scores 65.75 F on all 18 labels; the silver dev had overstated it by 15 points | [11-ner18-test.md](docs/11-ner18-test.md) · [scores](metrics/ner18-test/) |
 | – | Lemma rule for reduplications seen in training (`toko-toko` → `toko`): case-insensitive lemma +0.3 GSD, +0.1 CSUI, +0.3 PUD; nothing else changes; released as 0.4.1 | [09-lemmatizer.md §5](docs/09-lemmatizer.md#5-follow-up-reduplication-of-seen-words) · [3-seed scores](metrics/seeds/summary-redup.md) |
 
 ## Current results (id_core_news_sm 0.4.1)
@@ -51,11 +52,19 @@ Since 0.4.0, proper-noun lemmas keep their case (UD/spaCy style), like the CSUI 
 
 0.4.1 has the same NER model as 0.3.0 (0.4.0's lemma changes move one score by 0.05 through the rule component; 0.4.1's NER scores equal 0.4.0's); it differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
 
-The other 13 NER labels have **no human-annotated test set** yet. On the silver dev set (a development guide, not a result), number and date labels score 81–98 F, NORP, LAW and the place labels 80–90, and PRODUCT, EVENT and WORK_OF_ART only 44–54 ([details](docs/06-phase-2.md#6-18-label-ner)).
+**All 18 labels: the NER-18 test set** (UD GSD + CSUI test, 931 sentences, 2,675 entities; **annotated by Claude, not human-verified**, [11](docs/11-ner18-test.md)). 0.4.1 scores **65.75 F** (3 seeds: 65.09 ± 0.58), against 63.09 for 0.2.0. By label:
+
+| Group | Labels (F) |
+|---|---|
+| Numbers and dates | PERCENT 92, MONEY 82, ORDINAL 78, CARDINAL 76, DATE 75, QUANTITY 57, TIME 44 (10 mentions) |
+| Names, frequent | GPE 69, PERSON 66, ORG 56 |
+| Names, rare | LOC 49, FAC 47, LANGUAGE 36, NORP 34, PRODUCT 22, EVENT 22, LAW 19, WORK_OF_ART 17 |
+
+The silver dev set had put 0.4.1 at 80.8: it was labelled by the same LLM + rule process as the training data and overstated every label, the rare ones most ([11 §3](docs/11-ner18-test.md#3-results)).
 
 ## Use it
 
-Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.3.0-py3-none-any.whl):
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.4.1-py3-none-any.whl):
 
 ```bash
 pip install <wheel URL>
@@ -119,10 +128,10 @@ More tasks and details: [colab/README.md](colab/README.md).
 
 ## Next
 
-1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
+1. ~~Annotate the NER-18 test set~~: done by Claude ([11](docs/11-ner18-test.md)). Still useful: a human check of a sample (e.g. the 200 double-annotation sentences), and batch 3 (PUD).
 2. Try more pretraining (more passes, or `PretrainVectors` with Indonesian fastText vectors), measured over 3 seeds.
 3. ~~Silver trees with a separate sentence splitter~~: tried, not adopted ([10](docs/10-silver-trees.md)).
-4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
+4. Better training data for the rare labels, now measurable on the NER-18 test: WORK_OF_ART, PRODUCT, LAW, EVENT and NORP all score under 35 F.
 5. Check whether NERGRIT's low score is an annotation-convention mismatch.
 
 Compare changes over 3 seeds (`uv run weasel run seeds`); a single run can't separate gains under ~2 NER F points from noise.

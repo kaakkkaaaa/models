@@ -1,6 +1,6 @@
 # 03 · NER annotation guideline (Indonesian, OntoNotes-18)
 
-**Version 0.1 (draft).** This is the reference for every annotator, every rule and every LLM prompt in this project. It adapts the OntoNotes 5.0 / BBN entity guidelines to Indonesian. Version it: when an adjudication creates a new rule, add it to the [decision log](#decision-log) and bump the version.
+**Version 0.2.** This is the reference for every annotator, every rule and every LLM prompt in this project. It adapts the OntoNotes 5.0 / BBN entity guidelines to Indonesian. Version it: when an adjudication creates a new rule, add it to the [decision log](#decision-log) and bump the version.
 
 ## General rules
 
@@ -63,8 +63,38 @@
 | `Rp 40-50 juta per bulan` | MONEY `Rp 40-50 juta`; `per bulan` → O |
 | `dua orang polisi` | CARDINAL `dua` only |
 
+## Decisions from the first annotation round (v0.2)
+
+These settle cases the first version left open. They follow OntoNotes 5.0 where it has a convention.
+
+| # | Case | Decision |
+|---|---|---|
+| D1 | Approximators and bounds next to numbers: `sekitar`, `lebih dari`, `kurang dari`, `hampir`, `setidaknya`, `maksimum`, `di atas`, `hingga` (upper bound), and signs (`minus`, `-`) | Inside the number span: **sekitar Rp9.000** MONEY, **lebih dari 20 persen** PERCENT, **minus 1,2 persen** PERCENT. `negatif` / `positif` stay outside. |
+| D2 | Country name after a noun | **NORP** when the noun denotes people (`warga`, `warga negara`, `orang`, `bangsa`, `rakyat`, `masyarakat`, `pengusaha`, `ilmuwan`, `pemain`, `pemegang saham` …): `pengusaha [Indonesia]NORP`. **GPE** when the noun is a thing, an institution or an abstraction: `produk [Indonesia]GPE`, `film [Amerika Serikat]GPE`, `pemerintah [Indonesia]GPE`. `bangsa Indonesia` → NORP. |
+| D3 | Religions and religious communities | NORP: **Islam**, **Kristen**, **Buddha**, **Buddhisme**, **Muslim**. A religion with a country (`Buddha Korea`, Korean Buddhism) is one NORP span. |
+| D4 | Deities | Named deities are PERSON: **Allah**, **Yesus**, **Siwa** (honorifics such as `SWT` outside). The common noun `Tuhan` → O. |
+| D5 | Scriptures and their passages | WORK_OF_ART: **Taurat**, **Alkitab**, **Al-Qur'an**, **Matius 24**, also in `hukum Taurat`. |
+| D6 | Lowercase generic heads | Excluded: `kota [Bandung]`, `kabupaten [Bogor]`, `kecamatan [Klego]`, `sungai [Tiber]`, `gunung [Nollo]`, `stasiun [Pasar Senen]`. The remaining name keeps the label of the whole (a station is FAC). Capitalised heads stay inside (rule 6). |
+| D7 | `ke-` + number before a noun, meaning "both / the three" | CARDINAL: **kedua** negara, **keempat** pabrik, **Ke-23** saham, **kedua**nya. After the noun (ordinal sense) → ORDINAL: hari **kedua**, juara **pertama**. |
+| D8 | State and regional budgets with a year | LAW, whole span: **APBN 2008**, **APBN-P 2007**, **RAPBN 2008**, **APBD 2007**. Without a year (`APBN`, `APBD`) → O. |
+| D9 | Named securities and bond series | PRODUCT: **Obligasi I/2007**, **Obligasi Bank Mayapada II Tahun 2007**, **FR0046**, **ORI**. Generic instruments (`SBI`, `SUN`, `obligasi`) → O. |
+| D10 | Platforms and websites | As software or a site (`di YouTube`, `situs Facebook`, `aplikasi Gojek`) → PRODUCT. As a company (`pendiri Facebook`, `Facebook mengakuisisi …`) → ORG. Media outlets stay ORG. |
+| D11 | Islands and regions that are also provinces or regencies | GPE unless the text means the island or region as geography (`Pulau Sumbawa` → LOC). `Papua Barat` → GPE. Historical kingdoms → GPE (`Kerajaan Medang`, `Dinasti Jin`). |
+| D12 | Titles before names | Excluded (rule 4), including `Mpu`, `Rakryan`, `Sayyid`, `Amir` (emir), `Pangeran`, `Raja`, `Sultan`, `Haji` before a name, `Mas`, `Bunda`. Hereditary name parts stay: `Anak Agung`, `I Gusti`, `Dyah`, `Andi`, `Tengku`. |
+| D13 | Vague time words | O: `saat ini`, `sekarang`, `akhir-akhir ini`, bare `bulan`, `periode sebelumnya`. In `periode yang sama tahun lalu` only **tahun lalu** is DATE. |
+| D14 | Dates with framing words and ranges | `tanggal`, `bulan`, `tahun`, `hari` before a date are inside: **tanggal 8 Oktober 1990**. A range is one span: **4 Desember 2009 hingga 11 Januari 2010**. Ages are DATE (**18 tahun**). `lalu`, `mendatang` after a date are inside (**14 Maret 2007 lalu**). |
+| D15 | Weekday or date with a time of day | TIME: **Selasa pagi**, **Minggu malam (26/9)**. |
+| D16 | Amounts with an implied currency, and exchange rates | MONEY: **111,4 triliun** (rupiah implied), **Rp9.050**. `dolar AS` without an amount: `AS` → GPE. |
+| D17 | Abbreviations at the end of a sentence | The abbreviation's period stays inside: **Sumitomo Life Insurance Co.** |
+| D18 | A full name followed by its acronym in brackets | Two spans, brackets outside: **Dana Moneter Internasional** (**IMF**). |
+| D19 | Named recurring state events and meetings | EVENT when named and specific: **Pidato Kenegaraan**, **Sidang Umum MPR 1998**, **Pemilu 1997**. Generic `sidang paripurna`, `rapat` → O. |
+| D20 | Awards | WORK_OF_ART: **The Best Disclosure and Transparency**. An award ceremony with a year → EVENT (**Annual Report Awards 2006**). |
+| D21 | `salah satu`, `salah seorang` | CARDINAL **satu** / **seorang**. A bare `seorang` ("a") → O. |
+| D22 | An institution inside a rate or title (`BI rate`, `suku bunga BI`, `Gubernur BI`) | The institution is ORG (**BI**); the title or rate name around it is O. |
+
 ## Decision log
 
 | Version | Date | Decision |
 |---|---|---|
+| 0.2 | 2026-11-29 | D1–D22 above, from the first annotation round of the NER-18 test set (two independent passes on 200 sentences: exact-match F1 0.963). |
 | 0.1 | 2026-11-26 | First draft from OntoNotes 5.0 categories and the label inventories of NERGRIT, NERP, NER UI, NER UGM, SINGGALANG and WikiANN. |

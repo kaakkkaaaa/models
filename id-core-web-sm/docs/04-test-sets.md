@@ -16,13 +16,15 @@ Hashes are recorded in [`manifests/frozen-test-sets.sha256`](../manifests/frozen
 | NER UGM test (fold 01) | 469 | + TIME / QUANTITY | Baseline NER |
 | NERP test | 840 | PPL / PLC / EVT / IND / FNB (lowercase) | Information only, until NERP is truecased |
 | Luthfi et al. (2014) gold | 100 docs | PERSON / ORG / PLACE | Wikipedia NER |
-| **NER-18 batches** (`annotation/ner-test/batch-*.jsonl`) | 557 + 374 + 1,000 | 18 OntoNotes labels | **The target NER test set. Not yet annotated.** |
+| **NER-18 batches** (`annotation/ner-test/batch-*.jsonl`) | 557 + 374 + 1,000 | 18 OntoNotes labels | **The NER test set for all 18 labels.** Batches 1–2 annotated by Claude, not human-verified ([11](11-ner18-test.md)); batch 3 not annotated. |
 
 The NER-18 batches are the UD test sentences. Annotating NER on them gives one test set with all layers on the same text, like OntoNotes, and the text is already frozen and licensed CC BY-SA.
 
 `freeze` is not part of the workflow. Re-running it overwrites the manifest, so it should only happen as a deliberate change.
 
 ## How to annotate the NER-18 test set
+
+Batches 1 and 2 were annotated by Claude subagents following these steps ([11](11-ner18-test.md)); the final files are `annotated/batch-*.claude.final.jsonl`. Human annotators can follow the same steps for batch 3, or to review Claude's annotations.
 
 **Do not edit the `batch-*.jsonl` files.** They define which sentences are in the test set, and their hashes are frozen. Annotators write to `annotation/ner-test/annotated/`.
 

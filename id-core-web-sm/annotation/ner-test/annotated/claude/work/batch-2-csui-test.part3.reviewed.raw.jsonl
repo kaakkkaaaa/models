@@ -1,0 +1,124 @@
+{"id": "csui-test-251", "entities": [{"text": "Enam", "label": "CARDINAL", "n": 1}, {"text": "PT Aspac Insurance Adjuster", "label": "ORG", "n": 1}, {"text": "PT Catur Dharma Karya", "label": "ORG", "n": 1}, {"text": "PT First National Adjustment", "label": "ORG", "n": 1}, {"text": "PT Manggala Pirsa Nusantara", "label": "ORG", "n": 1}, {"text": "PT Piranti Nusa Arta Manunggal", "label": "ORG", "n": 1}, {"text": "PT Trias Adjastama", "label": "ORG", "n": 1}]}
+{"id": "csui-test-252", "entities": [{"text": "Cavaille", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-253", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "csui-test-254", "entities": [{"text": "enam tahun", "label": "DATE", "n": 1}, {"text": "Zuckerberg", "label": "PERSON", "n": 1}, {"text": "Universitas Harvard", "label": "ORG", "n": 1}]}
+{"id": "csui-test-255", "entities": [{"text": "PT Astra Agro Lestari", "label": "ORG", "n": 1}, {"text": "AALI", "label": "ORG", "n": 1}, {"text": "Oktober 2007", "label": "DATE", "n": 1}, {"text": "11,6 persen", "label": "PERCENT", "n": 1}, {"text": "88.343 ton", "label": "QUANTITY", "n": 1}, {"text": "September", "label": "DATE", "n": 1}, {"text": "79.161 ton", "label": "QUANTITY", "n": 1}]}
+{"id": "csui-test-256", "entities": []}
+{"id": "csui-test-257", "entities": []}
+{"id": "csui-test-258", "entities": [{"text": "Agustus 2007", "label": "DATE", "n": 1}, {"text": "TRJE", "label": "ORG", "n": 1}, {"text": "PT Truba Jaya Engineering", "label": "ORG", "n": 1}, {"text": "PT Manunggal Infrasolusi", "label": "ORG", "n": 1}, {"text": "45 persen", "label": "PERCENT", "n": 1}, {"text": "JEL", "label": "ORG", "n": 1}]}
+{"id": "csui-test-259", "entities": [{"text": "APBN 2007", "label": "LAW", "n": 1}, {"text": "DPR", "label": "ORG", "n": 1}, {"text": "Rp42,03 triliun", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-260", "entities": [{"text": "2007", "label": "DATE", "n": 1}, {"text": "70 juta dolar AS", "label": "MONEY", "n": 1}, {"text": "120 juta dolar AS", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-261", "entities": [{"text": "Departemen Keuangan", "label": "ORG", "n": 1}, {"text": "Rahmat Waluyanto", "label": "PERSON", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Selasa", "label": "DATE", "n": 1}, {"text": "FR0046", "label": "PRODUCT", "n": 1}, {"text": "FR0047", "label": "PRODUCT", "n": 1}], "note": "'Dirjen Pengelolaan Utang' treated as title; only Departemen Keuangan ORG. FR0046/FR0047 PRODUCT per D9"}
+{"id": "csui-test-262", "entities": [{"text": "Balada Nick si Kepala Nyaris Putus", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "csui-test-263", "entities": [{"text": "Susanto", "label": "PERSON", "n": 1}, {"text": "Senin", "label": "DATE", "n": 1}, {"text": "Januari-Oktober 2007", "label": "DATE", "n": 1}, {"text": "124.450 ton", "label": "QUANTITY", "n": 1}, {"text": "51,6 persen", "label": "PERCENT", "n": 1}, {"text": "2006", "label": "DATE", "n": 1}, {"text": "257.145 ton", "label": "QUANTITY", "n": 1}]}
+{"id": "csui-test-264", "entities": [{"text": "BI", "label": "ORG", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "akhir 2007", "label": "DATE", "n": 1}]}
+{"id": "csui-test-265", "entities": [{"text": "kuartal III", "label": "DATE", "n": 1}, {"text": "Kuartal IV", "label": "DATE", "n": 1}]}
+{"id": "csui-test-266", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Bank Pembangunan Asia", "label": "ORG", "n": 1}, {"text": "ADB", "label": "ORG", "n": 1}, {"text": "sekitar 7,5 juta dolar AS", "label": "MONEY", "n": 1}, {"text": "2008", "label": "DATE", "n": 1}, {"text": "2011", "label": "DATE", "n": 1}]}
+{"id": "csui-test-267", "entities": [], "note": "Hutan Tanaman Rakyat (government forestry scheme) left O"}
+{"id": "csui-test-268", "entities": [{"text": "Malaysia", "label": "GPE", "n": 1}, {"text": "Tan Yee Kew", "label": "PERSON", "n": 1}, {"text": "Tan Lian Hoe", "label": "PERSON", "n": 1}, {"text": "Barisan Nasional Bukit Gantang", "label": "ORG", "n": 1}, {"text": "Malaysia", "label": "GPE", "n": 2}, {"text": "Asean", "label": "ORG", "n": 1}], "note": "Barisan Nasional Bukit Gantang taken as one ORG (local division); alternative ORG Barisan Nasional + GPE Bukit Gantang"}
+{"id": "csui-test-269", "entities": [{"text": "Boediono", "label": "PERSON", "n": 1}, {"text": "APBN 2008", "label": "LAW", "n": 1}, {"text": "1.034 juta barel", "label": "QUANTITY", "n": 1}]}
+{"id": "csui-test-270", "entities": [{"text": "Bahia", "label": "PRODUCT", "n": 1}], "note": "Bahia Emerald, a named gemstone; lowercase head 'jamrud' excluded (D6). PRODUCT is a best guess"}
+{"id": "csui-test-271", "entities": [{"text": "Facebook", "label": "ORG", "n": 1}, {"text": "Mark Zuckerberg", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-272", "entities": [{"text": "Dua", "label": "CARDINAL", "n": 1}, {"text": "JK Rowling", "label": "PERSON", "n": 1}, {"text": "Balada Nick Si Kepala Nyaris Putus", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "csui-test-273", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "28 Juli 2006", "label": "DATE", "n": 1}], "note": "RUPSLB (extraordinary shareholders meeting) generic, left O"}
+{"id": "csui-test-274", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "csui-test-275", "entities": []}
+{"id": "csui-test-276", "entities": [{"text": "INCO", "label": "ORG", "n": 1}, {"text": "Sri Kuncoro", "label": "PERSON", "n": 1}, {"text": "tahun ini", "label": "DATE", "n": 1}, {"text": "32", "label": "CARDINAL", "n": 1}, {"text": "32 Mega Watt", "label": "QUANTITY", "n": 1}]}
+{"id": "csui-test-277", "entities": [{"text": "Tiririca", "label": "PERSON", "n": 1}, {"text": "Francisco Everardo Oliveira Silva", "label": "PERSON", "n": 1}, {"text": "delapan tahun", "label": "DATE", "n": 1}, {"text": "Ceara", "label": "GPE", "n": 1}]}
+{"id": "csui-test-278", "entities": [{"text": "76,8 persen", "label": "PERCENT", "n": 1}, {"text": "73,5 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-279", "entities": [{"text": "2007", "label": "DATE", "n": 1}, {"text": "Rp30 miliar", "label": "MONEY", "n": 1}, {"text": "2006", "label": "DATE", "n": 1}, {"text": "Rp28,6 miliar", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-280", "entities": [{"text": "Ronzulli", "label": "PERSON", "n": 1}, {"text": "Partai Kebebasan Rakyat", "label": "ORG", "n": 1}, {"text": "Italia", "label": "GPE", "n": 1}, {"text": "Silvio Berlusconi", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-281", "entities": [{"text": "Rp438,823 triliun", "label": "MONEY", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}, {"text": "Rp63,945 triliun", "label": "MONEY", "n": 1}, {"text": "Rp9.135", "label": "MONEY", "n": 1}, {"text": "14 Februari 2007", "label": "DATE", "n": 1}, {"text": "1,5 miliar dolar AS", "label": "MONEY", "n": 1}, {"text": "RI0037", "label": "PRODUCT", "n": 1}]}
+{"id": "csui-test-282", "entities": []}
+{"id": "csui-test-283", "entities": [{"text": "Panin", "label": "ORG", "n": 1}, {"text": "tahun ini", "label": "DATE", "n": 1}]}
+{"id": "csui-test-284", "entities": [{"text": "PT Bakrie Sumatra Plantation Tbk", "label": "ORG", "n": 1}, {"text": "UNSP", "label": "ORG", "n": 1}, {"text": "sembilan bulan pertama yang berakhir 30 September 2007", "label": "DATE", "n": 1}, {"text": "6 persen", "label": "PERCENT", "n": 1}, {"text": "Rp136,14 miliar", "label": "MONEY", "n": 1}, {"text": "Rp144,88 miliar", "label": "MONEY", "n": 1}, {"text": "tahun lalu", "label": "DATE", "n": 1}], "note": "'nine months ended 30 Sep 2007' as one DATE span (OntoNotes style)"}
+{"id": "csui-test-285", "entities": []}
+{"id": "csui-test-286", "entities": [{"text": "Agus", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-287", "entities": [{"text": "jutaan", "label": "CARDINAL", "n": 1}, {"text": "YouTube", "label": "PRODUCT", "n": 1}]}
+{"id": "csui-test-288", "entities": [{"text": "Kalimantan", "label": "LOC", "n": 1}, {"text": "23,9 persen", "label": "PERCENT", "n": 1}, {"text": "Sumatera", "label": "LOC", "n": 1}, {"text": "6,5 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-289", "entities": [{"text": "6-6,11 persen", "label": "PERCENT", "n": 1}, {"text": "kuartal Feb-07", "label": "DATE", "n": 1}, {"text": "6,3 persen", "label": "PERCENT", "n": 1}, {"text": "2007", "label": "DATE", "n": 1}]}
+{"id": "csui-test-290", "entities": []}
+{"id": "csui-test-291", "entities": [{"text": "Rp9.175/9.180", "label": "MONEY", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}, {"text": "hari sebelumnya", "label": "DATE", "n": 1}, {"text": "Rp9.165/9.177", "label": "MONEY", "n": 1}, {"text": "AS", "label": "GPE", "n": 2}, {"text": "10", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-292", "entities": [{"text": "Spanyol", "label": "LANGUAGE", "n": 1}, {"text": "Dario Villanueva", "label": "PERSON", "n": 1}, {"text": "AFP", "label": "ORG", "n": 1}]}
+{"id": "csui-test-293", "entities": [{"text": "Akhir Oktober 2007", "label": "DATE", "n": 1}, {"text": "54,2 miliar dolar AS", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-294", "entities": [{"text": "APBN 2007", "label": "LAW", "n": 1}, {"text": "dua pekan awal", "label": "DATE", "n": 1}]}
+{"id": "csui-test-295", "entities": [{"text": "16,1 persen", "label": "PERCENT", "n": 1}, {"text": "Rp29,2 triliun", "label": "MONEY", "n": 1}, {"text": "4,9 persen", "label": "PERCENT", "n": 1}, {"text": "Rp8,5 triliun", "label": "MONEY", "n": 1}, {"text": "40,9 persen", "label": "PERCENT", "n": 1}, {"text": "Rp2,5 triliun", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-296", "entities": [{"text": "AS", "label": "GPE", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Selasa pagi", "label": "TIME", "n": 1}, {"text": "Rp9.400", "label": "MONEY", "n": 1}, {"text": "AS", "label": "GPE", "n": 2}, {"text": "AS", "label": "GPE", "n": 3}], "note": "'Pasar Spot Antar Bank Jakarta' not treated as ORG; only Jakarta GPE. 'Selasa pagi' TIME (D15). 'di atas level Rp9.400': kept Rp9.400 only since 'level' intervenes - unsure"}
+{"id": "csui-test-297", "entities": [{"text": "Jepang", "label": "GPE", "n": 1}, {"text": "Asia", "label": "LOC", "n": 1}, {"text": "Negeri Sakura", "label": "GPE", "n": 1}]}
+{"id": "csui-test-298", "entities": [{"text": "Ke-23", "label": "CARDINAL", "n": 1}, {"text": "BES", "label": "ORG", "n": 1}, {"text": "PT Inti Prebon Securities", "label": "ORG", "n": 1}, {"text": "PT Mashill Jaya Sekuritas", "label": "ORG", "n": 1}, {"text": "PT Trisula Cipta Dana", "label": "ORG", "n": 1}, {"text": "PT Pamamitra Artha Pertiwi", "label": "ORG", "n": 1}, {"text": "PT Kestrel Sekuritas Surabaya", "label": "ORG", "n": 1}, {"text": "PT Finanza Indonesia", "label": "ORG", "n": 1}, {"text": "PT Pentasena Arthasentosa", "label": "ORG", "n": 1}, {"text": "PT Bomar Sekuritas", "label": "ORG", "n": 1}], "note": "'Ke-23 saham' = 'the 23 shares' (collective), CARDINAL not ORDINAL"}
+{"id": "csui-test-299", "entities": [{"text": "bulan Desember", "label": "DATE", "n": 1}, {"text": "Natal", "label": "DATE", "n": 1}, {"text": "Tahun Baru", "label": "DATE", "n": 1}]}
+{"id": "csui-test-300", "entities": [{"text": "Komisi XI DPR", "label": "ORG", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Selasa", "label": "DATE", "n": 1}, {"text": "Miranda", "label": "PERSON", "n": 1}, {"text": "triwulan I", "label": "DATE", "n": 1}, {"text": "5,97 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-301", "entities": []}
+{"id": "csui-test-302", "entities": []}
+{"id": "csui-test-303", "entities": [{"text": "semester I 2006", "label": "DATE", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "11,9 persen", "label": "PERCENT", "n": 1}, {"text": "10,5 persen", "label": "PERCENT", "n": 1}, {"text": "8,3 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-304", "entities": []}
+{"id": "csui-test-305", "entities": [{"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Abe", "label": "PERSON", "n": 1}, {"text": "Susilo Bambang Yudhyono", "label": "PERSON", "n": 1}], "note": "Economic Partnership Agreement (EPA) left O as a generic agreement format; could be LAW"}
+{"id": "csui-test-306", "entities": [{"text": "paling tidak sebulan", "label": "DATE", "n": 1}, {"text": "160 ribu dolar AS", "label": "MONEY", "n": 1}], "note": "'paling tidak' (at least) inside per D1"}
+{"id": "csui-test-307", "entities": [{"text": "PT Astra Agro Lestari", "label": "ORG", "n": 1}, {"text": "AALI", "label": "ORG", "n": 1}, {"text": "kuartal pertama 2007", "label": "DATE", "n": 1}, {"text": "8,3 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-308", "entities": [{"text": "35,4 persen", "label": "PERCENT", "n": 1}, {"text": "3,4 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-309", "entities": [{"text": "sepuluh bulan 2007", "label": "DATE", "n": 1}, {"text": "349.489", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-310", "entities": [{"text": "CGI", "label": "ORG", "n": 1}, {"text": "Andrew", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-311", "entities": [{"text": "Fitch Ratings", "label": "ORG", "n": 1}, {"text": "Senin", "label": "DATE", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}], "note": "'kedua bank itu' = 'both banks', CARDINAL"}
+{"id": "csui-test-312", "entities": [{"text": "kuartal II/2007", "label": "DATE", "n": 1}, {"text": "26 persen", "label": "PERCENT", "n": 1}, {"text": "kuartal I 2007", "label": "DATE", "n": 1}, {"text": "1,7 miliar dolar AS", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-313", "entities": []}
+{"id": "csui-test-314", "entities": [{"text": "ICMI London", "label": "ORG", "n": 1}, {"text": "Indonesia", "label": "NORP", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "csui-test-315", "entities": [{"text": "Astra", "label": "ORG", "n": 1}, {"text": "174.827", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-316", "entities": [{"text": "November tahun lalu", "label": "DATE", "n": 1}, {"text": "0,34 persen", "label": "PERCENT", "n": 1}, {"text": "BPS", "label": "ORG", "n": 1}, {"text": "Rusman Heriawan", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-317", "entities": [{"text": "PT Nibung Arthamulia", "label": "ORG", "n": 1}]}
+{"id": "csui-test-318", "entities": [{"text": "20-25 triliun", "label": "MONEY", "n": 1}, {"text": "bulan Juni", "label": "DATE", "n": 1}, {"text": "Rp36 triliun", "label": "MONEY", "n": 1}], "note": "'20-25 triliun' without currency symbol tagged MONEY (rupiah implied)"}
+{"id": "csui-test-319", "entities": [{"text": "Nick", "label": "PERSON", "n": 1}, {"text": "Harry Potter dan Kamar Rahasia", "label": "WORK_OF_ART", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-320", "entities": [{"text": "Bank Mandiri", "label": "ORG", "n": 1}, {"text": "Agus Wartowardoyo", "label": "PERSON", "n": 1}, {"text": "keempat", "label": "CARDINAL", "n": 1}, {"text": "70 persen", "label": "PERCENT", "n": 1}, {"text": "30 persen", "label": "PERCENT", "n": 1}, {"text": "PKG", "label": "ORG", "n": 1}]}
+{"id": "csui-test-321", "entities": [{"text": "RAPBN 2008", "label": "LAW", "n": 1}, {"text": "Rp583,7 triliun", "label": "MONEY", "n": 1}, {"text": "Rp93,8 triliun", "label": "MONEY", "n": 1}, {"text": "19,1 persen", "label": "PERCENT", "n": 1}, {"text": "RAPBN-P 2007", "label": "LAW", "n": 1}, {"text": "Rp489,9 triliun", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-322", "entities": [{"text": "GIN", "label": "ORG", "n": 1}, {"text": "minimal sebanyak 23.100 ton", "label": "QUANTITY", "n": 1}], "note": "GIN read as a company abbreviation (pabrik GIN). 'minimal' (minimum) inside per D1; 'sebanyak' included only because the span must be contiguous - unsure"}
+{"id": "csui-test-323", "entities": []}
+{"id": "csui-test-324", "entities": [{"text": "dua bulan ini", "label": "DATE", "n": 1}, {"text": "Istana Negara", "label": "FAC", "n": 1}, {"text": "Selasa", "label": "DATE", "n": 1}]}
+{"id": "csui-test-325", "entities": [{"text": "akhir 2007", "label": "DATE", "n": 1}, {"text": "Rp300 miliar", "label": "MONEY", "n": 1}, {"text": "2006", "label": "DATE", "n": 1}, {"text": "Rp204 miliar", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-326", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "sekitar 66 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-327", "entities": [{"text": "PT Perusahaan Gas Negara Persero Tbk", "label": "ORG", "n": 1}, {"text": "PGAS", "label": "ORG", "n": 1}, {"text": "Bursa Efek Jakarta", "label": "ORG", "n": 1}, {"text": "BEJ", "label": "ORG", "n": 1}]}
+{"id": "csui-test-328", "entities": [{"text": "Astra", "label": "ORG", "n": 1}, {"text": "9 bulan 2007", "label": "DATE", "n": 1}, {"text": "169.886", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-329", "entities": []}
+{"id": "csui-test-330", "entities": []}
+{"id": "csui-test-331", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "csui-test-332", "entities": [{"text": "pukul 09.00", "label": "TIME", "n": 1}, {"text": "119,52-57 yen", "label": "MONEY", "n": 1}, {"text": "119,58-68 yen", "label": "MONEY", "n": 1}, {"text": "New York", "label": "GPE", "n": 1}, {"text": "119,26-29 yen", "label": "MONEY", "n": 1}, {"text": "Tokyo", "label": "GPE", "n": 1}, {"text": "Rabu pukul 17.00", "label": "TIME", "n": 1}]}
+{"id": "csui-test-333", "entities": [{"text": "CPRL", "label": "ORG", "n": 1}, {"text": "60 persen", "label": "PERCENT", "n": 1}, {"text": "Ramba", "label": "LOC", "n": 1}, {"text": "Sumatera Selatan", "label": "GPE", "n": 1}], "note": "Ramba oil block as LOC"}
+{"id": "csui-test-334", "entities": []}
+{"id": "csui-test-335", "entities": [{"text": "Tahun ini", "label": "DATE", "n": 1}, {"text": "22 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-336", "entities": [{"text": "The Hobbit", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "csui-test-337", "entities": [{"text": "2.343", "label": "CARDINAL", "n": 1}, {"text": "52,033 juta", "label": "CARDINAL", "n": 1}, {"text": "Rp424,222 miliar", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-338", "entities": []}
+{"id": "csui-test-339", "entities": []}
+{"id": "csui-test-340", "entities": [{"text": "akhir tahun", "label": "DATE", "n": 1}, {"text": "56,2 miliar dolar AS", "label": "MONEY", "n": 1}, {"text": "5,6 bulan", "label": "DATE", "n": 1}]}
+{"id": "csui-test-341", "entities": [{"text": "2006", "label": "DATE", "n": 1}]}
+{"id": "csui-test-342", "entities": []}
+{"id": "csui-test-343", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "csui-test-344", "entities": [{"text": "Juli 2010", "label": "DATE", "n": 1}, {"text": "lebih dari 500 juta", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-345", "entities": [{"text": "hingga Rp263,38 triliun", "label": "MONEY", "n": 1}, {"text": "Rp253,863 triliun", "label": "MONEY", "n": 1}, {"text": "Rp9,516 triliun", "label": "MONEY", "n": 1}, {"text": "Obligasi Negara Ritel", "label": "PRODUCT", "n": 1}, {"text": "ORI", "label": "PRODUCT", "n": 1}], "note": "SUN generic (O, D9); ORI and its full name PRODUCT per D9"}
+{"id": "csui-test-346", "entities": [], "note": "Program Reformasi Birokrasi (government programme) left O"}
+{"id": "csui-test-347", "entities": [{"text": "Toyota Motor Corp", "label": "ORG", "n": 1}, {"text": "Suzuki", "label": "ORG", "n": 1}, {"text": "Mitsubishi", "label": "ORG", "n": 1}, {"text": "Mizuho Bank", "label": "ORG", "n": 1}, {"text": "JBIC", "label": "ORG", "n": 1}, {"text": "Bank of Tokyo-Mitsubishi", "label": "ORG", "n": 1}, {"text": "JETRO", "label": "ORG", "n": 1}, {"text": "Daiwa Securitas", "label": "ORG", "n": 1}, {"text": "Kawasaki Heavy Industry", "label": "ORG", "n": 1}, {"text": "Canon Inc.", "label": "ORG", "n": 1}, {"text": "Marubeni Corp", "label": "ORG", "n": 1}, {"text": "Sumitomo Life Insurance Co.", "label": "ORG", "n": 1}]}
+{"id": "csui-test-348", "entities": [{"text": "8,9 persen", "label": "PERCENT", "n": 1}, {"text": "55,8 persen", "label": "PERCENT", "n": 1}, {"text": "10,1 persen", "label": "PERCENT", "n": 1}, {"text": "47,2 persen", "label": "PERCENT", "n": 1}, {"text": "-4,9 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-349", "entities": []}
+{"id": "csui-test-350", "entities": [{"text": "Kevin", "label": "PERSON", "n": 1}]}
+{"id": "csui-test-351", "entities": [{"text": "tahun 2005-2006", "label": "DATE", "n": 1}], "note": "LPBN read as a generic category (non-bank lenders), left O"}
+{"id": "csui-test-352", "entities": [{"text": "Wellington", "label": "GPE", "n": 1}, {"text": "Selandia Baru", "label": "GPE", "n": 1}, {"text": "Wingnut Films", "label": "ORG", "n": 1}, {"text": "antara 123 cm dan maksimum 158 cm", "label": "QUANTITY", "n": 1}], "note": "Range as one span with 'antara'/'maksimum' inside (D1, like '90 hingga 120 hari') - unsure; alternative: '123 cm' + 'maksimum 158 cm'"}
+{"id": "csui-test-353", "entities": [{"text": "Bursa Efek Jakarta", "label": "ORG", "n": 1}, {"text": "BEJ", "label": "ORG", "n": 1}, {"text": "lima persen atau lebih", "label": "PERCENT", "n": 1}, {"text": "PT Mobile-8 Telecom Tbk", "label": "ORG", "n": 1}, {"text": "31 Agustus 2007", "label": "DATE", "n": 1}, {"text": "PT Global Mediacom Tbk", "label": "ORG", "n": 1}, {"text": "38,52 persen", "label": "PERCENT", "n": 1}, {"text": "PT Global Mediacom Tbk", "label": "ORG", "n": 2}, {"text": "18,18 persen", "label": "PERCENT", "n": 1}, {"text": "Qualcomm Incorporated", "label": "ORG", "n": 1}, {"text": "5,01 persen", "label": "PERCENT", "n": 1}], "note": "'atau lebih' (or more) treated as a bound inside per D1 - unsure"}
+{"id": "csui-test-354", "entities": []}
+{"id": "csui-test-355", "entities": [{"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Kamis", "label": "DATE", "n": 1}, {"text": "Bank Panin", "label": "ORG", "n": 1}]}
+{"id": "csui-test-356", "entities": []}
+{"id": "csui-test-357", "entities": [{"text": "144.077", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-358", "entities": []}
+{"id": "csui-test-359", "entities": []}
+{"id": "csui-test-360", "entities": [{"text": "24,18 persen", "label": "PERCENT", "n": 1}, {"text": "3,83 persen", "label": "PERCENT", "n": 1}, {"text": "triwulan II 2006", "label": "DATE", "n": 1}]}
+{"id": "csui-test-361", "entities": [{"text": "PT Bursa Efek Surabaya", "label": "ORG", "n": 1}, {"text": "BES", "label": "ORG", "n": 1}, {"text": "Bastian Purnama", "label": "PERSON", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 1}, {"text": "Jumat", "label": "DATE", "n": 1}, {"text": "23", "label": "CARDINAL", "n": 1}, {"text": "BES", "label": "ORG", "n": 2}, {"text": "4 Juni 2007", "label": "DATE", "n": 1}, {"text": "Jakarta", "label": "GPE", "n": 2}]}
+{"id": "csui-test-362", "entities": [{"text": "BKF", "label": "ORG", "n": 1}, {"text": "kuartal II/2007", "label": "DATE", "n": 1}, {"text": "4,9 persen", "label": "PERCENT", "n": 1}, {"text": "7,46 persen", "label": "PERCENT", "n": 1}, {"text": "61,9 persen", "label": "PERCENT", "n": 1}, {"text": "8,2 persen", "label": "PERCENT", "n": 1}, {"text": "18 persen", "label": "PERCENT", "n": 1}, {"text": "20 persen", "label": "PERCENT", "n": 1}, {"text": "28 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-363", "entities": [{"text": "akhir 2008", "label": "DATE", "n": 1}, {"text": "sekitar 33 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-364", "entities": []}
+{"id": "csui-test-365", "entities": [{"text": "2006", "label": "DATE", "n": 1}, {"text": "318.904", "label": "CARDINAL", "n": 1}]}
+{"id": "csui-test-366", "entities": [{"text": "AS", "label": "GPE", "n": 1}]}
+{"id": "csui-test-367", "entities": [{"text": "90 hingga 120 hari", "label": "DATE", "n": 1}, {"text": "Medco Energi US", "label": "ORG", "n": 1}, {"text": "60 persen", "label": "PERCENT", "n": 1}]}
+{"id": "csui-test-368", "entities": [{"text": "PKG", "label": "ORG", "n": 1}, {"text": "Rp100 miliar", "label": "MONEY", "n": 1}]}
+{"id": "csui-test-369", "entities": [{"text": "9,4 persen", "label": "PERCENT", "n": 1}, {"text": "22 persen", "label": "PERCENT", "n": 1}, {"text": "7 persen", "label": "PERCENT", "n": 1}, {"text": "11,99 persen", "label": "PERCENT", "n": 1}, {"text": "40 persen", "label": "PERCENT", "n": 1}, {"text": "2 persen", "label": "PERCENT", "n": 2}]}
+{"id": "csui-test-370", "entities": []}
+{"id": "csui-test-371", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "csui-test-372", "entities": [{"text": "Mirantha", "label": "PRODUCT", "n": 1}], "note": "Mirantha: likely a chartered vessel (PRODUCT); could be ORG"}
+{"id": "csui-test-373", "entities": [{"text": "Susilo Bambang Yudhoyono", "label": "PERSON", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "csui-test-374", "entities": [{"text": "Panin", "label": "ORG", "n": 1}, {"text": "9,3 persen", "label": "PERCENT", "n": 1}, {"text": "akhir 2005", "label": "DATE", "n": 1}, {"text": "2005", "label": "DATE", "n": 2}]}

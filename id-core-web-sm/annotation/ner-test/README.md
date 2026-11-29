@@ -2,6 +2,8 @@
 
 The sentences to annotate for the 18-label NER test set. How to annotate: [docs/04-test-sets.md](../../docs/04-test-sets.md). The guideline is in [docs/03-ner-guideline.md](../../docs/03-ner-guideline.md).
 
+**Batches 1 and 2 are annotated** (by Claude, not human-verified): `annotated/batch-1-gsd-test.claude.final.jsonl` and `annotated/batch-2-csui-test.claude.final.jsonl`. Every pass is in `annotated/claude/work/`. See [docs/11-ner18-test.md](../../docs/11-ner18-test.md).
+
 The `batch-*.jsonl` files are frozen (hashed in `manifests/frozen-test-sets.sha256`). Don't edit them. Annotations go in `annotated/`.
 
 ## Source and licence
