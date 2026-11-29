@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CODE = "scripts/id_tokenizer.py,scripts/id_rules.py"
+CODE = "scripts/id_tokenizer.py,scripts/id_rules.py,scripts/id_lemma.py"
 
 
 def build(pipeline: Path, version: str, perf: str = "metrics/phase2/pipeline-gsd-test.json") -> Path:

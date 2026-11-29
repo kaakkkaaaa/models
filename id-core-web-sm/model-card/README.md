@@ -22,7 +22,7 @@ model-index:
       name: UD Indonesian-GSD r2.19 (test)
     metrics:
     - type: accuracy
-      value: 0.9315
+      value: 0.9330
       name: UPOS accuracy
   - task:
       type: token-classification
@@ -32,10 +32,10 @@ model-index:
       name: UD Indonesian-GSD r2.19 (test)
     metrics:
     - type: las
-      value: 0.7544
+      value: 0.7540
       name: LAS
     - type: uas
-      value: 0.8401
+      value: 0.8427
       name: UAS
   - task:
       type: token-classification
@@ -64,7 +64,7 @@ Components:
 
 | | |
 |---|---|
-| Version | 0.3.0 (replaces 0.2.0) |
+| Version | 0.4.0 (replaces 0.3.0) |
 | spaCy | ≥ 3.8, < 3.9 |
 | Size | 13.7 MB wheel |
 | Speed | ~17k words/s on an Apple M3 Pro CPU |
@@ -72,10 +72,10 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.3.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.4.0-py3-none-any.whl
 ```
 
-The 0.2.0 wheel is still in this repo: `id_core_news_sm-0.2.0-py3-none-any.whl`.
+Earlier wheels are still in this repo: `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
 
 ```python
 import spacy
@@ -88,10 +88,10 @@ print([(e.text, e.label_) for e in doc.ents])
 # [('Joko Widodo', 'PERSON'), ('Bandara Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'),
 #  ('28 Agustus 2020', 'DATE'), ('Rp 11 triliun', 'MONEY'), ('Tionghoa', 'NORP')]
 print([(t.text, t.pos_, t.lemma_, t.dep_) for t in doc][:4])
-# [('Presiden', 'PROPN', 'presiden', 'nsubj'), ('Joko', 'PROPN', 'Joko', 'flat:name'), ...]
+# [('Presiden', 'PROPN', 'Presiden', 'nsubj'), ('Joko', 'PROPN', 'Joko', 'flat:name'), ...]
 ```
 
-The wheel bundles the two custom components: the tokenizer (`id_ud_tokenizer.v1`) and the rule entity component (`id_rule_ner`). To load the files in this repo directly instead of the wheel, import `id_tokenizer.py` and `id_rules.py` first.
+The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), the lemma fallback (`id_lemma_fallback`) and the rule entity component (`id_rule_ner`). To load the files in this repo directly instead of the wheel, import `id_tokenizer.py`, `id_lemma.py` and `id_rules.py` first.
 
 ## What it does
 
@@ -101,6 +101,7 @@ The wheel bundles the two custom components: the tokenizer (`id_ud_tokenizer.v1`
 | Tokenizer | UD-style segmentation. Clitics are split off (`bukunya` → `buku nya`, `apakah` → `apa kah`) only when a word list confirms the rest is a word, so `hanya` and `punya` stay whole. Hyphenated words stay whole (`anak-anak`, `ke-3`, `1990-an`). |
 | `morphologizer` | UPOS + UD features (not XPOS: the UD Indonesian treebanks use different XPOS tagsets). |
 | `trainable_lemmatizer` | UD Indonesian lemmas, with affixes stripped (`meresmikan` → `resmi`). |
+| `id_lemma_fallback` | For words not seen in training: spaCy's Indonesian lemma lookup table, reduplication (`anjing-anjing` → `anjing`) and a verb affix stripper checked against a root list. Sets one casing convention: proper-noun lemmas keep their case (`Jakarta`), all others are lowercase. |
 | `parser` | UD dependency relations; also sets sentence boundaries. |
 | `ner` | All 18 OntoNotes labels: PERSON, NORP, FAC, ORG, GPE, LOC, PRODUCT, EVENT, WORK_OF_ART, LAW, LANGUAGE, DATE, TIME, PERCENT, MONEY, QUANTITY, ORDINAL, CARDINAL. |
 | `id_rule_ner` | Rules for dates, times, money, percentages, quantities, ordinals, numbers, laws (`UU No. 11 Tahun 2008`), NORP, LANGUAGE, EVENT and WORK_OF_ART. It fills gaps left by `ner`, and fixes split date, number and law spans; it never overrides names. |
@@ -111,13 +112,13 @@ All scores are in % on frozen test sets that were never used for training or mod
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
-| Test set | Token F | UPOS | Feats | Lemma | UAS | LAS | Sentence F |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| GSD | 99.64 | 93.15 | 94.37 | 95.41 | 84.01 | 75.44 | 88.83 |
-| CSUI | 98.99 | 94.05 | 94.05 | 89.17 | 79.37 | 68.99 | 86.52 |
-| PUD | 99.43 | 92.84 | 90.82 | 79.87 | 81.49 | 66.25 | 90.53 |
+| Test set | Token F | UPOS | Feats | Lemma | Lemma (case-insensitive) | UAS | LAS | Sentence F |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSD | 99.64 | 93.30 | 94.32 | 80.12 | 97.64 | 84.27 | 75.40 | 88.42 |
+| CSUI | 98.99 | 94.55 | 94.59 | 92.45 | 96.73 | 78.85 | 68.89 | 85.44 |
+| PUD | 99.43 | 93.16 | 91.23 | 90.08 | 91.74 | 81.79 | 66.82 | 90.79 |
 
-These are the released pipeline's scores. Retrained with 3 random seeds, the same recipe averages LAS 75.42 ± 0.83 (GSD), 68.96 ± 1.41 (CSUI) and 66.32 ± 0.22 (PUD). Against 0.2.0's recipe that's +1.3, +0.2 and +1.3 LAS, with UPOS +0.3 on average and GSD sentence F +2.4.
+These are the released pipeline's scores. **Lemma casing differs between treebanks.** GSD lowercases every lemma; CSUI and PUD keep the case of proper nouns, as this pipeline does. So GSD's case-sensitive lemma score is low for reasons of convention only. The case-insensitive column measures the lemmatization itself. Over 3 seeds, compared with 0.3.0's recipe, case-insensitive lemma accuracy is up +0.7 (GSD), +0.6 (CSUI) and +1.4 (PUD), and PUD's case-sensitive score rose from 80.0 to 90.1. Against 0.2.0's recipe, LAS is up about +1 on average.
 
 For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about 13 times more training data than the ~116k words of UD Indonesian.
 
@@ -150,7 +151,7 @@ Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages 
 | IDN Tagged Corpus (Dinakaramani et al. 2014), mapped to UPOS | Extra POS data | **CC BY-NC-SA 4.0** |
 | NERGRIT, NERP (IndoNLU); NER UI, NER UGM (IndoLEM) | NER (NERP truecased) | Not stated by the authors |
 | Wikidata place names | Splitting PLACE into GPE / LOC / FAC in the training data | CC0 |
-| spaCy lookup tables (`spacy-lookups-data`) | Tokenizer word list | MIT |
+| spaCy lookup tables (`spacy-lookups-data`) | Tokenizer word list; lemma fallback (Indonesian lemma lookup table) | MIT |
 | Indonesian Wikipedia, 2023-11-01 dump (105M words, filtered) | tok2vec pretraining (raw text, no labels) | CC BY-SA 3.0 / GFDL |
 | Indo4B (IndoNLU): 99M words sampled from web, news and subtitle text, truecased | tok2vec pretraining (raw text, no labels) | Stated CC0 by SEACrowd; the texts themselves are third-party |
 | Qwen3 8B (local, via Ollama) | Classified ~3,000 span types already marked in NERP as ORG / PRODUCT / EVENT / WORK_OF_ART / DATE | Labels only; no model text is in the pipeline |
@@ -163,6 +164,13 @@ Test sentences from every frozen test set were removed from all training data, i
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.4.0
+
+- Lemma casing follows one convention (UD/spaCy style): proper nouns keep their case, everything else is lowercase. The training lemmas were rewritten to it, because GSD and CSUI disagree.
+- New `id_lemma_fallback` for words not seen in training: lookup table, reduplication, and a verb affix stripper.
+- Case-insensitive lemma accuracy is up on all three UD test sets (+0.6 to +1.4 over 3 seeds); PUD's lemma score is up from 80 to 90. GSD's case-sensitive lemma score drops (to ~80) because its gold lemmas are all lowercase.
+- NER is unchanged from 0.3.0.
 
 ## Changes in 0.3.0
 
@@ -179,4 +187,4 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Source
 
-The full code, data pipeline and reports are in the project repository under `id-core-web-sm/`: the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07) and the pretraining report (docs/08).
+The full code, data pipeline and reports are in the project repository under `id-core-web-sm/`: the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07), the pretraining report (docs/08) and the lemmatizer report (docs/09).

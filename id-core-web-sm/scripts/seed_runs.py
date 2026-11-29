@@ -7,11 +7,15 @@ Usage:
       spacy train CONFIG once per seed -> training/seeds/NAME-sSEED.
       --init-tok2vec starts tok2vec from `spacy pretrain` weights.
       --reuse links an existing run (same data, config and seed) instead of training it.
-  python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2]
-      scripts/assemble.py --with-idn: UD_NAME-sSEED + NER_NAME-sSEED -> NAME-sSEED.
+  python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2] [--lemma-data JSON]
+      scripts/assemble.py --with-idn: UD_NAME-sSEED + NER_NAME-sSEED -> NAME-sSEED
+      (--lemma-data adds the id_lemma_fallback component).
   python scripts/seed_runs.py evaluate NAME [--seeds 0 1 2] [--jobs 3]
       Frozen tests (UD: GSD/CSUI/PUD; NER: the five sets, scored as
       PERSON/ORG/PLACE) and the silver dev set -> metrics/seeds/NAME-sSEED.json.
+      UD sets also get a case-insensitive lemma accuracy (scripts/evaluate_lemma.py).
+  python scripts/seed_runs.py lemma-ci NAME [--seeds 0 1 2]
+      Adds the case-insensitive lemma accuracy to existing metrics/seeds/NAME-sSEED.json.
   python scripts/seed_runs.py summarize OUT.md NAME [NAME ...] [--seeds 0 1 2]
       Mean ± standard deviation per metric, one column per NAME.
 
@@ -38,7 +42,7 @@ UD_TESTS = {"gsd": "corpus/ud/gsd-test.spacy", "csui": "corpus/ud/csui-test.spac
 NER_TESTS = ["corpus/ner/nergrit-test.spacy", "corpus/ner/nerui-test.spacy", "corpus/ner/nerugm-test.spacy",
              "corpus/ner/singgalang-gold-test.spacy", "corpus/ner/nerp-test.truecased.spacy"]
 SILVER_DEV = "corpus/ner18/silverdev.spacy"
-UD_KEYS = {"pos_acc": "UPOS", "morph_acc": "Feats", "lemma_acc": "Lemma",
+UD_KEYS = {"pos_acc": "UPOS", "morph_acc": "Feats", "lemma_acc": "Lemma", "lemma_acc_ci": "Lemma (case-insensitive)",
            "dep_uas": "UAS", "dep_las": "LAS", "sents_f": "Sent F"}
 NER_NAMES = {"nergrit-test": "NERGRIT", "nerui-test": "NER UI", "nerugm-test": "NER UGM",
              "singgalang-gold-test": "Luthfi Wikipedia gold", "nerp-test.truecased": "NERP (truecased)"}
@@ -96,9 +100,29 @@ def assemble(a) -> None:
             print(f"exists  {out}")
             continue
         run([PY, "scripts/assemble.py", str(RUNS / f"{a.ud}-s{s}" / "model-best"),
-             str(RUNS / f"{a.ner}-s{s}" / "model-best"), str(out), "--with-idn"],
+             str(RUNS / f"{a.ner}-s{s}" / "model-best"), str(out), "--with-idn",
+             *(["--lemma-data", a.lemma_data] if a.lemma_data else [])],
             LOGS / f"assemble-{a.name}-s{s}.log")
         print(f"built   {out}")
+
+
+def lemma_ci(model: Path, tmp: Path, log: Path) -> dict:
+    tests = list(UD_TESTS.values())
+    run([PY, "scripts/evaluate_lemma.py", str(model), str(tmp / "lemma.json"), *tests], log)
+    d = json.loads((tmp / "lemma.json").read_text())
+    return {k: d[Path(t).stem]["lemma_acc_ci"] for k, t in UD_TESTS.items()}
+
+
+def add_lemma_ci(a) -> None:
+    for s in a.seeds:
+        out = METRICS / f"{a.name}-s{s}.json"
+        res = json.loads(out.read_text())
+        tmp = METRICS / "tmp" / f"{a.name}-s{s}"
+        tmp.mkdir(parents=True, exist_ok=True)
+        for k, v in lemma_ci(RUNS / f"{a.name}-s{s}", tmp, LOGS / f"eval-{a.name}-s{s}-lemma.log").items():
+            res["ud"][k]["lemma_acc_ci"] = v
+        out.write_text(json.dumps(res, indent=2))
+        print(f"lemma-ci {out}", flush=True)
 
 
 def evaluate(a) -> None:
@@ -116,6 +140,8 @@ def evaluate(a) -> None:
                  "--output", str(tmp / f"ud-{k}.json")], LOGS / f"eval-{a.name}-s{s}-{k}.log")
             d = json.loads((tmp / f"ud-{k}.json").read_text())
             res["ud"][k] = {m: d.get(m) for m in UD_KEYS}
+        for k, v in lemma_ci(model, tmp, LOGS / f"eval-{a.name}-s{s}-lemma.log").items():
+            res["ud"][k]["lemma_acc_ci"] = v
         run([PY, "scripts/evaluate_ner.py", str(model), str(tmp / "ner.json"), *NER_TESTS,
              "--collapse", "GPE=PLACE,LOC=PLACE,FAC=PLACE", "--keep", "PERSON,ORG,PLACE"],
             LOGS / f"eval-{a.name}-s{s}-ner.log")
@@ -167,7 +193,10 @@ def main() -> None:
     p.add_argument("--init-tok2vec", help="pretrained tok2vec weights (spacy pretrain output)")
     p = sub.add_parser("assemble")
     p.add_argument("name"); p.add_argument("ud"); p.add_argument("ner")
+    p.add_argument("--lemma-data")
     p = sub.add_parser("evaluate")
+    p.add_argument("name")
+    p = sub.add_parser("lemma-ci")
     p.add_argument("name")
     p = sub.add_parser("summarize")
     p.add_argument("out"); p.add_argument("names", nargs="+")
@@ -175,7 +204,8 @@ def main() -> None:
         p.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
         p.add_argument("--jobs", type=int, default=3)
     a = ap.parse_args()
-    {"train": train, "assemble": assemble, "evaluate": evaluate, "summarize": summarize}[a.cmd](a)
+    {"train": train, "assemble": assemble, "evaluate": evaluate, "lemma-ci": add_lemma_ci,
+     "summarize": summarize}[a.cmd](a)
 
 
 if __name__ == "__main__":

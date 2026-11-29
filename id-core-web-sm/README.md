@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.3.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.4.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -16,7 +16,7 @@ Components:
 | **Source** | `en_core_web_sm` 3.8.0 (Explosion), trained with spaCy 3.8 on OntoNotes 5 + ClearNLP dependency conversion + WordNet 3.0. Reference code: spaCy 3.8.18 (pinned in `uv.lock`). |
 | **Result** | GSD test (raw text): UPOS 92.6, LAS 73.9, UAS 83.0, sentence F 86.3. NER F 65–84 on the existing Indonesian test sets, which cover person, organisation and place only. The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
 
-## Status: 0.3.0 published
+## Status: 0.4.0 published
 
 | Phase | What | Report |
 |---|---|---|
@@ -25,18 +25,21 @@ Components:
 | 2 | IDN POS data, silver trees tried, 18 NER labels, pipeline published | [06-phase-2.md](docs/06-phase-2.md) · [model card](model-card/README.md) |
 | – | Run-to-run noise over 3 seeds; rule tokenization fix in the NER data | [07-noise-and-rule-fix.md](docs/07-noise-and-rule-fix.md) · [3-seed scores](metrics/seeds/summary.md) |
 | – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7; released as 0.3.0 | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
+| – | Lemmatizer: one casing convention + fallback for unseen words; case-insensitive lemma +0.6 to +1.4, PUD lemma 80 → 90; released as 0.4.0 | [09-lemmatizer.md](docs/09-lemmatizer.md) · [3-seed scores](metrics/seeds/summary-lemma.md) |
 
-## Current results (id_core_news_sm 0.3.0)
+## Current results (id_core_news_sm 0.4.0)
 
 Frozen test sets, raw text, all scores in %. The released pipeline: a single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
 
-| UD test set | Token F | UPOS | Feats | Lemma | UAS | LAS | Sent F |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| GSD | 99.64 | 93.15 | 94.37 | 95.41 | 84.01 | 75.44 | 88.83 |
-| CSUI | 98.99 | 94.05 | 94.05 | 89.17 | 79.37 | 68.99 | 86.52 |
-| PUD | 99.43 | 92.84 | 90.82 | 79.87 | 81.49 | 66.25 | 90.53 |
+| UD test set | Token F | UPOS | Feats | Lemma | Lemma (case-insensitive) | UAS | LAS | Sent F |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GSD | 99.64 | 93.30 | 94.32 | 80.12 | 97.64 | 84.27 | 75.40 | 88.42 |
+| CSUI | 98.99 | 94.55 | 94.59 | 92.45 | 96.73 | 78.85 | 68.89 | 85.44 |
+| PUD | 99.43 | 93.16 | 91.23 | 90.08 | 91.74 | 81.79 | 66.82 | 90.79 |
 
-| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.3.0 |
+Since 0.4.0, proper-noun lemmas keep their case (UD/spaCy style), like the CSUI and PUD gold; GSD's gold lowercases every lemma, so its case-sensitive lemma score is low for convention reasons only ([09](docs/09-lemmatizer.md)).
+
+| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.3.0 / 0.4.0 |
 |---|---:|---:|---:|---:|
 | NER UI | 84.51 | 83.65 | 83.51 | 83.44 |
 | NER UGM | 76.08 | 75.58 | 75.38 | 76.28 |
@@ -44,7 +47,7 @@ Frozen test sets, raw text, all scores in %. The released pipeline: a single run
 | Luthfi et al. (2014) Wikipedia gold | 66.54 | 66.92 | 68.13 | 69.82 |
 | NERP (truecased from Phase 1) | 11.35 | 74.61 | 71.96 | 72.72 |
 
-0.3.0 differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
+0.4.0 has the same NER as 0.3.0, which differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
 
 The other 13 NER labels have **no human-annotated test set** yet. On the silver dev set (a development guide, not a result), number and date labels score 81–98 F, NORP, LAW and the place labels 80–90, and PRODUCT, EVENT and WORK_OF_ART only 44–54 ([details](docs/06-phase-2.md#6-18-label-ner)).
 
@@ -118,5 +121,6 @@ More tasks and details: [colab/README.md](colab/README.md).
 2. Try more pretraining (more passes, or `PretrainVectors` with Indonesian fastText vectors), measured over 3 seeds.
 3. Get the silver-tree LAS gain (+2.8) without the sentence-F loss.
 4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
+5. Check whether NERGRIT's low score is an annotation-convention mismatch.
 
 Compare changes over 3 seeds (`uv run weasel run seeds`); a single run can't separate gains under ~2 NER F points from noise.

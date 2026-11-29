@@ -17,7 +17,7 @@ A language is low-resource here when the size of its training or evaluation set 
 
 | Directory | Language | Model | Status |
 | --- | --- | --- | --- |
-| [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | 0.3.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_news_sm)) |
+| [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | 0.4.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_news_sm)) |
 
 Each experiment lives in its own directory, with a README that states:
 

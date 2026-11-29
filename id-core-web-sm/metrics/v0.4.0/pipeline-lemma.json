@@ -1,0 +1,32 @@
+{
+  "gsd-test": {
+    "lemma_acc": 0.8033290653008963,
+    "lemma_acc_ci": 0.9763551002987623,
+    "tokens": 11715,
+    "unseen_share": 0.11284677763551003,
+    "lemma_acc_unseen": 0.37367624810892586,
+    "lemma_acc_ci_unseen": 0.9478063540090772
+  },
+  "csui-test": {
+    "lemma_acc": 0.9317196167423096,
+    "lemma_acc_ci": 0.9673222390317701,
+    "tokens": 9915,
+    "unseen_share": 0.05789208270297529,
+    "lemma_acc_unseen": 0.9425087108013938,
+    "lemma_acc_ci_unseen": 0.9599303135888502
+  },
+  "pud-test": {
+    "lemma_acc": 0.9045696837965119,
+    "lemma_acc_ci": 0.9174041297935103,
+    "tokens": 19323,
+    "unseen_share": 0.09413652124411323,
+    "lemma_acc_unseen": 0.9356789444749862,
+    "lemma_acc_ci_unseen": 0.9538207806487081
+  },
+  "fallback_counts": {
+    "propn": 1948,
+    "lookup": 480,
+    "redup": 66,
+    "stripped": 143
+  }
+}

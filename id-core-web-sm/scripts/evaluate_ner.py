@@ -23,6 +23,7 @@ from spacy.tokens import DocBin
 from spacy.training import Example
 
 sys.path.insert(0, str(Path(__file__).parent))
+import id_lemma  # noqa: E402,F401
 import id_rules  # noqa: E402,F401
 import id_tokenizer  # noqa: E402,F401
 

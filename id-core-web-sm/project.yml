@@ -12,7 +12,8 @@ vars:
   ner_fold: "01"          # IndoLEM 5-fold splits; baseline uses fold 01
   gpu: -1
   seed: 0
-  init_tok2vec: "training/pretrain/wiki-indo4b-pass1.bin"   # variant B: Wikipedia + truecased Indo4B, 1 pass
+  init_tok2vec: "training/pretrain/wiki-indo4b-pass1.bin"
+  lemma_data: "corpus/lemma/lemma_data.json"   # id_lemma_fallback data (scripts/build_lemma_data.py)   # variant B: Wikipedia + truecased Indo4B, 1 pass
 
 directories: ["assets", "corpus", "configs", "training", "metrics", "scripts", "docs", "mappings", "manifests", "annotation"]
 
@@ -166,9 +167,11 @@ workflows:
     - build-ner18
     - train-ner18
     - assemble-phase2
-  release:            # 0.3.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
+  release:            # 0.4.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
     - seeds-pretrain
-    - assemble-0.3.0
+    - build-lemma-data
+    - seeds-lemma
+    - assemble-0.4.0
     - package
 
 commands:
@@ -496,15 +499,48 @@ commands:
     deps: ["training/seeds/ud-wikib-s0/model-best", "training/seeds/ner18-wikib-s0/model-best"]
     outputs: ["training/id_core_news_sm-0.3.0", "metrics/v0.3.0/pipeline-gsd-test.json"]
 
-  - name: package
-    help: "Build the id_core_news_sm 0.3.0 wheel (custom tokenizer + rules bundled); 0.2.0 was built from training/id_core_news_sm"
+  - name: build-lemma-data
+    help: "Lemma fallback data (seen forms, spacy-lookups-data table, roots) and UD train/dev with lemma casing in UD/spaCy style (PROPN keeps case, rest lowercase); frozen tests untouched"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_sm-0.3.0 0.3.0 metrics/v0.3.0/pipeline-gsd-test.json"
-    deps: ["training/id_core_news_sm-0.3.0"]
-    outputs: ["packages/id_core_news_sm-0.3.0"]
+      - "python scripts/build_lemma_data.py ${vars.lemma_data} corpus/ud/train.spacy"
+      - "python scripts/normalize_lemmas.py corpus/ud/train.spacy corpus/ud/train.udcase.spacy"
+      - "python scripts/normalize_lemmas.py corpus/ud/gsd-dev.spacy corpus/ud/gsd-dev.udcase.spacy"
+      - "python scripts/stage_files.py corpus/ud-exp/idn-udcase corpus/ud/train.udcase.spacy corpus/pos/idn-train.spacy"
+    deps: ["corpus/ud/train.spacy", "corpus/ud/gsd-dev.spacy", "corpus/pos/idn-train.spacy", "scripts/build_lemma_data.py", "scripts/normalize_lemmas.py"]
+    outputs: ["corpus/lemma/lemma_data.json", "corpus/ud-exp/idn-udcase"]
+
+  - name: seeds-lemma
+    help: "MANUAL, ~45 min: UD on case-normalised lemmas from the pretrained tok2vec (seeds 0-2), plus the 0.3.0 NER models and id_lemma_fallback; metrics/seeds/summary-lemma.md"
+    script:
+      - "python scripts/seed_runs.py train ud-lem configs/ud-udtok.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-lem ud-lem ner18-wikib --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-lem"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-lemma.md pipe-wikib pipe-lem"
+    deps: ["corpus/ud-exp/idn-udcase", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
+    outputs: ["metrics/seeds/summary-lemma.md"]
+
+  - name: assemble-0.4.0
+    help: "id_core_news_sm 0.4.0: seed-0 UD (case-normalised lemmas) + 0.3.0 NER + lemma fallback, scored on the frozen tests"
+    script:
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18-wikib-s0/model-best training/id_core_news_sm-0.4.0 --with-idn --pretrained --version 0.4.0 --lemma-data ${vars.lemma_data}"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.4.0/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.4.0/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.4.0/pipeline-pud-test.json"
+      - "python scripts/evaluate_lemma.py training/id_core_news_sm-0.4.0 metrics/v0.4.0/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.0 metrics/v0.4.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.0 metrics/v0.4.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+    deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best", "corpus/lemma/lemma_data.json"]
+    outputs: ["training/id_core_news_sm-0.4.0", "metrics/v0.4.0/pipeline-gsd-test.json"]
+
+  - name: package
+    help: "Build the id_core_news_sm 0.4.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0"
+    script:
+      - "python scripts/package_hf.py build training/id_core_news_sm-0.4.0 0.4.0 metrics/v0.4.0/pipeline-gsd-test.json"
+    deps: ["training/id_core_news_sm-0.4.0"]
+    outputs: ["packages/id_core_news_sm-0.4.0"]
 
   - name: push-hf
     help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_news_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_sm-0.3.0 0.3.0 firqaaa/id_core_news_sm model-card/README.md"
-    deps: ["packages/id_core_news_sm-0.3.0", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_news_sm-0.4.0 0.4.0 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.4.0", "model-card/README.md"]
