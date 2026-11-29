@@ -292,6 +292,76 @@ model-index:
     - type: f1
       value: 0.7272
       name: NER F1
+  - task:
+      type: token-classification
+      name: NER, 18 OntoNotes labels (silver dev, not a test set)
+    dataset:
+      type: silver-dev
+      name: 'Silver dev set (1,362 sentences): gold PERSON/ORG/place spans plus rule and LLM labels, not human-annotated'
+    metrics:
+    - type: precision
+      value: 0.8126
+      name: NER precision, all labels (silver)
+    - type: recall
+      value: 0.8034
+      name: NER recall, all labels (silver)
+    - type: f1
+      value: 0.8080
+      name: NER F1, all labels (silver)
+    - type: f1
+      value: 0.7982
+      name: PERSON F1 (silver)
+    - type: f1
+      value: 0.8750
+      name: NORP F1 (silver)
+    - type: f1
+      value: 0.7527
+      name: FAC F1 (silver)
+    - type: f1
+      value: 0.7230
+      name: ORG F1 (silver)
+    - type: f1
+      value: 0.8614
+      name: GPE F1 (silver)
+    - type: f1
+      value: 0.8132
+      name: LOC F1 (silver)
+    - type: f1
+      value: 0.4976
+      name: PRODUCT F1 (silver)
+    - type: f1
+      value: 0.3962
+      name: EVENT F1 (silver)
+    - type: f1
+      value: 0.5532
+      name: WORK_OF_ART F1 (silver)
+    - type: f1
+      value: 1.0000
+      name: LAW F1 (silver)
+    - type: f1
+      value: 1.0000
+      name: LANGUAGE F1 (silver)
+    - type: f1
+      value: 0.9295
+      name: DATE F1 (silver)
+    - type: f1
+      value: 0.9630
+      name: TIME F1 (silver)
+    - type: f1
+      value: 0.9796
+      name: PERCENT F1 (silver)
+    - type: f1
+      value: 0.9189
+      name: MONEY F1 (silver)
+    - type: f1
+      value: 0.9492
+      name: QUANTITY F1 (silver)
+    - type: f1
+      value: 0.9149
+      name: ORDINAL F1 (silver)
+    - type: f1
+      value: 0.9118
+      name: CARDINAL F1 (silver)
 ---
 
 # id_core_news_sm
