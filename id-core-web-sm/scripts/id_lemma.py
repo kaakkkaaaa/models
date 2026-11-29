@@ -9,9 +9,9 @@ on GSD dev):
 1. PROPN: lemma = the word as written (no stripping).
 2. The word is in spaCy's Indonesian lemma lookup table (spacy-lookups-data,
    MIT): use that lemma.
-3. Full reduplication `X-X`: the lemma of `X`, by these same steps. A few
-   lexicalised forms (`masing-masing`) that keep the whole form in training
-   are left alone.
+3. Full reduplication `X-X`: the lemma of `X`, by these same steps. Forms
+   that training lemmatizes as the whole form more often than as the half
+   (lexicalised) are left alone.
 4. VERB only: affix stripping (prefixes meN-/peN- with nasal assimilation,
    ber-, ter-, di-, ke-, se-, per-; suffixes -kan, -an, -i; particles
    -lah/-kah/-pun; confixes such as ke-...-an), accepted only if the stripped
@@ -21,12 +21,22 @@ on GSD dev):
    adjectives (6 vs 17), where UD often keeps derived forms (keterampilan).
 5. Otherwise the trained lemmatizer's prediction stays.
 
+Reduplication of seen words (only when the data has `train_lemma`, which
+0.4.0's data lacks): a full reduplication `X-X` that does occur in UD
+training, but is not lexicalised there, also gets the lemma of `X`. The trained lemmatizer often leaves such words whole
+(toko-toko, hak-hak), while UD training gives the half in most cases.
+The lemma of `X` (here and in step 3 when `train_lemma` is present) is X's
+most frequent UD training lemma, else the lookup table's, else X itself;
+no affix stripping (it turned laki-laki into lak on GSD dev). PROPN tokens
+are left alone.
+
 Casing (UD/spaCy convention, applied to every token): PROPN lemmas keep the
 form's case when the lemma is the form; SYM and X lemmas are left as they are;
 all other lemmas are lowercased. Note that UD Indonesian-GSD lowercases all
 lemmas, while CSUI keeps the form's case (docs/09-lemmatizer.md).
 
-Data (seen forms, roots, lookup table, reduplication exceptions) is built by
+Data (seen forms, roots, lookup table, reduplication exceptions, training
+lemmas of non-hyphenated forms) is built by
 scripts/build_lemma_data.py and saved with the pipeline.
 """
 
@@ -118,18 +128,33 @@ class LemmaFallback:
         self.seen: set[str] = set()
         self.lookup: dict[str, str] = {}
         self.redup_keep: set[str] = set()
+        self.train_lemma: dict[str, str] = {}
+        self.redup_seen = False
         self.stripper = AffixStripper(set())
-        self.counts = {"propn": 0, "lookup": 0, "redup": 0, "stripped": 0}
+        self.counts = {"propn": 0, "lookup": 0, "redup": 0, "stripped": 0, "redup_seen": 0}
 
     def _base_lemma(self, w: str) -> str | None:
         if w in self.lookup:
             return self.lookup[w]
         return self.stripper.stem(w)
 
+    def _is_redup(self, low: str) -> bool:
+        a = low.split("-")
+        return len(a) == 2 and a[0] == a[1] and a[0].isalpha() and low not in self.redup_keep
+
+    def _half_lemma(self, half: str) -> str:
+        if half in self.train_lemma:
+            return self.train_lemma[half]
+        return self.lookup.get(half, half)
+
     def __call__(self, doc: Doc) -> Doc:
         for t in doc:
             low = t.text.lower()
-            if t.pos_ not in ("PUNCT", "SYM", "NUM", "X") and low not in self.seen and t.text.strip():
+            if (self.redup_seen and low in self.seen and t.pos_ not in ("PROPN", "PUNCT", "SYM", "NUM", "X")
+                    and self._is_redup(low)):
+                t.lemma_ = self._half_lemma(low.split("-")[0])
+                self.counts["redup_seen"] += 1
+            elif t.pos_ not in ("PUNCT", "SYM", "NUM", "X") and low not in self.seen and t.text.strip():
                 if t.pos_ == "PROPN":
                     t.lemma_ = t.text
                     self.counts["propn"] += 1
@@ -138,7 +163,7 @@ class LemmaFallback:
                     self.counts["lookup"] += 1
                 elif "-" in low and low.count("-") == 1 and low.split("-")[0] == low.split("-")[1] and low not in self.redup_keep:
                     half = low.split("-")[0]
-                    t.lemma_ = self._base_lemma(half) or half
+                    t.lemma_ = self._half_lemma(half) if self.redup_seen else (self._base_lemma(half) or half)
                     self.counts["redup"] += 1
                 elif t.pos_ == "VERB":
                     s = self.stripper.stem(low)
@@ -158,10 +183,13 @@ class LemmaFallback:
         self.seen = set(data["seen"])
         self.lookup = dict(data["lookup"])
         self.redup_keep = set(data["redup_keep"])
+        self.train_lemma = dict(data.get("train_lemma", {}))
+        self.redup_seen = "train_lemma" in data
         self.stripper = AffixStripper(set(data["roots"]))
 
     def get_data(self) -> dict:
         return {"seen": sorted(self.seen), "lookup": self.lookup, "redup_keep": sorted(self.redup_keep),
+                **({"train_lemma": self.train_lemma} if self.redup_seen else {}),
                 "roots": sorted(self.stripper.roots)}
 
     def initialize(self, get_examples=None, *, nlp=None, data_path: str | None = None):
