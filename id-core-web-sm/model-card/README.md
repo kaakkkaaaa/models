@@ -52,10 +52,10 @@ model-index:
       name: UD Indonesian-GSD r2.19 (test)
     metrics:
     - type: accuracy
-      value: 0.8012
+      value: 0.8040
       name: Lemma accuracy
     - type: accuracy
-      value: 0.9764
+      value: 0.9792
       name: Lemma accuracy (case-insensitive)
   - task:
       type: token-classification
@@ -118,10 +118,10 @@ model-index:
       name: UD Indonesian-CSUI r2.19 (test)
     metrics:
     - type: accuracy
-      value: 0.9245
+      value: 0.9256
       name: Lemma accuracy
     - type: accuracy
-      value: 0.9673
+      value: 0.9683
       name: Lemma accuracy (case-insensitive)
   - task:
       type: token-classification
@@ -184,10 +184,10 @@ model-index:
       name: UD Indonesian-PUD r2.19 (test)
     metrics:
     - type: accuracy
-      value: 0.9008
+      value: 0.9043
       name: Lemma accuracy
     - type: accuracy
-      value: 0.9174
+      value: 0.9209
       name: Lemma accuracy (case-insensitive)
   - task:
       type: token-classification
@@ -379,15 +379,15 @@ Components:
 
 | | |
 |---|---|
-| Version | 0.4.0 (replaces 0.3.0) |
+| Version | 0.4.1 (replaces 0.4.0) |
 | spaCy | ≥ 3.8, < 3.9 |
-| Size | 13.7 MB wheel |
+| Size | 14.0 MB wheel |
 | Speed | ~17k words/s on an Apple M3 Pro CPU |
 
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.4.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.4.1-py3-none-any.whl
 ```
 
 Earlier wheels are still in this repo: `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
@@ -416,7 +416,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 | Tokenizer | UD-style segmentation. Clitics are split off (`bukunya` → `buku nya`, `apakah` → `apa kah`) only when a word list confirms the rest is a word, so `hanya` and `punya` stay whole. Hyphenated words stay whole (`anak-anak`, `ke-3`, `1990-an`). |
 | `morphologizer` | UPOS + UD features (not XPOS: the UD Indonesian treebanks use different XPOS tagsets). |
 | `trainable_lemmatizer` | UD Indonesian lemmas, with affixes stripped (`meresmikan` → `resmi`). |
-| `id_lemma_fallback` | For words not seen in training: spaCy's Indonesian lemma lookup table, reduplication (`anjing-anjing` → `anjing`) and a verb affix stripper checked against a root list. Sets one casing convention: proper-noun lemmas keep their case (`Jakarta`), all others are lowercase. |
+| `id_lemma_fallback` | For words not seen in training: spaCy's Indonesian lemma lookup table, reduplication (`anjing-anjing` → `anjing`) and a verb affix stripper checked against a root list. For all words: full reduplications get the lemma of their half (`toko-toko` → `toko`) unless training keeps them whole. Sets one casing convention: proper-noun lemmas keep their case (`Jakarta`), all others are lowercase. |
 | `parser` | UD dependency relations; also sets sentence boundaries. |
 | `ner` | All 18 OntoNotes labels: PERSON, NORP, FAC, ORG, GPE, LOC, PRODUCT, EVENT, WORK_OF_ART, LAW, LANGUAGE, DATE, TIME, PERCENT, MONEY, QUANTITY, ORDINAL, CARDINAL. |
 | `id_rule_ner` | Rules for dates, times, money, percentages, quantities, ordinals, numbers, laws (`UU No. 11 Tahun 2008`), NORP, LANGUAGE, EVENT and WORK_OF_ART. It fills gaps left by `ner`, and fixes split date, number and law spans; it never overrides names. |
@@ -429,11 +429,11 @@ All scores are in % on frozen test sets that were never used for training or mod
 
 | Test set | Token F | UPOS | Feats | Lemma | Lemma (case-insensitive) | UAS | LAS | Sentence F |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GSD | 99.64 | 93.30 | 94.32 | 80.12 | 97.64 | 84.27 | 75.40 | 88.42 |
-| CSUI | 98.99 | 94.55 | 94.59 | 92.45 | 96.73 | 78.85 | 68.89 | 85.44 |
-| PUD | 99.43 | 93.16 | 91.23 | 90.08 | 91.74 | 81.79 | 66.82 | 90.79 |
+| GSD | 99.64 | 93.30 | 94.32 | 80.40 | 97.92 | 84.27 | 75.40 | 88.42 |
+| CSUI | 98.99 | 94.55 | 94.59 | 92.56 | 96.83 | 78.85 | 68.89 | 85.44 |
+| PUD | 99.43 | 93.16 | 91.23 | 90.43 | 92.09 | 81.79 | 66.82 | 90.79 |
 
-These are the released pipeline's scores. **Lemma casing differs between treebanks.** GSD lowercases every lemma; CSUI and PUD keep the case of proper nouns, as this pipeline does. So GSD's case-sensitive lemma score is low for reasons of convention only. The case-insensitive column measures the lemmatization itself. Over 3 seeds, compared with 0.3.0's recipe, case-insensitive lemma accuracy is up +0.7 (GSD), +0.6 (CSUI) and +1.4 (PUD), and PUD's case-sensitive score rose from 80.0 to 90.1. Against 0.2.0's recipe, LAS is up about +1 on average.
+These are the released pipeline's scores. **Lemma casing differs between treebanks.** GSD lowercases every lemma; CSUI and PUD keep the case of proper nouns, as this pipeline does. So GSD's case-sensitive lemma score is low for reasons of convention only. The case-insensitive column measures the lemmatization itself. Over 3 seeds, compared with 0.3.0's recipe, case-insensitive lemma accuracy is up +0.7 (GSD), +0.6 (CSUI) and +1.4 (PUD), and PUD's case-sensitive score rose from 80.0 to 90.1. 0.4.1's reduplication rule adds +0.3 (GSD), +0.1 (CSUI) and +0.3 (PUD) case-insensitive. Against 0.2.0's recipe, LAS is up about +1 on average.
 
 For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about 13 times more training data than the ~116k words of UD Indonesian.
 
@@ -479,6 +479,11 @@ Test sentences from every frozen test set were removed from all training data, i
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.4.1
+
+- `id_lemma_fallback` now also lemmatizes full reduplications seen in training (`toko-toko` → `toko`, `hak-hak` → `hak`), which the trained lemmatizer often left whole. Forms that training lemmatizes whole more often than as the half are kept.
+- Case-insensitive lemma accuracy +0.28 (GSD), +0.09 (CSUI) and +0.34 (PUD), the same on each of 3 seeds. All other scores, including NER, are identical to 0.4.0.
 
 ## Changes in 0.4.0
 

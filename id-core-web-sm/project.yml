@@ -167,11 +167,11 @@ workflows:
     - build-ner18
     - train-ner18
     - assemble-phase2
-  release:            # 0.4.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
+  release:            # 0.4.1; run `weasel assets --extra`, prepare-pretrain and pretrain first
     - seeds-pretrain
     - build-lemma-data
     - seeds-lemma
-    - assemble-0.4.0
+    - assemble-0.4.1
     - package
 
 commands:
@@ -520,7 +520,7 @@ commands:
     outputs: ["metrics/seeds/summary-lemma.md"]
 
   - name: assemble-0.4.0
-    help: "id_core_news_sm 0.4.0: seed-0 UD (case-normalised lemmas) + 0.3.0 NER + lemma fallback, scored on the frozen tests"
+    help: "id_core_news_sm 0.4.0: seed-0 UD (case-normalised lemmas) + 0.3.0 NER + lemma fallback, scored on the frozen tests. Built with the lemma data before the seen-reduplication rule; current build-lemma-data output reproduces 0.4.1 instead"
     script:
       - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18-wikib-s0/model-best training/id_core_news_sm-0.4.0 --with-idn --pretrained --version 0.4.0 --lemma-data ${vars.lemma_data}"
       - "python -m spacy evaluate training/id_core_news_sm-0.4.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.4.0/pipeline-gsd-test.json"
@@ -531,6 +531,29 @@ commands:
       - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.0 metrics/v0.4.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
     deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best", "corpus/lemma/lemma_data.json"]
     outputs: ["training/id_core_news_sm-0.4.0", "metrics/v0.4.0/pipeline-gsd-test.json"]
+
+  - name: assemble-0.4.1
+    help: "id_core_news_sm 0.4.1: as 0.4.0, with lemma data that adds the reduplication rule for seen words; scored on the frozen tests"
+    script:
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18-wikib-s0/model-best training/id_core_news_sm-0.4.1 --with-idn --pretrained --version 0.4.1 --lemma-data ${vars.lemma_data}"
+      - "mkdir -p metrics/v0.4.1"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.1 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.4.1/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.1 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.4.1/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.4.1 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.4.1/pipeline-pud-test.json"
+      - "python scripts/evaluate_lemma.py training/id_core_news_sm-0.4.1 metrics/v0.4.1/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.1 metrics/v0.4.1/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.4.1 metrics/v0.4.1/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+    deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
+    outputs: ["training/id_core_news_sm-0.4.1", "metrics/v0.4.1/pipeline-gsd-test.json"]
+
+  - name: seeds-redup
+    help: "MANUAL, ~20 min: the 0.4.0 UD and NER models (seeds 0-2) with the current lemma data, which adds the reduplication rule for seen words; metrics/seeds/summary-redup.md"
+    script:
+      - "python scripts/seed_runs.py assemble pipe-redup ud-lem ner18-wikib --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-redup"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-redup.md pipe-lem pipe-redup"
+    deps: ["corpus/lemma/lemma_data.json", "scripts/id_lemma.py", "training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best"]
+    outputs: ["metrics/seeds/summary-redup.md"]
 
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
@@ -549,14 +572,14 @@ commands:
     outputs: ["metrics/seeds/summary-silver.md"]
 
   - name: package
-    help: "Build the id_core_news_sm 0.4.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0"
+    help: "Build the id_core_news_sm 0.4.1 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, training/id_core_news_sm-0.4.0"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_sm-0.4.0 0.4.0 metrics/v0.4.0/pipeline-gsd-test.json"
-    deps: ["training/id_core_news_sm-0.4.0"]
-    outputs: ["packages/id_core_news_sm-0.4.0"]
+      - "python scripts/package_hf.py build training/id_core_news_sm-0.4.1 0.4.1 metrics/v0.4.1/pipeline-gsd-test.json"
+    deps: ["training/id_core_news_sm-0.4.1"]
+    outputs: ["packages/id_core_news_sm-0.4.1"]
 
   - name: push-hf
     help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_news_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_sm-0.4.0 0.4.0 firqaaa/id_core_news_sm model-card/README.md"
-    deps: ["packages/id_core_news_sm-0.4.0", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_news_sm-0.4.1 0.4.1 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.4.1", "model-card/README.md"]
