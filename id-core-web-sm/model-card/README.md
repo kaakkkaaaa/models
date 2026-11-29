@@ -44,8 +44,78 @@ model-index:
       type: indolem/nerui
       name: NER UI (IndoLEM, fold 01 test)
     metrics:
+    - type: precision
+      value: 0.8611
+      name: NER precision
+    - type: recall
+      value: 0.8093
+      name: NER recall
     - type: f1
       value: 0.8344
+      name: NER F1
+  - task:
+      type: token-classification
+      name: NER (PERSON/ORG/PLACE)
+    dataset:
+      type: indolem/nerugm
+      name: NER UGM (IndoLEM, fold 01 test)
+    metrics:
+    - type: precision
+      value: 0.7326
+      name: NER precision
+    - type: recall
+      value: 0.7956
+      name: NER recall
+    - type: f1
+      value: 0.7628
+      name: NER F1
+  - task:
+      type: token-classification
+      name: NER (PERSON/ORG/PLACE)
+    dataset:
+      type: indonlp/indonlu-nergrit
+      name: NERGRIT (IndoNLU test)
+    metrics:
+    - type: precision
+      value: 0.6683
+      name: NER precision
+    - type: recall
+      value: 0.6003
+      name: NER recall
+    - type: f1
+      value: 0.6325
+      name: NER F1
+  - task:
+      type: token-classification
+      name: NER (PERSON/ORG/PLACE)
+    dataset:
+      type: ialfina/ner-dataset-modified-dee
+      name: Luthfi et al. (2014) Wikipedia gold standard
+    metrics:
+    - type: precision
+      value: 0.7563
+      name: NER precision
+    - type: recall
+      value: 0.6476
+      name: NER recall
+    - type: f1
+      value: 0.6977
+      name: NER F1
+  - task:
+      type: token-classification
+      name: NER (PERSON/ORG/PLACE)
+    dataset:
+      type: indonlp/indonlu-nerp
+      name: NERP (IndoNLU test, truecased)
+    metrics:
+    - type: precision
+      value: 0.7076
+      name: NER precision
+    - type: recall
+      value: 0.7479
+      name: NER recall
+    - type: f1
+      value: 0.7272
       name: NER F1
 ---
 
