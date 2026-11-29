@@ -532,6 +532,22 @@ commands:
     deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best", "corpus/lemma/lemma_data.json"]
     outputs: ["training/id_core_news_sm-0.4.0", "metrics/v0.4.0/pipeline-gsd-test.json"]
 
+  - name: seeds-silver
+    help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
+    script:
+      - "python scripts/stage_files.py corpus/ud-exp/silver90-idn-udcase corpus/ud/train.udcase.spacy corpus/pos/idn-train.spacy corpus/silver/agreed90.spacy"
+      - "python scripts/seed_runs.py train sen configs/senter.cfg corpus/ud/train.udcase.spacy corpus/ud/gsd-dev.udcase.spacy --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py train ud-silver configs/ud-udtok.cfg corpus/ud-exp/silver90-idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-lem-sen ud-lem ner18-wikib --lemma-data ${vars.lemma_data} --senter sen"
+      - "python scripts/seed_runs.py assemble pipe-silver ud-silver ner18-wikib --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py assemble pipe-silver-sen ud-silver ner18-wikib --lemma-data ${vars.lemma_data} --senter sen"
+      - "python scripts/seed_runs.py evaluate pipe-lem-sen"
+      - "python scripts/seed_runs.py evaluate pipe-silver"
+      - "python scripts/seed_runs.py evaluate pipe-silver-sen"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-silver.md pipe-lem pipe-lem-sen pipe-silver pipe-silver-sen"
+    deps: ["corpus/silver/agreed90.spacy", "corpus/ud/train.udcase.spacy", "configs/senter.cfg"]
+    outputs: ["metrics/seeds/summary-silver.md"]
+
   - name: package
     help: "Build the id_core_news_sm 0.4.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0"
     script:

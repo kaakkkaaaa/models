@@ -1,7 +1,7 @@
 """Combine the UD pipeline, the NER pipeline and the rule entities into one pipeline.
 
 Usage: python scripts/assemble.py UD_MODEL NER_MODEL OUT_DIR [--with-idn] [--pretrained] [--version X.Y.Z]
-       [--lemma-data LEMMA_DATA.json]
+       [--lemma-data LEMMA_DATA.json] [--senter SENTER_MODEL]
 
 --with-idn: the UD model was trained with IDN Tagged Corpus data, so the
 pipeline is research-only (CC BY-NC-SA 4.0) and the metadata says so.
@@ -9,6 +9,8 @@ pipeline is research-only (CC BY-NC-SA 4.0) and the metadata says so.
 Wikipedia + truecased Indo4B (docs/08-pretraining.md); listed as sources.
 --version: defaults to 0.2.0 with --with-idn, else 0.1.0.
 --lemma-data: add id_lemma_fallback (scripts/id_lemma.py) after the lemmatizer, with this data.
+--senter: replace the UD model's small senter with a standalone one (configs/senter.cfg), placed
+  before the parser and enabled; the parser keeps its sentence boundaries (docs/10-silver-trees.md).
 
 Result (same layout as en_core_web_sm):
   tokenizer (UD-style) -> tok2vec -> morphologizer -> trainable_lemmatizer -> parser
@@ -30,7 +32,7 @@ import id_tokenizer  # noqa: E402,F401
 
 
 def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool = False,
-         version: str | None = None, lemma_data: str | None = None) -> None:
+         version: str | None = None, lemma_data: str | None = None, senter: str | None = None) -> None:
     nlp = spacy.load(ud)
     ner_nlp = spacy.load(ner)
     # make the ner component self-contained before moving it to another pipeline
@@ -39,7 +41,14 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
     nlp.add_pipe("id_rule_ner", after="ner")
     if lemma_data:
         nlp.add_pipe("id_lemma_fallback", after="trainable_lemmatizer").initialize(data_path=lemma_data)
-    if "senter" in nlp.pipe_names:
+    if senter:
+        if "senter" in nlp.component_names:
+            nlp.enable_pipe("senter")
+            nlp.remove_pipe("senter")
+        sen_nlp = spacy.load(senter)
+        sen_nlp.replace_listeners("tok2vec", "senter", ["model.tok2vec"])
+        nlp.add_pipe("senter", source=sen_nlp, before="parser")
+    elif "senter" in nlp.pipe_names:
         nlp.disable_pipe("senter")
     nlp.meta.update({
         "name": "core_web_sm",
@@ -83,5 +92,6 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     version = args[args.index("--version") + 1] if "--version" in args else None
     lemma_data = args[args.index("--lemma-data") + 1] if "--lemma-data" in args else None
+    senter = args[args.index("--senter") + 1] if "--senter" in args else None
     main(*args[:3], with_idn="--with-idn" in args, pretrained="--pretrained" in args, version=version,
-         lemma_data=lemma_data)
+         lemma_data=lemma_data, senter=senter)

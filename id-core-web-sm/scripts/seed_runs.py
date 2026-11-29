@@ -7,9 +7,10 @@ Usage:
       spacy train CONFIG once per seed -> training/seeds/NAME-sSEED.
       --init-tok2vec starts tok2vec from `spacy pretrain` weights.
       --reuse links an existing run (same data, config and seed) instead of training it.
-  python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2] [--lemma-data JSON]
+  python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2] [--lemma-data JSON] [--senter SENTER_NAME]
       scripts/assemble.py --with-idn: UD_NAME-sSEED + NER_NAME-sSEED -> NAME-sSEED
-      (--lemma-data adds the id_lemma_fallback component).
+      (--lemma-data adds the id_lemma_fallback component; --senter puts SENTER_NAME-sSEED's
+      standalone senter before the parser).
   python scripts/seed_runs.py evaluate NAME [--seeds 0 1 2] [--jobs 3]
       Frozen tests (UD: GSD/CSUI/PUD; NER: the five sets, scored as
       PERSON/ORG/PLACE) and the silver dev set -> metrics/seeds/NAME-sSEED.json.
@@ -101,7 +102,8 @@ def assemble(a) -> None:
             continue
         run([PY, "scripts/assemble.py", str(RUNS / f"{a.ud}-s{s}" / "model-best"),
              str(RUNS / f"{a.ner}-s{s}" / "model-best"), str(out), "--with-idn",
-             *(["--lemma-data", a.lemma_data] if a.lemma_data else [])],
+             *(["--lemma-data", a.lemma_data] if a.lemma_data else []),
+             *(["--senter", str(RUNS / f"{a.senter}-s{s}" / "model-best")] if a.senter else [])],
             LOGS / f"assemble-{a.name}-s{s}.log")
         print(f"built   {out}")
 
@@ -194,6 +196,7 @@ def main() -> None:
     p = sub.add_parser("assemble")
     p.add_argument("name"); p.add_argument("ud"); p.add_argument("ner")
     p.add_argument("--lemma-data")
+    p.add_argument("--senter")
     p = sub.add_parser("evaluate")
     p.add_argument("name")
     p = sub.add_parser("lemma-ci")

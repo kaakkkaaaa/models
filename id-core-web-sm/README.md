@@ -26,6 +26,7 @@ Components:
 | – | Run-to-run noise over 3 seeds; rule tokenization fix in the NER data | [07-noise-and-rule-fix.md](docs/07-noise-and-rule-fix.md) · [3-seed scores](metrics/seeds/summary.md) |
 | – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7; released as 0.3.0 | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
 | – | Lemmatizer: one casing convention + fallback for unseen words; case-insensitive lemma +0.6 to +1.4, PUD lemma 80 → 90; released as 0.4.0 | [09-lemmatizer.md](docs/09-lemmatizer.md) · [3-seed scores](metrics/seeds/summary-lemma.md) |
+| – | Silver trees + standalone sentence splitter: GSD LAS +1.9 but CSUI −3.9; not adopted | [10-silver-trees.md](docs/10-silver-trees.md) · [3-seed scores](metrics/seeds/summary-silver.md) |
 
 ## Current results (id_core_news_sm 0.4.0)
 
@@ -119,7 +120,7 @@ More tasks and details: [colab/README.md](colab/README.md).
 
 1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
 2. Try more pretraining (more passes, or `PretrainVectors` with Indonesian fastText vectors), measured over 3 seeds.
-3. Get the silver-tree LAS gain (+2.8) without the sentence-F loss.
+3. ~~Silver trees with a separate sentence splitter~~: tried, not adopted ([10](docs/10-silver-trees.md)).
 4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
 5. Check whether NERGRIT's low score is an annotation-convention mismatch.
 
