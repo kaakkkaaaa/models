@@ -129,10 +129,10 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 | NER UI (IndoLEM, fold 01) | 83.44 |
 | NER UGM (IndoLEM, fold 01) | 76.28 |
 | NERGRIT (IndoNLU) | 63.25 |
-| Luthfi et al. (2014) Wikipedia gold | 69.82 |
+| Luthfi et al. (2014) Wikipedia gold | 69.77 |
 | NERP (IndoNLU), truecased | 72.72 |
 
-Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 83.18, NER UGM 76.55, NERGRIT 65.38, Luthfi 69.33 and NERP 73.63.
+Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 83.18, NER UGM 76.55, NERGRIT 65.38, Luthfi 69.32 and NERP 73.56.
 
 **The full 18-label NER has no human-annotated Indonesian test set yet.** For development it was scored on a *silver* dev set: gold person, organisation and place spans, plus rule and LLM labels for the others. These numbers show tendencies and are **not** accuracy results:
 

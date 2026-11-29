@@ -39,15 +39,15 @@ Frozen test sets, raw text, all scores in %. The released pipeline: a single run
 
 Since 0.4.0, proper-noun lemmas keep their case (UD/spaCy style), like the CSUI and PUD gold; GSD's gold lowercases every lemma, so its case-sensitive lemma score is low for convention reasons only ([09](docs/09-lemmatizer.md)).
 
-| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.3.0 / 0.4.0 |
+| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.4.0 |
 |---|---:|---:|---:|---:|
 | NER UI | 84.51 | 83.65 | 83.51 | 83.44 |
 | NER UGM | 76.08 | 75.58 | 75.38 | 76.28 |
 | NERGRIT | 66.56 | 62.67 | 64.71 | 63.25 |
-| Luthfi et al. (2014) Wikipedia gold | 66.54 | 66.92 | 68.13 | 69.82 |
+| Luthfi et al. (2014) Wikipedia gold | 66.54 | 66.92 | 68.13 | 69.77 |
 | NERP (truecased from Phase 1) | 11.35 | 74.61 | 71.96 | 72.72 |
 
-0.4.0 has the same NER as 0.3.0, which differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
+0.4.0 has the same NER model as 0.3.0 (the lemma changes move one score by 0.05 through the rule component); it differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
 
 The other 13 NER labels have **no human-annotated test set** yet. On the silver dev set (a development guide, not a result), number and date labels score 81–98 F, NORP, LAW and the place labels 80–90, and PRODUCT, EVENT and WORK_OF_ART only 44–54 ([details](docs/06-phase-2.md#6-18-label-ner)).
 
