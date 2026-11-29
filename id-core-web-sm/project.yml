@@ -166,6 +166,9 @@ workflows:
     - build-ner18
     - train-ner18
     - assemble-phase2
+  release:            # 0.3.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
+    - seeds-pretrain
+    - assemble-0.3.0
     - package
 
 commands:
@@ -481,15 +484,27 @@ commands:
     deps: ["corpus/ud-exp/idn", "corpus/ner18-exp/train", "corpus/ner18/silverdev.spacy", "scripts/seed_runs.py"]
     outputs: ["metrics/seeds/summary-pretrain.md"]
 
-  - name: package
-    help: "Build the id_core_news_sm wheel (custom tokenizer + rules bundled)"
+  - name: assemble-0.3.0
+    help: "id_core_news_sm 0.3.0: seed-0 UD + NER from the pretrained tok2vec (run seeds-pretrain first), scored on the frozen tests"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_sm 0.2.0"
-    deps: ["training/id_core_news_sm"]
-    outputs: ["packages/id_core_news_sm-0.2.0"]
+      - "python scripts/assemble.py training/seeds/ud-wikib-s0/model-best training/seeds/ner18-wikib-s0/model-best training/id_core_news_sm-0.3.0 --with-idn --pretrained --version 0.3.0"
+      - "python -m spacy evaluate training/id_core_news_sm-0.3.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.3.0/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.3.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.3.0/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.3.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.3.0/pipeline-pud-test.json"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.3.0 metrics/v0.3.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.3.0 metrics/v0.3.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+    deps: ["training/seeds/ud-wikib-s0/model-best", "training/seeds/ner18-wikib-s0/model-best"]
+    outputs: ["training/id_core_news_sm-0.3.0", "metrics/v0.3.0/pipeline-gsd-test.json"]
+
+  - name: package
+    help: "Build the id_core_news_sm 0.3.0 wheel (custom tokenizer + rules bundled); 0.2.0 was built from training/id_core_news_sm"
+    script:
+      - "python scripts/package_hf.py build training/id_core_news_sm-0.3.0 0.3.0 metrics/v0.3.0/pipeline-gsd-test.json"
+    deps: ["training/id_core_news_sm-0.3.0"]
+    outputs: ["packages/id_core_news_sm-0.3.0"]
 
   - name: push-hf
-    help: "MANUAL, needs `hf auth login`: replace firqaaa/id_core_news_sm with this version (history kept on the Hub)"
+    help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_news_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_sm 0.2.0 firqaaa/id_core_news_sm model-card/README.md"
-    deps: ["packages/id_core_news_sm-0.2.0", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_news_sm-0.3.0 0.3.0 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.3.0", "model-card/README.md"]

@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.2.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.3.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -16,7 +16,7 @@ Components:
 | **Source** | `en_core_web_sm` 3.8.0 (Explosion), trained with spaCy 3.8 on OntoNotes 5 + ClearNLP dependency conversion + WordNet 3.0. Reference code: spaCy 3.8.18 (pinned in `uv.lock`). |
 | **Result** | GSD test (raw text): UPOS 92.6, LAS 73.9, UAS 83.0, sentence F 86.3. NER F 65–84 on the existing Indonesian test sets, which cover person, organisation and place only. The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
 
-## Status: Phase 2 done, model published
+## Status: 0.3.0 published
 
 | Phase | What | Report |
 |---|---|---|
@@ -24,31 +24,33 @@ Components:
 | 1 | UD-style tokenizer, rule entities, truecased NERP, PLACE → GPE/LOC/FAC, LLM place labels tried | [05-phase-1.md](docs/05-phase-1.md) |
 | 2 | IDN POS data, silver trees tried, 18 NER labels, pipeline published | [06-phase-2.md](docs/06-phase-2.md) · [model card](model-card/README.md) |
 | – | Run-to-run noise over 3 seeds; rule tokenization fix in the NER data | [07-noise-and-rule-fix.md](docs/07-noise-and-rule-fix.md) · [3-seed scores](metrics/seeds/summary.md) |
-| – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7 (not yet released) | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
+| – | tok2vec pretraining on Wikipedia + truecased Indo4B: avg LAS +0.9, UPOS +0.3, NER up to +1.7; released as 0.3.0 | [08-pretraining.md](docs/08-pretraining.md) · [3-seed scores](metrics/seeds/summary-pretrain.md) |
 
-## Current results (id_core_news_sm 0.2.0)
+## Current results (id_core_news_sm 0.3.0)
 
-Frozen test sets, raw text, all scores in %. Single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
+Frozen test sets, raw text, all scores in %. The released pipeline: a single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
 
 | UD test set | Token F | UPOS | Feats | Lemma | UAS | LAS | Sent F |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GSD | 99.64 | 92.62 | 94.02 | 95.52 | 83.00 | 73.93 | 86.27 |
-| CSUI | 98.99 | 94.09 | 94.07 | 89.51 | 79.18 | 68.83 | 87.40 |
-| PUD | 99.43 | 92.60 | 90.64 | 79.81 | 80.78 | 65.01 | 88.84 |
+| GSD | 99.64 | 93.15 | 94.37 | 95.41 | 84.01 | 75.44 | 88.83 |
+| CSUI | 98.99 | 94.05 | 94.05 | 89.17 | 79.37 | 68.99 | 86.52 |
+| PUD | 99.43 | 92.84 | 90.82 | 79.87 | 81.49 | 66.25 | 90.53 |
 
-| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | Phase 2 |
-|---|---:|---:|---:|
-| NER UI | 84.51 | 83.65 | 83.51 |
-| NER UGM | 76.08 | 75.58 | 75.38 |
-| NERGRIT | 66.56 | 62.67 | 64.71 |
-| Luthfi et al. (2014) Wikipedia gold | 66.54 | 66.92 | 68.13 |
-| NERP (truecased from Phase 1) | 11.35 | 74.61 | 71.96 |
+| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.3.0 |
+|---|---:|---:|---:|---:|
+| NER UI | 84.51 | 83.65 | 83.51 | 83.44 |
+| NER UGM | 76.08 | 75.58 | 75.38 | 76.28 |
+| NERGRIT | 66.56 | 62.67 | 64.71 | 63.25 |
+| Luthfi et al. (2014) Wikipedia gold | 66.54 | 66.92 | 68.13 | 69.82 |
+| NERP (truecased from Phase 1) | 11.35 | 74.61 | 71.96 | 72.72 |
+
+0.3.0 differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
 
 The other 13 NER labels have **no human-annotated test set** yet. On the silver dev set (a development guide, not a result), number and date labels score 81–98 F, NORP, LAW and the place labels 80–90, and PRODUCT, EVENT and WORK_OF_ART only 44–54 ([details](docs/06-phase-2.md#6-18-label-ner)).
 
 ## Use it
 
-Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl):
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.3.0-py3-none-any.whl):
 
 ```bash
 pip install <wheel URL>
@@ -72,7 +74,11 @@ uv sync
 uv run weasel assets           # download pinned sources (~40 MB)
 uv run weasel run phase0       # inventory, conversion, frozen check, baselines
 uv run weasel run phase1       # tokenizer, rules, truecasing, PLACE split
-uv run weasel run phase2       # IDN POS, 18-label NER, assembled pipeline, wheel
+uv run weasel run phase2       # IDN POS, 18-label NER, the 0.2.0 pipeline
+uv run weasel assets --extra   # Wikipedia dump + Indo4B archive (~6.6 GB)
+uv run weasel run prepare-pretrain
+uv run weasel run pretrain     # ~2.5 h on an Apple-silicon Mac, or on Colab (colab/README.md)
+uv run weasel run release      # 3-seed check, the 0.3.0 pipeline, wheel
 uv run weasel run push-hf      # manual: needs `hf auth login`
 ```
 
@@ -109,7 +115,7 @@ More tasks and details: [colab/README.md](colab/README.md).
 ## Next
 
 1. Annotate the NER-18 test set (batches 1–2, 931 sentences): [docs/04-test-sets.md](docs/04-test-sets.md).
-2. Release 0.3.0 with the pretrained tok2vec ([08](docs/08-pretraining.md)).
+2. Try more pretraining (more passes, or `PretrainVectors` with Indonesian fastText vectors), measured over 3 seeds.
 3. Get the silver-tree LAS gain (+2.8) without the sentence-F loss.
 4. Cleaner PRODUCT / EVENT / WORK_OF_ART training data.
 

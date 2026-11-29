@@ -1,9 +1,12 @@
 """Combine the UD pipeline, the NER pipeline and the rule entities into one pipeline.
 
-Usage: python scripts/assemble.py UD_MODEL NER_MODEL OUT_DIR [--with-idn]
+Usage: python scripts/assemble.py UD_MODEL NER_MODEL OUT_DIR [--with-idn] [--pretrained] [--version X.Y.Z]
 
 --with-idn: the UD model was trained with IDN Tagged Corpus data, so the
 pipeline is research-only (CC BY-NC-SA 4.0) and the metadata says so.
+--pretrained: both models started from tok2vec weights pretrained on
+Wikipedia + truecased Indo4B (docs/08-pretraining.md); listed as sources.
+--version: defaults to 0.2.0 with --with-idn, else 0.1.0.
 
 Result (same layout as en_core_web_sm):
   tokenizer (UD-style) -> tok2vec -> morphologizer -> trainable_lemmatizer -> parser
@@ -23,7 +26,8 @@ import id_rules  # noqa: E402,F401
 import id_tokenizer  # noqa: E402,F401
 
 
-def main(ud: str, ner: str, out: str, with_idn: bool = False) -> None:
+def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool = False,
+         version: str | None = None) -> None:
     nlp = spacy.load(ud)
     ner_nlp = spacy.load(ner)
     # make the ner component self-contained before moving it to another pipeline
@@ -34,7 +38,7 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False) -> None:
         nlp.disable_pipe("senter")
     nlp.meta.update({
         "name": "core_web_sm",
-        "version": "0.2.0" if with_idn else "0.1.0",
+        "version": version or ("0.2.0" if with_idn else "0.1.0"),
         "description": "Indonesian pipeline modelled on en_core_web_sm: UD-style tokenizer, morphologizer, "
                        "lemmatizer, parser, senter (disabled), ner and rule-based entities "
                        f"(labels: {', '.join(sorted(set(nlp.get_pipe('ner').labels)))}).",
@@ -53,6 +57,12 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False) -> None:
     if with_idn:
         nlp.meta["sources"].append({"name": "IDN Tagged Corpus (Dinakaramani et al. 2014), POS only",
                                     "license": "CC BY-NC-SA 4.0"})
+    if pretrained:
+        nlp.meta["sources"] += [
+            {"name": "Indonesian Wikipedia 2023-11-01 (tok2vec pretraining text)", "license": "CC BY-SA 3.0 / GFDL"},
+            {"name": "Indo4B sample, truecased (tok2vec pretraining text)",
+             "license": "stated CC0 by SEACrowd; contents are third-party web, news and subtitle text"},
+        ]
     nlp.to_disk(out)
     print(f"Saved {out}: {nlp.pipe_names} (disabled: {nlp.disabled})")
     doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo pada 28 Agustus 2020 "
@@ -62,4 +72,6 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False) -> None:
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:4], with_idn="--with-idn" in sys.argv)
+    args = sys.argv[1:]
+    version = args[args.index("--version") + 1] if "--version" in args else None
+    main(*args[:3], with_idn="--with-idn" in args, pretrained="--pretrained" in args, version=version)

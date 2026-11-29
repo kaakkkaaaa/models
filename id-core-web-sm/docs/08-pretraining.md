@@ -93,7 +93,10 @@ What this shows:
 - **Resuming without repeating text:** spaCy restarts a pass from the beginning, so each resume ran on the unread remainder of the shuffled text. The slices start a little early, so nothing is skipped; a few million tokens are seen twice. The final weights are therefore not exactly reproducible by `weasel run pretrain`, which reads the text once, uninterrupted. They are backed up in the private data repository.
 - **Upload size:** `colab upload` fails with HTTP 500 on files of a few hundred MB, so large files go over `colab ssh` (`cat > file`).
 
+## Release
+
+**0.3.0** is the seed-0 UD and NER models trained from B's weights, assembled as before (`weasel run assemble-0.3.0`, `package`, `push-hf`). Its scores match the seed-0 run of `pipe-wikib` exactly ([`metrics/v0.3.0/`](../metrics/v0.3.0/)). The 0.2.0 wheel stays in the Hub repo, so its install link keeps working. The pretrained weights are backed up in the private data repository (`pretrain/weights/`).
+
 ## Next
 
-- Build **0.3.0** from B's weights: UD + NER seed 0, assembled as before.
 - A larger or different pretraining objective (`PretrainVectors` with Indonesian fastText vectors), or more passes, may add more. Measure over 3 seeds.
