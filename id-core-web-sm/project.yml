@@ -687,6 +687,30 @@ commands:
     deps: ["annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl", "training/seeds/pipe-callf-s0"]
     outputs: ["corpus/ner/ner18-test-pud.spacy", "metrics/ner18-test-pud/pipe-callf-s0.json"]
 
+  - name: build-ner18-v02
+    help: "The four older NER training sets as in build-ner18, but with rule labels in guideline v0.2 span conventions (docs/13 §4); writes corpus/ner18-v02 and leaves corpus/ner18 (used by 0.3.0-0.6.1) untouched. The default old data for future NER training"
+    script:
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerp-train.prepared.spacy mappings/llm/nerp-classified-qwen3-8b.jsonl corpus/ner/nerp-train.prepared.spacy corpus/ner18-v02/nerp-train.spacy --lexicon corpus/tokenizer/lexicon.json --rules-conventions v0.2"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nergrit-train.spacy corpus/ner18-v02/nergrit-train.spacy --lexicon corpus/tokenizer/lexicon.json --rules-conventions v0.2"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerui-train.spacy corpus/ner18-v02/nerui-train.spacy --lexicon corpus/tokenizer/lexicon.json --rules-conventions v0.2"
+      - "python scripts/llm_ner.py merge-v2 corpus/ner-split/nerugm-train.spacy corpus/ner18-v02/nerugm-train.spacy --lexicon corpus/tokenizer/lexicon.json --rules-conventions v0.2"
+    deps: ["corpus/ner-split", "mappings/llm/nerp-classified-qwen3-8b.jsonl", "scripts/id_rules.py", "scripts/llm_ner.py", "corpus/tokenizer/lexicon.json"]
+    outputs: ["corpus/ner18-v02"]
+
+  - name: seeds-ner18-v02
+    help: "MANUAL, ~45 min: the 0.6.x NER recipe on build-ner18-v02 data (seeds 0-2), assembled with rules v0.2 and scored on the Claude dev set and the human NER dev splits (docs/13 §4)"
+    script:
+      - "python scripts/stage_files.py corpus/ner18-exp2/allf02 corpus/ner18-v02/nergrit-train.spacy corpus/ner18-v02/nerui-train.spacy corpus/ner18-v02/nerugm-train.spacy corpus/ner18-v02/nerp-train.spacy corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy"
+      - "python scripts/seed_runs.py train ner18c-allf02 configs/ner-udtok.cfg corpus/ner18-exp2/allf02 corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf02-s0/model-best training/seeds/pipe-callf02-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s1/model-best training/seeds/ner18c-allf02-s1/model-best training/seeds/pipe-callf02-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s2/model-best training/seeds/ner18c-allf02-s2/model-best training/seeds/pipe-callf02-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf02-s0 metrics/ner18-dev/pipe-callf02-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf02-s1 metrics/ner18-dev/pipe-callf02-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf02-s2 metrics/ner18-dev/pipe-callf02-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+    deps: ["corpus/ner18-v02", "corpus/ner18-exp2/dev"]
+    outputs: ["metrics/ner18-dev/pipe-callf02-s0.json"]
+
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
     script:

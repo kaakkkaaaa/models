@@ -68,3 +68,18 @@ The Claude-annotated test sets have not been checked by a human, and [12 §6](12
 - Claude's labels, for the comparison.
 
 The README there explains both options and the `ner_annotations.py agreement` command. Blind annotation takes about 20–30 minutes. The check is optional. Claude annotation is acceptable for this research model, as long as the 18-label scores keep the "Claude-annotated, not human-verified" label. The packet is there for anyone who wants to cite those scores as human-level accuracy.
+
+## 4. Retraining on v0.2 rule labels (not released)
+
+The older NER training sets (NERGRIT, NER UI, NER UGM, NERP) get their date and number labels from the rules (`build-ner18`). Rebuilt with rules v0.2 (`weasel run build-ner18-v02`, into `corpus/ner18-v02/`), about 580 rule spans in 476 of 11,249 sentences changed. The gold names and the LLM labels are untouched.
+
+The 0.6.x NER recipe was retrained on this data (3 seeds) and assembled with rules v0.2 (`seeds-ner18-v02`):
+
+| 3-seed means | Claude dev | Human dev splits: NERGRIT / NER UI / NER UGM / NERP (average) |
+|---|---:|---|
+| 0.6.1 recipe (v0.1 rule labels in training, v0.2 rules at runtime) | 73.74 | 70.87 / 86.11 / 74.65 / 74.11 (76.43) |
+| v0.2 rule labels in training | 73.83 | 71.44 / 85.77 / 75.01 / 74.47 (76.67) |
+
+- **No meaningful gain:** +0.09 on the Claude dev set and +0.24 on the human average, well within the seed spread.
+- **Why:** the NER model alone did learn the new boundaries (+0.6 on the Claude dev set). But in the full pipeline the v0.2 rules already fix the same date and number spans at runtime.
+- **Decision:** no new release, so the test sets were not scored for this. Future NER training uses `corpus/ner18-v02` by default, so that training labels and runtime rules follow the same conventions. `corpus/ner18` stays as it is, so 0.3.0–0.6.1 remain reproducible.

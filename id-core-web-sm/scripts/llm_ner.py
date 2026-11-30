@@ -16,6 +16,7 @@ Usage:
       Classify from the PRESPLIT files, where places are still entities.
       With --lexicon the rules run on the pipeline's own tokenization of each
       sentence (as at runtime) and are mapped back to the source tokens.
+      --rules-conventions v0.2 builds the rule labels with guideline v0.2 spans.
   python scripts/llm_ner.py merge IN.spacy LLM_JSONL LEXICON_JSON OUT.spacy
       Adds LLM spans and rule spans (scripts/id_rules.py) to tokens that are O
       or missing; existing gold entities are never changed. A source span that
@@ -150,7 +151,7 @@ def rule_spans_retokenized(rules, tokenizer, doc, counts):
 
 
 def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | None = None,
-             lexicon: str | None = None) -> None:
+             lexicon: str | None = None, rules_conventions: str = "v0.1") -> None:
     import id_rules
 
     labels = {}
@@ -160,7 +161,7 @@ def merge_v2(src: Path, classified: Path | None, out: Path, presplit: Path | Non
             if r["label"] != "OTHER":
                 labels[r["text"]] = r["label"]
     nlp = spacy.blank("id")
-    rules = id_rules.RuleNER(nlp)
+    rules = id_rules.RuleNER(nlp, conventions=rules_conventions)
     tokenizer = None
     if lexicon:
         from id_tokenizer import IndonesianUDTokenizer
@@ -275,6 +276,8 @@ if __name__ == "__main__":
     ap.add_argument("--model", default="qwen3:8b")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--lexicon", help="merge-v2: tokenizer lexicon; rules then run on the pipeline's tokenization")
+    ap.add_argument("--rules-conventions", default="v0.1", choices=["v0.1", "v0.2"],
+                    help="merge-v2: span conventions of the rule labels (scripts/id_rules.py)")
     a = ap.parse_args()
     if a.cmd == "annotate":
         annotate(Path(a.args[0]), Path(a.args[1]), a.model, a.limit)
@@ -282,8 +285,9 @@ if __name__ == "__main__":
         classify_missing(Path(a.args[0]), [Path(x) for x in a.args[1:]], a.model)
     elif a.cmd == "merge-v2":
         if len(a.args) == 4:
-            merge_v2(Path(a.args[0]), Path(a.args[1]), Path(a.args[3]), Path(a.args[2]), a.lexicon)
+            merge_v2(Path(a.args[0]), Path(a.args[1]), Path(a.args[3]), Path(a.args[2]), a.lexicon,
+                     a.rules_conventions)
         else:
-            merge_v2(Path(a.args[0]), None, Path(a.args[-1]), lexicon=a.lexicon)
+            merge_v2(Path(a.args[0]), None, Path(a.args[-1]), lexicon=a.lexicon, rules_conventions=a.rules_conventions)
     else:
         merge(Path(a.args[0]), Path(a.args[1]), a.args[2], Path(a.args[3]))
