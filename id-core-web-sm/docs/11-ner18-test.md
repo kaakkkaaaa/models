@@ -4,7 +4,7 @@ The 18-label NER test set planned in [04](04-test-sets.md) is now annotated: UD 
 
 **It is not human-verified.** Every score on it is reported as "NER-18 test (Claude-annotated)". It is a frozen test set like the others: it is never used for training, model selection or rule writing. If humans review it later, everything is re-scored.
 
-Batch 3 (PUD, 1,000 translated sentences) is optional in [04](04-test-sets.md) and is not annotated yet.
+Batch 3 (PUD, 1,000 translated sentences) was annotated later and is kept as a separate test file ([13](13-pud-rules-human-check.md)).
 
 ## 1. Process
 

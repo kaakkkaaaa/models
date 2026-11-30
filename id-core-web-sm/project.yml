@@ -167,13 +167,13 @@ workflows:
     - build-ner18
     - train-ner18
     - assemble-phase2
-  release:            # 0.6.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
+  release:            # 0.6.1; run `weasel assets --extra`, prepare-pretrain and pretrain first
     - seeds-pretrain
     - build-lemma-data
     - seeds-lemma
     - build-ner18-claude
     - seeds-ner18-claude-all
-    - assemble-0.6.0
+    - assemble-0.6.1
     - package
 
 commands:
@@ -655,6 +655,38 @@ commands:
     deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18c-allf-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
     outputs: ["training/id_core_news_sm-0.6.0", "metrics/v0.6.0/pipeline-gsd-test.json"]
 
+  - name: assemble-0.6.1
+    help: "id_core_news_sm 0.6.1: the 0.6.0 models with the rule component on guideline v0.2 span conventions (docs/13), scored on the frozen tests"
+    script:
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf-s0/model-best training/id_core_news_sm-0.6.1 --with-idn --pretrained --claude-ner-wiki --version 0.6.1 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "mkdir -p metrics/v0.6.1"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.1 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.6.1/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.1 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.6.1/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.1 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.6.1/pipeline-pud-test.json"
+      - "python scripts/evaluate_lemma.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-ner18-test-pud.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-ner18-dev.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.1 metrics/v0.6.1/pipeline-human-dev.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+    deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18c-allf-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
+    outputs: ["training/id_core_news_sm-0.6.1", "metrics/v0.6.1/pipeline-gsd-test.json"]
+
+  - name: ner18-test-pud
+    help: "NER-18 test batch 3 (UD PUD, 1,000 sentences; Claude-annotated, not human-verified; docs/13): convert with the release tokenizer and score the 0.6.0 recipe (3 seeds) with rules v0.1 and v0.2"
+    script:
+      - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl"
+      - "python scripts/ner_annotations.py to-spacy annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl corpus/ner/ner18-test-pud.spacy --tokenizer training/id_core_news_sm-0.4.1"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s0 metrics/ner18-test-pud/pipe-callf-s0.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s1 metrics/ner18-test-pud/pipe-callf-s1.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s2 metrics/ner18-test-pud/pipe-callf-s2.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s0 metrics/ner18-test-pud/pipe-callf-rules02-s0.json corpus/ner/ner18-test-pud.spacy --rules-conventions v0.2"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s1 metrics/ner18-test-pud/pipe-callf-rules02-s1.json corpus/ner/ner18-test-pud.spacy --rules-conventions v0.2"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-s2 metrics/ner18-test-pud/pipe-callf-rules02-s2.json corpus/ner/ner18-test-pud.spacy --rules-conventions v0.2"
+    deps: ["annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl", "training/seeds/pipe-callf-s0"]
+    outputs: ["corpus/ner/ner18-test-pud.spacy", "metrics/ner18-test-pud/pipe-callf-s0.json"]
+
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
     script:
@@ -672,14 +704,14 @@ commands:
     outputs: ["metrics/seeds/summary-silver.md"]
 
   - name: package
-    help: "Build the id_core_news_sm 0.6.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0"
+    help: "Build the id_core_news_sm 0.6.1 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0, -0.6.0"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_sm-0.6.0 0.6.0 metrics/v0.6.0/pipeline-gsd-test.json"
-    deps: ["training/id_core_news_sm-0.6.0"]
-    outputs: ["packages/id_core_news_sm-0.6.0"]
+      - "python scripts/package_hf.py build training/id_core_news_sm-0.6.1 0.6.1 metrics/v0.6.1/pipeline-gsd-test.json"
+    deps: ["training/id_core_news_sm-0.6.1"]
+    outputs: ["packages/id_core_news_sm-0.6.1"]
 
   - name: push-hf
     help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_news_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_sm-0.6.0 0.6.0 firqaaa/id_core_news_sm model-card/README.md"
-    deps: ["packages/id_core_news_sm-0.6.0", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_news_sm-0.6.1 0.6.1 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.6.1", "model-card/README.md"]

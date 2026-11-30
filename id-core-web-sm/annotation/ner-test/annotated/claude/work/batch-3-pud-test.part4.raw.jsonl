@@ -1,0 +1,143 @@
+{"id": "w01025084", "entities": [{"text": "Austro-Prussia", "label": "GPE", "n": 1}, {"text": "Denmark", "label": "GPE", "n": 1}], "note": "Austro-Prussia and Denmark after 'tentara' (army as institution) -> GPE per D2; Austro-Prussia could be NORP"}
+{"id": "w01025085", "entities": [{"text": "Flensburg", "label": "GPE", "n": 1}]}
+{"id": "w01025086", "entities": [{"text": "Denmark", "label": "GPE", "n": 1}, {"text": "Danevirke", "label": "FAC", "n": 1}, {"text": "de Meza", "label": "PERSON", "n": 1}]}
+{"id": "w01025087", "entities": [{"text": "Danevirke", "label": "FAC", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}]}
+{"id": "w01026024", "entities": [{"text": "Sungai Danube", "label": "LOC", "n": 1}, {"text": "sekitar 100 juta ton", "label": "QUANTITY", "n": 1}, {"text": "tahun 1987", "label": "DATE", "n": 1}]}
+{"id": "w01026037", "entities": [{"text": "Delta Danube", "label": "LOC", "n": 1}, {"text": "Rumania", "label": "GPE", "n": 1}, {"text": "Tulcea", "label": "GPE", "n": 1}, {"text": "Sungai Chilia Arm", "label": "LOC", "n": 1}, {"text": "Ukraina", "label": "GPE", "n": 1}, {"text": "Odessa Oblast", "label": "GPE", "n": 1}]}
+{"id": "w01027007", "entities": [{"text": "Sahara", "label": "LOC", "n": 1}]}
+{"id": "w01027015", "entities": []}
+{"id": "w01027035", "entities": [{"text": "Aljazair Utara", "label": "LOC", "n": 1}, {"text": "Mediterania", "label": "LOC", "n": 1}], "note": "Aljazair Utara as region -> LOC (could be GPE); 'iklim Mediterania' -> LOC"}
+{"id": "w01028004", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Sungai Ohio", "label": "LOC", "n": 1}, {"text": "Sungai Mississippi", "label": "LOC", "n": 1}]}
+{"id": "w01028050", "entities": [{"text": "Kansas", "label": "GPE", "n": 1}, {"text": "Union", "label": "GPE", "n": 1}]}
+{"id": "w01028069", "entities": [{"text": "Kansas", "label": "GPE", "n": 1}]}
+{"id": "w01029015", "entities": []}
+{"id": "w01029049", "entities": [{"text": "Amerika", "label": "NORP", "n": 1}, {"text": "Amerika", "label": "LOC", "n": 2}]}
+{"id": "w01029083", "entities": [{"text": "Kristen", "label": "NORP", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}, {"text": "Ukraina", "label": "GPE", "n": 1}, {"text": "Minggu Palem", "label": "DATE", "n": 1}]}
+{"id": "w01030092", "entities": [{"text": "Pegunungan Alpen", "label": "LOC", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}]}
+{"id": "w01030093", "entities": [{"text": "sekitar 11 persen", "label": "PERCENT", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}, {"text": "Pegunungan Alpen", "label": "LOC", "n": 1}, {"text": "hingga 90 persen", "label": "PERCENT", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 2}, {"text": "bulan-bulan musim panas", "label": "DATE", "n": 1}]}
+{"id": "w01030094", "entities": [{"text": "Milan", "label": "GPE", "n": 1}, {"text": "80 persen", "label": "PERCENT", "n": 1}, {"text": "Alpen", "label": "LOC", "n": 1}]}
+{"id": "w01030095", "entities": [{"text": "lebih dari 500", "label": "CARDINAL", "n": 1}, {"text": "2900 kilowatt", "label": "QUANTITY", "n": 1}]}
+{"id": "w01030096", "entities": [{"text": "Eropa", "label": "LOC", "n": 1}, {"text": "Swiss", "label": "GPE", "n": 1}, {"text": "Rhine", "label": "LOC", "n": 1}, {"text": "Rhône", "label": "LOC", "n": 1}, {"text": "Inn", "label": "LOC", "n": 1}, {"text": "Ticino", "label": "LOC", "n": 1}, {"text": "Po", "label": "LOC", "n": 1}, {"text": "Pegunungan Alpen", "label": "LOC", "n": 1}, {"text": "Laut Utara", "label": "LOC", "n": 1}, {"text": "Laut Mediterranean", "label": "LOC", "n": 1}, {"text": "Laut Atlantik", "label": "LOC", "n": 1}, {"text": "Laut Hitam", "label": "LOC", "n": 1}]}
+{"id": "w01031003", "entities": []}
+{"id": "w01031015", "entities": []}
+{"id": "w01031034", "entities": []}
+{"id": "w01032139", "entities": []}
+{"id": "w01033022", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01033025", "entities": [{"text": "tahun 1975", "label": "DATE", "n": 1}]}
+{"id": "w01033061", "entities": []}
+{"id": "w01033067", "entities": [{"text": "sekitar tahun 1000 SM", "label": "DATE", "n": 1}, {"text": "Melanesia", "label": "NORP", "n": 1}]}
+{"id": "w01034023", "entities": [{"text": "Kentucky", "label": "GPE", "n": 1}, {"text": "Indiana", "label": "GPE", "n": 1}, {"text": "Thomas Lincoln", "label": "PERSON", "n": 1}]}
+{"id": "w01035079", "entities": []}
+{"id": "w01035080", "entities": []}
+{"id": "w01035081", "entities": []}
+{"id": "w01035082", "entities": [{"text": "50 tahun terakhir", "label": "DATE", "n": 1}, {"text": "sekitar 40%", "label": "PERCENT", "n": 1}]}
+{"id": "w01035083", "entities": []}
+{"id": "w01036044", "entities": [{"text": "Papua Nugini", "label": "GPE", "n": 1}]}
+{"id": "w01036077", "entities": [{"text": "Papua Nugini", "label": "GPE", "n": 1}]}
+{"id": "w01037024", "entities": [{"text": "Amerika Utara", "label": "LOC", "n": 1}, {"text": "Amerika Selatan", "label": "LOC", "n": 1}, {"text": "tujuh", "label": "CARDINAL", "n": 1}]}
+{"id": "w01037080", "entities": [{"text": "Christopher Columbus", "label": "PERSON", "n": 1}, {"text": "Samudra Atlantik", "label": "LOC", "n": 1}, {"text": "Hindia Barat", "label": "LOC", "n": 1}, {"text": "tahun 1492", "label": "DATE", "n": 1}, {"text": "Eropa", "label": "NORP", "n": 1}, {"text": "Amerika", "label": "LOC", "n": 1}]}
+{"id": "w01038009", "entities": []}
+{"id": "w01038016", "entities": [{"text": "sekitar satu persen", "label": "PERCENT", "n": 1}]}
+{"id": "w01038022", "entities": [{"text": "Alaska", "label": "GPE", "n": 1}, {"text": "bulan-bulan musim dingin", "label": "DATE", "n": 1}]}
+{"id": "w01038044", "entities": [{"text": "Alaska", "label": "GPE", "n": 1}, {"text": "ribuan tahun", "label": "DATE", "n": 1}, {"text": "Eropa", "label": "NORP", "n": 1}]}
+{"id": "w01039032", "entities": [{"text": "Aborigin Australia", "label": "NORP", "n": 1}]}
+{"id": "w01039058", "entities": [{"text": "Brisbane", "label": "GPE", "n": 1}]}
+{"id": "w01039065", "entities": [{"text": "1987", "label": "DATE", "n": 1}, {"text": "Tahun Sungai", "label": "EVENT", "n": 1}, {"text": "Brisbane", "label": "GPE", "n": 1}, {"text": "Sallyanne Atkinson", "label": "PERSON", "n": 1}], "note": "'Tahun Sungai' (proclaimed Year of the River) -> EVENT, unsure"}
+{"id": "w01040100", "entities": []}
+{"id": "w01040101", "entities": []}
+{"id": "w01040102", "entities": []}
+{"id": "w01040103", "entities": []}
+{"id": "w01040104", "entities": []}
+{"id": "w01041046", "entities": [{"text": "Thailand", "label": "GPE", "n": 1}]}
+{"id": "w01042055", "entities": [{"text": "tujuh hari", "label": "DATE", "n": 1}]}
+{"id": "w01043027", "entities": [{"text": "tahun 1340", "label": "DATE", "n": 1}, {"text": "Kairo", "label": "GPE", "n": 1}, {"text": "mendekati setengah juta", "label": "CARDINAL", "n": 1}, {"text": "Tiongkok", "label": "GPE", "n": 1}]}
+{"id": "w01043065", "entities": [{"text": "Sungai Nil", "label": "LOC", "n": 1}, {"text": "Pulau Gezira", "label": "LOC", "n": 1}]}
+{"id": "w01044010", "entities": [{"text": "Nevada", "label": "GPE", "n": 1}]}
+{"id": "w01045002", "entities": [{"text": "Karibia", "label": "LOC", "n": 1}, {"text": "Carib", "label": "NORP", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Amerika", "label": "NORP", "n": 1}, {"text": "Eropa", "label": "NORP", "n": 1}, {"text": "akhir abad ke-15", "label": "DATE", "n": 1}]}
+{"id": "w01045003", "entities": [{"text": "Amerika", "label": "LOC", "n": 1}, {"text": "Christopher Columbus", "label": "PERSON", "n": 1}, {"text": "tahun 1492", "label": "DATE", "n": 1}, {"text": "Spanyol", "label": "LANGUAGE", "n": 1}, {"text": "Antillas", "label": "LOC", "n": 1}, {"text": "Laut Antilles", "label": "LOC", "n": 1}, {"text": "Laut Karibia", "label": "LOC", "n": 1}, {"text": "Eropa", "label": "NORP", "n": 1}]}
+{"id": "w01045004", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Spanyol", "label": "NORP", "n": 1}]}
+{"id": "w01045005", "entities": [{"text": "abad ke-16", "label": "DATE", "n": 1}, {"text": "Eropa", "label": "NORP", "n": 1}, {"text": "Karibia", "label": "LOC", "n": 1}, {"text": "Laut Selatan", "label": "LOC", "n": 1}, {"text": "Samudra Pasifik", "label": "LOC", "n": 1}, {"text": "Panama", "label": "LOC", "n": 1}, {"text": "Laut Utara", "label": "LOC", "n": 1}, {"text": "Laut Karibia", "label": "LOC", "n": 1}]}
+{"id": "w01045006", "entities": [{"text": "Laut Karibia", "label": "LOC", "n": 1}, {"text": "Eurasia", "label": "LOC", "n": 1}, {"text": "tahun 1492", "label": "DATE", "n": 1}, {"text": "Christopher Columbus", "label": "PERSON", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Karibia", "label": "LOC", "n": 2}, {"text": "Asia", "label": "LOC", "n": 1}]}
+{"id": "w01046011", "entities": []}
+{"id": "w01046056", "entities": [{"text": "Cape Town", "label": "GPE", "n": 1}, {"text": "Kota Cape Town", "label": "ORG", "n": 1}]}
+{"id": "w01047008", "entities": [{"text": "Undersea", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01047071", "entities": []}
+{"id": "w01047094", "entities": [{"text": "pertengahan tahun 1962", "label": "DATE", "n": 1}, {"text": "Brooks", "label": "PERSON", "n": 1}, {"text": "Carson", "label": "PERSON", "n": 1}]}
+{"id": "w01047104", "entities": [{"text": "Amerika", "label": "NORP", "n": 1}]}
+{"id": "w01048027", "entities": [{"text": "tahun 1350-an", "label": "DATE", "n": 1}, {"text": "Gongmin", "label": "PERSON", "n": 1}, {"text": "Goryeo", "label": "GPE", "n": 1}, {"text": "Yuan", "label": "GPE", "n": 1}]}
+{"id": "w01048090", "entities": [{"text": "tahun 1960-an", "label": "DATE", "n": 1}, {"text": "Korea Selatan", "label": "GPE", "n": 1}]}
+{"id": "w01049051", "entities": []}
+{"id": "w01049066", "entities": [{"text": "Royal National Park", "label": "LOC", "n": 1}, {"text": "Australia", "label": "GPE", "n": 1}, {"text": "tahun 1879", "label": "DATE", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}], "note": "national park -> LOC"}
+{"id": "w01049082", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w01050067", "entities": [{"text": "Dinasti Qing", "label": "GPE", "n": 1}, {"text": "tahun 1911", "label": "DATE", "n": 1}, {"text": "Mongolia", "label": "GPE", "n": 1}, {"text": "Bogd Khaan", "label": "PERSON", "n": 1}]}
+{"id": "w01050068", "entities": [{"text": "Republik Tiongkok", "label": "GPE", "n": 1}, {"text": "Mongolia", "label": "GPE", "n": 1}]}
+{"id": "w01050069", "entities": [{"text": "Yuan Shikai", "label": "PERSON", "n": 1}, {"text": "Republik Tiongkok", "label": "GPE", "n": 1}, {"text": "Dinasti Qing", "label": "GPE", "n": 1}]}
+{"id": "w01050070", "entities": [{"text": "Bogd Khaan", "label": "PERSON", "n": 1}, {"text": "Mongolia", "label": "GPE", "n": 1}, {"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "Manchu", "label": "NORP", "n": 1}, {"text": "Dinasti Qing", "label": "GPE", "n": 1}, {"text": "Dinasti Qing", "label": "GPE", "n": 2}, {"text": "tahun 1911", "label": "DATE", "n": 1}, {"text": "Mongolia", "label": "GPE", "n": 2}, {"text": "Manchu", "label": "NORP", "n": 2}]}
+{"id": "w01050071", "entities": [{"text": "Bogd Khaan", "label": "PERSON", "n": 1}, {"text": "Outer Mongolia", "label": "GPE", "n": 1}, {"text": "Dinasti Qing", "label": "GPE", "n": 1}]}
+{"id": "w01051032", "entities": [{"text": "Kadesh", "label": "GPE", "n": 1}, {"text": "Ramesses II", "label": "PERSON", "n": 1}]}
+{"id": "w01051080", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "James Henry Breasted", "label": "PERSON", "n": 1}, {"text": "tahun 1903", "label": "DATE", "n": 1}]}
+{"id": "w01052022", "entities": [{"text": "Ramesses", "label": "PERSON", "n": 1}, {"text": "Mesir", "label": "GPE", "n": 1}]}
+{"id": "w01052038", "entities": [{"text": "Mesir", "label": "GPE", "n": 1}, {"text": "Amurru", "label": "GPE", "n": 1}, {"text": "Kadesh", "label": "GPE", "n": 1}, {"text": "Tunip", "label": "GPE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Mesir", "label": "GPE", "n": 2}, {"text": "Thutmose III", "label": "PERSON", "n": 1}, {"text": "hampir 120 tahun sebelumnya", "label": "DATE", "n": 1}]}
+{"id": "w01052046", "entities": [{"text": "dua jam", "label": "TIME", "n": 1}]}
+{"id": "w01053015", "entities": [{"text": "Herodes Antipas", "label": "PERSON", "n": 1}, {"text": "Herodias", "label": "PERSON", "n": 1}]}
+{"id": "w01053031", "entities": [{"text": "Herodes", "label": "PERSON", "n": 1}, {"text": "Yerusalem", "label": "GPE", "n": 1}, {"text": "Pilatus", "label": "PERSON", "n": 1}, {"text": "Yesus", "label": "PERSON", "n": 1}, {"text": "Herodes", "label": "PERSON", "n": 2}]}
+{"id": "w01053045", "entities": [{"text": "Perjanjian Baru", "label": "WORK_OF_ART", "n": 1}, {"text": "Paulus", "label": "PERSON", "n": 1}, {"text": "delapan belas bulan", "label": "DATE", "n": 1}, {"text": "Korintus", "label": "GPE", "n": 1}, {"text": "sekitar tujuh belas tahun", "label": "DATE", "n": 1}]}
+{"id": "w01053062", "entities": [{"text": "hari Jumat", "label": "DATE", "n": 1}, {"text": "tahun itu", "label": "DATE", "n": 1}, {"text": "Newton", "label": "PERSON", "n": 1}]}
+{"id": "w01053067", "entities": [{"text": "dua ribu tahun yang lalu", "label": "DATE", "n": 1}]}
+{"id": "w01054107", "entities": [{"text": "New France", "label": "GPE", "n": 1}]}
+{"id": "w01056103", "entities": [{"text": "Mediterania", "label": "LOC", "n": 1}, {"text": "Latium", "label": "LOC", "n": 1}, {"text": "Italia", "label": "LOC", "n": 1}], "note": "Latium and Italia in ancient Roman context read as geographic regions -> LOC"}
+{"id": "w01057006", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01057016", "entities": [{"text": "Perang Troya", "label": "EVENT", "n": 1}]}
+{"id": "w01057041", "entities": []}
+{"id": "w01058009", "entities": [{"text": "Julian", "label": "PERSON", "n": 1}, {"text": "tahun 363", "label": "DATE", "n": 1}]}
+{"id": "w01058013", "entities": [{"text": "Pertandingan Olimpiade", "label": "EVENT", "n": 1}, {"text": "tahun 393", "label": "DATE", "n": 1}]}
+{"id": "w01060037", "entities": [{"text": "Shen Kuo", "label": "PERSON", "n": 1}, {"text": "Wang Anshi", "label": "PERSON", "n": 1}]}
+{"id": "w01060038", "entities": [{"text": "tahun 1072", "label": "DATE", "n": 1}, {"text": "Shen", "label": "PERSON", "n": 1}, {"text": "Wang", "label": "PERSON", "n": 1}, {"text": "Kanal Bian", "label": "FAC", "n": 1}]}
+{"id": "w01060039", "entities": [{"text": "Shen", "label": "PERSON", "n": 1}]}
+{"id": "w01060040", "entities": [{"text": "Dinasti Khitan Liao", "label": "GPE", "n": 1}, {"text": "musim panas 1075", "label": "DATE", "n": 1}]}
+{"id": "w01060041", "entities": [{"text": "Dinasti Khitan", "label": "GPE", "n": 1}, {"text": "Tiongkok", "label": "NORP", "n": 1}, {"text": "Kerajaan Liao", "label": "GPE", "n": 1}], "note": "'duta besar Tiongkok' -> NORP per D2 (people noun)"}
+{"id": "w01061050", "entities": [{"text": "Italia", "label": "GPE", "n": 1}, {"text": "Islam", "label": "NORP", "n": 1}, {"text": "Salerno", "label": "GPE", "n": 1}]}
+{"id": "w01062037", "entities": [{"text": "Tiberius", "label": "PERSON", "n": 1}, {"text": "Roma", "label": "GPE", "n": 1}, {"text": "Augustus", "label": "PERSON", "n": 1}]}
+{"id": "w01062063", "entities": [{"text": "Senat", "label": "ORG", "n": 1}]}
+{"id": "w01063048", "entities": []}
+{"id": "w01064034", "entities": [{"text": "Eropa", "label": "LOC", "n": 1}]}
+{"id": "w01065018", "entities": [{"text": "3 meter", "label": "QUANTITY", "n": 1}]}
+{"id": "w01065019", "entities": [{"text": "Kanaan", "label": "NORP", "n": 1}, {"text": "Zaman Perunggu Pertengahan", "label": "DATE", "n": 1}, {"text": "kira-kira tahun 1600 SM", "label": "DATE", "n": 1}]}
+{"id": "w01065020", "entities": [{"text": "Kanaan", "label": "NORP", "n": 1}, {"text": "Mesir", "label": "GPE", "n": 1}, {"text": "Thutmose III", "label": "PERSON", "n": 1}]}
+{"id": "w01065021", "entities": [{"text": "Thutmose", "label": "PERSON", "n": 1}, {"text": "Karnak", "label": "GPE", "n": 1}]}
+{"id": "w01065022", "entities": [{"text": "Surat-surat Tell Amarna", "label": "WORK_OF_ART", "n": 1}, {"text": "abad ke-14 SM", "label": "DATE", "n": 1}, {"text": "sepuluh", "label": "CARDINAL", "n": 1}, {"text": "Gezer", "label": "GPE", "n": 1}, {"text": "Mesir", "label": "GPE", "n": 1}], "note": "Amarna letters as a named document collection -> WORK_OF_ART"}
+{"id": "w01066003", "entities": [{"text": "Thailand", "label": "GPE", "n": 1}, {"text": "Cina", "label": "GPE", "n": 1}]}
+{"id": "w01066006", "entities": [{"text": "keenampuluh", "label": "ORDINAL", "n": 1}, {"text": "tahun 1992", "label": "DATE", "n": 1}]}
+{"id": "w01066008", "entities": [{"text": "Thailand", "label": "NORP", "n": 1}, {"text": "Budha", "label": "PERSON", "n": 1}]}
+{"id": "w01066040", "entities": [{"text": "Tahun Baru Cina", "label": "DATE", "n": 1}, {"text": "Cina Thailand", "label": "NORP", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}, {"text": "Cina", "label": "GPE", "n": 3}], "note": "'kalender Cina' -> GPE per D2 (thing)"}
+{"id": "w01067032", "entities": [{"text": "Mesir", "label": "GPE", "n": 1}, {"text": "Asia", "label": "LOC", "n": 1}, {"text": "Tembok Penguasa", "label": "FAC", "n": 1}, {"text": "Delta Timur", "label": "LOC", "n": 1}]}
+{"id": "w01067059", "entities": [{"text": "lima belas tahun", "label": "DATE", "n": 1}]}
+{"id": "w01067103", "entities": [{"text": "Mesir", "label": "GPE", "n": 1}]}
+{"id": "w01068027", "entities": [{"text": "tanggal 9 September 2002", "label": "DATE", "n": 1}, {"text": "Aldrin", "label": "PERSON", "n": 1}, {"text": "Beverly Hills", "label": "GPE", "n": 1}, {"text": "Jepang", "label": "GPE", "n": 1}]}
+{"id": "w01068056", "entities": [{"text": "Aldrin", "label": "PERSON", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "w01069007", "entities": [{"text": "tahun 1519", "label": "DATE", "n": 1}, {"text": "Habsburg", "label": "GPE", "n": 1}, {"text": "tahun 1530", "label": "DATE", "n": 1}]}
+{"id": "w01069040", "entities": [{"text": "Charles", "label": "PERSON", "n": 1}, {"text": "Belanda", "label": "GPE", "n": 1}]}
+{"id": "w01069056", "entities": [{"text": "tahun 1566", "label": "DATE", "n": 1}, {"text": "400", "label": "CARDINAL", "n": 1}, {"text": "Margaret dari Parma", "label": "PERSON", "n": 1}]}
+{"id": "w01069094", "entities": [{"text": "Kekaisaran Ottoman", "label": "GPE", "n": 1}, {"text": "Laut Mediterania", "label": "LOC", "n": 1}, {"text": "Belanda", "label": "GPE", "n": 1}]}
+{"id": "w01070031", "entities": [{"text": "Zaman Perunggu", "label": "DATE", "n": 1}, {"text": "sekitar tahun 1900 SM", "label": "DATE", "n": 1}, {"text": "sekitar tahun 700 SM", "label": "DATE", "n": 1}]}
+{"id": "w01070032", "entities": []}
+{"id": "w01070033", "entities": [{"text": "Tiga", "label": "CARDINAL", "n": 1}, {"text": "musim panas", "label": "DATE", "n": 1}, {"text": "musim dingin", "label": "DATE", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "w01070034", "entities": [{"text": "Empat", "label": "CARDINAL", "n": 1}, {"text": "musim panas", "label": "DATE", "n": 1}, {"text": "musim dingin", "label": "DATE", "n": 1}]}
+{"id": "w01070035", "entities": [{"text": "Dua", "label": "CARDINAL", "n": 1}, {"text": "Cina", "label": "GPE", "n": 1}]}
+{"id": "w01071036", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}]}
+{"id": "w01071043", "entities": [{"text": "Pasca-Klasik", "label": "DATE", "n": 1}, {"text": "Yucatán", "label": "GPE", "n": 1}, {"text": "ketiga", "label": "ORDINAL", "n": 1}]}
+{"id": "w01072002", "entities": [{"text": "Hispania", "label": "GPE", "n": 1}]}
+{"id": "w01072046", "entities": [{"text": "Hispania", "label": "GPE", "n": 1}]}
+{"id": "w01072065", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Roma", "label": "NORP", "n": 1}]}
+{"id": "w01072079", "entities": [{"text": "abad ke-3", "label": "DATE", "n": 1}, {"text": "Caracalla", "label": "PERSON", "n": 1}]}
+{"id": "w01073007", "entities": [{"text": "Danau Rudyard", "label": "LOC", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w01073042", "entities": [{"text": "Kipling", "label": "PERSON", "n": 1}, {"text": "Florence Garrard", "label": "PERSON", "n": 1}, {"text": "Trix", "label": "PERSON", "n": 1}, {"text": "Laut Selatan", "label": "LOC", "n": 1}, {"text": "Trix", "label": "PERSON", "n": 2}], "note": "'Laut Selatan' is likely a mistranslation of Southsea (town); text reads as a sea -> LOC"}
+{"id": "w01073054", "entities": [{"text": "Stephen Wheeler", "label": "PERSON", "n": 1}, {"text": "Kipling", "label": "PERSON", "n": 1}, {"text": "Kipling", "label": "PERSON", "n": 2}]}
+{"id": "w01073067", "entities": [{"text": "Lahore", "label": "GPE", "n": 1}, {"text": "sekitar tiga puluh sembilan", "label": "CARDINAL", "n": 1}, {"text": "Surat Kabar", "label": "ORG", "n": 1}, {"text": "bulan November 1886 dan June 1887", "label": "DATE", "n": 1}], "note": "'Surat Kabar' capitalised = the (Civil and Military) Gazette -> ORG"}
+{"id": "w01073075", "entities": []}
+{"id": "w01074088", "entities": [{"text": "Jin Ping Mei", "label": "WORK_OF_ART", "n": 1}, {"text": "tahun 1610", "label": "DATE", "n": 1}]}
+{"id": "w01075036", "entities": []}
+{"id": "w01075037", "entities": [{"text": "10%", "label": "PERCENT", "n": 1}, {"text": "sekitar 3%", "label": "PERCENT", "n": 1}, {"text": "1%", "label": "PERCENT", "n": 1}, {"text": "sekitar 1%", "label": "PERCENT", "n": 1}]}
+{"id": "w01075038", "entities": [{"text": "ketiga", "label": "CARDINAL", "n": 1}]}
+{"id": "w01075039", "entities": []}
+{"id": "w01075040", "entities": []}

@@ -1,0 +1,142 @@
+{"id": "n05003010", "entities": [{"text": "100%", "label": "PERCENT", "n": 1}, {"text": "Cospedal", "label": "PERSON", "n": 1}]}
+{"id": "n05003019", "entities": [{"text": "kemarin", "label": "DATE", "n": 1}]}
+{"id": "n05003022", "entities": [{"text": "Barón de Claret", "label": "PERSON", "n": 1}], "note": "Noble title used as the person's name; kept whole"}
+{"id": "n05004020", "entities": [{"text": "Pedro Sánchez", "label": "PERSON", "n": 1}, {"text": "sosialis", "label": "NORP", "n": 1}, {"text": "Évole", "label": "WORK_OF_ART", "n": 1}, {"text": "Spanyol", "label": "GPE", "n": 1}], "note": "Lowercase political group (PSOE socialists); TV programme named after its host"}
+{"id": "n05004025", "entities": []}
+{"id": "n05005002", "entities": [{"text": "Federico Fellini", "label": "PERSON", "n": 1}]}
+{"id": "n05005016", "entities": []}
+{"id": "n05006002", "entities": [{"text": "India", "label": "NORP", "n": 1}], "note": "'koboi dan India' = cowboys and Indians (Native Americans)"}
+{"id": "n05006013", "entities": []}
+{"id": "n05007006", "entities": []}
+{"id": "n05007014", "entities": []}
+{"id": "n05007025", "entities": []}
+{"id": "n05008012", "entities": [{"text": "Trump", "label": "PERSON", "n": 1}, {"text": "Amerika Latin", "label": "NORP", "n": 1}]}
+{"id": "n05008018", "entities": [{"text": "Amerika Latin", "label": "NORP", "n": 1}]}
+{"id": "n05009025", "entities": [{"text": "El Mundo", "label": "ORG", "n": 1}]}
+{"id": "n05009030", "entities": [{"text": "Puluhan", "label": "CARDINAL", "n": 1}, {"text": "FSLN", "label": "ORG", "n": 1}, {"text": "Plaza de las Victorias", "label": "FAC", "n": 1}]}
+{"id": "n05010004", "entities": [{"text": "May", "label": "PERSON", "n": 1}, {"text": "Brexit", "label": "EVENT", "n": 1}]}
+{"id": "w02001041", "entities": [{"text": "tahun 1925", "label": "DATE", "n": 1}, {"text": "St. Michael", "label": "FAC", "n": 1}]}
+{"id": "w02001069", "entities": [{"text": "30 April 1955", "label": "DATE", "n": 1}]}
+{"id": "w02002032", "entities": [{"text": "tahun 1882", "label": "DATE", "n": 1}, {"text": "34", "label": "CARDINAL", "n": 1}]}
+{"id": "w02002093", "entities": [{"text": "tahun 1992", "label": "DATE", "n": 1}]}
+{"id": "w02002120", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Perang Dunia II", "label": "EVENT", "n": 1}]}
+{"id": "w02003037", "entities": [{"text": "tahun 1832", "label": "DATE", "n": 1}, {"text": "Georg Reichenbach", "label": "PERSON", "n": 1}, {"text": "Württemberg", "label": "GPE", "n": 1}]}
+{"id": "w02003070", "entities": [{"text": "Islam", "label": "NORP", "n": 1}, {"text": "awal tahun 1960", "label": "DATE", "n": 1}, {"text": "Turki", "label": "GPE", "n": 1}]}
+{"id": "w02004008", "entities": [{"text": "Biara St. Peter dan Paul", "label": "FAC", "n": 1}]}
+{"id": "w02004021", "entities": [{"text": "Obermarsberg", "label": "GPE", "n": 1}, {"text": "abad ke-13", "label": "DATE", "n": 1}, {"text": "Perang Tiga Puluh Tahun", "label": "EVENT", "n": 1}]}
+{"id": "w02004065", "entities": []}
+{"id": "w02005026", "entities": [{"text": "Golden Gate Park", "label": "FAC", "n": 1}, {"text": "empat kilometer", "label": "QUANTITY", "n": 1}, {"text": "Jepang", "label": "GPE", "n": 1}]}
+{"id": "w02005027", "entities": [{"text": "San Francisco", "label": "GPE", "n": 1}]}
+{"id": "w02005028", "entities": [{"text": "Taman Yerba Buena Garden", "label": "FAC", "n": 1}, {"text": "awal tahun 1990-an", "label": "DATE", "n": 1}, {"text": "Moscone North Convention Center", "label": "FAC", "n": 1}]}
+{"id": "w02005029", "entities": [{"text": "Martin Luther King, Jr.", "label": "PERSON", "n": 1}]}
+{"id": "w02006036", "entities": [{"text": "tahun 1960-an", "label": "DATE", "n": 1}]}
+{"id": "w02006081", "entities": [{"text": "pemilihan umum tahun 2010", "label": "EVENT", "n": 1}, {"text": "Partai Buruh", "label": "ORG", "n": 1}, {"text": "ketujuh", "label": "CARDINAL", "n": 1}], "note": "Specific election with year, treated like Pemilu 2024 (rule 1); reviewer: lowercase head, could be DATE 'tahun 2010' only"}
+{"id": "w02007008", "entities": []}
+{"id": "w02007032", "entities": [{"text": "bulan April 2012", "label": "DATE", "n": 1}, {"text": "Turki", "label": "GPE", "n": 1}, {"text": "Erdogan", "label": "PERSON", "n": 1}, {"text": "Bosphorus", "label": "LOC", "n": 1}, {"text": "Kanal Istanbul", "label": "FAC", "n": 1}]}
+{"id": "w02007061", "entities": [{"text": "Ottoman", "label": "NORP", "n": 1}]}
+{"id": "w02007074", "entities": [{"text": "Kekaisaran Ottoman", "label": "GPE", "n": 1}, {"text": "Rusia", "label": "GPE", "n": 1}, {"text": "Laut Hitam", "label": "LOC", "n": 1}]}
+{"id": "w02008010", "entities": []}
+{"id": "w02008028", "entities": [{"text": "Eropa", "label": "LOC", "n": 1}, {"text": "awal abad ke-5 SM", "label": "DATE", "n": 1}]}
+{"id": "w02008038", "entities": [{"text": "Zaman Tembaga", "label": "DATE", "n": 1}, {"text": "Ötzi", "label": "PERSON", "n": 1}, {"text": "3300 BC", "label": "DATE", "n": 1}], "note": "Named historical period treated as DATE"}
+{"id": "w02008055", "entities": []}
+{"id": "w02008065", "entities": []}
+{"id": "w02009002", "entities": [{"text": "Istana", "label": "ORG", "n": 1}, {"text": "Majelis Nasional", "label": "ORG", "n": 1}, {"text": "Versailles", "label": "GPE", "n": 1}], "note": "'the Court' as royal institution"}
+{"id": "w02009025", "entities": [{"text": "Paris", "label": "GPE", "n": 1}]}
+{"id": "w02009087", "entities": []}
+{"id": "w02011012", "entities": []}
+{"id": "w02011029", "entities": [{"text": "Olimpiade", "label": "EVENT", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w02012042", "entities": [{"text": "Perang Dunia I", "label": "EVENT", "n": 1}]}
+{"id": "w02013015", "entities": [{"text": "Revolusi Industri", "label": "EVENT", "n": 1}, {"text": "Britania Raya", "label": "GPE", "n": 1}]}
+{"id": "w02013033", "entities": [{"text": "Krisis Suez", "label": "EVENT", "n": 1}, {"text": "Britania Raya", "label": "GPE", "n": 1}, {"text": "Prancis", "label": "GPE", "n": 1}]}
+{"id": "w02013076", "entities": [{"text": "Sosialis Nasional", "label": "NORP", "n": 1}, {"text": "tahun 1933", "label": "DATE", "n": 1}]}
+{"id": "w02013093", "entities": [{"text": "Revolusi Rusia", "label": "EVENT", "n": 1}, {"text": "tahun 1917", "label": "DATE", "n": 1}, {"text": "Finlandia", "label": "GPE", "n": 1}, {"text": "Polandia", "label": "GPE", "n": 1}, {"text": "Baltik", "label": "LOC", "n": 1}]}
+{"id": "w02014013", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Hongaria", "label": "GPE", "n": 1}]}
+{"id": "w02014030", "entities": [{"text": "Franz Joseph I.", "label": "PERSON", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "w02015084", "entities": [{"text": "Biara Disibodenberg", "label": "FAC", "n": 1}, {"text": "reformasi", "label": "EVENT", "n": 1}], "note": "Lowercase 'reformasi' = the Protestant Reformation"}
+{"id": "w02015085", "entities": [{"text": "Hari ini", "label": "DATE", "n": 1}]}
+{"id": "w02015086", "entities": [{"text": "Biara Rupertsberg", "label": "FAC", "n": 1}, {"text": "Perang Tiga Puluh Tahun", "label": "EVENT", "n": 1}, {"text": "tahun 1632", "label": "DATE", "n": 1}, {"text": "Swedia", "label": "NORP", "n": 1}]}
+{"id": "w02015087", "entities": [{"text": "Biara Eibingen", "label": "FAC", "n": 1}]}
+{"id": "w02015088", "entities": []}
+{"id": "w02016015", "entities": [{"text": "Tim Telekom", "label": "ORG", "n": 1}, {"text": "Merdingen", "label": "GPE", "n": 1}, {"text": "Südbaden", "label": "GPE", "n": 1}, {"text": "tahun 2002", "label": "DATE", "n": 1}]}
+{"id": "w02016060", "entities": [{"text": "Pertandingan Olimpiade tahun 2004", "label": "EVENT", "n": 1}, {"text": "Athena", "label": "GPE", "n": 1}, {"text": "Ulrich", "label": "PERSON", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}]}
+{"id": "w02017046", "entities": []}
+{"id": "w02017061", "entities": []}
+{"id": "w02018030", "entities": [{"text": "Weiss", "label": "PERSON", "n": 1}, {"text": "Cologne", "label": "GPE", "n": 1}, {"text": "Bremen", "label": "GPE", "n": 1}]}
+{"id": "w02019048", "entities": [{"text": "Springer", "label": "PERSON", "n": 1}, {"text": "Yahudi", "label": "NORP", "n": 1}, {"text": "Israel", "label": "GPE", "n": 1}]}
+{"id": "w02019077", "entities": []}
+{"id": "w02019085", "entities": [{"text": "tahun berikutnya", "label": "DATE", "n": 1}, {"text": "1977", "label": "DATE", "n": 1}, {"text": "Medali Persahabatan Amerika", "label": "WORK_OF_ART", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}]}
+{"id": "w03001037", "entities": [{"text": "Distrik Viguier", "label": "GPE", "n": 1}, {"text": "La Conte", "label": "GPE", "n": 1}]}
+{"id": "w03001058", "entities": [{"text": "Carcassonne", "label": "GPE", "n": 1}]}
+{"id": "w03002048", "entities": [{"text": "awal tahun 2000-an", "label": "DATE", "n": 1}, {"text": "lima", "label": "CARDINAL", "n": 1}, {"text": "100.000", "label": "CARDINAL", "n": 1}]}
+{"id": "w03002055", "entities": [{"text": "Amnesty International", "label": "ORG", "n": 1}, {"text": "tahun 2008", "label": "DATE", "n": 1}, {"text": "lima puluh", "label": "CARDINAL", "n": 1}]}
+{"id": "w03003023", "entities": [{"text": "Von Bellingshausen", "label": "PERSON", "n": 1}, {"text": "Antartika", "label": "LOC", "n": 1}, {"text": "tanggal 27 Januari 1820", "label": "DATE", "n": 1}, {"text": "tiga hari", "label": "DATE", "n": 1}, {"text": "Bransfield", "label": "PERSON", "n": 1}, {"text": "sepuluh bulan", "label": "DATE", "n": 1}, {"text": "Palmer", "label": "PERSON", "n": 1}, {"text": "bulan November 1820", "label": "DATE", "n": 1}]}
+{"id": "w03003039", "entities": [{"text": "Endurance", "label": "PRODUCT", "n": 1}, {"text": "tahun 1914", "label": "DATE", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Endurance", "label": "PRODUCT", "n": 2}, {"text": "Ernest Shackleton", "label": "PERSON", "n": 1}, {"text": "dua puluh delapan", "label": "CARDINAL", "n": 1}, {"text": "Antarktika", "label": "LOC", "n": 1}], "note": "Ship name, also in 'ekspedisi Endurance'"}
+{"id": "w03004037", "entities": [{"text": "Roma", "label": "GPE", "n": 1}, {"text": "Republik Roma", "label": "GPE", "n": 1}]}
+{"id": "w03004107", "entities": [{"text": "Pyrrhus", "label": "PERSON", "n": 1}, {"text": "Sisilia", "label": "GPE", "n": 1}, {"text": "Italia", "label": "GPE", "n": 1}]}
+{"id": "w03005012", "entities": [{"text": "abad 8 SM", "label": "DATE", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Zaman Kegelapan", "label": "DATE", "n": 1}, {"text": "Mycenaean", "label": "NORP", "n": 1}]}
+{"id": "w03005013", "entities": [{"text": "Mycenaean", "label": "NORP", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Phoenician", "label": "NORP", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 2}]}
+{"id": "w03005014", "entities": [{"text": "abad 9 SM", "label": "DATE", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w03005015", "entities": [{"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 2}]}
+{"id": "w03005016", "entities": [{"text": "sekitar abad 8 SM", "label": "DATE", "n": 1}]}
+{"id": "w03006024", "entities": [{"text": "Abad Pertengahan", "label": "DATE", "n": 1}, {"text": "Kristen", "label": "NORP", "n": 1}, {"text": "Alkitab", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w03007008", "entities": []}
+{"id": "w03007039", "entities": [{"text": "Mediterania", "label": "LOC", "n": 1}]}
+{"id": "w03008011", "entities": []}
+{"id": "w03008029", "entities": [{"text": "Pluviose tahun III", "label": "DATE", "n": 1}, {"text": "Januari-Februari 1794", "label": "DATE", "n": 1}, {"text": "Reign of Terror", "label": "EVENT", "n": 1}]}
+{"id": "w03009029", "entities": [{"text": "Bernard Tapie", "label": "PERSON", "n": 1}, {"text": "tahun 1994", "label": "DATE", "n": 1}]}
+{"id": "w03009044", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}], "note": "'nomor satu' (number one)"}
+{"id": "w03010096", "entities": [{"text": "Remis", "label": "PERSON", "n": 1}, {"text": "Swiss", "label": "GPE", "n": 1}, {"text": "musim panas 1947", "label": "DATE", "n": 1}]}
+{"id": "w03010097", "entities": [{"text": "Amerika Selatan", "label": "LOC", "n": 1}, {"text": "Belgia", "label": "GPE", "n": 1}]}
+{"id": "w03010098", "entities": [{"text": "musim semi 1948", "label": "DATE", "n": 1}, {"text": "Tintin", "label": "WORK_OF_ART", "n": 1}, {"text": "Belgia", "label": "NORP", "n": 1}, {"text": "Walt Disney", "label": "PERSON", "n": 1}]}
+{"id": "w03010099", "entities": [{"text": "musim panas", "label": "DATE", "n": 1}, {"text": "Georges", "label": "PERSON", "n": 1}, {"text": "Swiss", "label": "GPE", "n": 1}, {"text": "Rosane", "label": "PERSON", "n": 1}, {"text": "18 tahun", "label": "DATE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Gerrmaine", "label": "PERSON", "n": 1}]}
+{"id": "w03010100", "entities": []}
+{"id": "w04001027", "entities": []}
+{"id": "w04001037", "entities": [{"text": "musim panas", "label": "DATE", "n": 1}]}
+{"id": "w04001053", "entities": [{"text": "Patahan Indo-Australia", "label": "LOC", "n": 1}, {"text": "Hindia", "label": "LOC", "n": 1}, {"text": "Australia", "label": "LOC", "n": 2}], "note": "Plate names 'Indian and Australian plates'"}
+{"id": "w04002008", "entities": [{"text": "Villa Pelucca", "label": "FAC", "n": 1}, {"text": "Sesto San Giovanni", "label": "GPE", "n": 1}]}
+{"id": "w04002048", "entities": [{"text": "tahun 1928", "label": "DATE", "n": 1}, {"text": "90 hektar", "label": "QUANTITY", "n": 1}]}
+{"id": "w04002055", "entities": [{"text": "tahun 1976", "label": "DATE", "n": 1}, {"text": "tahun 1990", "label": "DATE", "n": 1}]}
+{"id": "w04003025", "entities": [{"text": "bulan Agustus 1969", "label": "DATE", "n": 1}, {"text": "Paul VI", "label": "PERSON", "n": 1}, {"text": "Vatikan", "label": "GPE", "n": 1}]}
+{"id": "w04003054", "entities": []}
+{"id": "w04004005", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w04004045", "entities": []}
+{"id": "w04004051", "entities": [{"text": "Kerajaan Apulia dan Calabria", "label": "GPE", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}, {"text": "Samnium", "label": "LOC", "n": 1}, {"text": "Molise", "label": "GPE", "n": 1}, {"text": "Basilicata", "label": "GPE", "n": 1}]}
+{"id": "w04004059", "entities": [{"text": "abad ketiga belas", "label": "DATE", "n": 1}, {"text": "Apulia", "label": "GPE", "n": 1}, {"text": "Italia", "label": "LOC", "n": 1}]}
+{"id": "w04006023", "entities": [{"text": "David Crouch", "label": "PERSON", "n": 1}, {"text": "Stephen", "label": "PERSON", "n": 1}]}
+{"id": "w04006065", "entities": [{"text": "Henry I", "label": "PERSON", "n": 1}]}
+{"id": "w04007006", "entities": [{"text": "Perang Koalisi Pertama", "label": "EVENT", "n": 1}, {"text": "Korsika", "label": "NORP", "n": 1}, {"text": "Revolusi Prancis", "label": "EVENT", "n": 1}, {"text": "Napoleon Bonaparte", "label": "PERSON", "n": 1}]}
+{"id": "w04007021", "entities": [{"text": "Prancis", "label": "GPE", "n": 1}, {"text": "Pertempuran Marengo", "label": "EVENT", "n": 1}, {"text": "Austria", "label": "GPE", "n": 1}, {"text": "Italia", "label": "GPE", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}]}
+{"id": "w04007037", "entities": [{"text": "Villeneuve", "label": "PERSON", "n": 1}, {"text": "British Isles", "label": "LOC", "n": 1}]}
+{"id": "w04007049", "entities": [{"text": "Napoleon", "label": "PERSON", "n": 1}, {"text": "Austerlitz", "label": "EVENT", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Grenville", "label": "PERSON", "n": 1}, {"text": "Alexander", "label": "PERSON", "n": 1}]}
+{"id": "w04008006", "entities": [{"text": "Fiorello", "label": "PERSON", "n": 1}, {"text": "Gereja Episkopal", "label": "ORG", "n": 1}, {"text": "Protestan", "label": "NORP", "n": 1}], "note": "Reviewer: 'Gereja Protestan' kept as NORP 'Protestan' (generic denomination); ORG for whole span also defensible"}
+{"id": "w04009042", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}, {"text": "Walter", "label": "PERSON", "n": 1}, {"text": "Olivia", "label": "PERSON", "n": 1}]}
+{"id": "w04010027", "entities": [{"text": "Kedua", "label": "CARDINAL", "n": 1}, {"text": "Goffredo Petrassi", "label": "PERSON", "n": 1}, {"text": "Ennio Morricone", "label": "PERSON", "n": 1}, {"text": "Bruno Nicolai", "label": "PERSON", "n": 1}, {"text": "Santa (Saint) Cecelia", "label": "ORG", "n": 1}]}
+{"id": "w04010028", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}, {"text": "bertahun-tahun", "label": "DATE", "n": 1}]}
+{"id": "w04010029", "entities": [{"text": "Nicolai", "label": "PERSON", "n": 1}, {"text": "Morricone", "label": "PERSON", "n": 1}, {"text": "Metti, suatu malam saat makan malam", "label": "WORK_OF_ART", "n": 1}], "note": "Translated film title 'Metti, una sera a cena'; reviewer: 'berdua' left O (not covered by D7)"}
+{"id": "w04010030", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "w04010031", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "w05001026", "entities": [{"text": "abad 20", "label": "DATE", "n": 1}, {"text": "tahun 1904 dan 1914", "label": "DATE", "n": 1}, {"text": "Antonio Gaudí", "label": "PERSON", "n": 1}, {"text": "sepuluh tahun", "label": "DATE", "n": 1}]}
+{"id": "w05001036", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "w05001045", "entities": [{"text": "Yahudi", "label": "NORP", "n": 1}, {"text": "Palma", "label": "GPE", "n": 1}]}
+{"id": "w05002014", "entities": [{"text": "Pegunungan Andes", "label": "LOC", "n": 1}, {"text": "Amerika Selatan", "label": "LOC", "n": 1}]}
+{"id": "w05002032", "entities": [{"text": "Andes", "label": "LOC", "n": 1}]}
+{"id": "w05003012", "entities": [{"text": "Linares", "label": "PERSON", "n": 1}, {"text": "Revolusi Pemulihan Nama Baik", "label": "EVENT", "n": 1}, {"text": "tahun 1879", "label": "DATE", "n": 1}]}
+{"id": "w05003050", "entities": []}
+{"id": "w05003119", "entities": [{"text": "puluhan", "label": "CARDINAL", "n": 1}]}
+{"id": "w05004031", "entities": [{"text": "kedua", "label": "ORDINAL", "n": 1}, {"text": "Punta del Este", "label": "GPE", "n": 1}, {"text": "Punta Rasa", "label": "LOC", "n": 1}]}
+{"id": "w05005083", "entities": [{"text": "bulan Oktober 1777", "label": "DATE", "n": 1}, {"text": "Inggris", "label": "NORP", "n": 1}, {"text": "John Burgoyne", "label": "PERSON", "n": 1}, {"text": "Saratoga", "label": "GPE", "n": 1}, {"text": "New York", "label": "GPE", "n": 1}]}
+{"id": "w05005084", "entities": []}
+{"id": "w05005085", "entities": [{"text": "Indian", "label": "NORP", "n": 1}, {"text": "Kanada", "label": "GPE", "n": 1}, {"text": "Joseph Brant", "label": "PERSON", "n": 1}, {"text": "Inggris", "label": "NORP", "n": 1}]}
+{"id": "w05005086", "entities": [{"text": "Joseph Burgoyne", "label": "PERSON", "n": 1}, {"text": "Albany", "label": "GPE", "n": 1}]}
+{"id": "w05005087", "entities": [{"text": "Freeman", "label": "LOC", "n": 1}, {"text": "Sungai Hudson", "label": "LOC", "n": 1}], "note": "Freeman's Farm battle site"}
+{"id": "w05006024", "entities": [{"text": "Spanyol Era Keemasan", "label": "LANGUAGE", "n": 1}, {"text": "Spanyol Era Modern Awal", "label": "LANGUAGE", "n": 1}, {"text": "Spanyol Abad Pertengahan", "label": "LANGUAGE", "n": 1}, {"text": "Spanyol Modern", "label": "LANGUAGE", "n": 1}], "note": "Language varieties: 'Bahasa' head out, variety qualifier in"}
+{"id": "w05006058", "entities": [{"text": "Spanyol", "label": "LANGUAGE", "n": 1}]}
+{"id": "w05007004", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Luis X", "label": "PERSON", "n": 1}, {"text": "Felipe V", "label": "PERSON", "n": 1}, {"text": "Carlos IV", "label": "PERSON", "n": 1}, {"text": "Isabella dari Prancis", "label": "PERSON", "n": 1}]}
+{"id": "w05007080", "entities": [{"text": "tahun 1415", "label": "DATE", "n": 1}, {"text": "Enrique", "label": "PERSON", "n": 1}, {"text": "Kerajaan Prancis", "label": "GPE", "n": 1}]}
+{"id": "w05008107", "entities": [{"text": "Kota Buenos Aires", "label": "GPE", "n": 1}]}
+{"id": "w05009044", "entities": [{"text": "tahun 1976", "label": "DATE", "n": 1}, {"text": "The Rocket Record Company", "label": "ORG", "n": 1}, {"text": "Kiki Dee", "label": "PERSON", "n": 1}, {"text": "Don't Go Breaking My Heart", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w05010023", "entities": [{"text": "Pompey", "label": "PERSON", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Capua", "label": "GPE", "n": 1}, {"text": "Caesar", "label": "PERSON", "n": 1}]}
+{"id": "w05010024", "entities": [{"text": "César", "label": "PERSON", "n": 1}, {"text": "Curio", "label": "PERSON", "n": 1}, {"text": "Pompey", "label": "PERSON", "n": 1}]}
+{"id": "w05010025", "entities": [{"text": "Marco Antonio", "label": "PERSON", "n": 1}, {"text": "Desember", "label": "DATE", "n": 1}]}
+{"id": "w05010026", "entities": [{"text": "Senat", "label": "ORG", "n": 1}]}
+{"id": "w05010027", "entities": [{"text": "tanggal 1 Januari 49 SM", "label": "DATE", "n": 1}, {"text": "Marco Antonio", "label": "PERSON", "n": 1}, {"text": "Caesar", "label": "PERSON", "n": 1}]}

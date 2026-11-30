@@ -1,0 +1,143 @@
+{"id": "w01076039", "entities": []}
+{"id": "w01076054", "entities": [{"text": "Revolusi Arab", "label": "EVENT", "n": 1}, {"text": "tahun 1916", "label": "DATE", "n": 1}, {"text": "Dinasti Ottoman", "label": "GPE", "n": 1}, {"text": "Timur Tengah", "label": "LOC", "n": 1}, {"text": "dua tahun pertama", "label": "DATE", "n": 1}]}
+{"id": "w01078013", "entities": []}
+{"id": "w01079038", "entities": [{"text": "Heinrich Kramer", "label": "PERSON", "n": 1}, {"text": "Dominika", "label": "NORP", "n": 1}, {"text": "Salzburg", "label": "GPE", "n": 1}]}
+{"id": "w01079049", "entities": [{"text": "tahun 1538", "label": "DATE", "n": 1}, {"text": "Penyelidikan Spanyol", "label": "ORG", "n": 1}, {"text": "Malleus", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01079057", "entities": [{"text": "Gereja Katolik", "label": "ORG", "n": 1}, {"text": "Yudaisme", "label": "NORP", "n": 1}]}
+{"id": "w01079077", "entities": [{"text": "Spanyol", "label": "GPE", "n": 1}, {"text": "Sephardic", "label": "NORP", "n": 1}, {"text": "tahun 1492", "label": "DATE", "n": 1}, {"text": "Yahudi Spanyol", "label": "NORP", "n": 1}, {"text": "Spanyol", "label": "GPE", "n": 3}, {"text": "Portugal", "label": "GPE", "n": 1}]}
+{"id": "w01080128", "entities": [{"text": "Makedonia", "label": "GPE", "n": 1}, {"text": "Thace", "label": "LOC", "n": 1}, {"text": "Nestus", "label": "LOC", "n": 1}, {"text": "Mesta", "label": "LOC", "n": 1}], "note": "Thrace (spelled Thace) as region -> LOC"}
+{"id": "w01080129", "entities": [{"text": "Philip", "label": "PERSON", "n": 1}]}
+{"id": "w01080130", "entities": [{"text": "Thessaly", "label": "GPE", "n": 1}, {"text": "tahun 352", "label": "DATE", "n": 1}], "note": "Review: Thessaly kept GPE (ancient polity/modern region); Thrace elsewhere LOC - unsure"}
+{"id": "w01080131", "entities": [{"text": "Makedonia", "label": "GPE", "n": 1}, {"text": "Thermopylae", "label": "LOC", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 2}, {"text": "Athena", "label": "GPE", "n": 1}, {"text": "Sparta", "label": "GPE", "n": 1}, {"text": "Achaean", "label": "NORP", "n": 1}]}
+{"id": "w01080132", "entities": [{"text": "Macedon", "label": "GPE", "n": 1}, {"text": "Philip", "label": "PERSON", "n": 1}, {"text": "Makedonia", "label": "GPE", "n": 1}, {"text": "Thrace", "label": "LOC", "n": 1}]}
+{"id": "w01081030", "entities": [{"text": "Catherine", "label": "PERSON", "n": 1}, {"text": "Rusia", "label": "GPE", "n": 1}]}
+{"id": "w01082055", "entities": [{"text": "Pearl Harbor", "label": "EVENT", "n": 1}, {"text": "Amerika", "label": "GPE", "n": 1}], "note": "Pearl Harbor here stands for the 1941 attack used in propaganda -> EVENT"}
+{"id": "w01083007", "entities": [{"text": "Romanov", "label": "PERSON", "n": 1}], "note": "Romanov dynasty treated as a family -> PERSON"}
+{"id": "w01083021", "entities": [{"text": "Kekaisaran Rusia", "label": "GPE", "n": 1}, {"text": "Perang Dunia Pertama", "label": "EVENT", "n": 1}]}
+{"id": "w01084085", "entities": [{"text": "Sukhothai", "label": "GPE", "n": 1}]}
+{"id": "w01084102", "entities": [{"text": "Barat", "label": "LOC", "n": 1}, {"text": "abad ke-16", "label": "DATE", "n": 1}]}
+{"id": "w01085004", "entities": [{"text": "Kuba", "label": "GPE", "n": 1}]}
+{"id": "w01085005", "entities": [{"text": "Barat", "label": "LOC", "n": 1}]}
+{"id": "w01085006", "entities": [{"text": "Florida", "label": "GPE", "n": 1}]}
+{"id": "w01085007", "entities": [{"text": "Amerika Serikat", "label": "GPE", "n": 1}, {"text": "Kuba", "label": "GPE", "n": 1}, {"text": "Amerika", "label": "GPE", "n": 2}]}
+{"id": "w01085008", "entities": [{"text": "Spanyol", "label": "GPE", "n": 1}, {"text": "Puerto Rico", "label": "GPE", "n": 1}, {"text": "Guam", "label": "GPE", "n": 1}, {"text": "Filipina", "label": "GPE", "n": 1}, {"text": "Amerika Serikat", "label": "GPE", "n": 1}]}
+{"id": "w01086012", "entities": [{"text": "Venesia", "label": "GPE", "n": 1}, {"text": "Prancis", "label": "GPE", "n": 1}]}
+{"id": "w01086037", "entities": [{"text": "tahun 1563", "label": "DATE", "n": 1}, {"text": "Venesia", "label": "GPE", "n": 1}, {"text": "sekitar 168.000", "label": "CARDINAL", "n": 1}]}
+{"id": "w01087052", "entities": [{"text": "Renaissance", "label": "DATE", "n": 1}], "note": "Renaissance as a historical period -> DATE. Review: kept; could be EVENT"}
+{"id": "w01088099", "entities": []}
+{"id": "w01089017", "entities": []}
+{"id": "w01089040", "entities": [{"text": "sekitar empat puluh", "label": "CARDINAL", "n": 1}]}
+{"id": "w01089068", "entities": [{"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Sisilia", "label": "LOC", "n": 1}, {"text": "Italia", "label": "GPE", "n": 1}, {"text": "Pithekoussae", "label": "GPE", "n": 1}, {"text": "Cumae", "label": "GPE", "n": 1}]}
+{"id": "w01091016", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Asia Tenggara", "label": "LOC", "n": 1}, {"text": "Papua Nugini", "label": "GPE", "n": 1}, {"text": "Afrika", "label": "LOC", "n": 1}, {"text": "5000 tahun yang lalu", "label": "DATE", "n": 1}]}
+{"id": "w01091045", "entities": []}
+{"id": "w01092019", "entities": [{"text": "Skotlandia", "label": "NORP", "n": 1}, {"text": "James Watt", "label": "PERSON", "n": 1}]}
+{"id": "w01092032", "entities": [{"text": "Revolusi Industri", "label": "EVENT", "n": 1}]}
+{"id": "w01093028", "entities": [{"text": "Perang Messenia Kedua", "label": "EVENT", "n": 1}, {"text": "Sparta", "label": "GPE", "n": 1}, {"text": "Peloponnesus", "label": "LOC", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}]}
+{"id": "w01094022", "entities": [{"text": "Ford T", "label": "PRODUCT", "n": 1}, {"text": "abad ke-20", "label": "DATE", "n": 1}, {"text": "Mobil Abad Ini", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01094066", "entities": [{"text": "Rambler", "label": "PRODUCT", "n": 1}, {"text": "American Motors", "label": "ORG", "n": 1}, {"text": "GM", "label": "ORG", "n": 1}, {"text": "Ford", "label": "ORG", "n": 1}, {"text": "tahun 1960", "label": "DATE", "n": 1}]}
+{"id": "w01095089", "entities": []}
+{"id": "w01095090", "entities": []}
+{"id": "w01095091", "entities": [{"text": "Meiji", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01095092", "entities": [{"text": "Meiji", "label": "PERSON", "n": 1}]}
+{"id": "w01095093", "entities": [{"text": "Jepang", "label": "GPE", "n": 1}, {"text": "Shōwa", "label": "PERSON", "n": 1}]}
+{"id": "w01096013", "entities": [{"text": "Asia", "label": "LOC", "n": 1}, {"text": "Pasific", "label": "LOC", "n": 1}, {"text": "antara 3 juta dan lebih dari 10 juta", "label": "CARDINAL", "n": 1}, {"text": "Tionghoa", "label": "NORP", "n": 1}, {"text": "7,5 juta", "label": "CARDINAL", "n": 1}, {"text": "Jepang", "label": "GPE", "n": 1}]}
+{"id": "w01096055", "entities": [{"text": "Eropa", "label": "LOC", "n": 1}, {"text": "Sekutu", "label": "ORG", "n": 1}], "note": "Review: Sekutu (WWII Allies) kept ORG; could be NORP"}
+{"id": "w01096074", "entities": [{"text": "Perang Dunia I", "label": "EVENT", "n": 1}]}
+{"id": "w01097059", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "w01097104", "entities": [{"text": "Chandler", "label": "PERSON", "n": 1}, {"text": "Weller", "label": "PERSON", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w01098043", "entities": [{"text": "Roma", "label": "NORP", "n": 1}, {"text": "Asia Tenggara", "label": "LOC", "n": 1}, {"text": "Roma", "label": "NORP", "n": 2}, {"text": "Barat Laut India", "label": "LOC", "n": 1}], "note": "Roma = Romani people -> NORP. Review: Barat Laut India kept as one LOC (capitalised region name); alternative India GPE only"}
+{"id": "w01099012", "entities": []}
+{"id": "w01099045", "entities": []}
+{"id": "w01100046", "entities": [{"text": "tahun 1839", "label": "DATE", "n": 1}, {"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "Perang Opium Pertama", "label": "EVENT", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Hunan", "label": "GPE", "n": 1}, {"text": "Hubei", "label": "GPE", "n": 1}, {"text": "Lin Zexu", "label": "PERSON", "n": 1}]}
+{"id": "w01100047", "entities": [{"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "tahun 1842", "label": "DATE", "n": 1}, {"text": "Perjanjian Nanking", "label": "LAW", "n": 1}]}
+{"id": "w01100048", "entities": [{"text": "Pulau Hong Kong", "label": "LOC", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Shanghai", "label": "GPE", "n": 1}, {"text": "Guangzhou", "label": "GPE", "n": 1}, {"text": "Inggris", "label": "NORP", "n": 2}]}
+{"id": "w01100049", "entities": [{"text": "tahun 1856", "label": "DATE", "n": 1}, {"text": "Perang Opium Kedua", "label": "EVENT", "n": 1}, {"text": "Tionghoa", "label": "NORP", "n": 1}, {"text": "Perjanjian Tientsin 1858", "label": "LAW", "n": 1}, {"text": "Konvensi Peking 1860", "label": "LAW", "n": 1}]}
+{"id": "w01100050", "entities": []}
+{"id": "w01101020", "entities": [{"text": "Lamarr", "label": "PERSON", "n": 1}, {"text": "Mandl", "label": "PERSON", "n": 1}]}
+{"id": "w01101046", "entities": [{"text": "Lamarr", "label": "PERSON", "n": 1}]}
+{"id": "w01101084", "entities": []}
+{"id": "w01102020", "entities": [{"text": "Joseph Darnand", "label": "PERSON", "n": 1}, {"text": "SS", "label": "ORG", "n": 1}, {"text": "Milice", "label": "ORG", "n": 1}, {"text": "Resistance", "label": "ORG", "n": 1}, {"text": "bulan Oktober 1945", "label": "DATE", "n": 1}]}
+{"id": "w01102040", "entities": [{"text": "De Gaulle", "label": "PERSON", "n": 1}, {"text": "Churchill", "label": "PERSON", "n": 1}]}
+{"id": "w01103022", "entities": [{"text": "Carangi", "label": "PERSON", "n": 1}, {"text": "pertengahan tahun 1980-an", "label": "DATE", "n": 1}]}
+{"id": "w01105053", "entities": [{"text": "B-29", "label": "PRODUCT", "n": 1}, {"text": "Eagle", "label": "PRODUCT", "n": 1}]}
+{"id": "w01105054", "entities": [{"text": "Alvarez", "label": "PERSON", "n": 1}, {"text": "Berlin", "label": "GPE", "n": 1}, {"text": "Ground Controlled Approach", "label": "PRODUCT", "n": 1}, {"text": "GCA", "label": "PRODUCT", "n": 1}]}
+{"id": "w01105055", "entities": [{"text": "Alvarez", "label": "PERSON", "n": 1}, {"text": "GCA", "label": "PRODUCT", "n": 1}]}
+{"id": "w01105056", "entities": []}
+{"id": "w01105057", "entities": [{"text": "bertahun-tahun", "label": "DATE", "n": 1}, {"text": "tahun 1980-an", "label": "DATE", "n": 1}]}
+{"id": "w01106021", "entities": []}
+{"id": "w01106052", "entities": [{"text": "Aliansi Pasukan Demokratik untuk Pembebasan Kongo", "label": "ORG", "n": 1}, {"text": "Lubumbashi", "label": "GPE", "n": 1}, {"text": "bulan April 1997", "label": "DATE", "n": 1}]}
+{"id": "w01106073", "entities": []}
+{"id": "w01107013", "entities": [{"text": "Hitchcock", "label": "PERSON", "n": 1}, {"text": "dua dekade terakhir", "label": "DATE", "n": 1}]}
+{"id": "w01107063", "entities": [{"text": "Hitchcock", "label": "PERSON", "n": 1}]}
+{"id": "w01107124", "entities": [{"text": "Hitchcock", "label": "PERSON", "n": 1}, {"text": "Bill Gold", "label": "PERSON", "n": 1}, {"text": "Saul Bass", "label": "PERSON", "n": 1}]}
+{"id": "w01108036", "entities": [{"text": "Herzl", "label": "PERSON", "n": 1}]}
+{"id": "w01108063", "entities": [{"text": "tanggal 10 Maret 1896", "label": "DATE", "n": 1}, {"text": "Herzl", "label": "PERSON", "n": 1}, {"text": "William Hechler", "label": "PERSON", "n": 1}, {"text": "Anglican", "label": "NORP", "n": 1}, {"text": "Kedutaan Inggris", "label": "ORG", "n": 1}]}
+{"id": "w01109009", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01109036", "entities": [{"text": "Lenny", "label": "PERSON", "n": 1}]}
+{"id": "w01109120", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Homer", "label": "PERSON", "n": 1}]}
+{"id": "w01111021", "entities": [{"text": "Winstone", "label": "PERSON", "n": 1}, {"text": "Corona Stage Academy", "label": "ORG", "n": 1}, {"text": "Hammersmith", "label": "GPE", "n": 1}]}
+{"id": "w01111089", "entities": [{"text": "Winstone", "label": "PERSON", "n": 1}, {"text": "Elaine", "label": "PERSON", "n": 1}, {"text": "That Summer", "label": "WORK_OF_ART", "n": 1}, {"text": "tahun 1979", "label": "DATE", "n": 1}]}
+{"id": "w01111093", "entities": [{"text": "Winstone", "label": "PERSON", "n": 1}, {"text": "tanggal 4 Oktober 1988", "label": "DATE", "n": 1}, {"text": "tanggal 19 March 1993", "label": "DATE", "n": 1}]}
+{"id": "w01112060", "entities": [{"text": "Disney", "label": "PERSON", "n": 1}, {"text": "Universal", "label": "ORG", "n": 1}, {"text": "Oswald", "label": "PERSON", "n": 1}], "note": "Disney = Walt Disney (biography) -> PERSON"}
+{"id": "w01112098", "entities": [{"text": "Disney", "label": "PERSON", "n": 1}, {"text": "Honorary Academy Award", "label": "WORK_OF_ART", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "tujuh", "label": "CARDINAL", "n": 1}, {"text": "Oscar", "label": "WORK_OF_ART", "n": 1}], "note": "Disney = Walt Disney (biography) -> PERSON"}
+{"id": "w01113033", "entities": []}
+{"id": "w01113046", "entities": [{"text": "lima", "label": "CARDINAL", "n": 1}, {"text": "tahun 2013", "label": "DATE", "n": 1}, {"text": "empat", "label": "CARDINAL", "n": 1}, {"text": "tahun 2014", "label": "DATE", "n": 1}]}
+{"id": "w01113058", "entities": [{"text": "Prabowo Subianto", "label": "PERSON", "n": 1}, {"text": "Indonesia", "label": "NORP", "n": 1}]}
+{"id": "w01113074", "entities": [{"text": "Jokowi", "label": "PERSON", "n": 1}, {"text": "Yudhoyono", "label": "PERSON", "n": 1}]}
+{"id": "w01114053", "entities": [{"text": "Kim", "label": "PERSON", "n": 1}, {"text": "enam", "label": "CARDINAL", "n": 1}]}
+{"id": "w01115022", "entities": [{"text": "Alexander", "label": "PERSON", "n": 1}]}
+{"id": "w01115023", "entities": [{"text": "Barrie", "label": "PERSON", "n": 1}, {"text": "University of Edinburgh", "label": "ORG", "n": 1}, {"text": "Edinburgh Evening Courant", "label": "ORG", "n": 1}]}
+{"id": "w01115024", "entities": [{"text": "21 April 1882", "label": "DATE", "n": 1}]}
+{"id": "w01115025", "entities": [{"text": "The Scotsman", "label": "ORG", "n": 1}, {"text": "satu setengah tahun", "label": "DATE", "n": 1}, {"text": "Nottingham Journal", "label": "ORG", "n": 1}]}
+{"id": "w01115026", "entities": [{"text": "Kirriemuir", "label": "GPE", "n": 1}]}
+{"id": "w01116036", "entities": [{"text": "3000", "label": "CARDINAL", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "w01116088", "entities": [{"text": "tahun 2009", "label": "DATE", "n": 1}, {"text": "The Power of Now", "label": "WORK_OF_ART", "n": 1}, {"text": "A New Earth", "label": "WORK_OF_ART", "n": 1}, {"text": "Amerika Utara", "label": "LOC", "n": 1}, {"text": "tiga juta", "label": "CARDINAL", "n": 1}, {"text": "lima juta", "label": "CARDINAL", "n": 1}]}
+{"id": "w01116100", "entities": [{"text": "Kristen", "label": "NORP", "n": 1}, {"text": "Tolle", "label": "PERSON", "n": 1}]}
+{"id": "w01117009", "entities": [{"text": "Antara tahun 1991 dan 1997", "label": "DATE", "n": 1}]}
+{"id": "w01117029", "entities": [{"text": "Margaret Douglas, Countess of Lennox", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01117034", "entities": []}
+{"id": "w01119059", "entities": [{"text": "Jasmine", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01119076", "entities": [{"text": "Jasmine", "label": "PERSON", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Disney", "label": "ORG", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}]}
+{"id": "w01119100", "entities": [{"text": "Jasmine", "label": "PERSON", "n": 1}]}
+{"id": "w01121052", "entities": [{"text": "Polandia", "label": "GPE", "n": 1}]}
+{"id": "w01122031", "entities": [{"text": "Really Really Love You", "label": "WORK_OF_ART", "n": 1}, {"text": "bulan Agustus", "label": "DATE", "n": 1}, {"text": "50", "label": "CARDINAL", "n": 1}, {"text": "Shaky Ground", "label": "WORK_OF_ART", "n": 1}, {"text": "bulan September", "label": "DATE", "n": 1}, {"text": "Geyer", "label": "PERSON", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}]}
+{"id": "w01122064", "entities": [{"text": "Australia", "label": "GPE", "n": 1}, {"text": "Geyer", "label": "PERSON", "n": 1}, {"text": "Los Angeles", "label": "GPE", "n": 1}, {"text": "tahun 1984", "label": "DATE", "n": 1}]}
+{"id": "w01124011", "entities": [{"text": "Billboard 200", "label": "WORK_OF_ART", "n": 1}, {"text": "96", "label": "CARDINAL", "n": 1}, {"text": "Thought 'Ya Knew", "label": "WORK_OF_ART", "n": 1}, {"text": "31", "label": "CARDINAL", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "dua minggu", "label": "DATE", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 2}], "note": "Billboard 200 chart labelled WORK_OF_ART; chart positions as CARDINAL"}
+{"id": "w01124049", "entities": [{"text": "Peniston", "label": "PERSON", "n": 1}, {"text": "Glinda the Good Witch", "label": "PERSON", "n": 1}, {"text": "The Wiz", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01125034", "entities": [{"text": "Wilkes", "label": "PERSON", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "House of Commons", "label": "ORG", "n": 1}, {"text": "kedua", "label": "ORDINAL", "n": 1}]}
+{"id": "w01125035", "entities": [{"text": "Grafton", "label": "PERSON", "n": 1}, {"text": "tahun 1770", "label": "DATE", "n": 1}, {"text": "Tories", "label": "ORG", "n": 1}, {"text": "North", "label": "PERSON", "n": 1}]}
+{"id": "w01125036", "entities": [{"text": "George", "label": "PERSON", "n": 1}]}
+{"id": "w01125037", "entities": [{"text": "George", "label": "PERSON", "n": 1}]}
+{"id": "w01125038", "entities": [{"text": "tahun 1770", "label": "DATE", "n": 1}, {"text": "Henry", "label": "PERSON", "n": 1}, {"text": "tahun berikutnya", "label": "DATE", "n": 1}, {"text": "Cumberland", "label": "PERSON", "n": 2}, {"text": "Anne Horton", "label": "PERSON", "n": 1}]}
+{"id": "w01127071", "entities": [{"text": "Wild West", "label": "WORK_OF_ART", "n": 1}, {"text": "tahun 1981", "label": "DATE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01127096", "entities": []}
+{"id": "w01128053", "entities": [{"text": "bulan Juni 2012", "label": "DATE", "n": 1}, {"text": "Islandia", "label": "GPE", "n": 1}, {"text": "Sigur Rós", "label": "ORG", "n": 1}, {"text": "Fjögur Píanó", "label": "WORK_OF_ART", "n": 1}, {"text": "LaBeouf", "label": "PERSON", "n": 1}]}
+{"id": "w01128059", "entities": [{"text": "Louis Post Dispatch", "label": "ORG", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "LaBeouf", "label": "PERSON", "n": 1}]}
+{"id": "w01129019", "entities": [{"text": "Kenseth", "label": "PERSON", "n": 1}]}
+{"id": "w01129037", "entities": [{"text": "Elliott", "label": "PERSON", "n": 1}]}
+{"id": "w01129053", "entities": [{"text": "tahun 2003", "label": "DATE", "n": 1}, {"text": "33", "label": "CARDINAL", "n": 1}, {"text": "36", "label": "CARDINAL", "n": 1}, {"text": "NASCAR Winston Cup 2003", "label": "EVENT", "n": 1}]}
+{"id": "w01130099", "entities": [{"text": "Rafferty", "label": "PERSON", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "tahun 1990-an", "label": "DATE", "n": 1}, {"text": "Tom Robinson", "label": "PERSON", "n": 1}]}
+{"id": "w01130100", "entities": [{"text": "On a Wing and a Prayer", "label": "WORK_OF_ART", "n": 1}, {"text": "1992", "label": "DATE", "n": 1}, {"text": "Stealers Wheel", "label": "ORG", "n": 1}, {"text": "Egan", "label": "PERSON", "n": 1}]}
+{"id": "w01130101", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "Rafferty", "label": "PERSON", "n": 1}, {"text": "Jim", "label": "PERSON", "n": 1}, {"text": "Decca Records", "label": "ORG", "n": 1}, {"text": "tahun 1970-an", "label": "DATE", "n": 1}]}
+{"id": "w01130102", "entities": [{"text": "Rafferty", "label": "PERSON", "n": 1}, {"text": "Humblebums", "label": "ORG", "n": 1}, {"text": "Her Father Didn't Like Me Anyway", "label": "WORK_OF_ART", "n": 1}, {"text": "Over My Head", "label": "WORK_OF_ART", "n": 1}, {"text": "1994", "label": "DATE", "n": 1}]}
+{"id": "w01130103", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Rafferty", "label": "PERSON", "n": 1}, {"text": "Hugh Murphy", "label": "PERSON", "n": 1}, {"text": "tahun 1998", "label": "DATE", "n": 1}]}
+{"id": "w01131060", "entities": [{"text": "Sedikitnya 330.000", "label": "CARDINAL", "n": 1}, {"text": "10.000", "label": "CARDINAL", "n": 1}]}
+{"id": "w01131076", "entities": [{"text": "Stalin", "label": "PERSON", "n": 1}, {"text": "Abakumov", "label": "PERSON", "n": 1}, {"text": "MGB", "label": "ORG", "n": 1}, {"text": "Beria", "label": "PERSON", "n": 1}]}
+{"id": "w01132042", "entities": [{"text": "Petén", "label": "GPE", "n": 1}, {"text": "Uaxactun", "label": "LOC", "n": 1}, {"text": "Maya", "label": "NORP", "n": 1}], "note": "Review: Uaxactun (archaeological site) kept LOC; could be FAC/GPE"}
+{"id": "w01132056", "entities": [{"text": "Thompson", "label": "PERSON", "n": 1}, {"text": "Maya", "label": "NORP", "n": 1}]}
+{"id": "w01132081", "entities": [{"text": "Mesoamerika", "label": "LOC", "n": 1}, {"text": "Maya", "label": "NORP", "n": 1}]}
+{"id": "w01133014", "entities": [{"text": "Starlin", "label": "PERSON", "n": 1}, {"text": "Thanos", "label": "PERSON", "n": 1}, {"text": "Marvel", "label": "ORG", "n": 1}]}
+{"id": "w01133016", "entities": [{"text": "pertengahan tahun 1970-an", "label": "DATE", "n": 1}, {"text": "Starlin", "label": "PERSON", "n": 1}, {"text": "Star Reach", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01134009", "entities": [{"text": "Mishima", "label": "PERSON", "n": 1}, {"text": "Tokugawa Ieyasu", "label": "PERSON", "n": 1}]}
+{"id": "w01134062", "entities": [{"text": "tahun 1955", "label": "DATE", "n": 1}, {"text": "Mishima", "label": "PERSON", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "15 tahun terakhir", "label": "DATE", "n": 1}]}
+{"id": "w01134078", "entities": [{"text": "Mishima", "label": "PERSON", "n": 1}]}
+{"id": "w01135034", "entities": [{"text": "tahun 2011", "label": "DATE", "n": 1}, {"text": "Blunt", "label": "PERSON", "n": 1}, {"text": "Yves Saint Laurent", "label": "ORG", "n": 1}, {"text": "Opium", "label": "PRODUCT", "n": 1}]}
+{"id": "w01135035", "entities": [{"text": "Blunt", "label": "PERSON", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "tahun 2011", "label": "DATE", "n": 1}, {"text": "Salmon Fishing in the Yemen", "label": "WORK_OF_ART", "n": 1}, {"text": "Lasse Hallström", "label": "PERSON", "n": 1}, {"text": "Ewan McGregor", "label": "PERSON", "n": 1}, {"text": "Kristin Scott Thomas", "label": "PERSON", "n": 1}]}
+{"id": "w01135036", "entities": [{"text": "tahun yang sama", "label": "DATE", "n": 1}, {"text": "The Muppets", "label": "WORK_OF_ART", "n": 1}, {"text": "Disney", "label": "ORG", "n": 1}, {"text": "Miss Piggy", "label": "PERSON", "n": 1}]}
+{"id": "w01135037", "entities": [{"text": "tahun 2012", "label": "DATE", "n": 1}, {"text": "The Five-Year Engagement", "label": "WORK_OF_ART", "n": 1}, {"text": "Nicholas Stoller", "label": "PERSON", "n": 1}, {"text": "Jason Segel", "label": "PERSON", "n": 1}]}
+{"id": "w01135038", "entities": [{"text": "bulan Januari 2011", "label": "DATE", "n": 1}, {"text": "Blunt", "label": "PERSON", "n": 1}, {"text": "Amerika", "label": "GPE", "n": 1}, {"text": "Looper", "label": "WORK_OF_ART", "n": 1}, {"text": "Rian Johnson", "label": "PERSON", "n": 1}, {"text": "Bruce Willis", "label": "PERSON", "n": 1}, {"text": "Joseph Gordon-Levitt", "label": "PERSON", "n": 1}, {"text": "bulan September 2012", "label": "DATE", "n": 1}]}
+{"id": "w01136029", "entities": [{"text": "Valentino", "label": "PERSON", "n": 1}, {"text": "Arab", "label": "NORP", "n": 1}]}
+{"id": "w01136074", "entities": [{"text": "Joseph Schenck", "label": "PERSON", "n": 1}, {"text": "Norma Talmadge", "label": "PERSON", "n": 1}, {"text": "Valentino", "label": "PERSON", "n": 1}, {"text": "Romeo dan Juliet", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01137050", "entities": [{"text": "Halifax", "label": "PERSON", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}, {"text": "bulan November", "label": "DATE", "n": 1}, {"text": "Hitler", "label": "PERSON", "n": 1}, {"text": "Jerman", "label": "NORP", "n": 2}]}
+{"id": "w01137068", "entities": [{"text": "Kabinet", "label": "ORG", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}, {"text": "Chamberlain", "label": "PERSON", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 2}, {"text": "Austria", "label": "GPE", "n": 1}]}
+{"id": "w01137087", "entities": [{"text": "bulan Mei", "label": "DATE", "n": 1}, {"text": "Ceko", "label": "NORP", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Sudeten Jerman", "label": "NORP", "n": 1}, {"text": "Ceko", "label": "GPE", "n": 2}]}

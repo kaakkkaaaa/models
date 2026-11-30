@@ -62,6 +62,19 @@ CASES = [
     ("Ia suka film Indonesia.", []),
 ]
 
+# conventions="v0.2" (guideline v0.2, D1/D14/D15); the v0.1 cases above must still pass unchanged
+CASES_V02 = [
+    ("Harga naik sekitar Rp 9.000 per kilogram.", [("sekitar Rp 9.000", "MONEY")]),
+    ("Sahamnya turun lebih dari 20 persen.", [("lebih dari 20 persen", "PERCENT")]),
+    ("Pertumbuhan minus 1,2 persen tercatat.", [("minus 1,2 persen", "PERCENT")]),
+    ("Kebun itu menghasilkan setidaknya 300 ton gula.", [("setidaknya 300 ton", "QUANTITY")]),
+    ("Pabrik dibuka 14 Maret 2007 lalu.", [("14 Maret 2007 lalu", "DATE")]),
+    ("Pameran berlangsung 4 Desember 2009 hingga 11 Januari 2010.", [("4 Desember 2009 hingga 11 Januari 2010", "DATE")]),
+    ("Rapat digelar Selasa pagi di kantor.", [("Selasa pagi", "TIME")]),
+    ("Data hingga 2009 tersedia.", [("2009", "DATE")]),
+    ("Ia lahir pada 17 Agustus 1945 di Blitar.", [("17 Agustus 1945", "DATE")]),
+]
+
 
 def main(lexicon: str | None) -> None:
     nlp = spacy.blank("id")
@@ -70,14 +83,18 @@ def main(lexicon: str | None) -> None:
 
         nlp.tokenizer = IndonesianUDTokenizer(nlp)
         nlp.tokenizer.initialize(lexicon_path=lexicon)
-    nlp.add_pipe("id_rule_ner")
-    fails = 0
-    for text, expected in CASES:
-        got = [(e.text, e.label_) for e in nlp(text).ents]
-        if got != expected:
-            fails += 1
-            print(f"FAIL  {text}\n      expected {expected}\n      got      {got}  tokens={[t.text for t in nlp.make_doc(text)]}")
-    print(f"{len(CASES) - fails}/{len(CASES)} cases pass")
+    fails = total = 0
+    for conv, cases in [("v0.1", CASES), ("v0.2", CASES_V02)]:
+        if "id_rule_ner" in nlp.pipe_names:
+            nlp.remove_pipe("id_rule_ner")
+        nlp.add_pipe("id_rule_ner", config={"conventions": conv})
+        for text, expected in cases:
+            total += 1
+            got = [(e.text, e.label_) for e in nlp(text).ents]
+            if got != expected:
+                fails += 1
+                print(f"FAIL [{conv}] {text}\n      expected {expected}\n      got      {got}  tokens={[t.text for t in nlp.make_doc(text)]}")
+    print(f"{total - fails}/{total} cases pass")
     sys.exit(1 if fails else 0)
 
 

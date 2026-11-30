@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -16,7 +16,7 @@ Components:
 | **Source** | `en_core_web_sm` 3.8.0 (Explosion), trained with spaCy 3.8 on OntoNotes 5 + ClearNLP dependency conversion + WordNet 3.0. Reference code: spaCy 3.8.18 (pinned in `uv.lock`). |
 | **Result** | GSD test (raw text): UPOS 92.6, LAS 73.9, UAS 83.0, sentence F 86.3. NER F 65–84 on the existing Indonesian test sets, which cover person, organisation and place only. The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
 
-## Status: 0.6.0 published
+## Status: 0.6.1 published
 
 | Phase | What | Report |
 |---|---|---|
@@ -30,9 +30,10 @@ Components:
 | – | NER-18 test set annotated by Claude (931 sentences, agreement 0.963, every sentence reviewed); 0.4.1 scores 65.75 F on all 18 labels; the silver dev had overstated it by 15 points | [11-ner18-test.md](docs/11-ner18-test.md) · [scores](metrics/ner18-test/) |
 | – | Claude-annotated NER dev set (740 sentences) and 2,000 training sentences: NER-18 test 65.1 → 73.1 (3 seeds); the human-annotated 3-label sets hold or improve; released as 0.5.0 | [12-ner18-claude-data.md](docs/12-ner18-claude-data.md) · [3-seed scores](metrics/seeds/summary-ner18c.md) |
 | – | 4,675 more Claude-annotated NER sentences (remaining GSD train + Wikipedia picked for rare labels): NER-18 test 73.1 → 75.9 (3 seeds); human 3-label sets hold or improve; Claude-only training rejected (−8 to −22 on human data); released as 0.6.0 | [12 §5–6](docs/12-ner18-claude-data.md#6-second-batch-and-release-060) · [3-seed scores](metrics/seeds/summary-ner18c-all.md) |
+| – | NER-18 test batch 3 (PUD, 1,000 sentences) annotated by Claude: 0.6.0 recipe 70.4 F (0.4.1: 61.2). Rules aligned with guideline v0.2 (`conventions="v0.2"`): +1.0 on the Claude dev set, about +1 on both NER-18 tests; released as 0.6.1. Optional human-check packet prepared | [13](docs/13-pud-rules-human-check.md) |
 | – | Lemma rule for reduplications seen in training (`toko-toko` → `toko`): case-insensitive lemma +0.3 GSD, +0.1 CSUI, +0.3 PUD; nothing else changes; released as 0.4.1 | [09-lemmatizer.md §5](docs/09-lemmatizer.md#5-follow-up-reduplication-of-seen-words) · [3-seed scores](metrics/seeds/summary-redup.md) |
 
-## Current results (id_core_news_sm 0.6.0)
+## Current results (id_core_news_sm 0.6.1)
 
 Frozen test sets, raw text, all scores in %. The released pipeline: a single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
 
@@ -44,7 +45,7 @@ Frozen test sets, raw text, all scores in %. The released pipeline: a single run
 
 Since 0.4.0, proper-noun lemmas keep their case (UD/spaCy style), like the CSUI and PUD gold; GSD's gold lowercases every lemma, so its case-sensitive lemma score is low for convention reasons only ([09](docs/09-lemmatizer.md)). 0.4.1 differs from 0.4.0 only in lemmas: full reduplications seen in training now get the lemma of their half ([09 §5](docs/09-lemmatizer.md#5-follow-up-reduplication-of-seen-words)).
 
-| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.4.1 | 0.5.0 | 0.6.0 |
+| NER test set (scored as PERSON/ORG/PLACE) | Phase 0 | Phase 1 | 0.2.0 | 0.4.1 | 0.5.0 | 0.6.x |
 |---|---:|---:|---:|---:|---:|---:|
 | NER UI | 84.51 | 83.65 | 83.51 | 83.44 | 84.56 | 84.24 |
 | NER UGM | 76.08 | 75.58 | 75.38 | 76.28 | 76.76 | 76.34 |
@@ -54,19 +55,21 @@ Since 0.4.0, proper-noun lemmas keep their case (UD/spaCy style), like the CSUI 
 
 0.6.0 has the 0.4.1 UD model and a new NER model, trained on the older NER datasets plus 6,675 Claude-annotated sentences, and chosen on a Claude-annotated dev set together with the human-annotated NER dev splits ([12](docs/12-ner18-claude-data.md)). Over 3 seeds its recipe is −0.3 / +0.4 / +1.0 / +1.4 / −0.4 on these five sets against 0.5.0's, and +1.5 / +0.6 / +2.1 / +3.0 / −0.6 against 0.4.1's. 0.4.1 had the same NER model as 0.3.0, which differs from 0.2.0 in tok2vec pretraining and the rule tokenization fix. Over 3 seeds the 0.3.0 recipe averages +0.9 LAS and +0.3 UPOS over the three UD sets, and GSD sentence F +2.4. NER changes range from −1.2 (NER UI) to +1.7 F ([08](docs/08-pretraining.md#3-results)). Single NER runs vary by ±1–2 F, as NERGRIT shows here.
 
-**All 18 labels: the NER-18 test set** (UD GSD + CSUI test, 931 sentences, 2,675 entities; **annotated by Claude, not human-verified**, [11](docs/11-ner18-test.md)). 0.6.0 scores **75.50 F** (3 seeds: 75.89 ± 0.50), against 72.67 for 0.5.0, 65.75 for 0.4.1 and 63.09 for 0.2.0. By label:
+**All 18 labels: the NER-18 test set** (UD GSD + CSUI test, 931 sentences, 2,675 entities; **annotated by Claude, not human-verified**, [11](docs/11-ner18-test.md)). 0.6.1 scores **76.67 F** (3 seeds: 76.80), against 75.50 for 0.6.0, 72.67 for 0.5.0, 65.75 for 0.4.1 and 63.09 for 0.2.0. By label:
 
 | Group | Labels (F) |
 |---|---|
-| Numbers and dates | PERCENT 96, MONEY 94, ORDINAL 89, DATE 83, CARDINAL 83, QUANTITY 67, TIME 63 (10 mentions) |
+| Numbers and dates | PERCENT 99, MONEY 98, ORDINAL 89, DATE 87, CARDINAL 86, QUANTITY 78, TIME 63 (10 mentions) |
 | Names, frequent | GPE 80, PERSON 79, ORG 65 |
 | Names, rare | LANGUAGE 76, LOC 59, NORP 54, FAC 51, LAW 42, EVENT 39, WORK_OF_ART 31, PRODUCT 27 |
+
+The NER-18 test's batch 3 (UD PUD test, 1,000 translated sentences, Claude-annotated) is reported separately: 0.6.1 scores **70.56** (3 seeds: 71.31), against 69.69 for 0.6.0 ([13](docs/13-pud-rules-human-check.md)).
 
 The silver dev set had put 0.4.1 at 80.8: it was labelled by the same LLM + rule process as the training data and overstated every label, the rare ones most ([11 §3](docs/11-ner18-test.md#3-results)). Since 0.5.0, NER checkpoints are chosen on a Claude-annotated dev set instead. Since 0.6.0, the human-annotated NER dev splits are used too: a Claude-only dev set preferred a model that lost 8–22 points on human-annotated data ([12 §6](docs/12-ner18-claude-data.md#6-second-batch-and-release-060)).
 
 ## Use it
 
-Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.0-py3-none-any.whl):
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.1-py3-none-any.whl):
 
 ```bash
 pip install <wheel URL>
@@ -133,7 +136,7 @@ More tasks and details: [colab/README.md](colab/README.md).
 1. ~~Annotate the NER-18 test set~~: done by Claude ([11](docs/11-ner18-test.md)). Still useful: a human check of a sample (e.g. the 200 double-annotation sentences), and batch 3 (PUD).
 2. Try more pretraining (more passes, or `PretrainVectors` with Indonesian fastText vectors), measured over 3 seeds.
 3. ~~Silver trees with a separate sentence splitter~~: tried, not adopted ([10](docs/10-silver-trees.md)).
-4. ~~More Claude-annotated NER training data~~: done, released as 0.6.0 ([12 §6](docs/12-ner18-claude-data.md#6-second-batch-and-release-060)). Next for NER: align the rule component's date and number boundaries with guideline v0.2, and annotate batch 3 (PUD) so the rare labels (PRODUCT, WORK_OF_ART, EVENT, LAW: 27–42 F) can be measured reliably.
+4. ~~More Claude-annotated NER training data~~: done, released as 0.6.0 ([12 §6](docs/12-ner18-claude-data.md#6-second-batch-and-release-060)). Since then: batch 3 (PUD) annotated and the rules aligned with guideline v0.2 ([13](docs/13-pud-rules-human-check.md)). Rules v0.2 are released as 0.6.1. Next for NER: rebuild the old NER training data with the v0.2 rules and retrain. A human check of the Claude-annotated test sets is optional (packet in `annotation/ner-test/human-check/`).
 5. Check whether NERGRIT's low score is an annotation-convention mismatch.
 
 Compare changes over 3 seeds (`uv run weasel run seeds`); a single run can't separate gains under ~2 NER F points from noise.

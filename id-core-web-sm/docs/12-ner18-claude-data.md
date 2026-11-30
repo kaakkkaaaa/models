@@ -151,4 +151,4 @@ This came to light by looking at the test scores first. The human dev splits, wh
 
 - **The weakest labels** on the NER-18 test (0.6.0): PRODUCT 27, WORK_OF_ART 31, EVENT 39 and LAW 42. They have 1–2 dozen test mentions each, so a larger test set (batch 3, PUD) would be needed to measure progress on them reliably.
 - **Align the rule component with guideline v0.2** for dates and numbers (approximators and framing words inside the span), measured on both dev sets. Then the old data's rule labels would stop conflicting with the Claude data.
-- **A human check** of the NER-18 test and dev sets ([11](11-ner18-test.md#4-caveats)) is still the main open question about the 18-label numbers. This round showed how much a Claude-only evaluation can mislead.
+- **An optional human check** of the NER-18 test and dev sets ([11](11-ner18-test.md#4-caveats), packet in [13](13-pud-rules-human-check.md#3-human-check-packet)) would turn the Claude-annotated scores into human-checked ones. Model choices must keep using the human NER dev splits, because this round showed how a Claude-only evaluation can mislead.

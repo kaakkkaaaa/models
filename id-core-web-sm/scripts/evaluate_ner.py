@@ -2,10 +2,12 @@
 
 Usage: python scripts/evaluate_ner.py MODEL OUT_JSON TEST.spacy [TEST.spacy ...]
        [--collapse GPE=PLACE,LOC=PLACE,FAC=PLACE] [--keep PERSON,ORG,PLACE] [--rules]
+       [--rules-conventions v0.1|v0.2]
 
 Predicted labels are mapped with --collapse, then predictions outside --keep
 are dropped (the test sets do not annotate them). --rules appends the
-id_rule_ner component. Gold tokens marked missing are ignored by spaCy's
+id_rule_ner component. --rules-conventions rebuilds the pipeline's id_rule_ner
+with that span convention (scripts/id_rules.py). Gold tokens marked missing are ignored by spaCy's
 scorer as usual. Load custom code by importing scripts/id_tokenizer.py and
 scripts/id_rules.py (done here).
 """
@@ -36,6 +38,7 @@ def main() -> None:
     ap.add_argument("--collapse", default="")
     ap.add_argument("--keep", default="")
     ap.add_argument("--rules", action="store_true")
+    ap.add_argument("--rules-conventions", choices=["v0.1", "v0.2"])
     a = ap.parse_args()
     collapse = dict(kv.split("=") for kv in a.collapse.split(",") if kv)
     keep = set(a.keep.split(",")) if a.keep else None
@@ -43,6 +46,8 @@ def main() -> None:
     nlp = spacy.load(a.model)
     if a.rules:
         nlp.add_pipe("id_rule_ner", last=True)
+    if a.rules_conventions:
+        nlp.replace_pipe("id_rule_ner", "id_rule_ner", config={"conventions": a.rules_conventions})
 
     @Language.component("map_labels")
     def map_labels(doc):

@@ -1,0 +1,143 @@
+{"id": "n01059054", "entities": [{"text": "Sulla", "label": "PERSON", "n": 1}, {"text": "Trump", "label": "PERSON", "n": 1}, {"text": "Roma", "label": "GPE", "n": 1}, {"text": "A.S.", "label": "GPE", "n": 1}]}
+{"id": "n01060069", "entities": []}
+{"id": "n01061016", "entities": [{"text": "Clinton", "label": "PERSON", "n": 1}, {"text": "Karel", "label": "PERSON", "n": 1}]}
+{"id": "n01061023", "entities": [{"text": "Donald Trump", "label": "PERSON", "n": 1}, {"text": "John Di Domenico", "label": "PERSON", "n": 1}, {"text": "Slate", "label": "ORG", "n": 1}, {"text": "tahun lalu", "label": "DATE", "n": 1}]}
+{"id": "n01061041", "entities": [{"text": "2016", "label": "DATE", "n": 1}, {"text": "Karel", "label": "PERSON", "n": 1}], "note": "'pemilihan Presiden 2016': generic election phrase, only the year as DATE (alt: whole span EVENT)"}
+{"id": "n01062035", "entities": []}
+{"id": "n01062049", "entities": []}
+{"id": "n01063011", "entities": [], "note": "'Miami Bass' is a music genre, left O"}
+{"id": "n01063043", "entities": [{"text": "Zay", "label": "PERSON", "n": 1}, {"text": "Zayion", "label": "PERSON", "n": 1}, {"text": "Knuck If You Buck", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01063048", "entities": []}
+{"id": "n01063051", "entities": []}
+{"id": "n01064009", "entities": [{"text": "Plato", "label": "PERSON", "n": 1}]}
+{"id": "n01064096", "entities": [{"text": "beberapa bulan terakhir ini", "label": "DATE", "n": 1}]}
+{"id": "n01064113", "entities": [{"text": "Caplan", "label": "PERSON", "n": 1}, {"text": "Sungai Nil", "label": "LOC", "n": 1}]}
+{"id": "n01065073", "entities": []}
+{"id": "n01066045", "entities": [{"text": "tahun 2010", "label": "DATE", "n": 1}, {"text": "Zettel’s Traum", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01066068", "entities": [{"text": "Woods", "label": "PERSON", "n": 1}]}
+{"id": "n01066093", "entities": [{"text": "Alice", "label": "PERSON", "n": 1}]}
+{"id": "n01067014", "entities": []}
+{"id": "n01067023", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Kementerian Pertahanan Inggris", "label": "ORG", "n": 1}]}
+{"id": "n01068029", "entities": [{"text": "North Kesteven", "label": "GPE", "n": 1}, {"text": "62%", "label": "PERCENT", "n": 1}, {"text": "Uni Eropa", "label": "ORG", "n": 1}]}
+{"id": "n01068038", "entities": []}
+{"id": "n01069004", "entities": [{"text": "Christian Wolmar", "label": "PERSON", "n": 1}, {"text": "tanggal 1 Desember", "label": "DATE", "n": 1}]}
+{"id": "n01069006", "entities": [{"text": "Liberal Democrat", "label": "ORG", "n": 1}, {"text": "2010", "label": "DATE", "n": 1}, {"text": "Sarah Olney", "label": "PERSON", "n": 1}]}
+{"id": "n01069014", "entities": []}
+{"id": "n01069023", "entities": []}
+{"id": "n01070016", "entities": [{"text": "Lebih dari 330", "label": "CARDINAL", "n": 1}]}
+{"id": "n01070017", "entities": [{"text": "Vega", "label": "PERSON", "n": 1}]}
+{"id": "n01070020", "entities": []}
+{"id": "n01071009", "entities": [{"text": "Badarpur", "label": "GPE", "n": 1}, {"text": "Delhi", "label": "GPE", "n": 1}, {"text": "10 hari", "label": "DATE", "n": 1}]}
+{"id": "n01072010", "entities": [{"text": "empat tahun", "label": "DATE", "n": 1}, {"text": "BBC World Service", "label": "ORG", "n": 1}, {"text": "Bush House", "label": "FAC", "n": 1}]}
+{"id": "n01072012", "entities": [{"text": "BBC", "label": "ORG", "n": 1}, {"text": "satu dekade", "label": "DATE", "n": 1}]}
+{"id": "n01072021", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Facebook", "label": "PRODUCT", "n": 1}, {"text": "Chris", "label": "PERSON", "n": 1}, {"text": "Afrika", "label": "NORP", "n": 1}]}
+{"id": "n01073004", "entities": [{"text": "Australia", "label": "GPE", "n": 1}], "note": "national sports team named by country tagged GPE (alt ORG)"}
+{"id": "n01073023", "entities": []}
+{"id": "n01074011", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "n01074015", "entities": [{"text": "Afrika Selatan", "label": "GPE", "n": 1}]}
+{"id": "n01074020", "entities": []}
+{"id": "n01074026", "entities": []}
+{"id": "n01074030", "entities": []}
+{"id": "n01075028", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "n01075044", "entities": [{"text": "Australia", "label": "GPE", "n": 1}, {"text": "Kejuaraan Rugby", "label": "EVENT", "n": 1}]}
+{"id": "n01076006", "entities": [{"text": "Donald Trump", "label": "PERSON", "n": 1}]}
+{"id": "n01076017", "entities": [{"text": "Clinton", "label": "PERSON", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}]}
+{"id": "n01076030", "entities": []}
+{"id": "n01077018", "entities": []}
+{"id": "n01077030", "entities": []}
+{"id": "n01078025", "entities": [{"text": "Jerman", "label": "GPE", "n": 1}, {"text": "Nazi", "label": "NORP", "n": 1}]}
+{"id": "n01079015", "entities": []}
+{"id": "n01079065", "entities": [{"text": "satu", "label": "CARDINAL", "n": 3}]}
+{"id": "n01079069", "entities": [{"text": "New York City Health dan Hospitals Corporation", "label": "ORG", "n": 1}, {"text": "Harvard Business School", "label": "ORG", "n": 1}]}
+{"id": "n01080039", "entities": []}
+{"id": "n01080042", "entities": []}
+{"id": "n01081022", "entities": [{"text": "Donald Trump", "label": "PERSON", "n": 1}]}
+{"id": "n01082014", "entities": []}
+{"id": "n01083013", "entities": [{"text": "Amerika", "label": "NORP", "n": 1}]}
+{"id": "n01083035", "entities": []}
+{"id": "n01084008", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "empat", "label": "CARDINAL", "n": 1}, {"text": "Tesco", "label": "ORG", "n": 1}, {"text": "3%", "label": "PERCENT", "n": 1}, {"text": "£12.000", "label": "MONEY", "n": 1}, {"text": "£360", "label": "MONEY", "n": 1}]}
+{"id": "n01084023", "entities": [{"text": "Bank of Scotland", "label": "ORG", "n": 1}, {"text": "3%", "label": "PERCENT", "n": 1}, {"text": "£3.000-£5.000", "label": "MONEY", "n": 1}, {"text": "Vantage", "label": "PRODUCT", "n": 1}]}
+{"id": "n01084036", "entities": []}
+{"id": "n01084045", "entities": [{"text": "3%", "label": "PERCENT", "n": 1}, {"text": "Nectar", "label": "PRODUCT", "n": 1}, {"text": "antara £15.001-£19.999", "label": "MONEY", "n": 1}, {"text": "antara dua dan tiga tahun", "label": "DATE", "n": 1}], "note": "'antara' included in the range spans (between X and Y)"}
+{"id": "n01085006", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "n01085008", "entities": [{"text": "2016", "label": "DATE", "n": 1}]}
+{"id": "n01085011", "entities": []}
+{"id": "n01086013", "entities": []}
+{"id": "n01086016", "entities": []}
+{"id": "n01086031", "entities": []}
+{"id": "n01087005", "entities": [{"text": "Rocco Catalano", "label": "PERSON", "n": 1}]}
+{"id": "n01087018", "entities": []}
+{"id": "n01087023", "entities": [{"text": "Catalano", "label": "PERSON", "n": 1}, {"text": "London", "label": "GPE", "n": 1}, {"text": "Glasgow", "label": "GPE", "n": 1}, {"text": "Glasgow School of Art", "label": "ORG", "n": 1}]}
+{"id": "n01087035", "entities": []}
+{"id": "n01087039", "entities": [{"text": "Northampton University", "label": "ORG", "n": 1}]}
+{"id": "n01088026", "entities": [{"text": "Frank", "label": "PERSON", "n": 1}]}
+{"id": "n01089007", "entities": []}
+{"id": "n01089033", "entities": [{"text": "Wintour", "label": "PERSON", "n": 1}]}
+{"id": "n01090004", "entities": [{"text": "tahun 1970-an", "label": "DATE", "n": 1}]}
+{"id": "n01090037", "entities": []}
+{"id": "n01091013", "entities": []}
+{"id": "n01091017", "entities": [{"text": "Jeff Knott", "label": "PERSON", "n": 1}]}
+{"id": "n01091019", "entities": [{"text": "RSPB", "label": "ORG", "n": 1}, {"text": "Mark Avery", "label": "PERSON", "n": 1}, {"text": "Chris Packham", "label": "PERSON", "n": 1}]}
+{"id": "n01092008", "entities": []}
+{"id": "n01092014", "entities": [{"text": "Australia", "label": "GPE", "n": 1}]}
+{"id": "n01092025", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Maroko", "label": "GPE", "n": 1}, {"text": "middle Saturday", "label": "DATE", "n": 1}], "note": "'middle Saturday' = middle Saturday of the summit, DATE"}
+{"id": "n01092040", "entities": []}
+{"id": "n01093007", "entities": [{"text": "Laut Celtic", "label": "LOC", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Uni Eropa", "label": "ORG", "n": 1}]}
+{"id": "n01093024", "entities": [{"text": "Laut Celtic", "label": "LOC", "n": 1}, {"text": "Irlandia", "label": "LOC", "n": 1}], "note": "'Laut Celtic dan Irlandia' = Celtic and Irish Seas; 'Irlandia' here elliptical for Irish Sea, LOC (alt GPE)"}
+{"id": "n01093025", "entities": []}
+{"id": "n01094014", "entities": [{"text": "50", "label": "CARDINAL", "n": 1}]}
+{"id": "n01094022", "entities": [{"text": "Agora", "label": "ORG", "n": 1}, {"text": "Lee", "label": "PERSON", "n": 1}], "note": "Agora is a darknet marketplace; ORG (alt PRODUCT as a site)"}
+{"id": "n01095004", "entities": []}
+{"id": "n01095009", "entities": []}
+{"id": "n01095019", "entities": [{"text": "ketiga", "label": "ORDINAL", "n": 1}, {"text": "Emicro", "label": "ORG", "n": 1}]}
+{"id": "n01096006", "entities": [{"text": "Inggris", "label": "GPE", "n": 1}]}
+{"id": "n01096032", "entities": []}
+{"id": "n01096040", "entities": []}
+{"id": "n01097020", "entities": []}
+{"id": "n01097041", "entities": []}
+{"id": "n01097098", "entities": [{"text": "Bellingham", "label": "GPE", "n": 1}, {"text": "Kanada", "label": "GPE", "n": 1}]}
+{"id": "n01098034", "entities": []}
+{"id": "n01098041", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}]}
+{"id": "n01098044", "entities": []}
+{"id": "n01099035", "entities": [{"text": "6.30-10 pagi", "label": "TIME", "n": 1}]}
+{"id": "n01101003", "entities": [{"text": "Beijing", "label": "GPE", "n": 1}, {"text": "Hong Kong", "label": "GPE", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "tahun 1997", "label": "DATE", "n": 1}]}
+{"id": "n01101007", "entities": [{"text": "Hong Kong", "label": "GPE", "n": 1}, {"text": "Republik Rakyat Tiongkok", "label": "GPE", "n": 1}]}
+{"id": "n01101012", "entities": [{"text": "Hong Kong", "label": "GPE", "n": 1}, {"text": "Beijing", "label": "GPE", "n": 1}]}
+{"id": "n01101015", "entities": [{"text": "Beijing", "label": "GPE", "n": 1}]}
+{"id": "n01101017", "entities": [{"text": "Hong Kong", "label": "GPE", "n": 1}]}
+{"id": "n01102006", "entities": [{"text": "Acara Andrew Marr", "label": "WORK_OF_ART", "n": 1}, {"text": "BBC", "label": "ORG", "n": 1}]}
+{"id": "n01103013", "entities": []}
+{"id": "n01104011", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "n01104019", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "n01105003", "entities": [{"text": "Andi", "label": "PERSON", "n": 1}, {"text": "Benoît Paire", "label": "PERSON", "n": 1}, {"text": "Monte Carlo", "label": "GPE", "n": 1}, {"text": "bulan April", "label": "DATE", "n": 1}]}
+{"id": "n01105013", "entities": []}
+{"id": "n01105023", "entities": [{"text": "Davis Cup", "label": "EVENT", "n": 1}]}
+{"id": "n01106008", "entities": []}
+{"id": "n01106015", "entities": [{"text": "Hopley", "label": "PERSON", "n": 1}]}
+{"id": "n01107005", "entities": [{"text": "bertahun-tahun", "label": "DATE", "n": 1}, {"text": "miliaran euro", "label": "MONEY", "n": 1}, {"text": "VW", "label": "ORG", "n": 1}, {"text": "Martin Winterkorn", "label": "PERSON", "n": 1}]}
+{"id": "n01107006", "entities": [{"text": "VW", "label": "ORG", "n": 1}, {"text": "lebih dari € 16 miliar", "label": "MONEY", "n": 1}]}
+{"id": "n01107008", "entities": [{"text": "bulan Juni", "label": "DATE", "n": 1}, {"text": "Winterkorn", "label": "PERSON", "n": 1}, {"text": "Herbert Diess", "label": "PERSON", "n": 1}]}
+{"id": "n01107010", "entities": [{"text": "bulan Oktober 2015", "label": "DATE", "n": 1}, {"text": "bulan berikutnya", "label": "DATE", "n": 1}]}
+{"id": "n01108003", "entities": [{"text": "bulan July", "label": "DATE", "n": 1}, {"text": "Brexit", "label": "EVENT", "n": 1}]}
+{"id": "n01108005", "entities": []}
+{"id": "n01108015", "entities": []}
+{"id": "n01109008", "entities": [{"text": "musim dingin", "label": "DATE", "n": 1}]}
+{"id": "n01109012", "entities": [{"text": "Eon", "label": "ORG", "n": 1}, {"text": "£760", "label": "MONEY", "n": 1}, {"text": "Avro Energy", "label": "ORG", "n": 1}, {"text": "sekitar £760", "label": "MONEY", "n": 1}, {"text": "Simple and Select", "label": "PRODUCT", "n": 1}]}
+{"id": "n01109022", "entities": []}
+{"id": "n01110006", "entities": [{"text": "£10.000", "label": "MONEY", "n": 1}, {"text": "£125", "label": "MONEY", "n": 1}]}
+{"id": "n01110008", "entities": [{"text": "Premium Bonds", "label": "PRODUCT", "n": 1}]}
+{"id": "n01110022", "entities": [{"text": "Premium Bonds", "label": "PRODUCT", "n": 1}, {"text": "National Savings & Investments", "label": "ORG", "n": 1}]}
+{"id": "n01111018", "entities": []}
+{"id": "n01111021", "entities": [{"text": "Aviva Investors MultiStrategy Target Return", "label": "PRODUCT", "n": 1}, {"text": "Penghasilan", "label": "PRODUCT", "n": 1}, {"text": "£2 miliar", "label": "MONEY", "n": 1}, {"text": "£1,4 miliar", "label": "MONEY", "n": 1}], "note": "'Penghasilan' is the translated name of a second Aviva fund (Income); PRODUCT, unsure"}
+{"id": "n01111030", "entities": []}
+{"id": "n01112002", "entities": [{"text": "Adidas", "label": "ORG", "n": 1}, {"text": "Bumi", "label": "LOC", "n": 1}]}
+{"id": "n01112012", "entities": []}
+{"id": "n01112014", "entities": [{"text": "bulan Januari", "label": "DATE", "n": 1}, {"text": "tahun 2050", "label": "DATE", "n": 1}]}
+{"id": "n01113021", "entities": []}
+{"id": "n01114012", "entities": [{"text": "NHS", "label": "ORG", "n": 1}]}
+{"id": "n01114025", "entities": [{"text": "Empat", "label": "CARDINAL", "n": 1}, {"text": "10", "label": "CARDINAL", "n": 1}, {"text": "sembilan", "label": "CARDINAL", "n": 1}, {"text": "10", "label": "CARDINAL", "n": 2}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "musim dingin", "label": "DATE", "n": 1}]}
+{"id": "n01115005", "entities": [{"text": "hari Sabtu, 10 Juni", "label": "DATE", "n": 1}]}
+{"id": "n01115013", "entities": [{"text": "Tahun lalu", "label": "DATE", "n": 1}, {"text": "tahun 2017", "label": "DATE", "n": 1}]}
+{"id": "n01116009", "entities": [{"text": "RSC", "label": "ORG", "n": 1}, {"text": "pertengahan tahun 60-an", "label": "DATE", "n": 1}, {"text": "Marat/Sade", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01116014", "entities": []}
+{"id": "n01116018", "entities": []}

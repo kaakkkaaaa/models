@@ -1,0 +1,143 @@
+{"id": "w01138045", "entities": [{"text": "Marcelle", "label": "PERSON", "n": 1}, {"text": "Piaf", "label": "PERSON", "n": 1}, {"text": "Mômone", "label": "PERSON", "n": 1}]}
+{"id": "w01139043", "entities": [{"text": "Smith", "label": "PERSON", "n": 1}]}
+{"id": "w01139090", "entities": [{"text": "Skylark", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01140030", "entities": [{"text": "1926", "label": "DATE", "n": 1}, {"text": "Meyer", "label": "PERSON", "n": 1}, {"text": "Irène Joliot-Curie", "label": "PERSON", "n": 1}, {"text": "Rona", "label": "PERSON", "n": 1}]}
+{"id": "w01140031", "entities": [{"text": "Hans Pettersson", "label": "PERSON", "n": 1}, {"text": "Rona", "label": "PERSON", "n": 1}, {"text": "Joliot-Curie", "label": "PERSON", "n": 1}, {"text": "Curie Institute", "label": "ORG", "n": 1}, {"text": "Paris", "label": "GPE", "n": 1}]}
+{"id": "w01140032", "entities": [{"text": "Rona", "label": "PERSON", "n": 1}]}
+{"id": "w01140033", "entities": [{"text": "Radium Institute", "label": "ORG", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01140034", "entities": [{"text": "Rona", "label": "PERSON", "n": 1}]}
+{"id": "w01141025", "entities": [{"text": "tahun 2013", "label": "DATE", "n": 1}, {"text": "CTV Montreal", "label": "ORG", "n": 1}]}
+{"id": "w01141077", "entities": [{"text": "Sara Errani", "label": "PERSON", "n": 1}]}
+{"id": "w01141137", "entities": [{"text": "Bouchard", "label": "PERSON", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}]}
+{"id": "w01142013", "entities": [{"text": "Cecily", "label": "PERSON", "n": 1}, {"text": "Richard Plantagenet", "label": "PERSON", "n": 1}, {"text": "York", "label": "GPE", "n": 1}, {"text": "ke-3", "label": "ORDINAL", "n": 1}, {"text": "Edward IV", "label": "PERSON", "n": 1}, {"text": "Richard III", "label": "PERSON", "n": 1}, {"text": "Joan", "label": "PERSON", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "York", "label": "PERSON", "n": 2}], "note": "York#1 in Duke of York: GPE. York#2: House of York as a royal family; families are PERSON."}
+{"id": "w01142031", "entities": [{"text": "John of Gaunt", "label": "PERSON", "n": 1}, {"text": "tahun 1399", "label": "DATE", "n": 1}]}
+{"id": "w01142063", "entities": [{"text": "Lyvet", "label": "PERSON", "n": 1}, {"text": "Menara", "label": "FAC", "n": 1}], "note": "Menara: the Tower (of London)"}
+{"id": "w01143015", "entities": [{"text": "Gloria Holden", "label": "PERSON", "n": 1}]}
+{"id": "w01143037", "entities": [{"text": "Humphrey Bogart", "label": "PERSON", "n": 1}, {"text": "Sabrina", "label": "WORK_OF_ART", "n": 1}, {"text": "1954", "label": "DATE", "n": 1}, {"text": "Audrey Hepburn", "label": "PERSON", "n": 1}]}
+{"id": "w01144031", "entities": [{"text": "ketiga", "label": "ORDINAL", "n": 1}]}
+{"id": "w01144056", "entities": [{"text": "tahun 1980", "label": "DATE", "n": 1}, {"text": "Reagan", "label": "PERSON", "n": 1}, {"text": "Jimmy Carter", "label": "PERSON", "n": 1}, {"text": "Iran", "label": "GPE", "n": 1}]}
+{"id": "w01144063", "entities": [{"text": "Republican", "label": "NORP", "n": 1}, {"text": "Senat", "label": "ORG", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "tahun 1952", "label": "DATE", "n": 1}, {"text": "34", "label": "CARDINAL", "n": 1}, {"text": "Dewan Perwakilan", "label": "ORG", "n": 1}, {"text": "Democrat", "label": "NORP", "n": 1}], "note": "Republican/Democrat: English member nouns used for the parties; kept NORP (OntoNotes Republicans/Democrats = NORP), though guideline says parties -> ORG. Reviewer unsure."}
+{"id": "w01144084", "entities": [{"text": "tanggal 11 April", "label": "DATE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "A.S.", "label": "GPE", "n": 1}]}
+{"id": "w01144086", "entities": [{"text": "Reagan", "label": "PERSON", "n": 1}]}
+{"id": "w01146051", "entities": [{"text": "Bloch", "label": "PERSON", "n": 1}]}
+{"id": "w01146099", "entities": []}
+{"id": "w01147010", "entities": [{"text": "Pebe", "label": "PERSON", "n": 1}, {"text": "Nashville", "label": "GPE", "n": 1}, {"text": "Tennessee", "label": "GPE", "n": 1}, {"text": "tahun 1991", "label": "DATE", "n": 1}]}
+{"id": "w01147018", "entities": [{"text": "Kesha", "label": "PERSON", "n": 1}, {"text": "Pebe", "label": "PERSON", "n": 1}, {"text": "Stephen", "label": "WORK_OF_ART", "n": 1}, {"text": "Kesha", "label": "PERSON", "n": 2}, {"text": "16 tahun", "label": "DATE", "n": 1}, {"text": "Kesha", "label": "PERSON", "n": 3}, {"text": "David Gamson", "label": "PERSON", "n": 1}, {"text": "Scritti Politti", "label": "ORG", "n": 1}]}
+{"id": "w01147122", "entities": [{"text": "Agustus 2015", "label": "DATE", "n": 1}, {"text": "Kesha", "label": "PERSON", "n": 1}, {"text": "ketiga", "label": "ORDINAL", "n": 1}]}
+{"id": "w01148068", "entities": []}
+{"id": "w01149002", "entities": [{"text": "Wright", "label": "PERSON", "n": 1}, {"text": "Poole", "label": "GPE", "n": 1}, {"text": "Dorset", "label": "GPE", "n": 1}, {"text": "Wells", "label": "GPE", "n": 1}, {"text": "Somerset", "label": "GPE", "n": 1}]}
+{"id": "w01149077", "entities": [{"text": "Wright", "label": "PERSON", "n": 1}, {"text": "Oscar", "label": "PERSON", "n": 1}, {"text": "Edgar", "label": "PERSON", "n": 1}]}
+{"id": "w01149088", "entities": [{"text": "Wright", "label": "PERSON", "n": 1}, {"text": "Garth Jennings", "label": "PERSON", "n": 1}, {"text": "The Hitchhiker's Guide to the Galaxy", "label": "WORK_OF_ART", "n": 1}, {"text": "Son of Rambow", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "w01150044", "entities": [{"text": "Great Powers", "label": "ORG", "n": 1}, {"text": "Albania", "label": "GPE", "n": 1}], "note": "Great Powers: group of states; kept ORG (not a nationality, so not NORP). Reviewer unsure."}
+{"id": "w01150045", "entities": [{"text": "London", "label": "GPE", "n": 1}, {"text": "bulan Desember 1912", "label": "DATE", "n": 1}, {"text": "keenam", "label": "CARDINAL", "n": 1}, {"text": "Great Powers", "label": "ORG", "n": 1}, {"text": "Albania", "label": "GPE", "n": 1}], "note": "London: konferensi London: lowercase head, city kept GPE"}
+{"id": "w01150046", "entities": [{"text": "Albania", "label": "GPE", "n": 1}, {"text": "Ottoman", "label": "NORP", "n": 1}]}
+{"id": "w01150047", "entities": [{"text": "Kekaisaran Otttoman", "label": "GPE", "n": 1}, {"text": "Makedonia", "label": "LOC", "n": 1}, {"text": "Albania", "label": "GPE", "n": 1}, {"text": "Great Powers", "label": "ORG", "n": 1}]}
+{"id": "w01150048", "entities": [{"text": "Perjanjian London", "label": "LAW", "n": 1}, {"text": "30 Mei 1913", "label": "DATE", "n": 1}, {"text": "Albania", "label": "GPE", "n": 1}, {"text": "Balkan", "label": "LOC", "n": 1}, {"text": "Albania", "label": "GPE", "n": 2}], "note": "Balkan: sekutu Balkan = Balkan states; kept LOC (geographic modifier). Perjanjian London = treaty -> LAW."}
+{"id": "n02002007", "entities": [{"text": "53 tahun", "label": "DATE", "n": 1}, {"text": "hari Minggu pagi", "label": "TIME", "n": 1}]}
+{"id": "n02004007", "entities": [{"text": "Salaman", "label": "PERSON", "n": 1}, {"text": "Mohammed al-Jadaan", "label": "PERSON", "n": 1}]}
+{"id": "n02006006", "entities": [{"text": "miliaran", "label": "MONEY", "n": 1}], "note": "miliaran: implied currency (D16)"}
+{"id": "n02007010", "entities": [{"text": "71", "label": "CARDINAL", "n": 1}, {"text": "137", "label": "CARDINAL", "n": 1}, {"text": "DFB", "label": "ORG", "n": 1}]}
+{"id": "n02011003", "entities": [{"text": "Essen", "label": "GPE", "n": 1}, {"text": "empat", "label": "CARDINAL", "n": 1}]}
+{"id": "n02011018", "entities": []}
+{"id": "n02016006", "entities": [{"text": "seri 1", "label": "PRODUCT", "n": 1}, {"text": "100 euro", "label": "MONEY", "n": 1}], "note": "seri 1: product series, lowercase"}
+{"id": "n02017008", "entities": []}
+{"id": "n02022015", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "n02024008", "entities": [{"text": "Swedia", "label": "GPE", "n": 1}, {"text": "2 bulan", "label": "DATE", "n": 1}]}
+{"id": "n02027007", "entities": [{"text": "Parker", "label": "PERSON", "n": 1}, {"text": "Badan Rahasia Rusia", "label": "ORG", "n": 1}, {"text": "Britania Raya", "label": "GPE", "n": 1}]}
+{"id": "n02027019", "entities": [{"text": "Rusia", "label": "GPE", "n": 1}, {"text": "awal bulan Oktober", "label": "DATE", "n": 1}]}
+{"id": "n02027021", "entities": [{"text": "AS", "label": "GPE", "n": 1}, {"text": "NATO", "label": "ORG", "n": 1}, {"text": "tahun 2000", "label": "DATE", "n": 1}, {"text": "Rusia", "label": "GPE", "n": 1}]}
+{"id": "n02030005", "entities": []}
+{"id": "n02031071", "entities": [{"text": "Turki", "label": "NORP", "n": 1}, {"text": "Turki", "label": "GPE", "n": 2}]}
+{"id": "n02032022", "entities": [{"text": "AS", "label": "GPE", "n": 1}]}
+{"id": "n02033063", "entities": [{"text": "Kühn", "label": "PERSON", "n": 1}]}
+{"id": "n02033113", "entities": [{"text": "Die ZEIT", "label": "ORG", "n": 1}, {"text": "bulan Juli", "label": "DATE", "n": 1}]}
+{"id": "n02034018", "entities": [{"text": "Monster Mash", "label": "WORK_OF_ART", "n": 1}, {"text": "tahun 60-an", "label": "DATE", "n": 1}]}
+{"id": "n02036018", "entities": [{"text": "Von Beust", "label": "PERSON", "n": 1}]}
+{"id": "n02038007", "entities": [{"text": "Simon Krätschmer", "label": "PERSON", "n": 1}]}
+{"id": "n02040023", "entities": []}
+{"id": "n02041014", "entities": []}
+{"id": "n02042005", "entities": [{"text": "30 Agustus 2015", "label": "DATE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n02042026", "entities": [{"text": "jutaan", "label": "CARDINAL", "n": 1}]}
+{"id": "n02042028", "entities": [{"text": "Vine", "label": "PRODUCT", "n": 1}, {"text": "enam detik", "label": "TIME", "n": 1}]}
+{"id": "n02043008", "entities": []}
+{"id": "n02044008", "entities": [{"text": "Kerber", "label": "PERSON", "n": 1}]}
+{"id": "n02044009", "entities": [{"text": "Australian Open", "label": "EVENT", "n": 1}, {"text": "28 tahun", "label": "DATE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Serena Williams", "label": "PERSON", "n": 1}]}
+{"id": "n02046037", "entities": []}
+{"id": "n02048002", "entities": []}
+{"id": "n02050052", "entities": []}
+{"id": "n02052023", "entities": [{"text": "Kristiani", "label": "NORP", "n": 1}, {"text": "Yesus", "label": "PERSON", "n": 1}]}
+{"id": "n02056019", "entities": [{"text": "Jerman", "label": "GPE", "n": 1}]}
+{"id": "n02058056", "entities": [{"text": "Günter de Bruyn", "label": "PERSON", "n": 1}]}
+{"id": "n02066010", "entities": [{"text": "Kanada", "label": "GPE", "n": 1}, {"text": "Larry Vance", "label": "PERSON", "n": 1}, {"text": "SPIEGEL", "label": "ORG", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n02066011", "entities": [{"text": "Australia", "label": "GPE", "n": 1}, {"text": "Boeing", "label": "PRODUCT", "n": 1}, {"text": "Tanzania", "label": "GPE", "n": 1}, {"text": "Afrika Timur", "label": "LOC", "n": 1}], "note": "Boeing: the aircraft"}
+{"id": "n02068010", "entities": [{"text": "Barroso", "label": "PERSON", "n": 1}]}
+{"id": "n02068015", "entities": [{"text": "Barroso", "label": "PERSON", "n": 1}], "note": "Barroso: Barrosos: possessive -s excluded"}
+{"id": "n02069039", "entities": [{"text": "Dündar", "label": "PERSON", "n": 1}]}
+{"id": "n02073024", "entities": [{"text": "Aoun", "label": "PERSON", "n": 1}, {"text": "Hariri", "label": "PERSON", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}]}
+{"id": "n02074009", "entities": [{"text": "Gedung Putih", "label": "ORG", "n": 1}, {"text": "Hillary Clinton", "label": "PERSON", "n": 1}, {"text": "Rich", "label": "PERSON", "n": 1}, {"text": "20 Januari 2001", "label": "DATE", "n": 1}], "note": "Gedung Putih: the presidency, not the building"}
+{"id": "n02075020", "entities": [{"text": "Dündar", "label": "PERSON", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}, {"text": "Erdogan", "label": "PERSON", "n": 1}]}
+{"id": "n02076003", "entities": [{"text": "Adnan Z. Amin", "label": "PERSON", "n": 1}, {"text": "International Organization for Renewable Energies", "label": "ORG", "n": 1}, {"text": "IRENA", "label": "ORG", "n": 1}]}
+{"id": "n02078004", "entities": [{"text": "Asia", "label": "LOC", "n": 1}]}
+{"id": "n02078011", "entities": []}
+{"id": "n02079042", "entities": [{"text": "Kedua", "label": "CARDINAL", "n": 1}, {"text": "Lucas Cranach the Elder", "label": "PERSON", "n": 1}]}
+{"id": "n02081019", "entities": [{"text": "DPA", "label": "ORG", "n": 1}, {"text": "GEMA", "label": "ORG", "n": 1}, {"text": "YouTube", "label": "ORG", "n": 1}]}
+{"id": "n02082017", "entities": []}
+{"id": "n02083054", "entities": [{"text": "2005", "label": "DATE", "n": 1}]}
+{"id": "n03001007", "entities": [{"text": "tanggal 28 Oktober", "label": "DATE", "n": 1}, {"text": "Comey", "label": "PERSON", "n": 1}]}
+{"id": "n03001019", "entities": [{"text": "Demokrat", "label": "NORP", "n": 1}, {"text": "bertahun-tahun", "label": "DATE", "n": 1}]}
+{"id": "n03001023", "entities": [{"text": "Twitter", "label": "PRODUCT", "n": 1}, {"text": "Obama", "label": "PERSON", "n": 1}]}
+{"id": "n03001030", "entities": [{"text": "pukul 23.45", "label": "TIME", "n": 1}]}
+{"id": "n03002003", "entities": [{"text": "hari Selasa", "label": "DATE", "n": 1}, {"text": "Amerika Serikat", "label": "GPE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "n03002010", "entities": [{"text": "Clinton", "label": "PERSON", "n": 1}, {"text": "dua puluh tahun terakhir", "label": "DATE", "n": 1}]}
+{"id": "n03003025", "entities": [{"text": "AKP", "label": "ORG", "n": 1}]}
+{"id": "n03003036", "entities": [{"text": "ketiga", "label": "ORDINAL", "n": 1}, {"text": "367", "label": "CARDINAL", "n": 1}, {"text": "550", "label": "CARDINAL", "n": 1}, {"text": "330", "label": "CARDINAL", "n": 1}]}
+{"id": "n03004003", "entities": [{"text": "hari Kamis, 3 November", "label": "DATE", "n": 1}, {"text": "Saint-Gaudens", "label": "GPE", "n": 1}, {"text": "Haute-Garonne", "label": "GPE", "n": 1}, {"text": "tahun 2014", "label": "DATE", "n": 1}]}
+{"id": "n03005007", "entities": [{"text": "Rachida Dati", "label": "PERSON", "n": 1}, {"text": "Nicolas Sarkozy", "label": "PERSON", "n": 1}]}
+{"id": "n03005025", "entities": [{"text": "Brice Hortefeux", "label": "PERSON", "n": 1}]}
+{"id": "n03006003", "entities": []}
+{"id": "n03006008", "entities": []}
+{"id": "n03006016", "entities": []}
+{"id": "n03006028", "entities": [{"text": "Force Ouvrière", "label": "ORG", "n": 1}, {"text": "Gillard", "label": "PERSON", "n": 1}]}
+{"id": "n03006034", "entities": []}
+{"id": "n03007003", "entities": []}
+{"id": "n03007006", "entities": [{"text": "Kedua", "label": "CARDINAL", "n": 1}, {"text": "Pengadilan Kasasi", "label": "ORG", "n": 1}, {"text": "tanggal 12 Oktober", "label": "DATE", "n": 1}]}
+{"id": "n03007009", "entities": []}
+{"id": "n03007011", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "45 menit", "label": "TIME", "n": 1}]}
+{"id": "n03008011", "entities": [{"text": "ETA", "label": "ORG", "n": 1}, {"text": "Prancis", "label": "NORP", "n": 1}], "note": "Prancis: kontingen = group of people (D2)"}
+{"id": "n03009006", "entities": []}
+{"id": "n03009011", "entities": [{"text": "Dewan Digital Prancis", "label": "ORG", "n": 1}]}
+{"id": "n03010012", "entities": [{"text": "Le Figaro", "label": "ORG", "n": 1}, {"text": "42 juta euro", "label": "MONEY", "n": 1}, {"text": "15,5 juta", "label": "MONEY", "n": 1}]}
+{"id": "n03010019", "entities": [{"text": "Prancis", "label": "GPE", "n": 1}]}
+{"id": "n04001002", "entities": [{"text": "Tina Anselmi", "label": "PERSON", "n": 1}, {"text": "tanggal 25 Maret 1927", "label": "DATE", "n": 1}, {"text": "Castelfranco Veneto", "label": "GPE", "n": 1}, {"text": "Katolik", "label": "NORP", "n": 1}]}
+{"id": "n04001013", "entities": [{"text": "Serikat Katolik", "label": "ORG", "n": 1}, {"text": "Tina Anselmi", "label": "PERSON", "n": 1}]}
+{"id": "n04002020", "entities": [{"text": "Italia", "label": "GPE", "n": 1}, {"text": "Madrid", "label": "GPE", "n": 1}]}
+{"id": "n04002027", "entities": [{"text": "Italia", "label": "GPE", "n": 1}]}
+{"id": "n04002029", "entities": []}
+{"id": "n04003043", "entities": [{"text": "Geronimo", "label": "WORK_OF_ART", "n": 1}, {"text": "Sheppard", "label": "ORG", "n": 1}], "note": "Sheppard: Sheppard is a band"}
+{"id": "n04005003", "entities": [{"text": "500 euro", "label": "MONEY", "n": 1}, {"text": "31 Desember 2017", "label": "DATE", "n": 1}]}
+{"id": "n04005016", "entities": []}
+{"id": "n04006003", "entities": [{"text": "1 Januari", "label": "DATE", "n": 1}]}
+{"id": "n04006004", "entities": [{"text": "CGI Mestre", "label": "ORG", "n": 1}, {"text": "2017", "label": "DATE", "n": 1}]}
+{"id": "n04006010", "entities": [{"text": "kedua", "label": "CARDINAL", "n": 1}, {"text": "UE", "label": "ORG", "n": 1}]}
+{"id": "n04006014", "entities": [{"text": "24 Oktober tahun lalu", "label": "DATE", "n": 1}, {"text": "1.335 euro", "label": "MONEY", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}, {"text": "1.165 euro", "label": "MONEY", "n": 1}]}
+{"id": "n04006016", "entities": [{"text": "1.365 euro", "label": "MONEY", "n": 1}]}
+{"id": "n04007002", "entities": [{"text": "Corrado Passera", "label": "PERSON", "n": 1}, {"text": "Mps", "label": "ORG", "n": 1}]}
+{"id": "n04007015", "entities": [{"text": "ECB", "label": "ORG", "n": 1}]}
+{"id": "n04007018", "entities": [{"text": "Mps", "label": "ORG", "n": 1}]}
+{"id": "n04007023", "entities": []}
+{"id": "n04008007", "entities": [{"text": "LUISS University", "label": "ORG", "n": 1}, {"text": "Roma", "label": "GPE", "n": 1}]}
+{"id": "n04008016", "entities": [{"text": "Pagi ini", "label": "TIME", "n": 1}, {"text": "Fransiskus", "label": "PERSON", "n": 1}, {"text": "Mark Zuckerberg", "label": "PERSON", "n": 1}, {"text": "Casa Santa Marta", "label": "FAC", "n": 1}]}
+{"id": "n04009002", "entities": [{"text": "Empat", "label": "CARDINAL", "n": 1}, {"text": "Roma Tre University", "label": "ORG", "n": 1}]}
+{"id": "n04009003", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Valentino Rossi", "label": "PERSON", "n": 1}]}
+{"id": "n04010006", "entities": [{"text": "Uber", "label": "ORG", "n": 1}, {"text": "satu miliar dolar", "label": "MONEY", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 2}, {"text": "China", "label": "GPE", "n": 1}]}
+{"id": "n04010016", "entities": [{"text": "Wall Street", "label": "FAC", "n": 1}, {"text": "Silicon Valley", "label": "LOC", "n": 1}]}
+{"id": "n04010017", "entities": [{"text": "Amazon", "label": "ORG", "n": 1}, {"text": "Amerika", "label": "GPE", "n": 1}, {"text": "keempat", "label": "ORDINAL", "n": 1}, {"text": "ExxonMobil", "label": "ORG", "n": 1}]}
+{"id": "n04010021", "entities": [{"text": "Spotify", "label": "ORG", "n": 1}, {"text": "Tesla", "label": "ORG", "n": 1}, {"text": "Uber", "label": "ORG", "n": 1}, {"text": "Snapchat", "label": "ORG", "n": 1}, {"text": "Mountain View Summit", "label": "EVENT", "n": 1}]}
+{"id": "n05001005", "entities": [{"text": "Community of Madrid", "label": "GPE", "n": 1}, {"text": "Cristina Cifuentes", "label": "PERSON", "n": 1}, {"text": "Javier Maroto", "label": "PERSON", "n": 1}]}
+{"id": "n05001008", "entities": [{"text": "Durán", "label": "PERSON", "n": 1}, {"text": "Ángel Pintado", "label": "PERSON", "n": 1}]}
+{"id": "n05002004", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "enam tahun terakhir", "label": "DATE", "n": 1}, {"text": "di bawah 20%", "label": "PERCENT", "n": 1}, {"text": "600.000", "label": "CARDINAL", "n": 1}, {"text": "tahun lalu", "label": "DATE", "n": 1}]}
+{"id": "n05002015", "entities": []}
+{"id": "n05002017", "entities": [{"text": "Fátima Báñez", "label": "PERSON", "n": 1}]}
+{"id": "n05002020", "entities": []}
+{"id": "n05002023", "entities": []}
+{"id": "n05003006", "entities": []}

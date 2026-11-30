@@ -8,6 +8,16 @@ then by label priority (LAW > MONEY > PERCENT > QUANTITY > DATE > TIME >
 ORDINAL > CARDINAL).
 
 Register with `--code scripts/id_rules.py` (or import this module).
+
+`conventions` (config, default "v0.1"): "v0.2" applies the span decisions of
+guideline v0.2 (docs/03-ner-guideline.md) to rule spans:
+- D1: an approximator or bound before a number is inside the span
+  (`sekitar Rp 9.000`, `lebih dari 20 persen`, `minus 1,2 persen`); not for
+  DATE/TIME, where `hingga` means "until".
+- D14: `lalu` / `mendatang` / `silam` after a full date are inside the span,
+  and two DATE spans joined by `hingga` / `sampai` / `-` / `–` become one range.
+- D15: a weekday followed by a time of day (`Selasa pagi`) is TIME.
+"v0.1" keeps the behaviour of releases up to 0.6.0.
 """
 
 from __future__ import annotations
@@ -20,6 +30,14 @@ from spacy.tokens import Doc, Span
 from spacy.util import filter_spans
 
 # --- Lexicon ----------------------------------------------------------------
+
+APPROX_PREFIX = [["lebih", "dari"], ["kurang", "dari"], ["lebih", "kurang"], ["paling", "tidak"], ["di", "atas"],
+                 ["di", "bawah"], ["tidak", "sampai"], ["belum", "sampai"], ["sekitar"], ["hampir"], ["setidaknya"],
+                 ["sedikitnya"], ["minimal"], ["maksimal"], ["maksimum"], ["minimum"], ["kira-kira"], ["hingga"],
+                 ["sampai"], ["minus"], ["plus"]]
+APPROX_LABELS = {"MONEY", "PERCENT", "QUANTITY", "CARDINAL"}
+DATE_TAIL = {"lalu", "mendatang", "silam"}
+RANGE_JOIN = {"hingga", "sampai", "-", "–", "s.d.", "s/d"}
 UNITS_WORDS = ["nol", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan",
                "sepuluh", "sebelas", "seratus", "seribu", "sejuta", "semiliar", "setengah", "separuh"]
 SCALE_WORDS = ["belas", "puluh", "ratus", "ribu", "juta", "miliar", "milyar", "triliun"]
@@ -243,9 +261,12 @@ def _patterns() -> list[tuple[str, list, int, int]]:
 
 
 class RuleNER:
-    def __init__(self, nlp: Language, name: str = "id_rule_ner", overwrite: bool = False):
+    def __init__(self, nlp: Language, name: str = "id_rule_ner", overwrite: bool = False, conventions: str = "v0.1"):
+        if conventions not in ("v0.1", "v0.2"):
+            raise ValueError(f"id_rule_ner: unknown conventions {conventions!r}")
         self.name = name
         self.overwrite = overwrite
+        self.conventions = conventions
         self.matcher = Matcher(nlp.vocab, validate=True)
         self.meta: dict[str, tuple[str, int, int]] = {}
         for i, (label, pat, tl, tr) in enumerate(_patterns()):
@@ -262,7 +283,39 @@ class RuleNER:
                 cands.append(Span(doc, s, e, label=label))
         # Longest first, then label priority; filter_spans keeps the first of overlapping spans
         cands.sort(key=lambda sp: (-(sp.end - sp.start), LABEL_PRIORITY.index(sp.label_), sp.start))
-        return filter_spans(cands)
+        spans = filter_spans(cands)
+        if self.conventions == "v0.2":
+            spans = self._v02(doc, spans)
+        return spans
+
+    def _v02(self, doc: Doc, spans: list[Span]) -> list[Span]:
+        """Guideline v0.2 span decisions D1, D14 and D15 (see the module docstring)."""
+        spans = sorted(spans, key=lambda sp: sp.start)
+        taken_end = 0
+        out = []
+        for sp in spans:
+            start, end, label = sp.start, sp.end, sp.label_
+            if label in APPROX_LABELS:                         # D1: approximator before the number
+                for pre in sorted(APPROX_PREFIX, key=len, reverse=True):
+                    k = len(pre)
+                    if start - k >= taken_end and [t.lower_ for t in doc[start - k:start]] == pre:
+                        start -= k
+                        break
+            if label == "DATE" and end < len(doc) and doc[end].lower_ in DATE_TAIL:   # D14: "... 2007 lalu"
+                end += 1
+            if label == "DATE" and doc[start].lower_ in DAYS and end - start == 2 \
+                    and doc[start + 1].lower_ in TIME_OF_DAY:  # D15: "Selasa pagi"
+                label = "TIME"
+            out.append(Span(doc, start, end, label=label))
+            taken_end = end
+        merged = []                                            # D14: "4 Desember hingga 11 Januari 2010"
+        for sp in out:
+            if merged and sp.label_ == merged[-1].label_ == "DATE" and sp.start == merged[-1].end + 1 \
+                    and doc[merged[-1].end].lower_ in RANGE_JOIN:
+                merged[-1] = Span(doc, merged[-1].start, sp.end, label="DATE")
+            else:
+                merged.append(sp)
+        return filter_spans(merged)
 
     def __call__(self, doc: Doc) -> Doc:
         found = self.find(doc)
@@ -284,6 +337,6 @@ class RuleNER:
         return doc
 
 
-@Language.factory("id_rule_ner", default_config={"overwrite": False})
-def make_rule_ner(nlp: Language, name: str, overwrite: bool):
-    return RuleNER(nlp, name, overwrite)
+@Language.factory("id_rule_ner", default_config={"overwrite": False, "conventions": "v0.1"})
+def make_rule_ner(nlp: Language, name: str, overwrite: bool, conventions: str):
+    return RuleNER(nlp, name, overwrite, conventions)

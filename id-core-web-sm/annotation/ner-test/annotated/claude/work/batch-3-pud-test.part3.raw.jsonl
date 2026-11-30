@@ -1,0 +1,143 @@
+{"id": "n01116021", "entities": []}
+{"id": "n01116035", "entities": [{"text": "Glenda", "label": "PERSON", "n": 1}]}
+{"id": "n01117007", "entities": [{"text": "beberapa dekade", "label": "DATE", "n": 1}]}
+{"id": "n01117014", "entities": []}
+{"id": "n01118003", "entities": []}
+{"id": "n01118010", "entities": [{"text": "delapan", "label": "CARDINAL", "n": 1}]}
+{"id": "n01118017", "entities": [{"text": "Hollywood", "label": "ORG", "n": 1}], "note": "Hollywood as the film industry -> ORG"}
+{"id": "n01119011", "entities": []}
+{"id": "n01119012", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Minggu sore", "label": "TIME", "n": 1}]}
+{"id": "n01119017", "entities": [{"text": "Bob", "label": "PERSON", "n": 1}]}
+{"id": "n01119019", "entities": []}
+{"id": "n01120008", "entities": [{"text": "Doss", "label": "PERSON", "n": 1}]}
+{"id": "n01120010", "entities": [{"text": "Doss", "label": "PERSON", "n": 1}]}
+{"id": "n01120020", "entities": []}
+{"id": "n01121032", "entities": [{"text": "Millican", "label": "PERSON", "n": 1}, {"text": "Odi", "label": "PERSON", "n": 1}]}
+{"id": "n01121051", "entities": [{"text": "kedua", "label": "ORDINAL", "n": 1}]}
+{"id": "n01122024", "entities": [{"text": "Zimmer", "label": "PERSON", "n": 1}]}
+{"id": "n01123010", "entities": [{"text": "Cotton", "label": "PERSON", "n": 1}]}
+{"id": "n01123012", "entities": [{"text": "Cotton", "label": "PERSON", "n": 1}, {"text": "tanggal 31 Oktober 1832", "label": "DATE", "n": 1}, {"text": "Sunderland", "label": "GPE", "n": 1}]}
+{"id": "n01123024", "entities": []}
+{"id": "n01125009", "entities": [{"text": "tahun 70-an", "label": "DATE", "n": 1}]}
+{"id": "n01125016", "entities": [{"text": "London", "label": "GPE", "n": 1}, {"text": "South Bank Tower", "label": "FAC", "n": 1}, {"text": "Rachel Winham", "label": "PERSON", "n": 1}]}
+{"id": "n01125030", "entities": []}
+{"id": "n01127008", "entities": [{"text": "Dua tahun kemudian", "label": "DATE", "n": 1}, {"text": "Jutting", "label": "PERSON", "n": 1}, {"text": "31 tahun", "label": "DATE", "n": 1}, {"text": "Pengadilan Tinggi Hong Kong", "label": "ORG", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n01127089", "entities": []}
+{"id": "n01127130", "entities": [{"text": "Pengadilan Tinggi Hong Kong", "label": "ORG", "n": 1}, {"text": "dua tahun kemudian", "label": "DATE", "n": 1}, {"text": "Jutting", "label": "PERSON", "n": 1}]}
+{"id": "n01128017", "entities": []}
+{"id": "n01128021", "entities": []}
+{"id": "n01128025", "entities": [{"text": "Pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "n01128033", "entities": []}
+{"id": "n01129006", "entities": []}
+{"id": "n01129010", "entities": []}
+{"id": "n01129017", "entities": [{"text": "Hari Selasa", "label": "DATE", "n": 1}]}
+{"id": "n01129021", "entities": []}
+{"id": "n01130003", "entities": [{"text": "North Carolina", "label": "GPE", "n": 1}]}
+{"id": "n01130025", "entities": [{"text": "Donald Trump", "label": "PERSON", "n": 1}, {"text": "Amerika Serikat", "label": "GPE", "n": 1}]}
+{"id": "n01131007", "entities": [{"text": "Lebih dari 5,7 juta", "label": "CARDINAL", "n": 1}, {"text": "Florida", "label": "NORP", "n": 1}, {"text": "sekitar dua minggu", "label": "DATE", "n": 1}], "note": "warga Florida: D2 people noun -> NORP (state, not country)"}
+{"id": "n01131013", "entities": [{"text": "GOP", "label": "ORG", "n": 1}, {"text": "sekitar 16.500", "label": "CARDINAL", "n": 1}, {"text": "awal minggu ini", "label": "DATE", "n": 1}]}
+{"id": "n01132006", "entities": [{"text": "Game of Thrones", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01132013", "entities": [{"text": "Martin", "label": "PERSON", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "The Winds of Winter", "label": "WORK_OF_ART", "n": 1}, {"text": "A Dream of Spring", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01133014", "entities": [{"text": "Belanda", "label": "NORP", "n": 1}]}
+{"id": "n01133022", "entities": [{"text": "Harley-Davidson", "label": "ORG", "n": 1}, {"text": "2017", "label": "DATE", "n": 1}, {"text": "2020", "label": "DATE", "n": 1}]}
+{"id": "n01134005", "entities": [{"text": "A.S.", "label": "GPE", "n": 1}, {"text": "lebih dari 1%", "label": "PERCENT", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}]}
+{"id": "n01134007", "entities": [{"text": "A.S.", "label": "GPE", "n": 1}, {"text": "Australia", "label": "GPE", "n": 1}]}
+{"id": "n01134015", "entities": [{"text": "Tiongkok", "label": "GPE", "n": 1}]}
+{"id": "n01134020", "entities": [{"text": "U.S. Environmental Protection Agency", "label": "ORG", "n": 1}]}
+{"id": "n01135002", "entities": [{"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "KFC", "label": "ORG", "n": 1}, {"text": "Yum Brands", "label": "ORG", "n": 1}]}
+{"id": "n01136005", "entities": [{"text": "American Civil Liberties Union", "label": "ORG", "n": 1}, {"text": "Mahkamah Agung A.S.", "label": "ORG", "n": 1}]}
+{"id": "n01136006", "entities": [{"text": "Lovings", "label": "PERSON", "n": 1}, {"text": "Richard", "label": "PERSON", "n": 1}]}
+{"id": "n01136010", "entities": [{"text": "Loving", "label": "WORK_OF_ART", "n": 1}, {"text": "Richard", "label": "PERSON", "n": 1}, {"text": "Mildred", "label": "PERSON", "n": 1}]}
+{"id": "n01137003", "entities": [{"text": "CNN", "label": "ORG", "n": 1}, {"text": "Stranger Things", "label": "WORK_OF_ART", "n": 1}, {"text": "musim liburan ini", "label": "DATE", "n": 1}]}
+{"id": "n01137010", "entities": []}
+{"id": "n01138007", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Negan", "label": "PERSON", "n": 1}, {"text": "Jeffrey Dean Morgan", "label": "PERSON", "n": 1}]}
+{"id": "n01138017", "entities": [{"text": "Norman", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n01138026", "entities": [{"text": "The Talking Dead", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "n01139006", "entities": [{"text": "Barratt", "label": "PERSON", "n": 1}]}
+{"id": "n01139016", "entities": []}
+{"id": "n01139027", "entities": []}
+{"id": "n01140012", "entities": [{"text": "Belanda", "label": "GPE", "n": 1}]}
+{"id": "n01141002", "entities": [{"text": "Microsoft", "label": "ORG", "n": 1}, {"text": "hari Rabu", "label": "DATE", "n": 1}, {"text": "Slack", "label": "PRODUCT", "n": 1}]}
+{"id": "n01141007", "entities": [{"text": "Twitter", "label": "PRODUCT", "n": 1}]}
+{"id": "n01141020", "entities": []}
+{"id": "n01141022", "entities": []}
+{"id": "n01142007", "entities": [{"text": "Isner", "label": "PERSON", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n01142008", "entities": [{"text": "Andy", "label": "PERSON", "n": 1}, {"text": "1", "label": "CARDINAL", "n": 1}, {"text": "Amerika", "label": "NORP", "n": 1}], "note": "No. 1: tagged 1 as CARDINAL"}
+{"id": "n01143003", "entities": [{"text": "Korea Utara", "label": "GPE", "n": 1}, {"text": "Nine News Brisbane", "label": "ORG", "n": 1}]}
+{"id": "n01143009", "entities": [{"text": "Dua", "label": "CARDINAL", "n": 1}, {"text": "Australia", "label": "NORP", "n": 1}, {"text": "Korea Utara", "label": "GPE", "n": 1}]}
+{"id": "n01144021", "entities": [{"text": "Snowman", "label": "PERSON", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}], "note": "Snowman is a horse; named animal tagged PERSON"}
+{"id": "n01144023", "entities": []}
+{"id": "n01144038", "entities": [{"text": "Snowman", "label": "PERSON", "n": 1}, {"text": "Johnny Carson", "label": "PERSON", "n": 1}], "note": "Snowman is a horse; named animal tagged PERSON"}
+{"id": "n01144041", "entities": []}
+{"id": "n01145008", "entities": []}
+{"id": "n01145012", "entities": [{"text": "Meksiko", "label": "GPE", "n": 1}, {"text": "Karnaval Brasil", "label": "EVENT", "n": 1}]}
+{"id": "n01145015", "entities": [{"text": "Alejandra González Anaya", "label": "PERSON", "n": 1}, {"text": "seorang", "label": "CARDINAL", "n": 1}, {"text": "CNN", "label": "ORG", "n": 1}, {"text": "Meksiko", "label": "GPE", "n": 1}]}
+{"id": "n01145028", "entities": [{"text": "1200", "label": "CARDINAL", "n": 1}, {"text": "González Anaya", "label": "PERSON", "n": 1}]}
+{"id": "n01145034", "entities": [{"text": "Meksiko", "label": "NORP", "n": 1}]}
+{"id": "n01146046", "entities": [{"text": "Jepang", "label": "GPE", "n": 1}]}
+{"id": "n01147026", "entities": [{"text": "F1", "label": "EVENT", "n": 1}]}
+{"id": "n01147085", "entities": [{"text": "Sirkuit Yas Marina", "label": "FAC", "n": 1}]}
+{"id": "n01147087", "entities": [{"text": "bulan November", "label": "DATE", "n": 1}]}
+{"id": "n01148029", "entities": [{"text": "MahaNakhon", "label": "FAC", "n": 1}, {"text": "Bangkok", "label": "GPE", "n": 1}]}
+{"id": "n01148035", "entities": []}
+{"id": "n01149002", "entities": [{"text": "100 meter", "label": "QUANTITY", "n": 1}, {"text": "328 kaki", "label": "QUANTITY", "n": 1}, {"text": "Pyongyang Metro", "label": "FAC", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "n01149010", "entities": [{"text": "CNN Style", "label": "ORG", "n": 1}]}
+{"id": "n01149027", "entities": [{"text": "Pyongyang", "label": "GPE", "n": 1}]}
+{"id": "n01150007", "entities": []}
+{"id": "n01150031", "entities": [{"text": "India", "label": "GPE", "n": 1}]}
+{"id": "n01150042", "entities": [{"text": "Juan Carlos Salas", "label": "PERSON", "n": 1}]}
+{"id": "n01150051", "entities": []}
+{"id": "w01001049", "entities": []}
+{"id": "w01002008", "entities": []}
+{"id": "w01002013", "entities": [{"text": "Siberia", "label": "LOC", "n": 1}]}
+{"id": "w01002075", "entities": [{"text": "Universiade Musim Dingin 2019", "label": "EVENT", "n": 1}, {"text": "Krasnoyarsk", "label": "GPE", "n": 1}]}
+{"id": "w01003051", "entities": [{"text": "Kepulauan Line", "label": "LOC", "n": 1}, {"text": "Pasifik", "label": "LOC", "n": 1}, {"text": "Maladewa", "label": "GPE", "n": 1}, {"text": "Samudra Hindia", "label": "LOC", "n": 1}]}
+{"id": "w01003056", "entities": [{"text": "Kepulauan Granite", "label": "LOC", "n": 1}, {"text": "Seychelles", "label": "LOC", "n": 1}, {"text": "Tioman", "label": "LOC", "n": 1}, {"text": "Saint Helena", "label": "LOC", "n": 1}], "note": "Seychelles named as island group (geography) -> LOC"}
+{"id": "w01003062", "entities": [{"text": "Baja California", "label": "LOC", "n": 1}, {"text": "Meksiko", "label": "GPE", "n": 1}], "note": "Baja California as peninsula coast -> LOC"}
+{"id": "w01004051", "entities": [{"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Athena", "label": "GPE", "n": 1}, {"text": "abad ke-5 SM", "label": "DATE", "n": 1}, {"text": "Scythia", "label": "GPE", "n": 1}, {"text": "Megaria", "label": "GPE", "n": 1}, {"text": "Byzantium", "label": "GPE", "n": 1}]}
+{"id": "w01005020", "entities": [{"text": "Darius", "label": "PERSON", "n": 1}, {"text": "Megabazuz", "label": "PERSON", "n": 1}, {"text": "Balkan", "label": "LOC", "n": 1}]}
+{"id": "w01005021", "entities": [{"text": "Achaemenid", "label": "GPE", "n": 1}, {"text": "Thrace", "label": "GPE", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Paeonian", "label": "NORP", "n": 1}]}
+{"id": "w01005022", "entities": [{"text": "sekitar tahun 512-511 SM", "label": "DATE", "n": 1}, {"text": "Makedonia", "label": "GPE", "n": 1}, {"text": "Amyntas I", "label": "PERSON", "n": 1}, {"text": "Achaemenid", "label": "GPE", "n": 1}, {"text": "Achaemenid Persia", "label": "GPE", "n": 1}]}
+{"id": "w01005023", "entities": [{"text": "Achaemenid", "label": "GPE", "n": 1}, {"text": "Balkan", "label": "LOC", "n": 1}]}
+{"id": "w01005024", "entities": [{"text": "Makedonia", "label": "NORP", "n": 1}, {"text": "Persia", "label": "NORP", "n": 1}]}
+{"id": "w01006027", "entities": [{"text": "tahun 1912", "label": "DATE", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Athina Film", "label": "ORG", "n": 1}, {"text": "tahun 1916", "label": "DATE", "n": 1}, {"text": "Asty Film", "label": "ORG", "n": 1}]}
+{"id": "w01006081", "entities": [{"text": "tahun 2007", "label": "DATE", "n": 1}, {"text": "El Greco", "label": "WORK_OF_ART", "n": 1}, {"text": "Yannis Smaragdis", "label": "PERSON", "n": 1}]}
+{"id": "w01007004", "entities": [{"text": "bulan Juli 1918", "label": "DATE", "n": 1}, {"text": "Perjanjian Franco-Monegasque", "label": "LAW", "n": 1}, {"text": "Prancis", "label": "GPE", "n": 1}, {"text": "Monako", "label": "GPE", "n": 1}]}
+{"id": "w01007035", "entities": [{"text": "lima", "label": "CARDINAL", "n": 1}, {"text": "Dewan Pemerintah", "label": "ORG", "n": 1}]}
+{"id": "w01007070", "entities": []}
+{"id": "w01007087", "entities": [{"text": "Fontvieille", "label": "GPE", "n": 1}]}
+{"id": "w01008043", "entities": [{"text": "Irlandia Utara", "label": "GPE", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Wales", "label": "GPE", "n": 1}]}
+{"id": "w01009010", "entities": [{"text": "Bergeron", "label": "PERSON", "n": 1}]}
+{"id": "w01009017", "entities": [{"text": "tahun 1950-an", "label": "DATE", "n": 1}, {"text": "tahun 1973", "label": "DATE", "n": 1}]}
+{"id": "w01009027", "entities": [{"text": "beberapa bulan", "label": "DATE", "n": 1}]}
+{"id": "w01010044", "entities": [{"text": "Jermanis", "label": "NORP", "n": 1}, {"text": "Slavik", "label": "NORP", "n": 1}, {"text": "Moravia", "label": "GPE", "n": 1}, {"text": "Periode Migrasi", "label": "EVENT", "n": 1}, {"text": "Slav", "label": "NORP", "n": 1}, {"text": "abad ke-6 M", "label": "DATE", "n": 1}], "note": "Periode Migrasi (Migration Period) tagged EVENT; Moravia GPE as historical land"}
+{"id": "w01010045", "entities": [{"text": "akhir abad ke-8", "label": "DATE", "n": 1}, {"text": "Kota Moravia", "label": "GPE", "n": 1}, {"text": "Moravia", "label": "GPE", "n": 2}, {"text": "Záhorie", "label": "LOC", "n": 1}, {"text": "Slowakia", "label": "GPE", "n": 1}, {"text": "Lower Austria", "label": "GPE", "n": 1}]}
+{"id": "w01010046", "entities": [{"text": "tahun 833 M", "label": "DATE", "n": 1}, {"text": "Great Moravia", "label": "GPE", "n": 1}, {"text": "Kota Nitra", "label": "GPE", "n": 1}, {"text": "Slowakia", "label": "GPE", "n": 1}]}
+{"id": "w01010047", "entities": [{"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Mojmír I", "label": "PERSON", "n": 1}, {"text": "830 – 846", "label": "DATE", "n": 1}]}
+{"id": "w01010048", "entities": [{"text": "Louis sang Jerman", "label": "PERSON", "n": 1}, {"text": "Moravia", "label": "GPE", "n": 1}, {"text": "Mojmír I", "label": "PERSON", "n": 1}, {"text": "Rastiz", "label": "PERSON", "n": 1}, {"text": "Rastislav", "label": "PERSON", "n": 1}]}
+{"id": "w01012052", "entities": []}
+{"id": "w01013083", "entities": [{"text": "Islandia", "label": "GPE", "n": 1}, {"text": "Denmark", "label": "GPE", "n": 1}, {"text": "1918", "label": "DATE", "n": 1}, {"text": "Denmark", "label": "LANGUAGE", "n": 2}, {"text": "Islandia", "label": "LANGUAGE", "n": 2}]}
+{"id": "w01013096", "entities": [{"text": "Finlandia", "label": "LANGUAGE", "n": 1}, {"text": "Meänkieli", "label": "LANGUAGE", "n": 1}, {"text": "Swedia", "label": "GPE", "n": 1}, {"text": "Kven", "label": "LANGUAGE", "n": 1}, {"text": "Norwegia", "label": "GPE", "n": 1}]}
+{"id": "w01013102", "entities": [{"text": "Finlandia", "label": "LANGUAGE", "n": 1}, {"text": "Sami utara", "label": "LANGUAGE", "n": 1}, {"text": "Sami selatan", "label": "LANGUAGE", "n": 1}], "note": "Sami utara/selatan as language names incl. direction"}
+{"id": "w01014002", "entities": [{"text": "Caucasus", "label": "LOC", "n": 1}, {"text": "Ciscaucasus", "label": "LOC", "n": 1}, {"text": "Transcaucasus", "label": "LOC", "n": 1}]}
+{"id": "w01016028", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01016034", "entities": []}
+{"id": "w01016070", "entities": [{"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "Pertandingan Olimpiade Musim Panas 2008", "label": "EVENT", "n": 1}]}
+{"id": "w01017004", "entities": [{"text": "Celah Afrika Timur", "label": "LOC", "n": 1}, {"text": "Afrika Timur", "label": "LOC", "n": 2}, {"text": "Gunung Kilimanjaro", "label": "LOC", "n": 1}, {"text": "Gunung Kenya", "label": "LOC", "n": 1}, {"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "Afrika", "label": "LOC", "n": 3}]}
+{"id": "w01017046", "entities": [{"text": "Islam", "label": "NORP", "n": 1}, {"text": "Bantu", "label": "NORP", "n": 1}, {"text": "Islam", "label": "NORP", "n": 2}, {"text": "Agama Tradisional Afrika", "label": "NORP", "n": 1}]}
+{"id": "w01018019", "entities": [{"text": "Prancis", "label": "GPE", "n": 1}, {"text": "Kamerun", "label": "GPE", "n": 1}, {"text": "Prancis", "label": "GPE", "n": 2}]}
+{"id": "w01018029", "entities": [{"text": "1 Oktober 1961", "label": "DATE", "n": 1}, {"text": "Kamerun Selatan", "label": "GPE", "n": 1}, {"text": "Inggris", "label": "GPE", "n": 1}, {"text": "Kamerun Prancis", "label": "GPE", "n": 1}, {"text": "Republik Federal Kamerun", "label": "GPE", "n": 1}]}
+{"id": "w01018101", "entities": [{"text": "Departemen Tenaga Kerja", "label": "ORG", "n": 1}, {"text": "56%", "label": "PERCENT", "n": 1}, {"text": "5 hingga 14 tahun", "label": "DATE", "n": 1}, {"text": "hampir 53%", "label": "PERCENT", "n": 1}, {"text": "7 hingga 14 tahun", "label": "DATE", "n": 1}]}
+{"id": "w01019014", "entities": [{"text": "Sahel", "label": "LOC", "n": 1}, {"text": "Gurun Sahara", "label": "LOC", "n": 1}]}
+{"id": "w01019073", "entities": [{"text": "bulan Juni hingga Agustus 2010", "label": "DATE", "n": 1}, {"text": "Sahel", "label": "LOC", "n": 1}]}
+{"id": "w01020016", "entities": [{"text": "Mediterania", "label": "LOC", "n": 1}]}
+{"id": "w01020017", "entities": []}
+{"id": "w01020018", "entities": [{"text": "Mediterania", "label": "LOC", "n": 1}]}
+{"id": "w01020019", "entities": [{"text": "Dua", "label": "CARDINAL", "n": 1}, {"text": "Mediterania", "label": "LOC", "n": 1}, {"text": "Yunani", "label": "GPE", "n": 1}, {"text": "Phoenician", "label": "NORP", "n": 1}, {"text": "kedua", "label": "CARDINAL", "n": 1}, {"text": "Mediterania", "label": "LOC", "n": 2}]}
+{"id": "w01020020", "entities": [{"text": "Augustus", "label": "PERSON", "n": 1}, {"text": "Kekaisaran Roma", "label": "GPE", "n": 1}, {"text": "Roma", "label": "NORP", "n": 2}, {"text": "Mediterania", "label": "LOC", "n": 1}, {"text": "Mare Nostrum", "label": "LOC", "n": 1}]}
+{"id": "w01022033", "entities": [{"text": "Blindleia", "label": "LOC", "n": 1}, {"text": "Kristiansand", "label": "GPE", "n": 1}, {"text": "Norwegia Selatan", "label": "LOC", "n": 1}, {"text": "Lillesand", "label": "GPE", "n": 1}]}
+{"id": "w01022055", "entities": [{"text": "Denmark", "label": "LANGUAGE", "n": 1}]}
+{"id": "w01022092", "entities": []}
+{"id": "w01023074", "entities": []}
+{"id": "w01023120", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "w01025083", "entities": [{"text": "Schlei", "label": "LOC", "n": 1}, {"text": "Danevirke", "label": "FAC", "n": 1}, {"text": "Husum", "label": "GPE", "n": 1}, {"text": "Danevirke", "label": "FAC", "n": 2}, {"text": "Jerman", "label": "GPE", "n": 1}]}

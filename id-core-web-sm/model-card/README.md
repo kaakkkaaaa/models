@@ -300,13 +300,13 @@ model-index:
       name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
     metrics:
     - type: precision
-      value: 0.7680
+      value: 0.7807
       name: NER precision, all labels
     - type: recall
-      value: 0.7424
+      value: 0.7533
       name: NER recall, all labels
     - type: f1
-      value: 0.7550
+      value: 0.7667
       name: NER F1, all labels
     - type: f1
       value: 0.7872
@@ -342,25 +342,95 @@ model-index:
       value: 0.7586
       name: LANGUAGE F1
     - type: f1
-      value: 0.8333
+      value: 0.8683
       name: DATE F1
     - type: f1
       value: 0.6316
       name: TIME F1
     - type: f1
-      value: 0.9562
+      value: 0.9854
       name: PERCENT F1
     - type: f1
-      value: 0.9407
+      value: 0.9802
       name: MONEY F1
     - type: f1
-      value: 0.6667
+      value: 0.7778
       name: QUANTITY F1
     - type: f1
       value: 0.8911
       name: ORDINAL F1
     - type: f1
-      value: 0.8333
+      value: 0.8578
+      name: CARDINAL F1
+  - task:
+      type: token-classification
+      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+    dataset:
+      type: ner18-test-pud
+      name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
+    metrics:
+    - type: precision
+      value: 0.7244
+      name: NER precision, all labels
+    - type: recall
+      value: 0.6878
+      name: NER recall, all labels
+    - type: f1
+      value: 0.7056
+      name: NER F1, all labels
+    - type: f1
+      value: 0.7409
+      name: PERSON F1
+    - type: f1
+      value: 0.5070
+      name: NORP F1
+    - type: f1
+      value: 0.3810
+      name: FAC F1
+    - type: f1
+      value: 0.4500
+      name: ORG F1
+    - type: f1
+      value: 0.7432
+      name: GPE F1
+    - type: f1
+      value: 0.6240
+      name: LOC F1
+    - type: f1
+      value: 0.2400
+      name: PRODUCT F1
+    - type: f1
+      value: 0.6410
+      name: EVENT F1
+    - type: f1
+      value: 0.5111
+      name: WORK_OF_ART F1
+    - type: f1
+      value: 0.9474
+      name: LAW F1
+    - type: f1
+      value: 0.1111
+      name: LANGUAGE F1
+    - type: f1
+      value: 0.8215
+      name: DATE F1
+    - type: f1
+      value: 0.7273
+      name: TIME F1
+    - type: f1
+      value: 0.9565
+      name: PERCENT F1
+    - type: f1
+      value: 0.7407
+      name: MONEY F1
+    - type: f1
+      value: 0.7778
+      name: QUANTITY F1
+    - type: f1
+      value: 0.8085
+      name: ORDINAL F1
+    - type: f1
+      value: 0.8649
       name: CARDINAL F1
   - task:
       type: token-classification
@@ -370,13 +440,13 @@ model-index:
       name: 'Silver dev set (1,362 sentences): gold PERSON/ORG/place spans plus rule and LLM labels, not human-annotated'
     metrics:
     - type: precision
-      value: 0.7683
+      value: 0.7568
       name: NER precision, all labels (silver)
     - type: recall
-      value: 0.7909
+      value: 0.7766
       name: NER recall, all labels (silver)
     - type: f1
-      value: 0.7794
+      value: 0.7665
       name: NER F1, all labels (silver)
     - type: f1
       value: 0.7963
@@ -412,25 +482,25 @@ model-index:
       value: 0.4000
       name: LANGUAGE F1 (silver)
     - type: f1
-      value: 0.8784
+      value: 0.8246
       name: DATE F1 (silver)
     - type: f1
       value: 0.9383
       name: TIME F1 (silver)
     - type: f1
-      value: 0.9600
+      value: 0.8400
       name: PERCENT F1 (silver)
     - type: f1
-      value: 0.9189
+      value: 0.8108
       name: MONEY F1 (silver)
     - type: f1
-      value: 0.8525
+      value: 0.7869
       name: QUANTITY F1 (silver)
     - type: f1
       value: 0.8973
       name: ORDINAL F1 (silver)
     - type: f1
-      value: 0.8860
+      value: 0.8436
       name: CARDINAL F1 (silver)
 ---
 
@@ -449,7 +519,7 @@ Components:
 
 | | |
 |---|---|
-| Version | 0.6.0 (replaces 0.5.0) |
+| Version | 0.6.1 (replaces 0.6.0) |
 | spaCy | ≥ 3.8, < 3.9 |
 | Size | 14.0 MB wheel |
 | Speed | ~17k words/s on an Apple M3 Pro CPU |
@@ -457,10 +527,10 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.1-py3-none-any.whl
 ```
 
-Earlier wheels are still in this repo: `id_core_news_sm-0.5.0-py3-none-any.whl`, `id_core_news_sm-0.4.1-py3-none-any.whl`, `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
+Earlier wheels are still in this repo: `id_core_news_sm-0.6.0-py3-none-any.whl`, `id_core_news_sm-0.5.0-py3-none-any.whl`, `id_core_news_sm-0.4.1-py3-none-any.whl`, `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
 
 ```python
 import spacy
@@ -523,15 +593,17 @@ Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages 
 
 | | F1 |
 |---|---:|
-| **All labels** | **75.50** (precision 76.80, recall 74.24; 3 seeds of this recipe: 75.89 ± 0.50; 0.5.0: 72.67; 0.4.1: 65.75) |
-| PERCENT, MONEY, ORDINAL, DATE, CARDINAL | 95.6, 94.1, 89.1, 83.3, 83.3 |
-| GPE, PERSON, LANGUAGE, QUANTITY, ORG, TIME | 80.4, 78.7, 75.9, 66.7, 65.3, 63.2 |
+| **All labels** | **76.67** (precision 78.07, recall 75.33; 3 seeds of this recipe: 76.80; 0.6.0: 75.50; 0.4.1: 65.75) |
+| PERCENT, MONEY, ORDINAL, DATE, CARDINAL | 98.5, 98.0, 89.1, 86.8, 85.8 |
+| GPE, PERSON, LANGUAGE, QUANTITY, ORG, TIME | 80.4, 78.7, 75.9, 77.8, 65.3, 63.2 |
 | LOC, NORP, FAC | 58.9, 54.2, 51.3 |
 | LAW, EVENT, WORK_OF_ART, PRODUCT | 41.7, 39.4, 31.0, 26.5: **unreliable** |
 
+**Batch 3, translated text** (UD Indonesian-PUD test, 1,000 sentences, 1,976 entities, annotated the same way): **70.56** F (3 seeds of this recipe: 71.31; 0.6.0: 69.69; 0.4.1's recipe: 61.21). It is reported separately, so the numbers above stay comparable with earlier versions.
+
 LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 
-**Silver dev set** (development only, listed separately in the evaluation results). It has gold person, organisation and place spans plus rule and LLM labels, made the same way as the training data. It scored 0.4.1 at 80.8 overall, 15 points above the NER-18 test, and overstated the rare labels most (LAW and LANGUAGE 100, NORP 88). For 0.6.0 it gives 77.9, against 75.5 on the NER-18 test. Don't read its numbers as accuracy.
+**Silver dev set** (development only, listed separately in the evaluation results). It has gold person, organisation and place spans plus rule and LLM labels, made the same way as the training data. It scored 0.4.1 at 80.8 overall, 15 points above the NER-18 test, and overstated the rare labels most (LAW and LANGUAGE 100, NORP 88). For 0.6.1 it gives 76.7, against 76.7 on the NER-18 test. Don't read its numbers as accuracy.
 
 ## Training data and licences
 
@@ -557,6 +629,12 @@ Test sentences from every frozen test set were removed from all training data, i
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.6.1
+
+- The rule component now follows guideline v0.2 span conventions (`conventions="v0.2"`). Approximators are inside number spans (`sekitar Rp 9.000`, `lebih dari 20 persen`), `lalu` / `mendatang` are inside full dates (`14 Maret 2007 lalu`), date ranges are one span, and a weekday with a time of day is TIME. The NER and UD models are those of 0.6.0.
+- NER-18 test: 76.67 F (0.6.0: 75.50); 3 seeds of the recipe: 76.80 (0.6.0's: 75.89). The new batch 3 (PUD, translated text) gives 70.56 (0.6.0: 69.69). The change was chosen on the Claude-annotated dev set: +1.0 over 3 seeds.
+- The human-annotated 3-label test sets are unchanged, because they score names only.
 
 ## Changes in 0.6.0
 

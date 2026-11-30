@@ -16,7 +16,7 @@ Hashes are recorded in [`manifests/frozen-test-sets.sha256`](../manifests/frozen
 | NER UGM test (fold 01) | 469 | + TIME / QUANTITY | Baseline NER |
 | NERP test | 840 | PPL / PLC / EVT / IND / FNB (lowercase) | Information only, until NERP is truecased |
 | Luthfi et al. (2014) gold | 100 docs | PERSON / ORG / PLACE | Wikipedia NER |
-| **NER-18 batches** (`annotation/ner-test/batch-*.jsonl`) | 557 + 374 + 1,000 | 18 OntoNotes labels | **The NER test set for all 18 labels.** Batches 1–2 annotated by Claude, not human-verified ([11](11-ner18-test.md)); batch 3 not annotated. |
+| **NER-18 batches** (`annotation/ner-test/batch-*.jsonl`) | 557 + 374 + 1,000 | 18 OntoNotes labels | **The NER test set for all 18 labels.** All three batches annotated by Claude, not human-verified ([11](11-ner18-test.md), batch 3: [13](13-pud-rules-human-check.md)). |
 
 The NER-18 batches are the UD test sentences. Annotating NER on them gives one test set with all layers on the same text, like OntoNotes, and the text is already frozen and licensed CC BY-SA.
 
