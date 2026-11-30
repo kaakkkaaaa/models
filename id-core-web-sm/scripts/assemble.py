@@ -1,7 +1,7 @@
 """Combine the UD pipeline, the NER pipeline and the rule entities into one pipeline.
 
 Usage: python scripts/assemble.py UD_MODEL NER_MODEL OUT_DIR [--with-idn] [--pretrained] [--version X.Y.Z]
-       [--lemma-data LEMMA_DATA.json] [--senter SENTER_MODEL] [--claude-ner]
+       [--lemma-data LEMMA_DATA.json] [--senter SENTER_MODEL] [--claude-ner] [--claude-ner-wiki]
 
 --with-idn: the UD model was trained with IDN Tagged Corpus data, so the
 pipeline is research-only (CC BY-NC-SA 4.0) and the metadata says so.
@@ -12,7 +12,8 @@ Wikipedia + truecased Indo4B (docs/08-pretraining.md); listed as sources.
 --senter: replace the UD model's small senter with a standalone one (configs/senter.cfg), placed
   before the parser and enabled; the parser keeps its sentence boundaries (docs/10-silver-trees.md).
 --claude-ner: the NER model was trained with UD train sentences annotated with 18 labels by Claude
-  (docs/12-ner18-claude-data.md); listed as a source.
+  (docs/12-ner18-claude-data.md); listed as a source. --claude-ner-wiki: also the Claude-annotated
+  Wikipedia sentences (from 0.6.0 on).
 
 Result (same layout as en_core_web_sm):
   tokenizer (UD-style) -> tok2vec -> morphologizer -> trainable_lemmatizer -> parser
@@ -35,7 +36,7 @@ import id_tokenizer  # noqa: E402,F401
 
 def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool = False,
          version: str | None = None, lemma_data: str | None = None, senter: str | None = None,
-         claude_ner: bool = False) -> None:
+         claude_ner: bool | str = False) -> None:
     nlp = spacy.load(ud)
     ner_nlp = spacy.load(ner)
     # make the ner component self-contained before moving it to another pipeline
@@ -78,9 +79,13 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
         nlp.meta["sources"].append({"name": "spacy-lookups-data Indonesian lemma lookup table (lemma fallback)",
                                     "license": "MIT"})
     if claude_ner:
-        nlp.meta["sources"].append({"name": "UD Indonesian-GSD and -CSUI train sentences (2,000), 18-label NER "
-                                            "annotated by Claude (Anthropic), not human-verified",
+        nlp.meta["sources"].append({"name": "UD Indonesian-GSD and -CSUI train sentences, 18-label NER annotated by "
+                                            "Claude (Anthropic), not human-verified (0.5.0: 2,000; 0.6.0: 4,675)",
                                     "license": "CC BY-SA 4.0"})
+        if claude_ner == "wiki":
+            nlp.meta["sources"].append({"name": "Indonesian Wikipedia sentences (2,000) picked for rare labels, 18-label "
+                                                "NER annotated by Claude (Anthropic), not human-verified",
+                                        "license": "CC BY-SA 3.0 / 4.0"})
     if pretrained:
         nlp.meta["sources"] += [
             {"name": "Indonesian Wikipedia 2023-11-01 (tok2vec pretraining text)", "license": "CC BY-SA 3.0 / GFDL"},
@@ -101,4 +106,4 @@ if __name__ == "__main__":
     lemma_data = args[args.index("--lemma-data") + 1] if "--lemma-data" in args else None
     senter = args[args.index("--senter") + 1] if "--senter" in args else None
     main(*args[:3], with_idn="--with-idn" in args, pretrained="--pretrained" in args, version=version,
-         lemma_data=lemma_data, senter=senter, claude_ner="--claude-ner" in args)
+         lemma_data=lemma_data, senter=senter, claude_ner="wiki" if "--claude-ner-wiki" in args else "--claude-ner" in args)

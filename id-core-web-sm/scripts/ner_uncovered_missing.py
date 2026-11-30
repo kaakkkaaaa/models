@@ -2,7 +2,7 @@
 (missing) instead of "not an entity" (O), so the model is not taught that an
 unlabelled name is not an entity (docs/12-ner18-claude-data.md).
 
-Usage: python scripts/ner_uncovered_missing.py IN.spacy OUT.spacy [--mode caps|all]
+Usage: python scripts/ner_uncovered_missing.py IN.spacy OUT.spacy [--mode caps|all|none] [--labels-missing L1,L2,...]
 
 The 18-label training data built by `build-ner18` (scripts/llm_ner.py merge-v2)
 has gold PERSON/ORG/place spans, LLM-classified NERP spans and rule spans;
@@ -16,7 +16,11 @@ tokens get no loss, so marking them missing removes those false negatives.
   connecting words between two such tokens ("Bumi dan Manusia" stays one run).
 --mode all: every O token becomes missing (only labelled spans are supervised).
 
-Existing entities and missing tokens are unchanged.
+--mode none: O tokens stay O.
+--labels-missing: entities with these labels become missing too (used for the
+  rule-made DATE/TIME/number labels, whose boundaries differ from guideline v0.2).
+
+Other entities and missing tokens are unchanged.
 """
 
 from __future__ import annotations
@@ -50,7 +54,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("src", type=Path)
     ap.add_argument("out", type=Path)
-    ap.add_argument("--mode", choices=["caps", "all"], default="caps")
+    ap.add_argument("--mode", choices=["caps", "all", "none"], default="caps")
+    ap.add_argument("--labels-missing", default="")
     a = ap.parse_args()
     nlp = spacy.blank("id")
     db, n, total = DocBin(), collections.Counter(), 0
@@ -58,15 +63,24 @@ def main() -> None:
         total += len(doc)
         if a.mode == "all":
             new_missing = {t.i for t in doc if t.ent_iob_ == "O"}
-        else:
+        elif a.mode == "caps":
             new_missing = candidates(doc)
+        else:
+            new_missing = set()
+        drop = set(filter(None, a.labels_missing.split(",")))
+        kept = [e for e in doc.ents if e.label_ not in drop]
+        for e in doc.ents:
+            if e.label_ in drop:
+                new_missing.update(range(e.start, e.end))
+                n["entities -> missing"] += 1
         missing = new_missing | {t.i for t in doc if t.ent_iob_ == ""}
         n["now missing"] += len(new_missing)
-        doc.set_ents(list(doc.ents), missing=[doc[i:i + 1] for i in sorted(missing)], default="outside")
+        doc.set_ents(kept, missing=[doc[i:i + 1] for i in sorted(missing)], default="outside")
         db.add(doc)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     db.to_disk(a.out)
-    print(f"{a.src.name}: {len(db)} docs, {n['now missing']:,} of {total:,} tokens O -> missing ({a.mode}) -> {a.out}")
+    print(f"{a.src.name}: {len(db)} docs, {n['now missing']:,} of {total:,} tokens -> missing "
+          f"(mode {a.mode}; {n['entities -> missing']:,} entities of dropped labels) -> {a.out}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,141 @@
+{"id": "gsd-train-s4019", "entities": []}
+{"id": "gsd-train-s4020", "entities": [{"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "Telkomsel", "label": "ORG", "n": 1}, {"text": "Indosat", "label": "ORG", "n": 1}, {"text": "Excelcom", "label": "ORG", "n": 1}, {"text": "38 juta", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4021", "entities": []}
+{"id": "gsd-train-s4022", "entities": [{"text": "Inggris", "label": "LANGUAGE", "n": 1}]}
+{"id": "gsd-train-s4024", "entities": []}
+{"id": "gsd-train-s4026", "entities": [{"text": "Maya", "label": "PERSON", "n": 1}, {"text": "Phoenix", "label": "PERSON", "n": 1}, {"text": "Pearl", "label": "PERSON", "n": 1}, {"text": "Franziska", "label": "PERSON", "n": 1}, {"text": "Miles", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4027", "entities": [{"text": "Jirachi", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4029", "entities": [{"text": "Canton", "label": "GPE", "n": 1}, {"text": "Tiongkok", "label": "GPE", "n": 1}, {"text": "Pepper Distributing Centres", "label": "FAC", "n": 1}, {"text": "Kristen", "label": "NORP", "n": 1}, {"text": "Consantinopel", "label": "GPE", "n": 1}, {"text": "Venezia", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4031", "entities": [{"text": "OPEC", "label": "ORG", "n": 1}, {"text": "Arab Saudi", "label": "GPE", "n": 1}, {"text": "1979", "label": "DATE", "n": 1}, {"text": "1980", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4033", "entities": [{"text": "Tonga", "label": "NORP", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Eropa", "label": "LOC", "n": 1}, {"text": "tahun 1616", "label": "DATE", "n": 1}, {"text": "Eendracht", "label": "PRODUCT", "n": 1}, {"text": "Belanda", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4034", "entities": [{"text": "puluhan ribu", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4036", "entities": [{"text": "Rotary", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4037", "entities": []}
+{"id": "gsd-train-s4038", "entities": []}
+{"id": "gsd-train-s4039", "entities": [{"text": "III", "label": "ORDINAL", "n": 1}, {"text": "4", "label": "CARDINAL", "n": 1}, {"text": "3", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4041", "entities": []}
+{"id": "gsd-train-s4043", "entities": [{"text": "Vigone", "label": "GPE", "n": 1}, {"text": "tahun 2004", "label": "DATE", "n": 1}, {"text": "5.157", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4044", "entities": [{"text": "ar - Razi", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4045", "entities": [{"text": "Apple Computer", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4046", "entities": []}
+{"id": "gsd-train-s4047", "entities": [{"text": "tanggal 25 Juli 1909", "label": "DATE", "n": 1}, {"text": "Louis Bleriot", "label": "PERSON", "n": 1}, {"text": "Inggris", "label": "LOC", "n": 1}]}
+{"id": "gsd-train-s4048", "entities": []}
+{"id": "gsd-train-s4049", "entities": []}
+{"id": "gsd-train-s4051", "entities": []}
+{"id": "gsd-train-s4053", "entities": [{"text": "12 Agustus 2012", "label": "DATE", "n": 1}, {"text": "Bertrand", "label": "PERSON", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Chelsea", "label": "ORG", "n": 1}, {"text": "2 – 3", "label": "CARDINAL", "n": 1}, {"text": "Manchester City", "label": "ORG", "n": 1}, {"text": "FA Community Shield 2012", "label": "EVENT", "n": 1}]}
+{"id": "gsd-train-s4054", "entities": [{"text": "Kecamatan Pulo Gadung", "label": "GPE", "n": 1}, {"text": "Jakarta Timur", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4055", "entities": [{"text": "Liga Utama Belarus", "label": "EVENT", "n": 1}, {"text": "Vysheyshaya Liga", "label": "EVENT", "n": 1}, {"text": "Belarus", "label": "GPE", "n": 2}]}
+{"id": "gsd-train-s4056", "entities": [{"text": "Kamis", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4057", "entities": [{"text": "João Tavares", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4058", "entities": [{"text": "1891", "label": "DATE", "n": 1}, {"text": "Mehring", "label": "PERSON", "n": 1}, {"text": "Partai Sosial Demokrat Jerman", "label": "ORG", "n": 1}, {"text": "SPD", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4059", "entities": [{"text": "tahun 2008", "label": "DATE", "n": 1}, {"text": "Subang", "label": "GPE", "n": 1}, {"text": "2008 - 2013", "label": "DATE", "n": 1}, {"text": "Agus Nurani", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4063", "entities": [{"text": "East India Company", "label": "ORG", "n": 1}, {"text": "EIC", "label": "ORG", "n": 1}, {"text": "Perusahaan Hindia Timur", "label": "ORG", "n": 1}, {"text": "Imperium Britania", "label": "GPE", "n": 1}, {"text": "Asia", "label": "LOC", "n": 1}, {"text": "EIC", "label": "ORG", "n": 2}, {"text": "pertama", "label": "ORDINAL", "n": 1}, {"text": "Angkatan Laut Inggris", "label": "ORG", "n": 1}, {"text": "Perang Tujuh Tahun", "label": "EVENT", "n": 1}, {"text": "India", "label": "GPE", "n": 2}, {"text": "Napoleon", "label": "PERSON", "n": 1}, {"text": "Mesir", "label": "GPE", "n": 1}, {"text": "1799", "label": "DATE", "n": 1}, {"text": "Jawa", "label": "LOC", "n": 1}, {"text": "Belanda", "label": "GPE", "n": 1}, {"text": "1811", "label": "DATE", "n": 1}, {"text": "Singapura", "label": "GPE", "n": 1}, {"text": "1819", "label": "DATE", "n": 1}, {"text": "Malaka", "label": "GPE", "n": 1}, {"text": "1824", "label": "DATE", "n": 1}, {"text": "Birma", "label": "GPE", "n": 1}, {"text": "1826", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4064", "entities": [{"text": "Unimed", "label": "ORG", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Malaysia", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4067", "entities": [{"text": "Yudistira", "label": "PERSON", "n": 1}, {"text": "Dretarastra", "label": "PERSON", "n": 1}, {"text": "Hastinapura", "label": "GPE", "n": 1}, {"text": "Dretarastra", "label": "PERSON", "n": 2}]}
+{"id": "gsd-train-s4069", "entities": [{"text": "60", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4071", "entities": []}
+{"id": "gsd-train-s4072", "entities": [{"text": "489", "label": "CARDINAL", "n": 1}, {"text": "11", "label": "CARDINAL", "n": 1}, {"text": "6", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4076", "entities": [{"text": "kelima", "label": "ORDINAL", "n": 1}]}
+{"id": "gsd-train-s4078", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Hotel Santika Cirebon", "label": "FAC", "n": 1}, {"text": "Susilo Bambang Yudhoyono", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4079", "entities": [{"text": "Tetun Terik", "label": "LANGUAGE", "n": 1}, {"text": "Midiki", "label": "LANGUAGE", "n": 1}, {"text": "Habo", "label": "LANGUAGE", "n": 1}]}
+{"id": "gsd-train-s4080", "entities": []}
+{"id": "gsd-train-s4083", "entities": [{"text": "25 kilometer", "label": "QUANTITY", "n": 1}, {"text": "Bratislava", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4084", "entities": [{"text": "Kota Tembilahan", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4086", "entities": [{"text": "Maret 2006", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4087", "entities": []}
+{"id": "gsd-train-s4090", "entities": [{"text": "Jepang", "label": "NORP", "n": 1}, {"text": "Inggris", "label": "LANGUAGE", "n": 1}]}
+{"id": "gsd-train-s4091", "entities": [{"text": "ELP", "label": "ORG", "n": 1}, {"text": "kurang dari 500", "label": "CARDINAL", "n": 1}, {"text": "Belo Horizonte", "label": "GPE", "n": 1}, {"text": "Brasil", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4092", "entities": [{"text": "Bill Clinton", "label": "PERSON", "n": 1}, {"text": "bulan November 1992", "label": "DATE", "n": 1}, {"text": "Jennings", "label": "PERSON", "n": 1}, {"text": "Clinton", "label": "PERSON", "n": 2}, {"text": "dua", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4093", "entities": [{"text": "Yonif 126 KC", "label": "ORG", "n": 1}, {"text": "Bunut", "label": "GPE", "n": 1}, {"text": "Kisaran", "label": "GPE", "n": 1}, {"text": "750", "label": "CARDINAL", "n": 1}, {"text": "3", "label": "CARDINAL", "n": 1}, {"text": "Kabupaten Asahan", "label": "GPE", "n": 1}, {"text": "Kota Tanjungbalai", "label": "GPE", "n": 1}, {"text": "Labuhanbatu", "label": "GPE", "n": 1}, {"text": "6", "label": "CARDINAL", "n": 1}, {"text": "Bunut", "label": "GPE", "n": 2}, {"text": "Sibogat", "label": "GPE", "n": 1}, {"text": "Tanjung Kasau", "label": "GPE", "n": 1}, {"text": "Damuli", "label": "GPE", "n": 1}, {"text": "Rantauprapat", "label": "GPE", "n": 1}, {"text": "Pulo Raja", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4095", "entities": [{"text": "Candy Candy", "label": "WORK_OF_ART", "n": 1}, {"text": "Candy", "label": "PERSON", "n": 3}]}
+{"id": "gsd-train-s4096", "entities": [{"text": "Dizzy", "label": "ORG", "n": 1}, {"text": "40", "label": "CARDINAL", "n": 1}, {"text": "Icha", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4097", "entities": [{"text": "tahun 1967", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4098", "entities": []}
+{"id": "gsd-train-s4099", "entities": [{"text": "Amerika Serikat", "label": "GPE", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "AS", "label": "GPE", "n": 1}, {"text": "Bab 101", "label": "LAW", "n": 1}, {"text": "Copyright Act 1976", "label": "LAW", "n": 1}, {"text": "17 USC § 101", "label": "LAW", "n": 1}], "note": "Bab 101 as LAW (chapter of the act)"}
+{"id": "gsd-train-s4100", "entities": []}
+{"id": "gsd-train-s4101", "entities": []}
+{"id": "gsd-train-s4103", "entities": [{"text": "Sakuntala", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4104", "entities": [{"text": "tahun ini", "label": "DATE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "ketiga", "label": "ORDINAL", "n": 1}, {"text": "1995", "label": "DATE", "n": 1}, {"text": "1996", "label": "DATE", "n": 1}, {"text": "Susanty Manuhutu", "label": "PERSON", "n": 1}, {"text": "Alya Rohali", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4105", "entities": [{"text": "dua", "label": "CARDINAL", "n": 1}, {"text": "empat", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4106", "entities": [{"text": "Aleksander", "label": "PERSON", "n": 1}, {"text": "Maedi", "label": "NORP", "n": 1}, {"text": "Yunani", "label": "NORP", "n": 1}, {"text": "Alexandropolis", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4112", "entities": [{"text": "Tahun 1919", "label": "DATE", "n": 1}, {"text": "Klaipėda", "label": "GPE", "n": 1}, {"text": "Negara Entente", "label": "ORG", "n": 1}], "note": "Negara Entente (Entente Powers alliance) as ORG"}
+{"id": "gsd-train-s4113", "entities": []}
+{"id": "gsd-train-s4114", "entities": [{"text": "ketiga", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4115", "entities": []}
+{"id": "gsd-train-s4116", "entities": [{"text": "Huleot", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4120", "entities": [{"text": "Dalam Kabut Dan Badai", "label": "WORK_OF_ART", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "tahun 1981", "label": "DATE", "n": 1}, {"text": "N. Riantiarno", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4122", "entities": [{"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Undang-Undang Nomor 19 Tahun 2003", "label": "LAW", "n": 1}]}
+{"id": "gsd-train-s4123", "entities": [{"text": "Empat", "label": "CARDINAL", "n": 1}, {"text": "Selat Malaka", "label": "LOC", "n": 1}]}
+{"id": "gsd-train-s4124", "entities": [{"text": "New York Times", "label": "ORG", "n": 1}, {"text": "Kipling", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4125", "entities": []}
+{"id": "gsd-train-s4126", "entities": [{"text": "The Circus", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "gsd-train-s4127", "entities": [{"text": "pasal 5", "label": "LAW", "n": 1}], "note": "pasal 5 of a presidential decree as LAW"}
+{"id": "gsd-train-s4128", "entities": [{"text": "Abdul Rahman", "label": "PERSON", "n": 1}, {"text": "Perusahaan Hindia Timur Inggeris", "label": "ORG", "n": 1}, {"text": "Perjanjian 30 Januari 1819", "label": "LAW", "n": 1}]}
+{"id": "gsd-train-s4130", "entities": [{"text": "Borland", "label": "ORG", "n": 1}, {"text": "Borland", "label": "ORG", "n": 2}, {"text": "Borland Pascal", "label": "PRODUCT", "n": 1}, {"text": "Borland C++", "label": "PRODUCT", "n": 1}]}
+{"id": "gsd-train-s4132", "entities": [{"text": "Pulau Sulawesi", "label": "LOC", "n": 1}, {"text": "Kepulauan Sunda Besar", "label": "LOC", "n": 1}, {"text": "Wallace", "label": "LOC", "n": 1}, {"text": "Selat Makassar", "label": "LOC", "n": 1}, {"text": "Sulawesi", "label": "LOC", "n": 2}, {"text": "Kepulauan Sunda Besar", "label": "LOC", "n": 2}]}
+{"id": "gsd-train-s4134", "entities": [{"text": "Indonesia", "label": "LANGUAGE", "n": 1}, {"text": "Tanah Datar", "label": "GPE", "n": 1}, {"text": "Sumatera Barat", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 2}]}
+{"id": "gsd-train-s4136", "entities": [{"text": "Yordan", "label": "LOC", "n": 1}, {"text": "Israel", "label": "NORP", "n": 1}, {"text": "Yordan", "label": "LOC", "n": 2}]}
+{"id": "gsd-train-s4139", "entities": [{"text": "Perjanjian Lama", "label": "WORK_OF_ART", "n": 1}, {"text": "Ibrani", "label": "LANGUAGE", "n": 1}, {"text": "Aram", "label": "LANGUAGE", "n": 1}, {"text": "Aram", "label": "LANGUAGE", "n": 2}, {"text": "Daniel", "label": "WORK_OF_ART", "n": 1}, {"text": "Ezra", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "gsd-train-s4140", "entities": []}
+{"id": "gsd-train-s4146", "entities": [{"text": "Jamal", "label": "PERSON", "n": 1}, {"text": "Bio One", "label": "PERSON", "n": 1}, {"text": "Dinda", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4150", "entities": [{"text": "MLS", "label": "ORG", "n": 1}, {"text": "tahun 2004", "label": "DATE", "n": 1}, {"text": "14 tahun", "label": "DATE", "n": 1}, {"text": "Freddy Adu", "label": "PERSON", "n": 1}, {"text": "DC United", "label": "ORG", "n": 1}, {"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Amerika", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4151", "entities": [{"text": "Maine - et - Loire", "label": "GPE", "n": 1}, {"text": "Prancis", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4152", "entities": [{"text": "Tegineneng", "label": "GPE", "n": 1}, {"text": "Limau", "label": "GPE", "n": 1}, {"text": "Kabupaten Tanggamus", "label": "GPE", "n": 1}, {"text": "Lampung", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4154", "entities": [{"text": "Kerajaan Sunda", "label": "GPE", "n": 1}, {"text": "Kerajaan Sunda", "label": "GPE", "n": 2}]}
+{"id": "gsd-train-s4159", "entities": [{"text": "bulan September", "label": "DATE", "n": 1}, {"text": "Brune", "label": "PERSON", "n": 1}, {"text": "Pomerania", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4160", "entities": [{"text": "BCF", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4162", "entities": [{"text": "lima", "label": "CARDINAL", "n": 1}, {"text": "Academy Awards", "label": "WORK_OF_ART", "n": 1}, {"text": "Film Terbaik", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "gsd-train-s4163", "entities": []}
+{"id": "gsd-train-s4164", "entities": [{"text": "tahun-tahun terakhir", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4168", "entities": []}
+{"id": "gsd-train-s4169", "entities": []}
+{"id": "gsd-train-s4172", "entities": [{"text": "sepuluh", "label": "CARDINAL", "n": 1}, {"text": "Ali al - Timimi", "label": "PERSON", "n": 1}, {"text": "Governorat Diyala", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4174", "entities": []}
+{"id": "gsd-train-s4176", "entities": [{"text": "Hemor", "label": "PERSON", "n": 1}, {"text": "Sikhem", "label": "PERSON", "n": 1}, {"text": "Hemor", "label": "PERSON", "n": 2}]}
+{"id": "gsd-train-s4177", "entities": []}
+{"id": "gsd-train-s4180", "entities": [{"text": "Mars", "label": "LOC", "n": 1}, {"text": "3 September 423", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4183", "entities": [{"text": "Islam", "label": "NORP", "n": 1}]}
+{"id": "gsd-train-s4184", "entities": [{"text": "Mögglingen", "label": "GPE", "n": 1}, {"text": "Ostalbkreis", "label": "GPE", "n": 1}, {"text": "Baden - Württemberg", "label": "GPE", "n": 1}, {"text": "Jerman", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4186", "entities": [{"text": "Yesus", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4187", "entities": [{"text": "tahun ke-3", "label": "DATE", "n": 1}, {"text": "Mu", "label": "PERSON", "n": 1}, {"text": "Baekje", "label": "GPE", "n": 1}, {"text": "tahun 633", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4188", "entities": [{"text": "Yonif 100", "label": "ORG", "n": 1}, {"text": "747", "label": "CARDINAL", "n": 1}, {"text": "5", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4189", "entities": [{"text": "Beasts of Prey", "label": "WORK_OF_ART", "n": 1}, {"text": "육식 동물", "label": "WORK_OF_ART", "n": 1}, {"text": "Yukshik dongmul", "label": "WORK_OF_ART", "n": 1}, {"text": "Carnivore", "label": "WORK_OF_ART", "n": 1}, {"text": "Carnivorous Animals", "label": "WORK_OF_ART", "n": 1}, {"text": "Korea Selatan", "label": "GPE", "n": 1}, {"text": "tahun 1985", "label": "DATE", "n": 1}, {"text": "Kim Ki - young", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4190", "entities": [{"text": "Business Jet", "label": "ORG", "n": 1}, {"text": "Rotterdam", "label": "GPE", "n": 1}, {"text": "Belanda", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4191", "entities": [{"text": "kristen", "label": "NORP", "n": 1}]}
+{"id": "gsd-train-s4192", "entities": []}
+{"id": "gsd-train-s4193", "entities": []}
+{"id": "gsd-train-s4195", "entities": [{"text": "Pagoejoeban Pasoendan", "label": "ORG", "n": 1}, {"text": "DK Ardiwinata", "label": "PERSON", "n": 1}, {"text": "Dajat Hidajat", "label": "PERSON", "n": 1}, {"text": "STOVIA", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4196", "entities": [{"text": "Pakel", "label": "GPE", "n": 1}, {"text": "Gucialit", "label": "GPE", "n": 1}, {"text": "Kabupaten Lumajang", "label": "GPE", "n": 1}, {"text": "Jawa Timur", "label": "GPE", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4199", "entities": []}
+{"id": "gsd-train-s4201", "entities": [{"text": "MBLAQ", "label": "ORG", "n": 1}, {"text": "Rain", "label": "PERSON", "n": 1}, {"text": "tahun 2010", "label": "DATE", "n": 1}, {"text": "Fugitive", "label": "WORK_OF_ART", "n": 1}, {"text": "Korean", "label": "LANGUAGE", "n": 1}, {"text": "도망자", "label": "WORK_OF_ART", "n": 1}, {"text": "Saitama JEFF Hall", "label": "FAC", "n": 1}, {"text": "MBLAQ", "label": "ORG", "n": 2}, {"text": "Lee Joon", "label": "PERSON", "n": 1}, {"text": "Housewife Kim Kwan Ja's third Activity", "label": "WORK_OF_ART", "n": 1}]}
+{"id": "gsd-train-s4202", "entities": []}
+{"id": "gsd-train-s4204", "entities": []}
+{"id": "gsd-train-s4205", "entities": [{"text": "Kyoto", "label": "GPE", "n": 1}, {"text": "Jepang", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4208", "entities": []}
+{"id": "gsd-train-s4209", "entities": []}
+{"id": "gsd-train-s4210", "entities": []}
+{"id": "gsd-train-s4211", "entities": []}
+{"id": "gsd-train-s4212", "entities": [{"text": "Tri Koro Dharmo", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4213", "entities": [{"text": "Akademi Ilmiah Nasional Amerika Serikat", "label": "ORG", "n": 1}, {"text": "tahun 1976", "label": "DATE", "n": 1}, {"text": "tahun 1978", "label": "DATE", "n": 1}, {"text": "Amerika Serikat", "label": "GPE", "n": 2}]}
+{"id": "gsd-train-s4216", "entities": [{"text": "Jepang", "label": "GPE", "n": 1}, {"text": "tahun 1940", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4217", "entities": [{"text": "Desa Jilatan", "label": "GPE", "n": 1}, {"text": "Tajau Pecah", "label": "GPE", "n": 1}, {"text": "Tampang", "label": "GPE", "n": 1}, {"text": "Sarang Halang", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4220", "entities": [{"text": "Nadya", "label": "PERSON", "n": 1}, {"text": "Imam", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4221", "entities": [{"text": "NES", "label": "PRODUCT", "n": 1}, {"text": "pertama", "label": "ORDINAL", "n": 1}]}
+{"id": "gsd-train-s4223", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Italia", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4224", "entities": [{"text": "Serambi FM", "label": "ORG", "n": 1}, {"text": "Banda Aceh", "label": "GPE", "n": 1}, {"text": "Bpost FM Banjarmasin", "label": "ORG", "n": 1}, {"text": "Garantung FM Palangka Raya", "label": "ORG", "n": 1}, {"text": "Sumasli Sonora Purwokerto", "label": "ORG", "n": 1}, {"text": "Kalimaya Bhaskara Malang", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4227", "entities": [{"text": "Kota Haaren", "label": "GPE", "n": 1}, {"text": "tiga", "label": "CARDINAL", "n": 1}, {"text": "Helvoirt", "label": "GPE", "n": 1}, {"text": "Esch", "label": "GPE", "n": 1}, {"text": "Biezenmortel", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4228", "entities": [{"text": "satu", "label": "CARDINAL", "n": 1}]}
+{"id": "gsd-train-s4229", "entities": [{"text": "Diponegoro", "label": "PERSON", "n": 1}, {"text": "17", "label": "CARDINAL", "n": 1}, {"text": "5", "label": "CARDINAL", "n": 1}, {"text": "Indonesia", "label": "GPE", "n": 1}, {"text": "Jawa", "label": "LOC", "n": 1}, {"text": "Sulawesi", "label": "LOC", "n": 1}, {"text": "Maluku", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4230", "entities": [{"text": "Ka 'ab Al - Ahbar", "label": "PERSON", "n": 1}, {"text": "Yahudi", "label": "NORP", "n": 1}, {"text": "Islam", "label": "NORP", "n": 1}, {"text": "Madinah", "label": "GPE", "n": 1}]}
+{"id": "gsd-train-s4231", "entities": [{"text": "tahun 1926", "label": "DATE", "n": 1}, {"text": "Malang", "label": "GPE", "n": 1}, {"text": "Surakarta", "label": "GPE", "n": 1}, {"text": "GKPM", "label": "ORG", "n": 1}, {"text": "Gabungan Keluarga Pelajar Muhammadiyah", "label": "ORG", "n": 1}]}
+{"id": "gsd-train-s4232", "entities": []}
+{"id": "gsd-train-s4236", "entities": []}
+{"id": "gsd-train-s4237", "entities": [{"text": "Lagash", "label": "GPE", "n": 1}, {"text": "E - Ninnu", "label": "FAC", "n": 1}, {"text": "Ningirsu", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4238", "entities": [{"text": "FIFA", "label": "ORG", "n": 1}, {"text": "tahun berikutnya", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4239", "entities": [{"text": "VVT - i", "label": "PRODUCT", "n": 1}, {"text": "tahun 1996", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4240", "entities": [{"text": "Protestan", "label": "NORP", "n": 1}]}
+{"id": "gsd-train-s4243", "entities": [{"text": "TPBI 2013", "label": "EVENT", "n": 1}, {"text": "Desember 2012", "label": "DATE", "n": 1}]}
+{"id": "gsd-train-s4244", "entities": []}
+{"id": "gsd-train-s4246", "entities": [{"text": "Leman", "label": "PERSON", "n": 1}, {"text": "Barjo", "label": "PERSON", "n": 1}]}
+{"id": "gsd-train-s4248", "entities": []}
+{"id": "gsd-train-s4249", "entities": [{"text": "Ardi", "label": "PERSON", "n": 1}]}

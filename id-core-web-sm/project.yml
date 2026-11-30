@@ -167,13 +167,13 @@ workflows:
     - build-ner18
     - train-ner18
     - assemble-phase2
-  release:            # 0.5.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
+  release:            # 0.6.0; run `weasel assets --extra`, prepare-pretrain and pretrain first
     - seeds-pretrain
     - build-lemma-data
     - seeds-lemma
     - build-ner18-claude
-    - seeds-ner18-claude
-    - assemble-0.5.0
+    - seeds-ner18-claude-all
+    - assemble-0.6.0
     - package
 
 commands:
@@ -548,6 +548,30 @@ commands:
     deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18-wikib-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
     outputs: ["training/id_core_news_sm-0.4.1", "metrics/v0.4.1/pipeline-gsd-test.json"]
 
+  - name: export-ner18-claude-more
+    help: "Second batch for Claude's NER annotation: the remaining leak-filtered GSD train sentences and 2,000 Wikipedia sentences picked by cue words for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC; filtered against every frozen test set (UD and NER). Needs build-ner18 inputs and the Wikipedia pretraining text"
+    script:
+      - "python scripts/export_ner_claude_more.py assets/ud assets/pretrain/wikipedia-id.jsonl annotation/ner-claude"
+    deps: ["assets/ud", "assets/pretrain/wikipedia-id.jsonl", "scripts/export_ner_claude_more.py", "annotation/ner-claude/train/ud-train.jsonl"]
+    outputs: ["annotation/ner-claude/train2/gsd-rest.jsonl", "annotation/ner-claude/train2/wiki-targeted.jsonl"]
+
+  - name: seeds-ner18-claude-all
+    help: "MANUAL, ~1.5 h: NER on old data + all 6,675 Claude-annotated sentences (allf) vs the Claude sentences alone (allonlyf), seeds 0-2, checkpoints on the Claude dev set; scored on the Claude dev set, the human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-all.md (docs/12 §6)"
+    script:
+      - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/wiki-targeted.claude.jsonl corpus/ner18-claude/wiki-targeted-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
+      - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/gsd-rest.claude.jsonl corpus/ner18-claude/gsd-rest-claude.final.spacy --tokenizer training/id_core_news_sm-0.4.1"
+      - "python scripts/stage_files.py corpus/ner18-exp2/allf corpus/ner18/nergrit-train.spacy corpus/ner18/nerui-train.spacy corpus/ner18/nerugm-train.spacy corpus/ner18/nerp-train.spacy corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy"
+      - "python scripts/stage_files.py corpus/ner18-exp2/allonlyf corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy"
+      - "python scripts/seed_runs.py train ner18c-allf configs/ner-udtok.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py train ner18c-allonlyf configs/ner-udtok.cfg corpus/ner18-exp2/allonlyf corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-callf ud-lem ner18c-allf --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py assemble pipe-callonlyf ud-lem ner18c-allonlyf --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-callf"
+      - "python scripts/seed_runs.py evaluate pipe-callonlyf"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-ner18c-all.md pipe-redup pipe-cclaude pipe-callf pipe-callonlyf"
+    deps: ["annotation/ner-claude/train2/wiki-targeted.claude.jsonl", "annotation/ner-claude/train2/gsd-rest.claude.jsonl", "corpus/ner18-exp2/dev", "corpus/ner/ner18-test.spacy"]
+    outputs: ["metrics/seeds/summary-ner18c-all.md"]
+
   - name: seeds-redup
     help: "MANUAL, ~20 min: the 0.4.0 UD and NER models (seeds 0-2) with the current lemma data, which adds the reduplication rule for seen words; metrics/seeds/summary-redup.md"
     script:
@@ -614,6 +638,23 @@ commands:
     deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18c-claude-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
     outputs: ["training/id_core_news_sm-0.5.0", "metrics/v0.5.0/pipeline-gsd-test.json"]
 
+  - name: assemble-0.6.0
+    help: "id_core_news_sm 0.6.0: the 0.4.1 UD model + the NER model trained on the old data and all 6,675 Claude-annotated sentences (seed 0) + lemma fallback, scored on the frozen tests"
+    script:
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf-s0/model-best training/id_core_news_sm-0.6.0 --with-idn --pretrained --claude-ner-wiki --version 0.6.0 --lemma-data ${vars.lemma_data}"
+      - "mkdir -p metrics/v0.6.0"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.6.0/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.6.0/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_news_sm-0.6.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.6.0/pipeline-pud-test.json"
+      - "python scripts/evaluate_lemma.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-ner18-dev.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_news_sm-0.6.0 metrics/v0.6.0/pipeline-human-dev.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+    deps: ["training/seeds/ud-lem-s0/model-best", "training/seeds/ner18c-allf-s0/model-best", "corpus/lemma/lemma_data.json", "scripts/id_lemma.py"]
+    outputs: ["training/id_core_news_sm-0.6.0", "metrics/v0.6.0/pipeline-gsd-test.json"]
+
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
     script:
@@ -631,14 +672,14 @@ commands:
     outputs: ["metrics/seeds/summary-silver.md"]
 
   - name: package
-    help: "Build the id_core_news_sm 0.5.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1"
+    help: "Build the id_core_news_sm 0.6.0 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_sm-0.5.0 0.5.0 metrics/v0.5.0/pipeline-gsd-test.json"
-    deps: ["training/id_core_news_sm-0.5.0"]
-    outputs: ["packages/id_core_news_sm-0.5.0"]
+      - "python scripts/package_hf.py build training/id_core_news_sm-0.6.0 0.6.0 metrics/v0.6.0/pipeline-gsd-test.json"
+    deps: ["training/id_core_news_sm-0.6.0"]
+    outputs: ["packages/id_core_news_sm-0.6.0"]
 
   - name: push-hf
     help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_news_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_sm-0.5.0 0.5.0 firqaaa/id_core_news_sm model-card/README.md"
-    deps: ["packages/id_core_news_sm-0.5.0", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_news_sm-0.6.0 0.6.0 firqaaa/id_core_news_sm model-card/README.md"
+    deps: ["packages/id_core_news_sm-0.6.0", "model-card/README.md"]

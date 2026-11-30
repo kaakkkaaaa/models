@@ -220,13 +220,13 @@ model-index:
       name: NER UI (IndoLEM, fold 01 test)
     metrics:
     - type: precision
-      value: 0.8697
+      value: 0.8758
       name: NER precision
     - type: recall
-      value: 0.8228
+      value: 0.8114
       name: NER recall
     - type: f1
-      value: 0.8456
+      value: 0.8424
       name: NER F1
   - task:
       type: token-classification
@@ -236,13 +236,13 @@ model-index:
       name: NER UGM (IndoLEM, fold 01 test)
     metrics:
     - type: precision
-      value: 0.7315
+      value: 0.7275
       name: NER precision
     - type: recall
-      value: 0.8074
+      value: 0.8030
       name: NER recall
     - type: f1
-      value: 0.7676
+      value: 0.7634
       name: NER F1
   - task:
       type: token-classification
@@ -252,13 +252,13 @@ model-index:
       name: NERGRIT (IndoNLU test)
     metrics:
     - type: precision
-      value: 0.6820
+      value: 0.6950
       name: NER precision
     - type: recall
-      value: 0.6453
+      value: 0.6657
       name: NER recall
     - type: f1
-      value: 0.6632
+      value: 0.6800
       name: NER F1
   - task:
       type: token-classification
@@ -268,13 +268,13 @@ model-index:
       name: Luthfi et al. (2014) Wikipedia gold standard
     metrics:
     - type: precision
-      value: 0.7569
+      value: 0.7739
       name: NER precision
     - type: recall
-      value: 0.6846
+      value: 0.6832
       name: NER recall
     - type: f1
-      value: 0.7189
+      value: 0.7257
       name: NER F1
   - task:
       type: token-classification
@@ -284,13 +284,13 @@ model-index:
       name: NERP (IndoNLU test, truecased)
     metrics:
     - type: precision
-      value: 0.7072
+      value: 0.7081
       name: NER precision
     - type: recall
-      value: 0.7750
+      value: 0.7742
       name: NER recall
     - type: f1
-      value: 0.7396
+      value: 0.7397
       name: NER F1
   - task:
       type: token-classification
@@ -300,67 +300,67 @@ model-index:
       name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
     metrics:
     - type: precision
-      value: 0.7381
+      value: 0.7680
       name: NER precision, all labels
     - type: recall
-      value: 0.7155
+      value: 0.7424
       name: NER recall, all labels
     - type: f1
-      value: 0.7267
+      value: 0.7550
       name: NER F1, all labels
     - type: f1
-      value: 0.7361
+      value: 0.7872
       name: PERSON F1
     - type: f1
-      value: 0.4792
+      value: 0.5417
       name: NORP F1
     - type: f1
-      value: 0.6000
+      value: 0.5128
       name: FAC F1
     - type: f1
-      value: 0.6562
+      value: 0.6527
       name: ORG F1
     - type: f1
-      value: 0.7855
+      value: 0.8042
       name: GPE F1
     - type: f1
-      value: 0.5909
+      value: 0.5895
       name: LOC F1
     - type: f1
-      value: 0.2791
+      value: 0.2651
       name: PRODUCT F1
     - type: f1
-      value: 0.2222
+      value: 0.3944
       name: EVENT F1
     - type: f1
-      value: 0.3366
+      value: 0.3103
       name: WORK_OF_ART F1
     - type: f1
-      value: 0.3478
+      value: 0.4167
       name: LAW F1
     - type: f1
-      value: 0.5217
+      value: 0.7586
       name: LANGUAGE F1
     - type: f1
-      value: 0.7778
+      value: 0.8333
       name: DATE F1
     - type: f1
-      value: 0.5000
+      value: 0.6316
       name: TIME F1
     - type: f1
-      value: 0.9304
+      value: 0.9562
       name: PERCENT F1
     - type: f1
-      value: 0.8843
+      value: 0.9407
       name: MONEY F1
     - type: f1
-      value: 0.6882
+      value: 0.6667
       name: QUANTITY F1
     - type: f1
-      value: 0.8364
+      value: 0.8911
       name: ORDINAL F1
     - type: f1
-      value: 0.7922
+      value: 0.8333
       name: CARDINAL F1
   - task:
       type: token-classification
@@ -370,67 +370,67 @@ model-index:
       name: 'Silver dev set (1,362 sentences): gold PERSON/ORG/place spans plus rule and LLM labels, not human-annotated'
     metrics:
     - type: precision
-      value: 0.7854
+      value: 0.7683
       name: NER precision, all labels (silver)
     - type: recall
-      value: 0.8077
+      value: 0.7909
       name: NER recall, all labels (silver)
     - type: f1
-      value: 0.7964
+      value: 0.7794
       name: NER F1, all labels (silver)
     - type: f1
-      value: 0.7924
+      value: 0.7963
       name: PERSON F1 (silver)
     - type: f1
-      value: 0.8235
+      value: 0.7647
       name: NORP F1 (silver)
     - type: f1
-      value: 0.7150
+      value: 0.6486
       name: FAC F1 (silver)
     - type: f1
-      value: 0.7042
+      value: 0.6966
       name: ORG F1 (silver)
     - type: f1
-      value: 0.8647
+      value: 0.8359
       name: GPE F1 (silver)
     - type: f1
-      value: 0.7447
+      value: 0.7111
       name: LOC F1 (silver)
     - type: f1
-      value: 0.4878
+      value: 0.4803
       name: PRODUCT F1 (silver)
     - type: f1
-      value: 0.4402
+      value: 0.4525
       name: EVENT F1 (silver)
     - type: f1
-      value: 0.4277
+      value: 0.3924
       name: WORK_OF_ART F1 (silver)
     - type: f1
-      value: 0.8421
+      value: 0.8000
       name: LAW F1 (silver)
     - type: f1
-      value: 0.6667
+      value: 0.4000
       name: LANGUAGE F1 (silver)
     - type: f1
-      value: 0.9337
+      value: 0.8784
       name: DATE F1 (silver)
     - type: f1
-      value: 0.9157
+      value: 0.9383
       name: TIME F1 (silver)
     - type: f1
-      value: 0.9796
+      value: 0.9600
       name: PERCENT F1 (silver)
     - type: f1
-      value: 0.9333
+      value: 0.9189
       name: MONEY F1 (silver)
     - type: f1
-      value: 0.9180
+      value: 0.8525
       name: QUANTITY F1 (silver)
     - type: f1
       value: 0.8973
       name: ORDINAL F1 (silver)
     - type: f1
-      value: 0.9028
+      value: 0.8860
       name: CARDINAL F1 (silver)
 ---
 
@@ -449,7 +449,7 @@ Components:
 
 | | |
 |---|---|
-| Version | 0.5.0 (replaces 0.4.1) |
+| Version | 0.6.0 (replaces 0.5.0) |
 | spaCy | ≥ 3.8, < 3.9 |
 | Size | 14.0 MB wheel |
 | Speed | ~17k words/s on an Apple M3 Pro CPU |
@@ -457,10 +457,10 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.5.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.0-py3-none-any.whl
 ```
 
-Earlier wheels are still in this repo: `id_core_news_sm-0.4.1-py3-none-any.whl`, `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
+Earlier wheels are still in this repo: `id_core_news_sm-0.5.0-py3-none-any.whl`, `id_core_news_sm-0.4.1-py3-none-any.whl`, `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
 
 ```python
 import spacy
@@ -493,7 +493,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 
 ## Results
 
-All scores are in % on frozen test sets that were never used for training or model selection (NER checkpoints are chosen on a separate Claude-annotated dev set). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
+All scores are in % on frozen test sets that were never used for training or model selection (NER models are chosen on a Claude-annotated dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
@@ -511,27 +511,27 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 
 | Test set | F1 |
 |---|---:|
-| NER UI (IndoLEM, fold 01) | 84.56 |
-| NER UGM (IndoLEM, fold 01) | 76.76 |
-| NERGRIT (IndoNLU) | 66.32 |
-| Luthfi et al. (2014) Wikipedia gold | 71.89 |
-| NERP (IndoNLU), truecased | 73.96 |
+| NER UI (IndoLEM, fold 01) | 84.24 |
+| NER UGM (IndoLEM, fold 01) | 76.34 |
+| NERGRIT (IndoNLU) | 68.00 |
+| Luthfi et al. (2014) Wikipedia gold | 72.57 |
+| NERP (IndoNLU), truecased | 73.97 |
 
-Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 84.91, NER UGM 76.68, NERGRIT 66.47, Luthfi 70.93 and NERP 73.39 (0.4.1's recipe: 83.18, 76.55, 65.38, 69.32, 73.56).
+Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 84.64, NER UGM 77.12, NERGRIT 67.43, Luthfi 72.34 and NERP 73.00 (0.4.1's recipe: 83.18, 76.55, 65.38, 69.32, 73.56).
 
 **All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by Claude (Anthropic's model), not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
 
 | | F1 |
 |---|---:|
-| **All labels** | **72.67** (precision 73.81, recall 71.55; 3 seeds of this recipe: 73.13 ± 0.58; 0.4.1: 65.75) |
-| PERCENT, MONEY, ORDINAL, CARDINAL, DATE | 93.0, 88.4, 83.6, 79.2, 77.8 |
-| GPE, PERSON, QUANTITY, ORG | 78.6, 73.6, 68.8, 65.6 |
-| FAC, LOC, LANGUAGE, TIME, NORP | 60.0, 59.1, 52.2, 50.0, 47.9 |
-| LAW, WORK_OF_ART, PRODUCT, EVENT | 34.8, 33.7, 27.9, 22.2: **unreliable** |
+| **All labels** | **75.50** (precision 76.80, recall 74.24; 3 seeds of this recipe: 75.89 ± 0.50; 0.5.0: 72.67; 0.4.1: 65.75) |
+| PERCENT, MONEY, ORDINAL, DATE, CARDINAL | 95.6, 94.1, 89.1, 83.3, 83.3 |
+| GPE, PERSON, LANGUAGE, QUANTITY, ORG, TIME | 80.4, 78.7, 75.9, 66.7, 65.3, 63.2 |
+| LOC, NORP, FAC | 58.9, 54.2, 51.3 |
+| LAW, EVENT, WORK_OF_ART, PRODUCT | 41.7, 39.4, 31.0, 26.5: **unreliable** |
 
 LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 
-**Silver dev set** (development only, listed separately in the evaluation results). It has gold person, organisation and place spans plus rule and LLM labels, made the same way as the training data. It scored 0.4.1 at 80.8 overall, 15 points above the NER-18 test, and overstated the rare labels most (LAW and LANGUAGE 100, NORP 88). For 0.5.0 it gives 79.6, against 72.7 on the NER-18 test. Don't read its numbers as accuracy.
+**Silver dev set** (development only, listed separately in the evaluation results). It has gold person, organisation and place spans plus rule and LLM labels, made the same way as the training data. It scored 0.4.1 at 80.8 overall, 15 points above the NER-18 test, and overstated the rare labels most (LAW and LANGUAGE 100, NORP 88). For 0.6.0 it gives 77.9, against 75.5 on the NER-18 test. Don't read its numbers as accuracy.
 
 ## Training data and licences
 
@@ -544,18 +544,27 @@ LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 | spaCy lookup tables (`spacy-lookups-data`) | Tokenizer word list; lemma fallback (Indonesian lemma lookup table) | MIT |
 | Indonesian Wikipedia, 2023-11-01 dump (105M words, filtered) | tok2vec pretraining (raw text, no labels) | CC BY-SA 3.0 / GFDL |
 | Indo4B (IndoNLU): 99M words sampled from web, news and subtitle text, truecased | tok2vec pretraining (raw text, no labels) | Stated CC0 by SEACrowd; the texts themselves are third-party |
-| 2,000 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by Claude (Anthropic), not human-verified | NER training (since 0.5.0) | CC BY-SA 4.0 (the UD text's licence) |
+| 4,675 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by Claude (Anthropic), not human-verified | NER training (2,000 since 0.5.0, all since 0.6.0) | CC BY-SA 4.0 (the UD text's licence) |
+| 2,000 Indonesian Wikipedia sentences picked for rare labels, annotated the same way | NER training (since 0.6.0) | CC BY-SA 3.0 / 4.0 |
 | Qwen3 8B (local, via Ollama) | Classified ~3,000 span types already marked in NERP as ORG / PRODUCT / EVENT / WORK_OF_ART / DATE | Labels only; no model text is in the pipeline |
 
 Test sentences from every frozen test set were removed from all training data, including the pretraining text.
 
 ## Limitations
 
-- **EVENT, PRODUCT, WORK_OF_ART and LAW are unreliable** (22.2–34.8 F on the NER-18 test), and NORP is weak (47.9). They have few training examples. ORG (65.6) is the weakest of the frequent labels.
-- The NER-18 test and dev sets, and 2,000 training sentences, were annotated by Claude, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
+- **PRODUCT, WORK_OF_ART, EVENT and LAW are unreliable** (26.5–41.7 F on the NER-18 test), and NORP and FAC are weak (54.2, 51.3). ORG (65.3) is the weakest of the frequent labels.
+- The NER-18 test and dev sets, and 6,675 training sentences, were annotated by Claude, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.6.0
+
+- The NER model is retrained with 4,675 more Claude-annotated sentences: the remaining UD GSD training sentences, and 2,000 Wikipedia sentences picked for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC. That makes 6,675 Claude-annotated sentences alongside the older NER datasets.
+- NER-18 test: 75.50 F (0.5.0: 72.67); 3 seeds of the recipe: 75.89 ± 0.50 (0.5.0's recipe: 73.13). EVENT, LANGUAGE, NORP, WORK_OF_ART, PERSON and GPE gain most. LAW does not improve.
+- The human-annotated 3-label test sets hold or improve. NERGRIT +1.7 and Luthfi +0.7 against 0.5.0; NER UI, NER UGM and NERP are level (3-seed recipe means: +1.0, +1.4, −0.3, +0.4, −0.4).
+- Model selection now also uses the human-annotated NER dev splits: training on the Claude data alone scored higher on the Claude dev set but lost 8–22 points on human-annotated data.
+- Tagging, lemmas and parsing are unchanged.
 
 ## Changes in 0.5.0
 

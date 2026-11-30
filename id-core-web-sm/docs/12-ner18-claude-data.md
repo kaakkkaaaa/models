@@ -1,4 +1,4 @@
-# 12 · A Claude-annotated dev set and training data for 18-label NER
+# 12 · Claude-annotated dev and training data for 18-label NER (0.5.0, 0.6.0)
 
 The NER-18 test set ([11](11-ner18-test.md)) put 0.4.1 at 65 F. The silver dev set had said 81. Two causes were likely:
 - **No reliable dev set.** The silver dev set was labelled by the same LLM + rule process as the training data, so it rewarded copying that process.
@@ -9,7 +9,7 @@ This round fixes both with Claude-annotated data, and tests one more idea:
 2. **2,000 training sentences** with all 18 labels.
 3. **"Unknown" instead of "not an entity"** for capitalised, unlabelled tokens in the old data.
 
-**Result: 0.5.0 scores 72.67 F on the NER-18 test set (3 seeds of the recipe: 73.13 ± 0.58), up from 65.09.** The human-annotated 3-label test sets hold or improve. Step 3 didn't help and isn't used.
+**Result: 0.5.0 scores 72.67 F on the NER-18 test set (3 seeds of the recipe: 73.13 ± 0.58), up from 65.09. A second batch (§6) brought 0.6.0 to 75.50 (recipe: 75.89 ± 0.50).** The human-annotated 3-label test sets hold or improve. Step 3 didn't help and isn't used.
 
 ## 1. Data
 
@@ -76,10 +76,79 @@ UD scores are unchanged: it's the same UD model.
 
 The pipeline's metadata lists the Claude-annotated sentences as a source (CC BY-SA 4.0, like the UD text).
 
-## 5. Next
+## 5. Follow-up experiments (dev set only)
 
-- **More of the same data.** The remaining ~2,800 leak-filtered GSD train sentences are the obvious next batch. Two cheap checks should come first:
-  - a learning curve: does 1,000 Claude sentences give most of the gain?
-  - training on the Claude text alone: does the old data still help?
-- **Targeted Wikipedia sentences for the weak labels:** EVENT (26), PRODUCT (28), WORK_OF_ART (34) and LAW (35) on the NER-18 test, picked by cue words such as `film`, `album`, `UU`, `Piala`, `Stadion` and brand names. They must be filtered against the Luthfi Wikipedia test set as well as UD.
-- **A human check** of the NER-18 test and dev sets ([11](11-ner18-test.md#4-caveats)) is still the main open question about all of these numbers.
+Two quick checks decided how much more to annotate. Both use the full pipeline, 3 seeds, and the Claude dev set only:
+
+| Training data | Dev F |
+|---|---:|
+| Old data only | 61.2 |
+| Old + 1,000 Claude sentences (random half) | 64.9 |
+| Old + 2,000 Claude sentences (0.5.0 recipe) | 68.1 |
+| 2,000 Claude sentences only | 68.1 |
+| Old data with its rule-made DATE/TIME/number labels marked "unknown" + 2,000 Claude | 68.8 |
+
+- **The learning curve was still rising:** the first 1,000 sentences gave +3.7 and the second +3.2.
+- **Claude data alone matched old + Claude overall, but not by label.** It was much better on dates and numbers (DATE 85 vs 74): the old data's rule-made date labels follow different boundaries from guideline v0.2. It was worse on names (ORG 58 vs 62, PRODUCT 4 vs 22).
+- **Marking the old rule-made labels "unknown"** improved DATE (+5.5) but cost QUANTITY, PERCENT and CARDINAL (−3 to −7), because the 2,000 Claude sentences then carry the numbers alone.
+
+## 6. Second batch and release 0.6.0
+
+**More data** ([`export_ner_claude_more.py`](../scripts/export_ner_claude_more.py), `weasel run export-ner18-claude-more`):
+
+| Batch | Sentences | Entities | Notes |
+|---|---:|---:|---|
+| Wikipedia, picked for the weak labels | 2,000 | 8,534 | 400 sentences per cue group (`film`/`album`/`novel` → WORK_OF_ART; `merek`/`ponsel`/brand names → PRODUCT; `Piala`/`Perang`/`Festival` → EVENT; `UU`/`Perjanjian`/`Konvensi` → LAW; `Stadion`/`Bandara`/`Jalan` → FAC) |
+| The remaining GSD train sentences | 2,675 | 7,144 | |
+
+Both batches were filtered against every frozen test set, including the human NER test sets: no sentence shares a run of 5 words with one. The Luthfi gold standard is Wikipedia text, so this matters. Annotation was one pass with a self-review. The usage limit interrupted the GSD batch during its self-review; the resumed review changed 14 of 7,144 entities.
+
+With the first batch there are now **6,675 Claude-annotated training sentences and 21,035 entities**. Rare labels gained several times over: WORK_OF_ART 1,402, EVENT 921, FAC 881, PRODUCT 816, LAW 364.
+
+**Variants** (3 seeds, full pipeline):
+
+| | Claude dev | Human dev splits (NERGRIT / NER UI / NER UGM / NERP) |
+|---|---:|---|
+| 0.5.0 recipe | 68.1 | |
+| `all`: old + all Claude data | 72.8 | **70.9 / 86.1 / 74.7 / 74.1** |
+| `allonly`: Claude data only | **73.6** | 63.1 / 64.0 / 59.7 / 53.6 |
+| `all` with the old DATE/TIME labels "unknown" (pre-review data) | 73.1 | – |
+
+**The Claude dev set alone picked the wrong model.** The selection rule fixed before this round was "highest Claude-dev score, `all` on a tie within 0.3". It picks `allonly`. But `allonly` loses 8–22 points on the human-annotated dev splits, and the same on the human test sets. Without the old data, the model loses the human datasets' conventions and domains, which a Claude-annotated dev set can't measure. Its higher Claude-dev score reflects matching Claude's own conventions.
+
+This came to light by looking at the test scores first. The human dev splits, which may be used for selection, give the same answer on their own. **From now on, model selection uses both the Claude dev set and the human NER dev splits.** `all` is the 0.6.0 recipe.
+
+**Frozen test sets, 3 seeds** ([`metrics/seeds/summary-ner18c-all.md`](../metrics/seeds/summary-ner18c-all.md)):
+
+| Test set | 0.5.0 recipe | **0.6.0 recipe (`all`)** | `allonly` |
+|---|---:|---:|---:|
+| NER-18 test, 18 labels (Claude-annotated) | 73.13 ± 0.58 | **75.89 ± 0.50** | 76.35 ± 0.94 |
+| NERGRIT | 66.47 ± 0.49 | 67.43 ± 0.65 | 59.40 ± 0.87 |
+| NER UI | 84.91 ± 0.90 | 84.64 ± 1.15 | 62.24 ± 0.72 |
+| NER UGM | 76.68 ± 0.48 | 77.12 ± 0.96 | 62.00 ± 0.14 |
+| Luthfi Wikipedia gold | 70.93 ± 0.87 | 72.34 ± 0.20 | 69.46 ± 1.00 |
+| NERP (truecased) | 73.39 ± 1.10 | 73.00 ± 1.54 | 53.80 ± 0.92 |
+
+- **NER-18 by label, 0.5.0 → 0.6.0 recipe:**
+  - largest gains: EVENT 26 → 36, LANGUAGE 63 → 73, NORP 48 → 56, WORK_OF_ART 31 → 38, PERSON 74 → 79, GPE 77 → 81, LOC 56 → 59;
+  - dates and numbers: DATE 82 → 84, CARDINAL 80 → 83;
+  - **LAW didn't improve:** 41 → 32 ± 13 (17 mentions, so very noisy).
+- **The human-annotated sets hold or improve:** NERGRIT +1.0, Luthfi +1.4, NER UGM +0.4, with NER UI and NERP level within the spread.
+- UD scores are unchanged: same UD model.
+
+**Release 0.6.0** = the 0.4.1 UD model + the seed-0 `all` NER model + the lemma fallback (`weasel run assemble-0.6.0`, `package`, `push-hf`). Its scores match the seed-0 run exactly ([`metrics/v0.6.0/`](../metrics/v0.6.0/)):
+
+| Test set | 0.5.0 | 0.6.0 |
+|---|---:|---:|
+| NER-18 test, 18 labels (Claude-annotated) | 72.67 | **75.50** |
+| NERGRIT | 66.32 | 68.00 |
+| NER UI | 84.56 | 84.24 |
+| NER UGM | 76.76 | 76.34 |
+| Luthfi Wikipedia gold | 71.89 | 72.57 |
+| NERP (truecased) | 73.96 | 73.97 |
+
+## 7. Next
+
+- **The weakest labels** on the NER-18 test (0.6.0): PRODUCT 27, WORK_OF_ART 31, EVENT 39 and LAW 42. They have 1–2 dozen test mentions each, so a larger test set (batch 3, PUD) would be needed to measure progress on them reliably.
+- **Align the rule component with guideline v0.2** for dates and numbers (approximators and framing words inside the span), measured on both dev sets. Then the old data's rule labels would stop conflicting with the Claude data.
+- **A human check** of the NER-18 test and dev sets ([11](11-ner18-test.md#4-caveats)) is still the main open question about the 18-label numbers. This round showed how much a Claude-only evaluation can mislead.
