@@ -65,3 +65,17 @@ NER is unchanged; it's the same model throughout.
 
 - Choose the `senter`'s checkpoint on held-out CSUI as well as GSD dev. CSUI has no dev split, so part of CSUI train would have to be set aside.
 - Build silver trees in CSUI's conventions, for example by requiring agreement with a CSUI-trained parser as well. Stanza's CSUI model scored only 54.8 LAS here ([06](06-phase-2.md)), which makes this hard.
+
+## Follow-up: choosing the `senter` on held-out CSUI too (not adopted)
+
+The first follow-up above. `scripts/split_csui_heldout.py` sets aside 20 of the 66 CSUI documents in UD train (seed 0; 191 sentences) as a CSUI dev set. The `senter` (`configs/senter.cfg`) picks its checkpoint on GSD dev plus this held-out set. For a fair baseline, the parser is retrained without the same 20 documents. `scripts/eval_senter.py` scores the parser alone and the `senter` placed before it. Mean of 3 seeds:
+
+| | Parser alone | `senter` + parser | Change |
+|---|---:|---:|---:|
+| GSD dev, sentence F / LAS | 89.08 / 74.78 | 93.05 / 74.86 | **+3.97** / +0.08 |
+| CSUI held-out, sentence F / LAS | 80.75 / 67.16 | 82.60 / 67.19 | **+1.85** / +0.03 |
+| *GSD test, sentence F / LAS* | 88.11 / 76.00 | 91.30 / 76.04 | **+3.19** / +0.04 |
+| *CSUI test, sentence F / LAS* | 85.41 / 68.16 | 83.85 / 68.01 | **−1.56** / −0.15 |
+| *PUD test, sentence F / LAS* | 89.84 / 66.44 | 88.81 / 66.39 | **−1.03** / −0.05 |
+
+It won on both dev sets, so the frozen tests were scored once (in italics). The gain on held-out CSUI doesn't carry over to the CSUI test, and PUD still loses. The losses are smaller than before (CSUI −3.5 → −1.6, PUD −2.5 → −1.0), but the `senter` still only helps GSD-style text. It stays out of the release. With 191 sentences, the held-out set is probably too small to steer the choice reliably. Metrics are in `metrics/senter-ho/`.
