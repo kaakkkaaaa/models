@@ -90,3 +90,18 @@ NER-18 by label:
 **The PRODUCT gain on the dev set did not carry over to the test set.** Overall the batch is a lateral move: flat on the main 18-label test, +1.0 on translated text, and mixed on the human sets (NER UGM −1.3). **Not released**: 0.6.1 stays the current version.
 
 The data is kept for later rounds. A likely next step is to combine it with more weight on the old human-annotated data, so the human sets don't lose ground. `weasel run seeds-ner18-batch3` reruns the comparison.
+
+## 7. More weight on the older human-annotated data (not adopted)
+
+Batch 3 lost a little on the human sets, so the four older training sets (`build-ner18-v02`) were repeated 2× or 3× next to all 8,675 Claude sentences. 3 seeds, full pipeline with rules v0.2:
+
+| 3-seed means | Claude dev | Human dev average | Human dev: NERGRIT / NER UI / NER UGM / NERP |
+|---|---:|---:|---|
+| 0.6.1 recipe | 73.74 | 76.43 | 70.87 / 86.11 / 74.65 / 74.11 |
+| Old data ×1 + all Claude | **74.48** | 76.06 | 70.66 / 85.79 / 73.95 / 73.85 |
+| Old data ×2 + all Claude | 72.82 | **77.23** | 71.86 / 86.28 / 75.29 / 75.49 |
+| Old data ×3 + all Claude | 71.49 | 76.46 | 69.68 / 86.19 / 75.02 / 74.96 |
+
+**The two dev sets pull in opposite directions.** More old data improves the human-convention scores (×2: every human split up, +0.8 on average) and costs the Claude dev set (×2: −0.9, mainly PRODUCT 49.3 → 38.1). ×3 is worse on both than ×2. Interpolating, a weight near ×1.3 would land roughly level with 0.6.1 on both.
+
+No variant beats 0.6.1 on both dev sets, so none was adopted and the test sets were not scored. With this data, NER has reached a plateau where each change trades one annotation style against the other. The next lever is model capacity (word vectors) rather than the data mix.
