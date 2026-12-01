@@ -2,6 +2,12 @@
 (docs/12-ner18-claude-data.md §5).
 
 Usage: python scripts/export_ner_claude_more.py ASSETS_UD_DIR WIKI_JSONL OUT_DIR [--wiki-per-label 400]
+       python scripts/export_ner_claude_more.py ASSETS_UD_DIR WIKI_JSONL OUT_DIR --batch3
+
+--batch3 (docs/14): 2,000 more Wikipedia sentences into train3/wiki-targeted2.jsonl,
+weighted towards the labels and text types where 0.6.x still errs: PRODUCT 600,
+music/entertainment/company organisations 400, WORK_OF_ART 400, EVENT 300,
+LAW 300. Sentences in any earlier batch are skipped.
 
 Outputs (project format, {"id", "source", "text", "spans": []}):
   train2/gsd-rest.jsonl        every leak-filtered UD GSD train sentence not in
@@ -50,6 +56,21 @@ CUES = {
 }
 
 
+CUES3 = {
+    "PRODUCT": CUES["PRODUCT"] + r"|\b(?:laptop|tablet|kamera|rudal|tank|senapan serbu|minuman|makanan ringan|sabun|"
+               r"kosmetik|model|varian|seri)\s+[A-Z]"
+               r"|\b(?:Samsung|Nokia|Xiaomi|Oppo|Nintendo|Suzuki|Yamaha|Mitsubishi|Xenia|Indomie|Coca-Cola|Pepsi|"
+               r"MacBook|Tesla|Kijang|Innova|Vespa|Linux|iOS)\b",
+    "ORG_ENT": r"\b(?:band|grup musik|grup vokal|boy band|girl group|grup idola|label rekaman|perusahaan rekaman|"
+               r"stasiun televisi|stasiun radio|majalah|surat kabar|harian|rumah produksi|studio|klub sepak bola|"
+               r"perusahaan)\s+[\"“]?[A-Z]",
+    "WORK_OF_ART": CUES["WORK_OF_ART"] + r"|\b(?:serial televisi|acara televisi|permainan video|sinetron|anime|manga)\s+[\"“]?[A-Z]",
+    "EVENT": CUES["EVENT"],
+    "LAW": CUES["LAW"],
+}
+QUOTA3 = {"PRODUCT": 600, "ORG_ENT": 400, "WORK_OF_ART": 400, "EVENT": 300, "LAW": 300}
+
+
 def test_grams(src: Path) -> set:
     import spacy
     from spacy.tokens import DocBin
@@ -77,7 +98,10 @@ def main() -> None:
     ap.add_argument("wiki", type=Path)
     ap.add_argument("out", type=Path)
     ap.add_argument("--wiki-per-label", type=int, default=400)
+    ap.add_argument("--batch3", action="store_true")
     a = ap.parse_args()
+    if a.batch3:
+        return batch3(a)
     tg = test_grams(a.src)
     first = [a.out / "dev" / "gsd-dev.jsonl", a.out / "dev" / "csui-heldout.jsonl", a.out / "train" / "ud-train.jsonl"]
     done = {json.loads(l)["text"] for f in first for l in open(f, encoding="utf8")}
@@ -112,6 +136,37 @@ def main() -> None:
             taken += 1
         print(f"  {k}: {len(pools[k]):,} candidates, {taken} picked")
     write(a.out / "train2" / "wiki-targeted.jsonl", picked)
+
+
+def batch3(a) -> None:
+    tg = test_grams(a.src)
+    earlier = [a.out / "dev" / "gsd-dev.jsonl", a.out / "dev" / "csui-heldout.jsonl", a.out / "train" / "ud-train.jsonl",
+               a.out / "train2" / "gsd-rest.jsonl", a.out / "train2" / "wiki-targeted.jsonl"]
+    done = {json.loads(l)["text"] for f in earlier for l in open(f, encoding="utf8")}
+    cues = {k: re.compile(v) for k, v in CUES3.items()}
+    pools = {k: [] for k in CUES3}
+    for line in open(a.wiki, encoding="utf8"):
+        for s in SENT_SPLIT.split(json.loads(line)["text"]):
+            if not 10 <= len(s.split()) <= 45 or s in done:
+                continue
+            hits = [k for k, c in cues.items() if c.search(s)]
+            if hits:
+                pools[min(hits, key=lambda k: len(pools[k]) / QUOTA3[k])].append(s)
+    rng = random.Random(SEED + 3)
+    picked, seen = [], set()
+    for k, quota in QUOTA3.items():
+        rng.shuffle(pools[k])
+        taken = 0
+        for s in pools[k]:
+            if taken == quota:
+                break
+            if s in seen or grams(s) & tg:
+                continue
+            seen.add(s)
+            picked.append({"id": f"wiki3-{k.lower()}-{taken + 1}", "source": f"wikipedia-cue-{k}", "text": s, "spans": []})
+            taken += 1
+        print(f"  {k}: {len(pools[k]):,} candidates, {taken} picked")
+    write(a.out / "train3" / "wiki-targeted2.jsonl", picked)
 
 
 if __name__ == "__main__":

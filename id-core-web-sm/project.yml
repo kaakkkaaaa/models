@@ -711,6 +711,27 @@ commands:
     deps: ["corpus/ner18-v02", "corpus/ner18-exp2/dev"]
     outputs: ["metrics/ner18-dev/pipe-callf02-s0.json"]
 
+  - name: export-ner18-claude-batch3
+    help: "Third Claude NER batch: 2,000 Wikipedia sentences weighted to PRODUCT 600, music/entertainment/company ORG 400, WORK_OF_ART 400, EVENT 300, LAW 300 (docs/14); filtered against every frozen test set and earlier batches"
+    script:
+      - "python scripts/export_ner_claude_more.py assets/ud assets/pretrain/wikipedia-id.jsonl annotation/ner-claude --batch3"
+    deps: ["assets/ud", "assets/pretrain/wikipedia-id.jsonl", "scripts/export_ner_claude_more.py", "annotation/ner-claude/train2/wiki-targeted.jsonl"]
+    outputs: ["annotation/ner-claude/train3/wiki-targeted2.jsonl"]
+
+  - name: seeds-ner18-batch3
+    help: "MANUAL, ~1.5 h, experiment not released (docs/14 §6): NER on build-ner18-v02 + all Claude batches, seeds 0-2, assembled with rules v0.2; Claude dev, human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-batch3.md (docs/14 §6)"
+    script:
+      - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train3/wiki-targeted2.claude.jsonl corpus/ner18-claude/wiki-targeted2-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
+      - "python scripts/stage_files.py corpus/ner18-exp2/allf3 corpus/ner18-v02/nergrit-train.spacy corpus/ner18-v02/nerui-train.spacy corpus/ner18-v02/nerugm-train.spacy corpus/ner18-v02/nerp-train.spacy corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy corpus/ner18-claude/wiki-targeted2-claude.spacy"
+      - "python scripts/seed_runs.py train ner18c-allf3 configs/ner-udtok.cfg corpus/ner18-exp2/allf3 corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf3-s0/model-best training/seeds/pipe-callf3-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s1/model-best training/seeds/ner18c-allf3-s1/model-best training/seeds/pipe-callf3-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s2/model-best training/seeds/ner18c-allf3-s2/model-best training/seeds/pipe-callf3-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/seed_runs.py evaluate pipe-callf3"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-ner18c-batch3.md pipe-callf pipe-callf3"
+    deps: ["corpus/ner18-v02", "annotation/ner-claude/train3/wiki-targeted2.claude.jsonl", "corpus/ner18-exp2/dev"]
+    outputs: ["metrics/seeds/summary-ner18c-batch3.md"]
+
   - name: seeds-silver
     help: "MANUAL, ~1.5 h, experiment not adopted (docs/10-silver-trees.md): standalone senter and silver trees on top of the 0.4.0 recipe, 3 seeds; metrics/seeds/summary-silver.md"
     script:
