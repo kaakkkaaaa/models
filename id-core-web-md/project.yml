@@ -1,0 +1,49 @@
+title: "id-core-web-md: Indonesian spaCy pipeline with static word vectors"
+description: >
+  The medium-size variant of id-core-web-sm: the same pipeline plus pruned
+  fastText word vectors. scripts/ and corpus/ are symlinks into
+  ../id-core-web-sm (shared code, data and frozen test sets). Run with the
+  small model's environment: `uv run --project ../id-core-web-sm weasel run ...`.
+
+vars:
+  vectors: "assets/id-cc300-p20k"
+  lemma_data: "corpus/lemma/lemma_data.json"
+
+directories: ["assets", "configs", "metrics", "training"]
+
+assets:
+  - dest: "assets/cc.id.300.vec.gz"
+    url: "https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.id.300.vec.gz"
+    checksum: "e310b7c957f169f470171b307cc681b5"
+    description: "fastText Indonesian word vectors (Common Crawl + Wikipedia), 2M x 300, CC BY-SA 3.0 (1.2 GB)"
+
+commands:
+  - name: vectors
+    help: "Prune the fastText vectors like en_core_web_md: the 500,000 most frequent words onto 20,000 rows"
+    script:
+      - "python -m spacy init vectors id assets/cc.id.300.vec.gz ${vars.vectors} --truncate 500000 --prune 20000 --name id_cc300_p20k"
+    deps: ["assets/cc.id.300.vec.gz"]
+    outputs: ["${vars.vectors}"]
+
+  - name: seeds-md
+    help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 Claude-annotated sentences)"
+    script:
+      - "python scripts/seed_runs.py train ud-md configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors ${vars.vectors} --jobs 3"
+      - "python scripts/seed_runs.py train ner-md configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors ${vars.vectors} --jobs 3"
+    deps: ["${vars.vectors}", "configs/ud-udtok-md.cfg", "configs/ner-udtok-md.cfg"]
+    outputs: ["training/seeds/ner-md-s0/model-best", "training/seeds/ud-md-s0/model-best"]
+
+  - name: hybrid-md
+    help: "Assemble the hybrid (UD models of id_core_news_sm 0.6.1 + the vectors NER models, rules v0.2) for seeds 0-2 and score the Claude dev set and the human NER dev splits"
+    script:
+      - "python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s0/model-best training/seeds/ner-md-s0/model-best training/seeds/pipe-hyb-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s1/model-best training/seeds/ner-md-s1/model-best training/seeds/pipe-hyb-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s2/model-best training/seeds/ner-md-s2/model-best training/seeds/pipe-hyb-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s0 metrics/dev/ner-claude-dev-pipe-hyb-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s1 metrics/dev/ner-claude-dev-pipe-hyb-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s2 metrics/dev/ner-claude-dev-pipe-hyb-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s0 metrics/dev/ner-human-dev-pipe-hyb-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s1 metrics/dev/ner-human-dev-pipe-hyb-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-hyb-s2 metrics/dev/ner-human-dev-pipe-hyb-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+    deps: ["training/seeds/ner-md-s0/model-best", "../id-core-web-sm/training/seeds/ud-lem-s0/model-best"]
+    outputs: ["metrics/dev/ner-claude-dev-pipe-hyb-s0.json"]

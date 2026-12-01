@@ -1,0 +1,8 @@
+# downloads and trained models stay local (like id-core-web-sm)
+assets/
+training
+training.nosync/
+packages/
+logs/
+metrics/seeds/tmp/
+.venv/

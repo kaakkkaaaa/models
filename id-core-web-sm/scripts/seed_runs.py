@@ -4,8 +4,10 @@ run-to-run noise.
 
 Usage:
   python scripts/seed_runs.py train NAME CONFIG TRAIN DEV [--seeds 0 1 2] [--jobs 3] [--reuse SEED=DIR ...] [--init-tok2vec BIN]
+                                [--vectors DIR]
       spacy train CONFIG once per seed -> training/seeds/NAME-sSEED.
       --init-tok2vec starts tok2vec from `spacy pretrain` weights.
+      --vectors sets [paths] vectors (static word vectors from `spacy init vectors`; *-md configs).
       --reuse links an existing run (same data, config and seed) instead of training it.
   python scripts/seed_runs.py assemble NAME UD_NAME NER_NAME [--seeds 0 1 2] [--lemma-data JSON] [--senter SENTER_NAME]
       scripts/assemble.py --with-idn: UD_NAME-sSEED + NER_NAME-sSEED -> NAME-sSEED
@@ -88,7 +90,8 @@ def train(a) -> None:
         print(f"train   {out}", flush=True)
         run([PY, "-m", "spacy", "train", a.config, "--code", "scripts/id_tokenizer.py", "--output", str(out),
              "--paths.train", a.train, "--paths.dev", a.dev, "--system.seed", str(s), "--gpu-id", "-1",
-             *(["--paths.init_tok2vec", a.init_tok2vec] if a.init_tok2vec else [])],
+             *(["--paths.init_tok2vec", a.init_tok2vec] if a.init_tok2vec else []),
+             *(["--paths.vectors", a.vectors] if a.vectors else [])],
             LOGS / f"train-{a.name}-s{s}.log")
         print(f"done    {out}", flush=True)
 
@@ -203,6 +206,7 @@ def main() -> None:
     p.add_argument("name"); p.add_argument("config"); p.add_argument("train"); p.add_argument("dev")
     p.add_argument("--reuse", nargs="*", default=[])
     p.add_argument("--init-tok2vec", help="pretrained tok2vec weights (spacy pretrain output)")
+    p.add_argument("--vectors", help="static word vectors directory (spacy init vectors output)")
     p = sub.add_parser("assemble")
     p.add_argument("name"); p.add_argument("ud"); p.add_argument("ner")
     p.add_argument("--lemma-data")

@@ -42,6 +42,11 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
          claude_ner: bool | str = False, rules_conventions: str = "v0.1") -> None:
     nlp = spacy.load(ud)
     ner_nlp = spacy.load(ner)
+    # an NER model trained with static vectors (id-core-web-md) needs them in the pipeline's vocab;
+    # the UD model may have been trained without (it then ignores them)
+    if ner_nlp.vocab.vectors.shape[0] and not nlp.vocab.vectors.shape[0]:
+        nlp.vocab.vectors = ner_nlp.vocab.vectors
+        nlp.meta["vectors"] = ner_nlp.meta.get("vectors", {})
     # make the ner component self-contained before moving it to another pipeline
     ner_nlp.replace_listeners("tok2vec", "ner", ["model.tok2vec"])
     nlp.add_pipe("ner", source=ner_nlp, after="parser")
