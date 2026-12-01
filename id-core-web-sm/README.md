@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm). A medium variant with word vectors and better NER, `id_core_news_md`, is in [`../id-core-web-md`](../id-core-web-md/).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;

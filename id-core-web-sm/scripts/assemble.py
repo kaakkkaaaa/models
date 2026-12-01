@@ -62,12 +62,15 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
         nlp.add_pipe("senter", source=sen_nlp, before="parser")
     elif "senter" in nlp.pipe_names:
         nlp.disable_pipe("senter")
+    has_vectors = bool(nlp.vocab.vectors.shape[0])
     nlp.meta.update({
         "name": "core_web_sm",
         "version": version or ("0.2.0" if with_idn else "0.1.0"),
-        "description": "Indonesian pipeline modelled on en_core_web_sm: UD-style tokenizer, morphologizer, "
-                       "lemmatizer, parser, senter (disabled), ner and rule-based entities "
-                       f"(labels: {', '.join(sorted(set(nlp.get_pipe('ner').labels)))}).",
+        "description": (f"Indonesian pipeline modelled on en_core_web_{'md' if has_vectors else 'sm'}: UD-style tokenizer, "
+                        "morphologizer, lemmatizer, parser, senter (disabled), ner and rule-based entities "
+                        f"(labels: {', '.join(sorted(set(nlp.get_pipe('ner').labels)))})"
+                        + (f"; static word vectors ({nlp.vocab.vectors.shape[0]:,} rows, {nlp.vocab.vectors.n_keys:,} words, "
+                           "pruned fastText cc.id.300) used by ner." if has_vectors else ".")),
         "sources": [
             {"name": "UD Indonesian-GSD r2.19", "license": "CC BY-SA 4.0"},
             {"name": "UD Indonesian-CSUI r2.19", "license": "CC BY-SA 4.0"},
@@ -94,6 +97,10 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
             nlp.meta["sources"].append({"name": "Indonesian Wikipedia sentences (2,000) picked for rare labels, 18-label "
                                                 "NER annotated by Claude (Anthropic), not human-verified",
                                         "license": "CC BY-SA 3.0 / 4.0"})
+    if has_vectors:
+        nlp.meta["sources"].append({"name": "fastText Indonesian word vectors cc.id.300 (Grave et al. 2018; Common Crawl + "
+                                            "Wikipedia), pruned to 20,000 rows / 500,000 words",
+                                    "license": "CC BY-SA 3.0"})
     if pretrained:
         nlp.meta["sources"] += [
             {"name": "Indonesian Wikipedia 2023-11-01 (tok2vec pretraining text)", "license": "CC BY-SA 3.0 / GFDL"},

@@ -1,0 +1,66 @@
+assemble-0.1.0:
+  cmd: python -m weasel run assemble-0.1.0
+  script:
+    - python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s0/model-best
+      training/seeds/ner-md-s0/model-best training/id_core_news_md-0.1.0 --with-idn
+      --pretrained --claude-ner-wiki --version 0.1.0 --lemma-data corpus/lemma/lemma_data.json
+      --rules-conventions v0.2
+    - mkdir -p metrics/v0.1.0
+    - python -m spacy evaluate training/id_core_news_md-0.1.0 corpus/ud/gsd-test.spacy
+      --code scripts/assemble.py --output metrics/v0.1.0/pipeline-gsd-test.json
+    - python -m spacy evaluate training/id_core_news_md-0.1.0 corpus/ud/csui-test.spacy
+      --code scripts/assemble.py --output metrics/v0.1.0/pipeline-csui-test.json
+    - python -m spacy evaluate training/id_core_news_md-0.1.0 corpus/ud/pud-test.spacy
+      --code scripts/assemble.py --output metrics/v0.1.0/pipeline-pud-test.json
+    - python scripts/evaluate_lemma.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-lemma.json
+      corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-ner-collapsed.json
+      corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy
+      corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse
+      GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-ner18-test.json
+      corpus/ner/ner18-test.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-ner18-test-pud.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-ner18-dev.json
+      corpus/ner18-exp2/dev/ner18-dev.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-silverdev.json
+      corpus/ner18/silverdev.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.1.0 metrics/v0.1.0/pipeline-human-dev.json
+      corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
+      corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
+      --keep PERSON,ORG,PLACE
+  deps:
+    - path: ../id-core-web-sm/training/seeds/ud-lem-s0/model-best
+      md5: abc35c43e13588d4e0179588ac8633f4
+    - path: training/seeds/ner-md-s0/model-best
+      md5: 8e4ab23e73d208afe23c55e0edf6035b
+    - path: corpus/lemma/lemma_data.json
+      md5: 6a988e29b3352e783175ef4917aae84a
+  outs:
+    - path: training/id_core_news_md-0.1.0
+      md5: 6a96d85a49db73a74f34bd093a8c0f27
+    - path: metrics/v0.1.0/pipeline-gsd-test.json
+      md5: d6fa63e358320e91903b4bfa475269d3
+package:
+  cmd: python -m weasel run package
+  script:
+    - python scripts/package_hf.py build training/id_core_news_md-0.1.0 0.1.0 metrics/v0.1.0/pipeline-gsd-test.json
+      --name core_news_md
+  deps:
+    - path: training/id_core_news_md-0.1.0
+      md5: 0cba3af659d6effeccc4051174dc37c4
+  outs:
+    - path: packages/id_core_news_md-0.1.0
+      md5: ee17313fc55fab1751508b5ccd184c9a
+push-hf:
+  cmd: python -m weasel run push-hf
+  script:
+    - python scripts/package_hf.py push training/id_core_news_md-0.1.0 0.1.0 firqaaa/id_core_news_md
+      model-card/README.md --name core_news_md
+  deps:
+    - path: packages/id_core_news_md-0.1.0
+      md5: ee17313fc55fab1751508b5ccd184c9a
+    - path: model-card/README.md
+      md5: 1f61a311426bcaeee7824da0b2f2f349
+  outs: []
