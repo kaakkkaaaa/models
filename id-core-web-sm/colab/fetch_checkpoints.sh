@@ -9,8 +9,12 @@ S="$1"; REMOTE="$2"; LOCAL="$3"
 COLAB="${COLAB:-colab}"
 mkdir -p "$LOCAL"
 while true; do
-  files=$("$COLAB" ssh -s "$S" -- "ls $REMOTE 2>/dev/null | grep '\.bin$'; pgrep -f '[s]pacy pretrain pretrain.cfg $(basename "$REMOTE") ' >/dev/null && echo RUNNING" < /dev/null 2>/dev/null)
-  if [ $? -ne 0 ]; then echo "$(date +%H:%M) session $S unreachable; stopping"; ls -la "$LOCAL"; exit 1; fi
+  # retry: a second `colab ssh` to the same session (e.g. a manual check) is refused with HTTP 429
+  for try in 1 2 3; do
+    files=$("$COLAB" ssh -s "$S" -- "ls $REMOTE 2>/dev/null | grep '\.bin$'; pgrep -f '[s]pacy pretrain [^ ]*cfg $(basename "$REMOTE") ' >/dev/null && echo RUNNING; true" < /dev/null 2>/dev/null) && break
+    [ "$try" = 3 ] && { echo "$(date +%H:%M) session $S unreachable; stopping"; ls -la "$LOCAL"; exit 1; }
+    sleep 30
+  done
   for f in $(echo "$files" | grep '\.bin$'); do
     "$COLAB" download -s "$S" "$REMOTE/$f" "$LOCAL/$f.part" < /dev/null >/dev/null 2>&1 && mv "$LOCAL/$f.part" "$LOCAL/$f"
   done

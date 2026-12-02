@@ -748,6 +748,33 @@ commands:
     deps: ["corpus/silver/agreed90.spacy", "corpus/ud/train.udcase.spacy", "configs/senter.cfg"]
     outputs: ["metrics/seeds/summary-silver.md"]
 
+  - name: seeds-pretrain2
+    help: "MANUAL, ~2 h: the 0.6.x recipe (ud-lem + ner18c-allf, v0.1 rules, as pipe-callf) from two other tok2vec weights, seeds 0-2: a second pass over variant B's text (pass2) and one PretrainVectors pass on the id-core-web-md vectors (vectors), both continued from pass 1 on Colab; metrics/seeds/summary-pretrain2.md"
+    script:
+      - "python scripts/seed_runs.py train ud-lem-p2 configs/ud-udtok.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec training/pretrain/wiki-indo4b-pass2.bin --jobs 3"
+      - "python scripts/seed_runs.py train ner18c-allf-p2 configs/ner-udtok.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --init-tok2vec training/pretrain/wiki-indo4b-pass2.bin --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-callf-p2 ud-lem-p2 ner18c-allf-p2 --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-callf-p2"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s0 metrics/ner18-dev/pipe-callf-p2-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s0 metrics/ner18-dev/humandev-pipe-callf-p2-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s1 metrics/ner18-dev/pipe-callf-p2-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s1 metrics/ner18-dev/humandev-pipe-callf-p2-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s2 metrics/ner18-dev/pipe-callf-p2-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-p2-s2 metrics/ner18-dev/humandev-pipe-callf-p2-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/seed_runs.py train ud-lem-pv configs/ud-udtok.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec training/pretrain/wiki-indo4b-vectors.bin --jobs 3"
+      - "python scripts/seed_runs.py train ner18c-allf-pv configs/ner-udtok.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --init-tok2vec training/pretrain/wiki-indo4b-vectors.bin --jobs 3"
+      - "python scripts/seed_runs.py assemble pipe-callf-pv ud-lem-pv ner18c-allf-pv --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-callf-pv"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s0 metrics/ner18-dev/pipe-callf-pv-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s0 metrics/ner18-dev/humandev-pipe-callf-pv-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s1 metrics/ner18-dev/pipe-callf-pv-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s1 metrics/ner18-dev/humandev-pipe-callf-pv-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s2 metrics/ner18-dev/pipe-callf-pv-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-callf-pv-s2 metrics/ner18-dev/humandev-pipe-callf-pv-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-pretrain2.md pipe-callf pipe-callf-p2 pipe-callf-pv"
+    deps: ["training/pretrain/wiki-indo4b-pass2.bin", "training/pretrain/wiki-indo4b-vectors.bin", "corpus/ud-exp/idn-udcase", "corpus/ner18-exp2/allf", "corpus/ner18-exp2/dev"]
+    outputs: ["metrics/seeds/summary-pretrain2.md"]
+
   - name: package
     help: "Build the id_core_news_sm 0.6.1 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0, -0.6.0"
     script:

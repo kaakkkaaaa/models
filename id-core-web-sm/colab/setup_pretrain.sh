@@ -13,6 +13,8 @@ EPOCHS="${1:-3}"
 TEXT="${2:-wikipedia-id}"
 OUT="${3:-out}"
 RESUME="${4:-}"
+CFG="${PRETRAIN_CFG:-pretrain.cfg}"   # e.g. PRETRAIN_CFG=pretrain-vectors.cfg VECTORS=vectors
+VECTORS="${VECTORS:-}"
 
 if ! python -c "import spacy, sys; sys.exit(spacy.__version__ != '3.8.18')" 2>/dev/null; then
   echo "== installing spaCy 3.8.18 / Thinc 8.3.14"
@@ -23,15 +25,15 @@ python -c "import cupy; print('cupy', cupy.__version__, 'GPU', cupy.cuda.runtime
 [ -f "$TEXT.jsonl" ] || { echo "== unpacking $TEXT"; gunzip -k "$TEXT.jsonl.gz"; }
 wc -l "$TEXT.jsonl"
 
-if pgrep -f "[s]pacy pretrain pretrain.cfg $OUT " >/dev/null; then
+if pgrep -f "[s]pacy pretrain $CFG $OUT " >/dev/null; then
   echo "pretraining into $OUT already running"; exit 0
 fi
 LOG=pretrain.log
 [ "$OUT" = out ] || LOG="pretrain-$OUT.log"
-echo "== starting spacy pretrain on $TEXT ($EPOCHS epochs) -> $OUT, log $LOG"
+echo "== starting spacy pretrain ($CFG) on $TEXT ($EPOCHS epochs) -> $OUT, log $LOG"
 mkdir -p "$OUT"
-PYTHONUNBUFFERED=1 setsid nohup python -m spacy pretrain pretrain.cfg "$OUT" --code id_tokenizer.py --gpu-id 0 \
-  --paths.raw_text "$TEXT.jsonl" --paths.tokenizer_lexicon lexicon.json \
+PYTHONUNBUFFERED=1 setsid nohup python -m spacy pretrain "$CFG" "$OUT" --code id_tokenizer.py --gpu-id 0 \
+  --paths.raw_text "$TEXT.jsonl" --paths.tokenizer_lexicon lexicon.json ${VECTORS:+--paths.vectors "$VECTORS"} \
   --pretraining.max_epochs "$EPOCHS" ${RESUME:+--resume-path "$RESUME"} > "$LOG" 2>&1 < /dev/null &
 sleep 60
 tail -n 5 "$LOG"
