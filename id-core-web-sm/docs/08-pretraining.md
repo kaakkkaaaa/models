@@ -97,6 +97,30 @@ What this shows:
 
 **0.3.0** is the seed-0 UD and NER models trained from B's weights, assembled as before (`weasel run assemble-0.3.0`, `package`, `push-hf`). Its scores match the seed-0 run of `pipe-wikib` exactly ([`metrics/v0.3.0/`](../metrics/v0.3.0/)). The 0.2.0 wheel stays in the Hub repo, so its install link keeps working. The pretrained weights are backed up in the private data repository (`pretrain/weights/`).
 
-## Next
+## Follow-up: a second pass, and the `PretrainVectors` objective (not adopted)
 
-- A larger or different pretraining objective (`PretrainVectors` with Indonesian fastText vectors), or more passes, may add more. Measure over 3 seeds.
+Both runs continue from B's weights (`wiki-indo4b-pass1.bin`) for one more pass over B's shuffled text:
+
+- **Second pass:** the same objective (`configs/pretrain.cfg`) → `wiki-indo4b-pass2.bin`.
+- **Vectors:** `PretrainVectors` ([`configs/pretrain-vectors.cfg`](../configs/pretrain-vectors.cfg)). The tok2vec learns to predict each word's fastText vector (cosine loss), using the pruned `cc.id.300` vectors of id-core-web-md (`id-cc300-p20k`). The vectors are only targets, so the tok2vec has no static vectors and the sm model would still ship without them → `wiki-indo4b-vectors.bin`.
+
+`weasel run seeds-pretrain2` trains the 0.6.x recipe from each (UD `ud-lem` + NER `ner18c-allf`, v0.1 rules, as `pipe-callf`). Only the starting weights change. Mean of 3 seeds ([`metrics/seeds/summary-pretrain2.md`](../metrics/seeds/summary-pretrain2.md)):
+
+| | Pass 1 (current) | + second pass | + vectors pass |
+|---|---:|---:|---:|
+| GSD LAS / sentence F | 75.56 / 88.00 | 75.92 / 86.02 | 75.34 / 87.56 |
+| CSUI LAS / sentence F | 69.72 / 84.89 | 69.88 / 84.66 | **70.89 / 86.27** |
+| PUD LAS / sentence F | 67.06 / 90.23 | 66.87 / 89.15 | 67.08 / 90.71 |
+| NER: NERGRIT | 67.43 | 66.14 | 65.64 |
+| NER: NER UI | 84.64 | 84.46 | 83.99 |
+| NER: NER UGM | 77.12 | 75.56 | 76.45 |
+| NER: Luthfi (Wikipedia gold) | 72.34 | 72.85 | 73.83 |
+| NER: NERP (truecased) | 73.00 | 72.56 | 72.45 |
+| NER-18 test (Claude-annotated) | 75.89 | 75.81 | **76.95** |
+| NER-18 dev (Claude-annotated) | 72.75 | 72.54 | **74.14** |
+
+- **Second pass: no gain.** LAS moves by −0.2 to +0.4, and sentence F drops on GSD (−2.0, with a seed spread of ±1.7) and PUD (−1.1). NER is flat or slightly down. As with Wikipedia ×2, more of the same objective adds little.
+- **Vectors: mixed.** CSUI (news) gains +1.2 LAS and +1.4 sentence F, and both Claude-annotated NER sets gain (+1.1 test, +1.4 dev). But the human-annotated NER tests mostly drop (NERGRIT −1.8, NER UI −0.7, UGM −0.7), and GSD LAS is −0.2. Every NER change is under the ~2 F points a 3-seed comparison can resolve.
+- Neither is adopted; the release keeps pass 1. Worth trying, if anyone returns to this: the vectors weights for UD only (the CSUI gain), with more seeds.
+
+Compute: the runs were cut on Colab overnight (the Mac slept), resumed briefly on the Mac, then finished on Colab (second pass on a T4; a second T4 was refused, so the vectors run used an L4): about 5 compute units in all. Each resume again ran on the unread rest of the text; with checkpoints every 2,000 batches (~5.9M words), the resume point was taken from the log at the last multiple of 2,000 batches, and the slices start 0.5–1M words early. The weights are in `training/pretrain/` (not yet backed up).
