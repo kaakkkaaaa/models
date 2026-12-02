@@ -775,6 +775,20 @@ commands:
     deps: ["training/pretrain/wiki-indo4b-pass2.bin", "training/pretrain/wiki-indo4b-vectors.bin", "corpus/ud-exp/idn-udcase", "corpus/ner18-exp2/allf", "corpus/ner18-exp2/dev"]
     outputs: ["metrics/seeds/summary-pretrain2.md"]
 
+  - name: seeds-pretrain-ud
+    help: "MANUAL, ~1 h: UD from the PretrainVectors weights, NER from pass 1 (pipe-callf-pvud) vs the current recipe (pipe-callf), seeds 0-4, to check the CSUI gain of seeds-pretrain2 (docs/08 follow-up); metrics/seeds/summary-pretrain-ud.md"
+    script:
+      - "python scripts/seed_runs.py train ud-lem configs/ud-udtok.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec ${vars.init_tok2vec} --seeds 3 4 --jobs 2"
+      - "python scripts/seed_runs.py train ud-lem-pv configs/ud-udtok.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --init-tok2vec training/pretrain/wiki-indo4b-vectors.bin --seeds 3 4 --jobs 2"
+      - "python scripts/seed_runs.py train ner18c-allf configs/ner-udtok.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --seeds 3 4 --jobs 2"
+      - "python scripts/seed_runs.py assemble pipe-callf ud-lem ner18c-allf --seeds 3 4 --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py assemble pipe-callf-pvud ud-lem-pv ner18c-allf --seeds 0 1 2 3 4 --lemma-data ${vars.lemma_data}"
+      - "python scripts/seed_runs.py evaluate pipe-callf --seeds 3 4"
+      - "python scripts/seed_runs.py evaluate pipe-callf-pvud --seeds 0 1 2 3 4"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-pretrain-ud.md pipe-callf pipe-callf-pvud --seeds 0 1 2 3 4"
+    deps: ["training/pretrain/wiki-indo4b-vectors.bin", "corpus/ud-exp/idn-udcase", "corpus/ner18-exp2/allf"]
+    outputs: ["metrics/seeds/summary-pretrain-ud.md"]
+
   - name: package
     help: "Build the id_core_news_sm 0.6.1 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_news_sm (0.2.0), training/id_core_news_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0, -0.6.0"
     script:
