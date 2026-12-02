@@ -121,6 +121,18 @@ Both runs continue from B's weights (`wiki-indo4b-pass1.bin`) for one more pass 
 
 - **Second pass: no gain.** LAS moves by −0.2 to +0.4, and sentence F drops on GSD (−2.0, with a seed spread of ±1.7) and PUD (−1.1). NER is flat or slightly down. As with Wikipedia ×2, more of the same objective adds little.
 - **Vectors: mixed.** CSUI (news) gains +1.2 LAS and +1.4 sentence F, and both Claude-annotated NER sets gain (+1.1 test, +1.4 dev). But the human-annotated NER tests mostly drop (NERGRIT −1.8, NER UI −0.7, UGM −0.7), and GSD LAS is −0.2. Every NER change is under the ~2 F points a 3-seed comparison can resolve.
-- Neither is adopted; the release keeps pass 1. Worth trying, if anyone returns to this: the vectors weights for UD only (the CSUI gain), with more seeds.
+- Neither is adopted; the release keeps pass 1.
+
+**UD only, 5 seeds (not adopted either).** To check the CSUI gain, `weasel run seeds-pretrain-ud` trains UD from the vectors weights and keeps NER on pass 1 (`pipe-callf-pvud`), against the current recipe, with seeds 0-4 for both ([`metrics/seeds/summary-pretrain-ud.md`](../metrics/seeds/summary-pretrain-ud.md)):
+
+| | Pass 1 (current) | UD from vectors pass | Change (5 seeds) | Change (3 seeds, above) |
+|---|---:|---:|---:|---:|
+| CSUI LAS | 69.78 ± 0.62 | 70.38 ± 1.10 | +0.6 | +1.2 |
+| CSUI UAS | 79.71 ± 0.54 | 80.17 ± 0.53 | +0.5 | +0.8 |
+| CSUI sentence F | 84.99 ± 1.39 | 86.12 ± 0.94 | +1.1 | +1.4 |
+| GSD LAS | 75.57 ± 0.11 | 75.66 ± 0.67 | +0.1 | −0.2 |
+| PUD LAS | 67.09 ± 0.49 | 67.00 ± 0.31 | −0.1 | 0.0 |
+
+With two more seeds the CSUI LAS gain halves, to about one standard error of the difference; sentence F (+1.1) is about 1.5. GSD and PUD are unchanged, and NER is identical by design. Too small and uncertain for a release, so the vectors weights are not used.
 
 Compute: the runs were cut on Colab overnight (the Mac slept), resumed briefly on the Mac, then finished on Colab (second pass on a T4; a second T4 was refused, so the vectors run used an L4): about 5 compute units in all. Each resume again ran on the unread rest of the text; with checkpoints every 2,000 batches (~5.9M words), the resume point was taken from the log at the last multiple of 2,000 batches, and the slices start 0.5–1M words early. The weights are in `training/pretrain/` (not yet backed up).
