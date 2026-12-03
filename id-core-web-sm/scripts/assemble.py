@@ -42,6 +42,7 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
          claude_ner: bool | str = False, rules_conventions: str = "v0.1") -> None:
     nlp = spacy.load(ud)
     ner_nlp = spacy.load(ner)
+    ud_uses_vectors = bool(nlp.vocab.vectors.shape[0])  # UD model trained with static vectors (md 0.2.0+)
     # an NER model trained with static vectors (id-core-web-md) needs them in the pipeline's vocab;
     # the UD model may have been trained without (it then ignores them)
     if ner_nlp.vocab.vectors.shape[0] and not nlp.vocab.vectors.shape[0]:
@@ -70,7 +71,8 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
                         "morphologizer, lemmatizer, parser, senter (disabled), ner and rule-based entities "
                         f"(labels: {', '.join(sorted(set(nlp.get_pipe('ner').labels)))})"
                         + (f"; static word vectors ({nlp.vocab.vectors.shape[0]:,} rows, {nlp.vocab.vectors.n_keys:,} words, "
-                           "pruned fastText cc.id.300) used by ner." if has_vectors else ".")),
+                           "pruned fastText cc.id.300) used by " + ("all components." if ud_uses_vectors else "ner.")
+                           if has_vectors else ".")),
         "sources": [
             {"name": "UD Indonesian-GSD r2.19", "license": "CC BY-SA 4.0"},
             {"name": "UD Indonesian-CSUI r2.19", "license": "CC BY-SA 4.0"},
