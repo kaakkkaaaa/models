@@ -45,14 +45,14 @@ assemble-0.1.0:
 package:
   cmd: python -m weasel run package
   script:
-    - python scripts/package_hf.py build training/id_core_news_md-0.1.0 0.1.0 metrics/v0.1.0/pipeline-gsd-test.json
+    - python scripts/package_hf.py build training/id_core_news_md-0.2.0 0.2.0 metrics/v0.2.0/pipeline-gsd-test.json
       --name core_news_md
   deps:
-    - path: training/id_core_news_md-0.1.0
-      md5: 0cba3af659d6effeccc4051174dc37c4
+    - path: training/id_core_news_md-0.2.0
+      md5: c2688f07521ec374042abef2464eaf96
   outs:
-    - path: packages/id_core_news_md-0.1.0
-      md5: ee17313fc55fab1751508b5ccd184c9a
+    - path: packages/id_core_news_md-0.2.0
+      md5: 8d56de3b925afa82c4598403e6f692f8
 push-hf:
   cmd: python -m weasel run push-hf
   script:
@@ -64,3 +64,138 @@ push-hf:
     - path: model-card/README.md
       md5: 1f61a311426bcaeee7824da0b2f2f349
   outs: []
+seeds-md-pretrain:
+  cmd: python -m weasel run seeds-md-pretrain
+  script:
+    - python scripts/seed_runs.py train ud-mdp configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase
+      corpus/ud/gsd-dev.udcase.spacy --vectors assets/id-cc300-p20k --init-tok2vec
+      training/pretrain/wiki-indo4b-md.bin --jobs 3
+    - python scripts/seed_runs.py train ner-mdp configs/ner-udtok-md.cfg corpus/ner18-exp2/allf
+      corpus/ner18-exp2/dev --vectors assets/id-cc300-p20k --init-tok2vec training/pretrain/wiki-indo4b-md.bin
+      --jobs 3
+    - python -m spacy evaluate training/seeds/ud-mdp-s0/model-best corpus/ud/gsd-dev.udcase.spacy
+      --code scripts/id_tokenizer.py --output metrics/dev/ud-gsd-dev-mdp-s0.json
+    - python -m spacy evaluate training/seeds/ud-mdp-s1/model-best corpus/ud/gsd-dev.udcase.spacy
+      --code scripts/id_tokenizer.py --output metrics/dev/ud-gsd-dev-mdp-s1.json
+    - python -m spacy evaluate training/seeds/ud-mdp-s2/model-best corpus/ud/gsd-dev.udcase.spacy
+      --code scripts/id_tokenizer.py --output metrics/dev/ud-gsd-dev-mdp-s2.json
+    - python scripts/assemble.py training/seeds/ud-mdp-s0/model-best training/seeds/ner-mdp-s0/model-best
+      training/seeds/pipe-mdp-s0 --with-idn --lemma-data corpus/lemma/lemma_data.json
+      --rules-conventions v0.2
+    - python scripts/assemble.py training/seeds/ud-mdp-s1/model-best training/seeds/ner-mdp-s1/model-best
+      training/seeds/pipe-mdp-s1 --with-idn --lemma-data corpus/lemma/lemma_data.json
+      --rules-conventions v0.2
+    - python scripts/assemble.py training/seeds/ud-mdp-s2/model-best training/seeds/ner-mdp-s2/model-best
+      training/seeds/pipe-mdp-s2 --with-idn --lemma-data corpus/lemma/lemma_data.json
+      --rules-conventions v0.2
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s0 metrics/dev/ner-claude-dev-pipe-mdp-s0.json
+      corpus/ner18-exp2/dev/ner18-dev.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s0 metrics/dev/ner-human-dev-pipe-mdp-s0.json
+      corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
+      corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
+      --keep PERSON,ORG,PLACE
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s1 metrics/dev/ner-claude-dev-pipe-mdp-s1.json
+      corpus/ner18-exp2/dev/ner18-dev.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s1 metrics/dev/ner-human-dev-pipe-mdp-s1.json
+      corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
+      corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
+      --keep PERSON,ORG,PLACE
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s2 metrics/dev/ner-claude-dev-pipe-mdp-s2.json
+      corpus/ner18-exp2/dev/ner18-dev.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s2 metrics/dev/ner-human-dev-pipe-mdp-s2.json
+      corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
+      corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
+      --keep PERSON,ORG,PLACE
+  deps:
+    - path: training/pretrain/wiki-indo4b-md.bin
+      md5: 8daef0d79aa2496a0eb937720a610284
+    - path: assets/id-cc300-p20k
+      md5: dd15951a009b7419d269c8e337e5deb5
+    - path: configs/ud-udtok-md.cfg
+      md5: f76933d7b1b90d9fd4c2357fc0e5c9ce
+    - path: configs/ner-udtok-md.cfg
+      md5: 0e188889016e7d92019039501d7ba29f
+  outs:
+    - path: metrics/dev/ner-claude-dev-pipe-mdp-s0.json
+      md5: b64cfdd540eb4e57ffc76b811e565962
+    - path: metrics/dev/ud-gsd-dev-mdp-s0.json
+      md5: f7d690659422626b0f8624ed991aad63
+test-md-pretrain:
+  cmd: python -m weasel run test-md-pretrain
+  script:
+    - python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s0/model-best
+      training/seeds/ner-mdp-s0/model-best training/seeds/pipe-hybp-s0 --with-idn
+      --lemma-data corpus/lemma/lemma_data.json --rules-conventions v0.2
+    - python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s1/model-best
+      training/seeds/ner-mdp-s1/model-best training/seeds/pipe-hybp-s1 --with-idn
+      --lemma-data corpus/lemma/lemma_data.json --rules-conventions v0.2
+    - python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s2/model-best
+      training/seeds/ner-mdp-s2/model-best training/seeds/pipe-hybp-s2 --with-idn
+      --lemma-data corpus/lemma/lemma_data.json --rules-conventions v0.2
+    - python scripts/seed_runs.py evaluate pipe-mdp
+    - python scripts/seed_runs.py evaluate pipe-hybp
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s0 metrics/test-pud/pipe-mdp-s0.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s1 metrics/test-pud/pipe-mdp-s1.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-mdp-s2 metrics/test-pud/pipe-mdp-s2.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-hybp-s0 metrics/test-pud/pipe-hybp-s0.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-hybp-s1 metrics/test-pud/pipe-hybp-s1.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/seeds/pipe-hybp-s2 metrics/test-pud/pipe-hybp-s2.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/seed_runs.py summarize metrics/seeds/summary-pretrain-md.md pipe-hyb
+      pipe-mdp pipe-hybp
+  deps:
+    - path: training/seeds/ner-mdp-s0/model-best
+      md5: 3307ecd8740d6b53e00da41f2a8b0dac
+    - path: training/seeds/pipe-mdp-s0
+      md5: 46ba44d17ac171e9f59dc5a1fde65e47
+  outs:
+    - path: metrics/seeds/summary-pretrain-md.md
+      md5: b0435fb3b437059861c7807e16a3dbe0
+assemble-0.2.0:
+  cmd: python -m weasel run assemble-0.2.0
+  script:
+    - python scripts/assemble.py training/seeds/ud-mdp-s0/model-best training/seeds/ner-mdp-s0/model-best
+      training/id_core_news_md-0.2.0 --with-idn --pretrained --claude-ner-wiki --version
+      0.2.0 --lemma-data corpus/lemma/lemma_data.json --rules-conventions v0.2
+    - mkdir -p metrics/v0.2.0
+    - python -m spacy evaluate training/id_core_news_md-0.2.0 corpus/ud/gsd-test.spacy
+      --code scripts/assemble.py --output metrics/v0.2.0/pipeline-gsd-test.json
+    - python -m spacy evaluate training/id_core_news_md-0.2.0 corpus/ud/csui-test.spacy
+      --code scripts/assemble.py --output metrics/v0.2.0/pipeline-csui-test.json
+    - python -m spacy evaluate training/id_core_news_md-0.2.0 corpus/ud/pud-test.spacy
+      --code scripts/assemble.py --output metrics/v0.2.0/pipeline-pud-test.json
+    - python scripts/evaluate_lemma.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-lemma.json
+      corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-ner-collapsed.json
+      corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy
+      corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse
+      GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-ner18-test.json
+      corpus/ner/ner18-test.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-ner18-test-pud.json
+      corpus/ner/ner18-test-pud.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-ner18-dev.json
+      corpus/ner18-exp2/dev/ner18-dev.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-silverdev.json
+      corpus/ner18/silverdev.spacy
+    - python scripts/evaluate_ner.py training/id_core_news_md-0.2.0 metrics/v0.2.0/pipeline-human-dev.json
+      corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
+      corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
+      --keep PERSON,ORG,PLACE
+  deps:
+    - path: training/seeds/ud-mdp-s0/model-best
+      md5: 58283aa2acb8ad4e21777e30f6a38972
+    - path: training/seeds/ner-mdp-s0/model-best
+      md5: 3307ecd8740d6b53e00da41f2a8b0dac
+    - path: corpus/lemma/lemma_data.json
+      md5: 6a988e29b3352e783175ef4917aae84a
+  outs:
+    - path: training/id_core_news_md-0.2.0
+      md5: fe596871b5e55268c950e8289d5352a0
+    - path: metrics/v0.2.0/pipeline-gsd-test.json
+      md5: c23742096ba22c3dc19240cb841a9a87
