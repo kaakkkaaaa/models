@@ -64,14 +64,16 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
     elif "senter" in nlp.pipe_names:
         nlp.disable_pipe("senter")
     has_vectors = bool(nlp.vocab.vectors.shape[0])
+    rows, n_keys = nlp.vocab.vectors.shape[0], nlp.vocab.vectors.n_keys
+    size = "sm" if not has_vectors else ("md" if rows < n_keys else "lg")  # lg: one vector per word, no pruning
     nlp.meta.update({
         "name": "core_web_sm",
         "version": version or ("0.2.0" if with_idn else "0.1.0"),
-        "description": (f"Indonesian pipeline modelled on en_core_web_{'md' if has_vectors else 'sm'}: UD-style tokenizer, "
+        "description": (f"Indonesian pipeline modelled on en_core_web_{size}: UD-style tokenizer, "
                         "morphologizer, lemmatizer, parser, senter (disabled), ner and rule-based entities "
                         f"(labels: {', '.join(sorted(set(nlp.get_pipe('ner').labels)))})"
                         + (f"; static word vectors ({nlp.vocab.vectors.shape[0]:,} rows, {nlp.vocab.vectors.n_keys:,} words, "
-                           "pruned fastText cc.id.300) used by " + ("all components." if ud_uses_vectors else "ner.")
+                           f"{'pruned ' if size == 'md' else ''}fastText cc.id.300) used by " + ("all components." if ud_uses_vectors else "ner.")
                            if has_vectors else ".")),
         "sources": [
             {"name": "UD Indonesian-GSD r2.19", "license": "CC BY-SA 4.0"},
@@ -101,7 +103,8 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
                                         "license": "CC BY-SA 3.0 / 4.0"})
     if has_vectors:
         nlp.meta["sources"].append({"name": "fastText Indonesian word vectors cc.id.300 (Grave et al. 2018; Common Crawl + "
-                                            "Wikipedia), pruned to 20,000 rows / 500,000 words",
+                                            "Wikipedia), " + (f"pruned to {rows:,} rows / {n_keys:,} words" if rows < n_keys
+                                                               else f"{rows:,} most frequent words, not pruned"),
                                     "license": "CC BY-SA 3.0"})
     if pretrained:
         nlp.meta["sources"] += [
