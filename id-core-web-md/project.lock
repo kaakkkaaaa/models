@@ -56,13 +56,13 @@ package:
 push-hf:
   cmd: python -m weasel run push-hf
   script:
-    - python scripts/package_hf.py push training/id_core_news_md-0.1.0 0.1.0 firqaaa/id_core_news_md
+    - python scripts/package_hf.py push training/id_core_news_md-0.2.0 0.2.0 firqaaa/id_core_news_md
       model-card/README.md --name core_news_md
   deps:
-    - path: packages/id_core_news_md-0.1.0
-      md5: ee17313fc55fab1751508b5ccd184c9a
+    - path: packages/id_core_news_md-0.2.0
+      md5: 8d56de3b925afa82c4598403e6f692f8
     - path: model-card/README.md
-      md5: 1f61a311426bcaeee7824da0b2f2f349
+      md5: 2dd1c005872145786fb4524385d11a7c
   outs: []
 seeds-md-pretrain:
   cmd: python -m weasel run seeds-md-pretrain
