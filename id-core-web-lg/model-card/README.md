@@ -639,4 +639,4 @@ First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table
 
 ## Source
 
-The full code, data pipeline and reports are in the project repository under `id-core-web-md/` (this model and `id_core_news_md`) and `id-core-web-sm/` (shared code, data and reports): the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07), the pretraining report (docs/08) and the lemmatizer report (docs/09).
+The full code, data pipeline and reports are in the project repository under `id-core-web-lg/` (this model), `id-core-web-md/` (`id_core_news_md`, whose configs this model shares) and `id-core-web-sm/` (shared code, data and reports): the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07), the pretraining report (docs/08) and the lemmatizer report (docs/09).
