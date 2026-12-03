@@ -1,4 +1,4 @@
-"""Export the second batch of sentences for 18-label NER annotation by Claude
+"""Export the second batch of sentences for 18-label NER annotation by an LLM
 (docs/12-ner18-claude-data.md §5).
 
 Usage: python scripts/export_ner_claude_more.py ASSETS_UD_DIR WIKI_JSONL OUT_DIR [--wiki-per-label 400]

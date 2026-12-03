@@ -24,7 +24,7 @@ The large variant with a full vector table, `id_core_news_lg`, is in [`../id-cor
 
 | | `sm` 0.6.1 | `md`, vectors everywhere, no pretraining | **`md` hybrid: 0.6.1 UD + vectors NER** |
 |---|---:|---:|---:|
-| NER, Claude dev set | 73.74 | 74.09 | **74.10** |
+| NER, LLM-annotated dev set | 73.74 | 74.09 | **74.10** |
 | NER, human dev splits (average) | 76.43 | 77.62 | **77.63** |
 | GSD dev UPOS / LAS | 92.91 / 74.59 | 92.89 / 73.97 | 92.91 / 74.59 |
 
@@ -61,10 +61,10 @@ The 0.1.0 hybrid kept the small model's UD model, because the vectors alone (wit
 |---|---:|---:|
 | GSD dev UPOS / LAS | 92.91 / 74.59 | 93.03 / **75.12** |
 | GSD dev sentence F | 88.94 | 87.43 |
-| NER, Claude dev set | 74.10 | **75.02** |
+| NER, LLM-annotated dev set | 74.10 | **75.02** |
 | NER, human dev splits (average) | 77.63 | 77.75 |
 
-It won on LAS and the Claude dev set and tied on the human dev splits, but lost on GSD dev sentence F. Two candidates were then scored once on the frozen tests (`test-md-pretrain`, [`metrics/seeds/summary-pretrain-md.md`](metrics/seeds/summary-pretrain-md.md)): everything from the new tok2vec (`pipe-mdp`), and the 0.1.0 hybrid with only the new NER (`pipe-hybp`). 3 seeds:
+It won on LAS and the LLM-annotated dev set and tied on the human dev splits, but lost on GSD dev sentence F. Two candidates were then scored once on the frozen tests (`test-md-pretrain`, [`metrics/seeds/summary-pretrain-md.md`](metrics/seeds/summary-pretrain-md.md)): everything from the new tok2vec (`pipe-mdp`), and the 0.1.0 hybrid with only the new NER (`pipe-hybp`). 3 seeds:
 
 | Test set | 0.1.0 hybrid | **`pipe-mdp`** | Change |
 |---|---:|---:|---:|

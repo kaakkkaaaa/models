@@ -1,4 +1,4 @@
-# Instructions for annotators (Claude subagents)
+# Instructions for annotators (LLM subagents)
 
 You annotate Indonesian sentences with the 18 OntoNotes NER labels. Precision matters: the files become the dev set and training data for an NER model.
 

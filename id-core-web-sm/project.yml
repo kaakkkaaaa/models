@@ -549,14 +549,14 @@ commands:
     outputs: ["training/id_core_news_sm-0.4.1", "metrics/v0.4.1/pipeline-gsd-test.json"]
 
   - name: export-ner18-claude-more
-    help: "Second batch for Claude's NER annotation: the remaining leak-filtered GSD train sentences and 2,000 Wikipedia sentences picked by cue words for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC; filtered against every frozen test set (UD and NER). Needs build-ner18 inputs and the Wikipedia pretraining text"
+    help: "Second batch for LLM NER annotation: the remaining leak-filtered GSD train sentences and 2,000 Wikipedia sentences picked by cue words for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC; filtered against every frozen test set (UD and NER). Needs build-ner18 inputs and the Wikipedia pretraining text"
     script:
       - "python scripts/export_ner_claude_more.py assets/ud assets/pretrain/wikipedia-id.jsonl annotation/ner-claude"
     deps: ["assets/ud", "assets/pretrain/wikipedia-id.jsonl", "scripts/export_ner_claude_more.py", "annotation/ner-claude/train/ud-train.jsonl"]
     outputs: ["annotation/ner-claude/train2/gsd-rest.jsonl", "annotation/ner-claude/train2/wiki-targeted.jsonl"]
 
   - name: seeds-ner18-claude-all
-    help: "MANUAL, ~1.5 h: NER on old data + all 6,675 LLM-annotated sentences (allf) vs the Claude sentences alone (allonlyf), seeds 0-2, checkpoints on the Claude dev set; scored on the Claude dev set, the human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-all.md (docs/12 §6)"
+    help: "MANUAL, ~1.5 h: NER on old data + all 6,675 LLM-annotated sentences (allf) vs the LLM-annotated sentences alone (allonlyf), seeds 0-2, checkpoints on the LLM-annotated dev set; scored on the LLM-annotated dev set, the human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-all.md (docs/12 §6)"
     script:
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/wiki-targeted.claude.jsonl corpus/ner18-claude/wiki-targeted-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/gsd-rest.claude.jsonl corpus/ner18-claude/gsd-rest-claude.final.spacy --tokenizer training/id_core_news_sm-0.4.1"
@@ -592,14 +592,14 @@ commands:
     outputs: ["corpus/ner/ner18-test.spacy", "metrics/v0.4.1/pipeline-ner18-test.json"]
 
   - name: export-ner18-claude
-    help: "Export UD sentences for Claude's 18-label NER annotation: dev (GSD dev + 200 held-out CSUI train) and 2,000 training sentences; drops any sentence sharing 5 words with a UD test sentence. The annotations themselves are in annotation/ner-claude/ (docs/12)"
+    help: "Export UD sentences for LLM 18-label NER annotation: dev (GSD dev + 200 held-out CSUI train) and 2,000 training sentences; drops any sentence sharing 5 words with a UD test sentence. The annotations themselves are in annotation/ner-claude/ (docs/12)"
     script:
       - "python scripts/export_ner_claude_batches.py assets/ud annotation/ner-claude"
     deps: ["assets/ud", "scripts/export_ner_claude_batches.py"]
     outputs: ["annotation/ner-claude/dev/gsd-dev.jsonl", "annotation/ner-claude/dev/csui-heldout.jsonl", "annotation/ner-claude/train/ud-train.jsonl"]
 
   - name: build-ner18-claude
-    help: "spaCy files from Claude's annotations (release tokenizer) and the training directories: old = the four sources from build-ner18, claude = old + the LLM-annotated UD train sentences; dev = the LLM-annotated dev set"
+    help: "spaCy files from the LLM annotations (release tokenizer) and the training directories: old = the four sources from build-ner18, claude = old + the LLM-annotated UD train sentences; dev = the LLM-annotated dev set"
     script:
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/dev/ner18-dev.claude.final.jsonl corpus/ner18-claude/ner18-dev.spacy --tokenizer training/id_core_news_sm-0.4.1"
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train/ud-train.claude.jsonl corpus/ner18-claude/ud-train-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
@@ -610,7 +610,7 @@ commands:
     outputs: ["corpus/ner18-exp2/dev", "corpus/ner18-exp2/old", "corpus/ner18-exp2/claude"]
 
   - name: seeds-ner18-claude
-    help: "MANUAL, ~1 h: NER from the pretrained tok2vec on old vs claude data (seeds 0-2), checkpoints chosen on the Claude dev set; assembled with the 0.4.1 UD models and scored like `seeds`; metrics/seeds/summary-ner18c.md (the 'unknown'-marking variants of docs/12 are not rerun here)"
+    help: "MANUAL, ~1 h: NER from the pretrained tok2vec on old vs LLM-annotated data (seeds 0-2), checkpoints chosen on the LLM-annotated dev set; assembled with the 0.4.1 UD models and scored like `seeds`; metrics/seeds/summary-ner18c.md (the 'unknown'-marking variants of docs/12 are not rerun here)"
     script:
       - "python scripts/seed_runs.py train ner18c-old configs/ner-udtok.cfg corpus/ner18-exp2/old corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
       - "python scripts/seed_runs.py train ner18c-claude configs/ner-udtok.cfg corpus/ner18-exp2/claude corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
@@ -698,7 +698,7 @@ commands:
     outputs: ["corpus/ner18-v02"]
 
   - name: seeds-ner18-v02
-    help: "MANUAL, ~45 min: the 0.6.x NER recipe on build-ner18-v02 data (seeds 0-2), assembled with rules v0.2 and scored on the Claude dev set and the human NER dev splits (docs/13 §4)"
+    help: "MANUAL, ~45 min: the 0.6.x NER recipe on build-ner18-v02 data (seeds 0-2), assembled with rules v0.2 and scored on the LLM-annotated dev set and the human NER dev splits (docs/13 §4)"
     script:
       - "python scripts/stage_files.py corpus/ner18-exp2/allf02 corpus/ner18-v02/nergrit-train.spacy corpus/ner18-v02/nerui-train.spacy corpus/ner18-v02/nerugm-train.spacy corpus/ner18-v02/nerp-train.spacy corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy"
       - "python scripts/seed_runs.py train ner18c-allf02 configs/ner-udtok.cfg corpus/ner18-exp2/allf02 corpus/ner18-exp2/dev --init-tok2vec ${vars.init_tok2vec} --jobs 3"
@@ -712,14 +712,14 @@ commands:
     outputs: ["metrics/ner18-dev/pipe-callf02-s0.json"]
 
   - name: export-ner18-claude-batch3
-    help: "Third Claude NER batch: 2,000 Wikipedia sentences weighted to PRODUCT 600, music/entertainment/company ORG 400, WORK_OF_ART 400, EVENT 300, LAW 300 (docs/14); filtered against every frozen test set and earlier batches"
+    help: "Third LLM-annotated NER batch: 2,000 Wikipedia sentences weighted to PRODUCT 600, music/entertainment/company ORG 400, WORK_OF_ART 400, EVENT 300, LAW 300 (docs/14); filtered against every frozen test set and earlier batches"
     script:
       - "python scripts/export_ner_claude_more.py assets/ud assets/pretrain/wikipedia-id.jsonl annotation/ner-claude --batch3"
     deps: ["assets/ud", "assets/pretrain/wikipedia-id.jsonl", "scripts/export_ner_claude_more.py", "annotation/ner-claude/train2/wiki-targeted.jsonl"]
     outputs: ["annotation/ner-claude/train3/wiki-targeted2.jsonl"]
 
   - name: seeds-ner18-batch3
-    help: "MANUAL, ~1.5 h, experiment not released (docs/14 §6): NER on build-ner18-v02 + all Claude batches, seeds 0-2, assembled with rules v0.2; Claude dev, human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-batch3.md (docs/14 §6)"
+    help: "MANUAL, ~1.5 h, experiment not released (docs/14 §6): NER on build-ner18-v02 + all LLM-annotated batches, seeds 0-2, assembled with rules v0.2; LLM-annotated dev set, human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-batch3.md (docs/14 §6)"
     script:
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train3/wiki-targeted2.claude.jsonl corpus/ner18-claude/wiki-targeted2-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
       - "python scripts/stage_files.py corpus/ner18-exp2/allf3 corpus/ner18-v02/nergrit-train.spacy corpus/ner18-v02/nerui-train.spacy corpus/ner18-v02/nerugm-train.spacy corpus/ner18-v02/nerp-train.spacy corpus/ner18-claude/ud-train-claude.spacy corpus/ner18-claude/wiki-targeted-claude.spacy corpus/ner18-claude/gsd-rest-claude.final.spacy corpus/ner18-claude/wiki-targeted2-claude.spacy"

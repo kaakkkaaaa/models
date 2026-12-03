@@ -297,7 +297,7 @@ model-index:
       name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test
-      name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
+      name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by an LLM, not human-verified'
     metrics:
     - type: precision
       value: 0.7807
@@ -367,7 +367,7 @@ model-index:
       name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test-pud
-      name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
+      name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by an LLM, not human-verified'
     metrics:
     - type: precision
       value: 0.7244
@@ -589,7 +589,7 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 
 Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 84.64, NER UGM 77.12, NERGRIT 67.43, Luthfi 72.34 and NERP 73.00 (0.4.1's recipe: 83.18, 76.55, 65.38, 69.32, 73.56).
 
-**All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by Claude (Anthropic's model), not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
+**All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by an LLM, not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
 
 | | F1 |
 |---|---:|
@@ -616,7 +616,7 @@ LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 | spaCy lookup tables (`spacy-lookups-data`) | Tokenizer word list; lemma fallback (Indonesian lemma lookup table) | MIT |
 | Indonesian Wikipedia, 2023-11-01 dump (105M words, filtered) | tok2vec pretraining (raw text, no labels) | CC BY-SA 3.0 / GFDL |
 | Indo4B (IndoNLU): 99M words sampled from web, news and subtitle text, truecased | tok2vec pretraining (raw text, no labels) | Stated CC0 by SEACrowd; the texts themselves are third-party |
-| 4,675 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by Claude (Anthropic), not human-verified | NER training (2,000 since 0.5.0, all since 0.6.0) | CC BY-SA 4.0 (the UD text's licence) |
+| 4,675 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by an LLM, not human-verified | NER training (2,000 since 0.5.0, all since 0.6.0) | CC BY-SA 4.0 (the UD text's licence) |
 | 2,000 Indonesian Wikipedia sentences picked for rare labels, annotated the same way | NER training (since 0.6.0) | CC BY-SA 3.0 / 4.0 |
 | Qwen3 8B (local, via Ollama) | Classified ~3,000 span types already marked in NERP as ORG / PRODUCT / EVENT / WORK_OF_ART / DATE | Labels only; no model text is in the pipeline |
 
@@ -625,7 +625,7 @@ Test sentences from every frozen test set were removed from all training data, i
 ## Limitations
 
 - **PRODUCT, WORK_OF_ART, EVENT and LAW are unreliable** (26.5–41.7 F on the NER-18 test), and NORP and FAC are weak (54.2, 51.3). ORG (65.3) is the weakest of the frequent labels.
-- The NER-18 test and dev sets, and 6,675 training sentences, were annotated by Claude, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
+- The NER-18 test and dev sets, and 6,675 training sentences, were annotated by an LLM, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
@@ -641,12 +641,12 @@ Test sentences from every frozen test set were removed from all training data, i
 - The NER model is retrained with 4,675 more LLM-annotated sentences: the remaining UD GSD training sentences, and 2,000 Wikipedia sentences picked for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC. That makes 6,675 LLM-annotated sentences alongside the older NER datasets.
 - NER-18 test: 75.50 F (0.5.0: 72.67); 3 seeds of the recipe: 75.89 ± 0.50 (0.5.0's recipe: 73.13). EVENT, LANGUAGE, NORP, WORK_OF_ART, PERSON and GPE gain most. LAW does not improve.
 - The human-annotated 3-label test sets hold or improve. NERGRIT +1.7 and Luthfi +0.7 against 0.5.0; NER UI, NER UGM and NERP are level (3-seed recipe means: +1.0, +1.4, −0.3, +0.4, −0.4).
-- Model selection now also uses the human-annotated NER dev splits: training on the Claude data alone scored higher on the Claude dev set but lost 8–22 points on human-annotated data.
+- Model selection now also uses the human-annotated NER dev splits: training on the LLM-annotated data alone scored higher on the LLM-annotated dev set but lost 8–22 points on human-annotated data.
 - Tagging, lemmas and parsing are unchanged.
 
 ## Changes in 0.5.0
 
-- The NER model is retrained with 2,000 UD training sentences annotated with all 18 labels by Claude, and its checkpoint is chosen on an LLM-annotated dev set (740 sentences) instead of the silver dev set.
+- The NER model is retrained with 2,000 UD training sentences annotated with all 18 labels by an LLM, and its checkpoint is chosen on an LLM-annotated dev set (740 sentences) instead of the silver dev set.
 - NER-18 test: 72.67 F (0.4.1: 65.75); 3 seeds of the recipe 73.13 ± 0.58 (0.4.1's recipe: 65.09). The largest gains are in the rare labels: LAW, LANGUAGE, PRODUCT, WORK_OF_ART and NORP.
 - The human-annotated 3-label test sets hold or improve: NERGRIT +3.1, NER UI +1.1, NER UGM +0.5, Luthfi +2.1, NERP +1.2 against 0.4.1 (3-seed recipe means: +1.1, +1.7, +0.1, +1.6, −0.2).
 - Tagging, lemmas and parsing are unchanged (same UD model as 0.4.1).

@@ -2,7 +2,7 @@
 
 The sentences to annotate for the 18-label NER test set. How to annotate: [docs/04-test-sets.md](../../docs/04-test-sets.md). The guideline is in [docs/03-ner-guideline.md](../../docs/03-ner-guideline.md).
 
-**All three batches are annotated** (by Claude, not human-verified): `annotated/batch-1-gsd-test.claude.final.jsonl`, `annotated/batch-2-csui-test.claude.final.jsonl` and `annotated/batch-3-pud-test.claude.final.jsonl` ([docs/13](../../docs/13-pud-rules-human-check.md)). A 100-sentence sample for a human check is in `human-check/`. Every pass is in `annotated/claude/work/`. See [docs/11-ner18-test.md](../../docs/11-ner18-test.md).
+**All three batches are annotated** (by an LLM, not human-verified): `annotated/batch-1-gsd-test.claude.final.jsonl`, `annotated/batch-2-csui-test.claude.final.jsonl` and `annotated/batch-3-pud-test.claude.final.jsonl` ([docs/13](../../docs/13-pud-rules-human-check.md)). A 100-sentence sample for a human check is in `human-check/`. Every pass is in `annotated/claude/work/`. See [docs/11-ner18-test.md](../../docs/11-ner18-test.md).
 
 The `batch-*.jsonl` files are frozen (hashed in `manifests/frozen-test-sets.sha256`). Don't edit them. Annotations go in `annotated/`.
 

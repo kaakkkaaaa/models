@@ -14,7 +14,7 @@ Wikipedia + truecased Indo4B (docs/08-pretraining.md); listed as sources.
   before the parser and enabled; the parser keeps its sentence boundaries (docs/10-silver-trees.md).
 --rules-conventions: span conventions of the id_rule_ner component (scripts/id_rules.py); v0.2 follows
   guideline v0.2 (D1, D14, D15). Default v0.1, as in releases up to 0.6.0.
---claude-ner: the NER model was trained with UD train sentences annotated with 18 labels by Claude
+--claude-ner: the NER model was trained with UD train sentences annotated with 18 labels by an LLM
   (docs/12-ner18-claude-data.md); listed as a source. --claude-ner-wiki: also the LLM-annotated
   Wikipedia sentences (from 0.6.0 on).
 
@@ -95,11 +95,11 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
                                     "license": "MIT"})
     if claude_ner:
         nlp.meta["sources"].append({"name": "UD Indonesian-GSD and -CSUI train sentences, 18-label NER annotated by "
-                                            "Claude (Anthropic), not human-verified (0.5.0: 2,000; 0.6.0: 4,675)",
+                                            "an LLM, not human-verified (0.5.0: 2,000; 0.6.0: 4,675)",
                                     "license": "CC BY-SA 4.0"})
         if claude_ner == "wiki":
             nlp.meta["sources"].append({"name": "Indonesian Wikipedia sentences (2,000) picked for rare labels, 18-label "
-                                                "NER annotated by Claude (Anthropic), not human-verified",
+                                                "NER annotated by an LLM, not human-verified",
                                         "license": "CC BY-SA 3.0 / 4.0"})
     if has_vectors:
         nlp.meta["sources"].append({"name": "fastText Indonesian word vectors cc.id.300 (Grave et al. 2018; Common Crawl + "

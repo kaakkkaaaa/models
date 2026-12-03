@@ -28,7 +28,7 @@ The run names (`ud-mdt500k`, `ner-mdt500k`, `pipe-mdt500k`, and `mdp100k` for th
 | Pipeline size on disk | 54 MB | 146 MB | 605 MB |
 | GSD dev UPOS / LAS | 93.03 / 75.12 | 93.13 / 75.28 | 93.10 / 74.88 |
 | GSD dev sentence F | 87.43 | 87.31 | **89.48** |
-| NER, Claude dev set | 75.02 | 76.80 | **77.22** |
+| NER, LLM-annotated dev set | 75.02 | 76.80 | **77.22** |
 | NER, human dev splits (average) | 77.75 | 79.16 | **79.87** |
 
 Both were then scored once on the frozen tests (`test-lg`, [`metrics/seeds/summary-lg.md`](metrics/seeds/summary-lg.md)), 3 seeds:
