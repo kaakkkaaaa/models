@@ -556,7 +556,7 @@ commands:
     outputs: ["annotation/ner-claude/train2/gsd-rest.jsonl", "annotation/ner-claude/train2/wiki-targeted.jsonl"]
 
   - name: seeds-ner18-claude-all
-    help: "MANUAL, ~1.5 h: NER on old data + all 6,675 Claude-annotated sentences (allf) vs the Claude sentences alone (allonlyf), seeds 0-2, checkpoints on the Claude dev set; scored on the Claude dev set, the human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-all.md (docs/12 §6)"
+    help: "MANUAL, ~1.5 h: NER on old data + all 6,675 LLM-annotated sentences (allf) vs the Claude sentences alone (allonlyf), seeds 0-2, checkpoints on the Claude dev set; scored on the Claude dev set, the human NER dev splits and the frozen tests; metrics/seeds/summary-ner18c-all.md (docs/12 §6)"
     script:
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/wiki-targeted.claude.jsonl corpus/ner18-claude/wiki-targeted-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train2/gsd-rest.claude.jsonl corpus/ner18-claude/gsd-rest-claude.final.spacy --tokenizer training/id_core_news_sm-0.4.1"
@@ -582,7 +582,7 @@ commands:
     outputs: ["metrics/seeds/summary-redup.md"]
 
   - name: ner18-test
-    help: "NER-18 test set (Claude-annotated, not human-verified; docs/11-ner18-test.md): convert the final annotations with the release's tokenizer and score the release on all 18 labels"
+    help: "NER-18 test set (LLM-annotated, not human-verified; docs/11-ner18-test.md): convert the final annotations with the release's tokenizer and score the release on all 18 labels"
     script:
       - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-1-gsd-test.claude.final.jsonl"
       - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-2-csui-test.claude.final.jsonl"
@@ -599,7 +599,7 @@ commands:
     outputs: ["annotation/ner-claude/dev/gsd-dev.jsonl", "annotation/ner-claude/dev/csui-heldout.jsonl", "annotation/ner-claude/train/ud-train.jsonl"]
 
   - name: build-ner18-claude
-    help: "spaCy files from Claude's annotations (release tokenizer) and the training directories: old = the four sources from build-ner18, claude = old + the Claude-annotated UD train sentences; dev = the Claude-annotated dev set"
+    help: "spaCy files from Claude's annotations (release tokenizer) and the training directories: old = the four sources from build-ner18, claude = old + the LLM-annotated UD train sentences; dev = the LLM-annotated dev set"
     script:
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/dev/ner18-dev.claude.final.jsonl corpus/ner18-claude/ner18-dev.spacy --tokenizer training/id_core_news_sm-0.4.1"
       - "python scripts/ner_annotations.py to-spacy annotation/ner-claude/train/ud-train.claude.jsonl corpus/ner18-claude/ud-train-claude.spacy --tokenizer training/id_core_news_sm-0.4.1"
@@ -623,7 +623,7 @@ commands:
     outputs: ["metrics/seeds/summary-ner18c.md"]
 
   - name: assemble-0.5.0
-    help: "id_core_news_sm 0.5.0: the 0.4.1 UD model + the NER model trained with Claude-annotated data (seed 0) + lemma fallback, scored on the frozen tests"
+    help: "id_core_news_sm 0.5.0: the 0.4.1 UD model + the NER model trained with LLM-annotated data (seed 0) + lemma fallback, scored on the frozen tests"
     script:
       - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-claude-s0/model-best training/id_core_news_sm-0.5.0 --with-idn --pretrained --claude-ner --version 0.5.0 --lemma-data ${vars.lemma_data}"
       - "mkdir -p metrics/v0.5.0"
@@ -639,7 +639,7 @@ commands:
     outputs: ["training/id_core_news_sm-0.5.0", "metrics/v0.5.0/pipeline-gsd-test.json"]
 
   - name: assemble-0.6.0
-    help: "id_core_news_sm 0.6.0: the 0.4.1 UD model + the NER model trained on the old data and all 6,675 Claude-annotated sentences (seed 0) + lemma fallback, scored on the frozen tests"
+    help: "id_core_news_sm 0.6.0: the 0.4.1 UD model + the NER model trained on the old data and all 6,675 LLM-annotated sentences (seed 0) + lemma fallback, scored on the frozen tests"
     script:
       - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf-s0/model-best training/id_core_news_sm-0.6.0 --with-idn --pretrained --claude-ner-wiki --version 0.6.0 --lemma-data ${vars.lemma_data}"
       - "mkdir -p metrics/v0.6.0"
@@ -674,7 +674,7 @@ commands:
     outputs: ["training/id_core_news_sm-0.6.1", "metrics/v0.6.1/pipeline-gsd-test.json"]
 
   - name: ner18-test-pud
-    help: "NER-18 test batch 3 (UD PUD, 1,000 sentences; Claude-annotated, not human-verified; docs/13): convert with the release tokenizer and score the 0.6.0 recipe (3 seeds) with rules v0.1 and v0.2"
+    help: "NER-18 test batch 3 (UD PUD, 1,000 sentences; LLM-annotated, not human-verified; docs/13): convert with the release tokenizer and score the 0.6.0 recipe (3 seeds) with rules v0.1 and v0.2"
     script:
       - "python scripts/ner_annotations.py validate annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl"
       - "python scripts/ner_annotations.py to-spacy annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl corpus/ner/ner18-test-pud.spacy --tokenizer training/id_core_news_sm-0.4.1"

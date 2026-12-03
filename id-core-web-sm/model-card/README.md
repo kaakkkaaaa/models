@@ -294,7 +294,7 @@ model-index:
       name: NER F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test
       name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
@@ -364,7 +364,7 @@ model-index:
       name: CARDINAL F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test-pud
       name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
@@ -563,7 +563,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 
 ## Results
 
-All scores are in % on frozen test sets that were never used for training or model selection (NER models are chosen on a Claude-annotated dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
+All scores are in % on frozen test sets that were never used for training or model selection (NER models are chosen on an LLM-annotated dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
@@ -633,12 +633,12 @@ Test sentences from every frozen test set were removed from all training data, i
 ## Changes in 0.6.1
 
 - The rule component now follows guideline v0.2 span conventions (`conventions="v0.2"`). Approximators are inside number spans (`sekitar Rp 9.000`, `lebih dari 20 persen`), `lalu` / `mendatang` are inside full dates (`14 Maret 2007 lalu`), date ranges are one span, and a weekday with a time of day is TIME. The NER and UD models are those of 0.6.0.
-- NER-18 test: 76.67 F (0.6.0: 75.50); 3 seeds of the recipe: 76.80 (0.6.0's: 75.89). The new batch 3 (PUD, translated text) gives 70.56 (0.6.0: 69.69). The change was chosen on the Claude-annotated dev set: +1.0 over 3 seeds.
+- NER-18 test: 76.67 F (0.6.0: 75.50); 3 seeds of the recipe: 76.80 (0.6.0's: 75.89). The new batch 3 (PUD, translated text) gives 70.56 (0.6.0: 69.69). The change was chosen on the LLM-annotated dev set: +1.0 over 3 seeds.
 - The human-annotated 3-label test sets are unchanged, because they score names only.
 
 ## Changes in 0.6.0
 
-- The NER model is retrained with 4,675 more Claude-annotated sentences: the remaining UD GSD training sentences, and 2,000 Wikipedia sentences picked for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC. That makes 6,675 Claude-annotated sentences alongside the older NER datasets.
+- The NER model is retrained with 4,675 more LLM-annotated sentences: the remaining UD GSD training sentences, and 2,000 Wikipedia sentences picked for PRODUCT, EVENT, WORK_OF_ART, LAW and FAC. That makes 6,675 LLM-annotated sentences alongside the older NER datasets.
 - NER-18 test: 75.50 F (0.5.0: 72.67); 3 seeds of the recipe: 75.89 ± 0.50 (0.5.0's recipe: 73.13). EVENT, LANGUAGE, NORP, WORK_OF_ART, PERSON and GPE gain most. LAW does not improve.
 - The human-annotated 3-label test sets hold or improve. NERGRIT +1.7 and Luthfi +0.7 against 0.5.0; NER UI, NER UGM and NERP are level (3-seed recipe means: +1.0, +1.4, −0.3, +0.4, −0.4).
 - Model selection now also uses the human-annotated NER dev splits: training on the Claude data alone scored higher on the Claude dev set but lost 8–22 points on human-annotated data.
@@ -646,7 +646,7 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Changes in 0.5.0
 
-- The NER model is retrained with 2,000 UD training sentences annotated with all 18 labels by Claude, and its checkpoint is chosen on a Claude-annotated dev set (740 sentences) instead of the silver dev set.
+- The NER model is retrained with 2,000 UD training sentences annotated with all 18 labels by Claude, and its checkpoint is chosen on an LLM-annotated dev set (740 sentences) instead of the silver dev set.
 - NER-18 test: 72.67 F (0.4.1: 65.75); 3 seeds of the recipe 73.13 ± 0.58 (0.4.1's recipe: 65.09). The largest gains are in the rare labels: LAW, LANGUAGE, PRODUCT, WORK_OF_ART and NORP.
 - The human-annotated 3-label test sets hold or improve: NERGRIT +3.1, NER UI +1.1, NER UGM +0.5, Luthfi +2.1, NERP +1.2 against 0.4.1 (3-seed recipe means: +1.1, +1.7, +0.1, +1.6, −0.2).
 - Tagging, lemmas and parsing are unchanged (same UD model as 0.4.1).

@@ -294,7 +294,7 @@ model-index:
       name: NER F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test
       name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
@@ -364,7 +364,7 @@ model-index:
       name: CARDINAL F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test-pud
       name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
@@ -564,7 +564,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 
 ## Results
 
-All scores are in % on frozen test sets that were never used for training or model selection (the vector table size was chosen on GSD dev, a Claude-annotated NER dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
+All scores are in % on frozen test sets that were never used for training or model selection (the vector table size was chosen on GSD dev, an LLM-annotated NER dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
@@ -635,7 +635,7 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Changes in 0.1.0
 
-First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): Claude-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
+First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): LLM-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
 
 ## Source
 

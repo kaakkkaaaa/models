@@ -294,7 +294,7 @@ model-index:
       name: NER F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test
       name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
@@ -364,7 +364,7 @@ model-index:
       name: CARDINAL F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test-pud
       name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
@@ -564,7 +564,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 
 ## Results
 
-All scores are in % on frozen test sets that were never used for training or model selection (NER models are chosen on a Claude-annotated dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
+All scores are in % on frozen test sets that were never used for training or model selection (NER models are chosen on an LLM-annotated dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
@@ -636,11 +636,11 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Changes in 0.2.0
 
-The UD components (tagging, lemmas, parsing) and the NER component are now all trained with the word vectors, from a tok2vec pretrained with them (`spacy pretrain`, character objective, one pass over the same Wikipedia + Indo4B text). 0.1.0 had kept the small model's UD components, because training them with the vectors but without pretraining cost 0.6 LAS. Chosen on the dev sets (GSD dev LAS 74.59 → 75.12, Claude-annotated NER dev 74.10 → 75.02, human NER dev splits 77.63 → 77.75, over 3 seeds), then scored once on the frozen tests: LAS +0.5 to +0.7 on all three UD test sets, both 18-label NER tests +1.3 and +2.6, the human-annotated NER tests +0.5 on average (NERGRIT −1.2). Same data, size and speed as 0.1.0.
+The UD components (tagging, lemmas, parsing) and the NER component are now all trained with the word vectors, from a tok2vec pretrained with them (`spacy pretrain`, character objective, one pass over the same Wikipedia + Indo4B text). 0.1.0 had kept the small model's UD components, because training them with the vectors but without pretraining cost 0.6 LAS. Chosen on the dev sets (GSD dev LAS 74.59 → 75.12, LLM-annotated NER dev 74.10 → 75.02, human NER dev splits 77.63 → 77.75, over 3 seeds), then scored once on the frozen tests: LAS +0.5 to +0.7 on all three UD test sets, both 18-label NER tests +1.3 and +2.6, the human-annotated NER tests +0.5 on average (NERGRIT −1.2). Same data, size and speed as 0.1.0.
 
 ## Changes in 0.1.0
 
-First release. It is `id_core_news_sm` 0.6.1 with a NER component retrained with the word vectors, on the same data. The NER data is the older NER datasets plus 6,675 Claude-annotated sentences. The model was chosen on the Claude-annotated dev set (73.74 → 74.10 over 3 seeds) and on the human-annotated NER dev splits (76.43 → 77.63). Training the UD components with the vectors instead of the pretrained tok2vec cost 0.6 LAS, so they are kept from `id_core_news_sm` 0.6.1. For the small model's version history, see its model card.
+First release. It is `id_core_news_sm` 0.6.1 with a NER component retrained with the word vectors, on the same data. The NER data is the older NER datasets plus 6,675 LLM-annotated sentences. The model was chosen on the LLM-annotated dev set (73.74 → 74.10 over 3 seeds) and on the human-annotated NER dev splits (76.43 → 77.63). Training the UD components with the vectors instead of the pretrained tok2vec cost 0.6 LAS, so they are kept from `id_core_news_sm` 0.6.1. For the small model's version history, see its model card.
 
 ## Source
 

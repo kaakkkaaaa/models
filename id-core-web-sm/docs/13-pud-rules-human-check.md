@@ -3,7 +3,7 @@
 Three follow-ups to [12](12-ner18-claude-data.md):
 1. The remaining NER-18 test batch is annotated.
 2. The rule component's date and number spans now follow guideline v0.2.
-3. A sample is prepared so a human can check the Claude-annotated test set.
+3. A sample is prepared so a human can check the LLM-annotated test set.
 
 ## 1. NER-18 test, batch 3: UD Indonesian-PUD
 
@@ -23,7 +23,7 @@ It is kept as a separate test file (`corpus/ner/ner18-test-pud.spacy`, `weasel r
 | 0.5.0 recipe | 73.13 | 65.47 |
 | 0.6.0 recipe | 75.89 | **70.37** |
 
-The gains from the Claude-annotated training data carry over to translated text: +9.2 from 0.4.1 to 0.6.0 on PUD. PUD scores lower overall, as the UD parsing scores do. The text is a different domain, and it has more foreign names and fewer number and date expressions.
+The gains from the LLM-annotated training data carry over to translated text: +9.2 from 0.4.1 to 0.6.0 on PUD. PUD scores lower overall, as the UD parsing scores do. The text is a different domain, and it has more foreign names and fewer number and date expressions.
 
 ## 2. Rules aligned with guideline v0.2
 
@@ -62,12 +62,12 @@ The human-annotated 3-label test sets and the UD scores are identical to 0.6.0.
 
 ## 3. Human-check packet
 
-The Claude-annotated test sets have not been checked by a human, and [12 §6](12-ner18-claude-data.md#6-second-batch-and-release-060) showed how a Claude-only evaluation can mislead. `annotation/ner-test/human-check/` holds a 100-sentence sample (277 Claude entities) from the 200 double-annotation sentences of batches 1–2:
+The LLM-annotated test sets have not been checked by a human, and [12 §6](12-ner18-claude-data.md#6-second-batch-and-release-060) showed how a Claude-only evaluation can mislead. `annotation/ner-test/human-check/` holds a 100-sentence sample (277 Claude entities) from the 200 double-annotation sentences of batches 1–2:
 - an empty file for blind annotation in Doccano or Label Studio;
 - a pre-filled file for a faster review;
 - Claude's labels, for the comparison.
 
-The README there explains both options and the `ner_annotations.py agreement` command. Blind annotation takes about 20–30 minutes. The check is optional. Claude annotation is acceptable for this research model, as long as the 18-label scores keep the "Claude-annotated, not human-verified" label. The packet is there for anyone who wants to cite those scores as human-level accuracy.
+The README there explains both options and the `ner_annotations.py agreement` command. Blind annotation takes about 20–30 minutes. The check is optional. Claude annotation is acceptable for this research model, as long as the 18-label scores keep the "LLM-annotated, not human-verified" label. The packet is there for anyone who wants to cite those scores as human-level accuracy.
 
 ## 4. Retraining on v0.2 rule labels (not released)
 

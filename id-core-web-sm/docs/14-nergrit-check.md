@@ -62,7 +62,7 @@ No gain on the Claude dev set, and a loss on the human average, mostly on NERGRI
 - Annotated by Claude in one pass with a self-review, like the other training batches.
 - Result: 8,698 entities (PRODUCT 862, ORG 1,454, WORK_OF_ART 1,043, EVENT 498, LAW 266), in `annotation/ner-claude/train3/wiki-targeted2.claude.jsonl`. One `Insya Allah` was set to O, as in the test sets.
 
-With it there are 8,675 Claude-annotated training sentences.
+With it there are 8,675 LLM-annotated training sentences.
 
 **Dev sets** (3 seeds, NER trained on `build-ner18-v02` old data plus all Claude batches, rules v0.2):
 
@@ -78,8 +78,8 @@ On the Claude dev set, the gain came from the targeted labels: PRODUCT 35.8 → 
 
 | Test set | 0.6.1 recipe | With batch 3 |
 |---|---:|---:|
-| NER-18 batches 1–2 (Claude-annotated) | 76.81 ± 0.12 | 76.69 ± 0.57 |
-| NER-18 PUD (Claude-annotated) | 71.31 ± 0.67 | 72.30 ± 0.28 |
+| NER-18 batches 1–2 (LLM-annotated) | 76.81 ± 0.12 | 76.69 ± 0.57 |
+| NER-18 PUD (LLM-annotated) | 71.31 ± 0.67 | 72.30 ± 0.28 |
 | NERGRIT / NER UI / NER UGM / Luthfi / NERP (human) | 67.43 / 84.64 / 77.12 / 72.34 / 73.00 | 67.25 / 84.82 / 75.84 / 72.81 / 72.30 |
 
 NER-18 by label:

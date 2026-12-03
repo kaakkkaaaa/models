@@ -1,4 +1,4 @@
-# Claude-annotated NER dev and training data
+# LLM-annotated NER dev and training data
 
 18-label NER annotations by Claude (Anthropic), **not human-verified**. They follow the guideline in [docs/03-ner-guideline.md](../../docs/03-ner-guideline.md) (v0.2). How they were made, and what they do for the model: [docs/12-ner18-claude-data.md](../../docs/12-ner18-claude-data.md).
 

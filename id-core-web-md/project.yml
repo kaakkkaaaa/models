@@ -28,7 +28,7 @@ commands:
     outputs: ["${vars.vectors}"]
 
   - name: seeds-md
-    help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 Claude-annotated sentences)"
+    help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 LLM-annotated sentences)"
     script:
       - "python scripts/seed_runs.py train ud-md configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors ${vars.vectors} --jobs 3"
       - "python scripts/seed_runs.py train ner-md configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors ${vars.vectors} --jobs 3"

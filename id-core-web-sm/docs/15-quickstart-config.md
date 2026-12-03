@@ -48,8 +48,8 @@ Full tables, with standard deviations and per-label NER-18 scores: [`metrics/see
 | PUD UPOS / LAS | **93.07 / 67.06** | 90.93 / 61.74 | 92.25 / 64.34 |
 | PUD sentence F | 90.23 | **91.02** | **91.02** |
 | PUD lemma (case-insensitive) | 92.10 | 91.72 | **93.29** |
-| NER-18 batches 1–2, 18 labels (Claude-annotated) | **76.81** | 73.45 | 74.82 |
-| NER-18 PUD, translated (Claude-annotated) | **71.31** | 68.86 | 69.77 |
+| NER-18 batches 1–2, 18 labels (LLM-annotated) | **76.81** | 73.45 | 74.82 |
+| NER-18 PUD, translated (LLM-annotated) | **71.31** | 68.86 | 69.77 |
 | NERGRIT / NER UI / NER UGM | **67.43 / 84.64 / 77.12** | 64.24 / 84.21 / 76.37 | 64.15 / 84.23 / 76.21 |
 | Luthfi / NERP | **72.34 / 73.00** | 71.42 / 70.73 | 72.32 / 69.96 |
 | Average of the five human sets | **74.91** | 73.39 | 73.38 |

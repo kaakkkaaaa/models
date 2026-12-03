@@ -1,6 +1,6 @@
-# Human check of the Claude-annotated NER-18 test set
+# Human check of the LLM-annotated NER-18 test set
 
-The NER-18 test set ([docs/11](../../../docs/11-ner18-test.md)) was annotated by Claude, not by humans. This folder holds a **100-sentence sample** for a human check. The sentences are drawn at random (seed 0) from the 200 double-annotation sentences of batches 1–2. The check measures how far Claude's labels are from a human's. **It is optional:** Claude annotation is acceptable for this research model, and the 18-label scores are reported as "Claude-annotated, not human-verified". Do the check only if you want to cite those scores as human-level accuracy.
+The NER-18 test set ([docs/11](../../../docs/11-ner18-test.md)) was annotated by Claude, not by humans. This folder holds a **100-sentence sample** for a human check. The sentences are drawn at random (seed 0) from the 200 double-annotation sentences of batches 1–2. The check measures how far Claude's labels are from a human's. **It is optional:** Claude annotation is acceptable for this research model, and the 18-label scores are reported as "LLM-annotated, not human-verified". Do the check only if you want to cite those scores as human-level accuracy.
 
 | File | Contents |
 |---|---|
@@ -31,7 +31,7 @@ Import `sample-doccano.jsonl`, correct whatever is wrong, export it to `human-B.
 
 ## What to do with the result
 
-- **Agreement ≥ 0.90:** the Claude-annotated scores can be read as close to human-quality labels. Note the figure in docs/11.
+- **Agreement ≥ 0.90:** the LLM-annotated scores can be read as close to human-quality labels. Note the figure in docs/11.
 - **Lower:** look at which labels disagree (the `agreement` output is per label). Settle the disagreements as new guideline decisions in docs/03. Then either fix the test set or report the 18-label scores with that uncertainty.
 
 Please keep the human files in this folder, so the comparison can be rerun.

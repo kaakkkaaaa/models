@@ -1,8 +1,8 @@
 # 11 · The NER-18 test set, annotated by Claude
 
-The 18-label NER test set planned in [04](04-test-sets.md) is now annotated: UD GSD test and CSUI test (batches 1 and 2), **931 sentences and 2,675 entities**. The user chose not to wait for human annotators. Instead, Claude annotated it, following the protocol in [04](04-test-sets.md): independent first passes, a blind second pass for agreement, and a reviewer who checks every sentence.
+The 18-label NER test set planned in [04](04-test-sets.md) is now annotated: UD GSD test and CSUI test (batches 1 and 2), **931 sentences and 2,675 entities**. The user chose not to wait for human annotators. Instead, an LLM annotated it, following the protocol in [04](04-test-sets.md): independent first passes, a blind second pass for agreement, and a reviewer who checks every sentence.
 
-**It is not human-verified.** Every score on it is reported as "NER-18 test (Claude-annotated)". It is a frozen test set like the others: it is never used for training, model selection or rule writing. If humans review it later, everything is re-scored.
+**It is not human-verified.** Every score on it is reported as "NER-18 test (LLM-annotated)". It is a frozen test set like the others: it is never used for training, model selection or rule writing. If humans review it later, everything is re-scored.
 
 Batch 3 (PUD, 1,000 translated sentences) was annotated later and is kept as a separate test file ([13](13-pud-rules-human-check.md)).
 

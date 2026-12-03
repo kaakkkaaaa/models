@@ -15,7 +15,7 @@ Wikipedia + truecased Indo4B (docs/08-pretraining.md); listed as sources.
 --rules-conventions: span conventions of the id_rule_ner component (scripts/id_rules.py); v0.2 follows
   guideline v0.2 (D1, D14, D15). Default v0.1, as in releases up to 0.6.0.
 --claude-ner: the NER model was trained with UD train sentences annotated with 18 labels by Claude
-  (docs/12-ner18-claude-data.md); listed as a source. --claude-ner-wiki: also the Claude-annotated
+  (docs/12-ner18-claude-data.md); listed as a source. --claude-ner-wiki: also the LLM-annotated
   Wikipedia sentences (from 0.6.0 on).
 
 Result (same layout as en_core_web_sm):
