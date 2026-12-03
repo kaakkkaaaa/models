@@ -9,7 +9,6 @@ vars:
   vectors: "assets/id-cc300-p20k"
   lemma_data: "corpus/lemma/lemma_data.json"
   version: "0.2.0"   # the release that package and push-hf build
-  lg_version: "0.1.0"   # the id_core_news_lg release that package-lg and push-hf-lg build
   init_tok2vec: "training/pretrain/wiki-indo4b-md.bin"   # PretrainCharacters with static vectors, 1 pass over variant B (configs/pretrain-md.cfg)
 
 directories: ["assets", "configs", "metrics", "training"]
@@ -27,14 +26,6 @@ commands:
       - "python -m spacy init vectors id assets/cc.id.300.vec.gz ${vars.vectors} --truncate 500000 --prune 20000 --name id_cc300_p20k"
     deps: ["assets/cc.id.300.vec.gz"]
     outputs: ["${vars.vectors}"]
-
-  - name: vectors-lg
-    help: "Larger vector tables for an lg-style comparison, same 500,000 words: 100,000 rows (pruned like vectors) and all 500,000 rows (no pruning, like en_core_web_lg)"
-    script:
-      - "python -m spacy init vectors id assets/cc.id.300.vec.gz assets/id-cc300-p100k --truncate 500000 --prune 100000 --name id_cc300_p100k"
-      - "python -m spacy init vectors id assets/cc.id.300.vec.gz assets/id-cc300-t500k --truncate 500000 --name id_cc300_t500k"
-    deps: ["assets/cc.id.300.vec.gz"]
-    outputs: ["assets/id-cc300-p100k", "assets/id-cc300-t500k"]
 
   - name: seeds-md
     help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 Claude-annotated sentences)"
@@ -79,46 +70,6 @@ commands:
     deps: ["training/pretrain/wiki-indo4b-md.bin", "assets/id-cc300-p20k", "configs/ud-udtok-md.cfg", "configs/ner-udtok-md.cfg"]
     outputs: ["metrics/dev/ner-claude-dev-pipe-mdp-s0.json", "metrics/dev/ud-gsd-dev-mdp-s0.json"]
 
-  - name: seeds-lg-t500k
-    help: "MANUAL, ~1 h: like seeds-md-pretrain, but with the 500,000-row vector table (assets/id-cc300-t500k) and the tok2vec pretrained with it; seeds 0-2, dev sets only"
-    script:
-      - "python scripts/seed_runs.py train ud-mdt500k configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors assets/id-cc300-t500k --init-tok2vec training/pretrain/wiki-indo4b-t500k.bin --jobs 3"
-      - "python scripts/seed_runs.py train ner-mdt500k configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors assets/id-cc300-t500k --init-tok2vec training/pretrain/wiki-indo4b-t500k.bin --jobs 3"
-      - "python scripts/assemble.py training/seeds/ud-mdt500k-s0/model-best training/seeds/ner-mdt500k-s0/model-best training/seeds/pipe-mdt500k-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python scripts/assemble.py training/seeds/ud-mdt500k-s1/model-best training/seeds/ner-mdt500k-s1/model-best training/seeds/pipe-mdt500k-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python scripts/assemble.py training/seeds/ud-mdt500k-s2/model-best training/seeds/ner-mdt500k-s2/model-best training/seeds/pipe-mdt500k-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python -m spacy evaluate training/seeds/pipe-mdt500k-s0 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdt500k-s0.json"
-      - "python -m spacy evaluate training/seeds/pipe-mdt500k-s1 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdt500k-s1.json"
-      - "python -m spacy evaluate training/seeds/pipe-mdt500k-s2 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdt500k-s2.json"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s0 metrics/dev/ner-claude-dev-pipe-mdt500k-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s0 metrics/dev/ner-human-dev-pipe-mdt500k-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s1 metrics/dev/ner-claude-dev-pipe-mdt500k-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s1 metrics/dev/ner-human-dev-pipe-mdt500k-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s2 metrics/dev/ner-claude-dev-pipe-mdt500k-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s2 metrics/dev/ner-human-dev-pipe-mdt500k-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-    deps: ["training/pretrain/wiki-indo4b-t500k.bin", "assets/id-cc300-t500k", "configs/ud-udtok-md.cfg", "configs/ner-udtok-md.cfg"]
-    outputs: ["metrics/dev/ner-claude-dev-pipe-mdt500k-s0.json", "metrics/dev/ud-gsd-dev-mdt500k-s0.json"]
-
-  - name: seeds-lg-p100k
-    help: "MANUAL, ~1 h: like seeds-md-pretrain, but with the 100,000-row vector table (assets/id-cc300-p100k) and the tok2vec pretrained with it; seeds 0-2, dev sets only"
-    script:
-      - "python scripts/seed_runs.py train ud-mdp100k configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors assets/id-cc300-p100k --init-tok2vec training/pretrain/wiki-indo4b-p100k.bin --jobs 3"
-      - "python scripts/seed_runs.py train ner-mdp100k configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors assets/id-cc300-p100k --init-tok2vec training/pretrain/wiki-indo4b-p100k.bin --jobs 3"
-      - "python scripts/assemble.py training/seeds/ud-mdp100k-s0/model-best training/seeds/ner-mdp100k-s0/model-best training/seeds/pipe-mdp100k-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python scripts/assemble.py training/seeds/ud-mdp100k-s1/model-best training/seeds/ner-mdp100k-s1/model-best training/seeds/pipe-mdp100k-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python scripts/assemble.py training/seeds/ud-mdp100k-s2/model-best training/seeds/ner-mdp100k-s2/model-best training/seeds/pipe-mdp100k-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "python -m spacy evaluate training/seeds/pipe-mdp100k-s0 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdp100k-s0.json"
-      - "python -m spacy evaluate training/seeds/pipe-mdp100k-s1 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdp100k-s1.json"
-      - "python -m spacy evaluate training/seeds/pipe-mdp100k-s2 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/dev/ud-gsd-dev-mdp100k-s2.json"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s0 metrics/dev/ner-claude-dev-pipe-mdp100k-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s0 metrics/dev/ner-human-dev-pipe-mdp100k-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s1 metrics/dev/ner-claude-dev-pipe-mdp100k-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s1 metrics/dev/ner-human-dev-pipe-mdp100k-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s2 metrics/dev/ner-claude-dev-pipe-mdp100k-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s2 metrics/dev/ner-human-dev-pipe-mdp100k-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-    deps: ["training/pretrain/wiki-indo4b-p100k.bin", "assets/id-cc300-p100k", "configs/ud-udtok-md.cfg", "configs/ner-udtok-md.cfg"]
-    outputs: ["metrics/dev/ner-claude-dev-pipe-mdp100k-s0.json", "metrics/dev/ud-gsd-dev-mdp100k-s0.json"]
-
   - name: test-md-pretrain
     help: "Frozen tests, scored once after the dev-set choice (seeds 0-2): pipe-mdp (UD and NER both from ${vars.init_tok2vec}) and pipe-hybp (UD of id_core_news_sm 0.6.1 + the pretrained NER), against the 0.1.0 hybrid; metrics/seeds/summary-pretrain-md.md"
     script:
@@ -136,21 +87,6 @@ commands:
       - "python scripts/seed_runs.py summarize metrics/seeds/summary-pretrain-md.md pipe-hyb pipe-mdp pipe-hybp"
     deps: ["training/seeds/ner-mdp-s0/model-best", "training/seeds/pipe-mdp-s0"]
     outputs: ["metrics/seeds/summary-pretrain-md.md"]
-
-  - name: test-lg
-    help: "Frozen tests, scored once after the dev-set choice (seeds 0-2): pipe-mdp100k and pipe-mdt500k (100,000- and 500,000-row vector tables) against 0.2.0 (pipe-mdp); metrics/seeds/summary-lg.md"
-    script:
-      - "python scripts/seed_runs.py evaluate pipe-mdp100k"
-      - "python scripts/seed_runs.py evaluate pipe-mdt500k"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s0 metrics/test-pud/pipe-mdp100k-s0.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s1 metrics/test-pud/pipe-mdp100k-s1.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdp100k-s2 metrics/test-pud/pipe-mdp100k-s2.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s0 metrics/test-pud/pipe-mdt500k-s0.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s1 metrics/test-pud/pipe-mdt500k-s1.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/seeds/pipe-mdt500k-s2 metrics/test-pud/pipe-mdt500k-s2.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/seed_runs.py summarize metrics/seeds/summary-lg.md pipe-mdp pipe-mdp100k pipe-mdt500k"
-    deps: ["training/seeds/pipe-mdp100k-s0", "training/seeds/pipe-mdt500k-s0"]
-    outputs: ["metrics/seeds/summary-lg.md"]
 
   - name: assemble-0.1.0
     help: "id_core_news_md 0.1.0: the UD model of id_core_news_sm 0.6.1 + the seed-0 vectors NER model + lemma fallback + rules v0.2, scored on the frozen tests"
@@ -200,34 +136,3 @@ commands:
     script:
       - "python scripts/package_hf.py push training/id_core_news_md-${vars.version} ${vars.version} firqaaa/id_core_news_md model-card/README.md --name core_news_md"
     deps: ["packages/id_core_news_md-${vars.version}", "model-card/README.md"]
-
-  - name: assemble-lg-0.1.0
-    help: "id_core_news_lg 0.1.0: like md 0.2.0, but with all 500,000 vectors (assets/id-cc300-t500k, no pruning) and the tok2vec pretrained with them; seed 0, + lemma fallback + rules v0.2, scored on the frozen tests"
-    script:
-      - "python scripts/assemble.py training/seeds/ud-mdt500k-s0/model-best training/seeds/ner-mdt500k-s0/model-best training/id_core_news_lg-0.1.0 --with-idn --pretrained --claude-ner-wiki --version 0.1.0 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
-      - "mkdir -p metrics/lg-v0.1.0"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/lg-v0.1.0/pipeline-gsd-test.json"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/lg-v0.1.0/pipeline-csui-test.json"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/lg-v0.1.0/pipeline-pud-test.json"
-      - "python scripts/evaluate_lemma.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-ner18-test-pud.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-ner18-dev.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/lg-v0.1.0/pipeline-human-dev.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-    deps: ["training/seeds/ud-mdt500k-s0/model-best", "training/seeds/ner-mdt500k-s0/model-best", "corpus/lemma/lemma_data.json"]
-    outputs: ["training/id_core_news_lg-0.1.0", "metrics/lg-v0.1.0/pipeline-gsd-test.json"]
-
-  - name: package-lg
-    help: "Build the id_core_news_lg ${vars.lg_version} wheel (custom tokenizer, rules and lemma fallback bundled)"
-    script:
-      - "python scripts/package_hf.py build training/id_core_news_lg-${vars.lg_version} ${vars.lg_version} metrics/lg-v${vars.lg_version}/pipeline-gsd-test.json --name core_news_lg"
-    deps: ["training/id_core_news_lg-${vars.lg_version}"]
-    outputs: ["packages/id_core_news_lg-${vars.lg_version}"]
-
-  - name: push-hf-lg
-    help: "MANUAL, needs `hf auth login`: release to firqaaa/id_core_news_lg (created if missing, same visibility as id_core_news_sm)"
-    script:
-      - "python scripts/package_hf.py push training/id_core_news_lg-${vars.lg_version} ${vars.lg_version} firqaaa/id_core_news_lg model-card-lg/README.md --name core_news_lg"
-    deps: ["packages/id_core_news_lg-${vars.lg_version}", "model-card-lg/README.md"]
