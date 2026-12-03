@@ -28,7 +28,7 @@ The run names (`ud-mdt500k`, `ner-mdt500k`, `pipe-mdt500k`, and `mdp100k` for th
 | Pipeline size on disk | 54 MB | 146 MB | 605 MB |
 | GSD dev UPOS / LAS | 93.03 / 75.12 | 93.13 / 75.28 | 93.10 / 74.88 |
 | GSD dev sentence F | 87.43 | 87.31 | **89.48** |
-| NER, Claude dev set | 75.02 | 76.80 | **77.22** |
+| NER, LLM-annotated dev set | 75.02 | 76.80 | **77.22** |
 | NER, human dev splits (average) | 77.75 | 79.16 | **79.87** |
 
 Both were then scored once on the frozen tests (`test-lg`, [`metrics/seeds/summary-lg.md`](metrics/seeds/summary-lg.md)), 3 seeds:
@@ -38,7 +38,7 @@ Both were then scored once on the frozen tests (`test-lg`, [`metrics/seeds/summa
 | GSD LAS / sentence F | 76.21 / 87.03 | 76.01 / 86.73 | 75.86 / 88.16 |
 | CSUI LAS / sentence F | 70.44 / 86.07 | 70.64 / 87.40 | 71.54 / 85.59 |
 | PUD LAS / sentence F | 67.59 / 91.63 | 67.37 / 91.73 | 66.99 / 90.00 |
-| NER-18, batches 1–2 / PUD (Claude-annotated) | 79.37 / 75.96 | 80.35 / 76.66 | **81.09 / 76.80** |
+| NER-18, batches 1–2 / PUD (LLM-annotated) | 79.37 / 75.96 | 80.35 / 76.66 | **81.09 / 76.80** |
 | NERGRIT / NER UI / NER UGM | 68.32 / 87.46 / 77.55 | 70.00 / 87.24 / 76.78 | 70.53 / 87.90 / 77.51 |
 | Luthfi / NERP | 76.13 / 73.31 | 76.97 / 75.62 | 77.56 / 76.88 |
 | Average of the five human NER sets | 76.55 | 77.32 | **78.08** |

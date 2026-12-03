@@ -294,10 +294,10 @@ model-index:
       name: NER F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test
-      name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by Claude, not human-verified'
+      name: 'NER-18 test: UD Indonesian-GSD and -CSUI r2.19 test sentences (931), annotated by an LLM, not human-verified'
     metrics:
     - type: precision
       value: 0.8330
@@ -364,10 +364,10 @@ model-index:
       name: CARDINAL F1
   - task:
       type: token-classification
-      name: NER, 18 OntoNotes labels (Claude-annotated test set, not human-verified)
+      name: NER, 18 OntoNotes labels (LLM-annotated test set, not human-verified)
     dataset:
       type: ner18-test-pud
-      name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by Claude, not human-verified'
+      name: 'NER-18 test, batch 3: UD Indonesian-PUD r2.19 test sentences (1,000, translated), annotated by an LLM, not human-verified'
     metrics:
     - type: precision
       value: 0.7914
@@ -564,7 +564,7 @@ The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), t
 
 ## Results
 
-All scores are in % on frozen test sets that were never used for training or model selection (the vector table size was chosen on GSD dev, a Claude-annotated NER dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
+All scores are in % on frozen test sets that were never used for training or model selection (the vector table size was chosen on GSD dev, an LLM-annotated NER dev set and the human-annotated dev splits of the NER sets below). Evaluation is on raw text, so the pipeline's own tokenizer is included, which is how `en_core_web_sm` is reported.
 
 **Tagging, lemmas and parsing** (UD r2.19 test sets):
 
@@ -590,7 +590,7 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 
 Single-run NER scores vary by about ±1–2 F; NERGRIT varies most (±2.4 over 3 seeds), and the released seed is the lowest of the three on it.
 
-**All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by Claude (Anthropic's model), not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
+**All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by an LLM, not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
 
 | | F1 |
 |---|---:|
@@ -618,7 +618,7 @@ LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 | spaCy lookup tables (`spacy-lookups-data`) | Tokenizer word list; lemma fallback (Indonesian lemma lookup table) | MIT |
 | Indonesian Wikipedia, 2023-11-01 dump (105M words, filtered) | tok2vec pretraining (raw text, no labels) | CC BY-SA 3.0 / GFDL |
 | Indo4B (IndoNLU): 99M words sampled from web, news and subtitle text, truecased | tok2vec pretraining (raw text, no labels) | Stated CC0 by SEACrowd; the texts themselves are third-party |
-| 4,675 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by Claude (Anthropic), not human-verified | NER training (2,000 since 0.5.0, all since 0.6.0) | CC BY-SA 4.0 (the UD text's licence) |
+| 4,675 UD Indonesian-GSD and -CSUI train sentences, annotated with the 18 labels by an LLM, not human-verified | NER training (2,000 since 0.5.0, all since 0.6.0) | CC BY-SA 4.0 (the UD text's licence) |
 | 2,000 Indonesian Wikipedia sentences picked for rare labels, annotated the same way | NER training (since 0.6.0) | CC BY-SA 3.0 / 4.0 |
 | Qwen3 8B (local, via Ollama) | Classified ~3,000 span types already marked in NERP as ORG / PRODUCT / EVENT / WORK_OF_ART / DATE | Labels only; no model text is in the pipeline |
 
@@ -628,14 +628,14 @@ Test sentences from every frozen test set were removed from all training data, i
 
 - **Size.** A 324 MB wheel (605 MB installed), 9 times `id_core_news_md`'s, for +1.5 F on the human-annotated NER tests and +1.7 on the 18-label test (3-seed means). Parsing is no better. If NER matters less than size, use `id_core_news_md`.
 - **PRODUCT, WORK_OF_ART, LAW and EVENT are unreliable** (37.0–48.4 F on the NER-18 test), and NORP, FAC and LOC are weak (60.0, 62.3, 64.5). ORG (72.8) is the weakest of the frequent labels.
-- The NER-18 test and dev sets, and 6,675 training sentences, were annotated by Claude, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
+- The NER-18 test and dev sets, and 6,675 training sentences, were annotated by an LLM, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
 
 ## Changes in 0.1.0
 
-First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): Claude-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
+First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): LLM-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
 
 ## Source
 

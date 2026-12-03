@@ -46,7 +46,7 @@ Mean ± standard deviation over seeds 0, 1, 2, 3, 4; all scores in %.
 | Luthfi Wikipedia gold | 72.22 ± 0.46 | 72.21 ± 0.48 |
 | NERP (truecased) | 72.73 ± 1.22 | 72.73 ± 1.22 |
 
-### NER-18 test (18 labels; Claude-annotated, not human-verified)
+### NER-18 test (18 labels; LLM-annotated, not human-verified)
 
 | | pipe-callf | pipe-callf-pvud |
 |---|---:|---:|

@@ -28,7 +28,7 @@ commands:
     outputs: ["${vars.vectors}"]
 
   - name: seeds-md
-    help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 Claude-annotated sentences)"
+    help: "MANUAL, ~30 min: UD and NER with static vectors (no pretrained tok2vec), seeds 0-2, on the data of id_core_news_sm 0.6.1 (UD: GSD+CSUI+IDN with normalised lemma casing; NER: old sets + 6,675 LLM-annotated sentences)"
     script:
       - "python scripts/seed_runs.py train ud-md configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors ${vars.vectors} --jobs 3"
       - "python scripts/seed_runs.py train ner-md configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors ${vars.vectors} --jobs 3"
@@ -36,7 +36,7 @@ commands:
     outputs: ["training/seeds/ner-md-s0/model-best", "training/seeds/ud-md-s0/model-best"]
 
   - name: hybrid-md
-    help: "Assemble the hybrid (UD models of id_core_news_sm 0.6.1 + the vectors NER models, rules v0.2) for seeds 0-2 and score the Claude dev set and the human NER dev splits"
+    help: "Assemble the hybrid (UD models of id_core_news_sm 0.6.1 + the vectors NER models, rules v0.2) for seeds 0-2 and score the LLM-annotated dev set and the human NER dev splits"
     script:
       - "python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s0/model-best training/seeds/ner-md-s0/model-best training/seeds/pipe-hyb-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
       - "python scripts/assemble.py ../id-core-web-sm/training/seeds/ud-lem-s1/model-best training/seeds/ner-md-s1/model-best training/seeds/pipe-hyb-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
@@ -51,7 +51,7 @@ commands:
     outputs: ["metrics/dev/ner-claude-dev-pipe-hyb-s0.json"]
 
   - name: seeds-md-pretrain
-    help: "MANUAL, ~1 h: UD and NER with static vectors AND the tok2vec pretrained with them (${vars.init_tok2vec}), seeds 0-2; assembled like hybrid-md (rules v0.2) and scored on GSD dev, the Claude dev set and the human NER dev splits"
+    help: "MANUAL, ~1 h: UD and NER with static vectors AND the tok2vec pretrained with them (${vars.init_tok2vec}), seeds 0-2; assembled like hybrid-md (rules v0.2) and scored on GSD dev, the LLM-annotated dev set and the human NER dev splits"
     script:
       - "python scripts/seed_runs.py train ud-mdp configs/ud-udtok-md.cfg corpus/ud-exp/idn-udcase corpus/ud/gsd-dev.udcase.spacy --vectors ${vars.vectors} --init-tok2vec ${vars.init_tok2vec} --jobs 3"
       - "python scripts/seed_runs.py train ner-mdp configs/ner-udtok-md.cfg corpus/ner18-exp2/allf corpus/ner18-exp2/dev --vectors ${vars.vectors} --init-tok2vec ${vars.init_tok2vec} --jobs 3"

@@ -116,11 +116,11 @@ Both runs continue from B's weights (`wiki-indo4b-pass1.bin`) for one more pass 
 | NER: NER UGM | 77.12 | 75.56 | 76.45 |
 | NER: Luthfi (Wikipedia gold) | 72.34 | 72.85 | 73.83 |
 | NER: NERP (truecased) | 73.00 | 72.56 | 72.45 |
-| NER-18 test (Claude-annotated) | 75.89 | 75.81 | **76.95** |
-| NER-18 dev (Claude-annotated) | 72.75 | 72.54 | **74.14** |
+| NER-18 test (LLM-annotated) | 75.89 | 75.81 | **76.95** |
+| NER-18 dev (LLM-annotated) | 72.75 | 72.54 | **74.14** |
 
 - **Second pass: no gain.** LAS moves by −0.2 to +0.4, and sentence F drops on GSD (−2.0, with a seed spread of ±1.7) and PUD (−1.1). NER is flat or slightly down. As with Wikipedia ×2, more of the same objective adds little.
-- **Vectors: mixed.** CSUI (news) gains +1.2 LAS and +1.4 sentence F, and both Claude-annotated NER sets gain (+1.1 test, +1.4 dev). But the human-annotated NER tests mostly drop (NERGRIT −1.8, NER UI −0.7, UGM −0.7), and GSD LAS is −0.2. Every NER change is under the ~2 F points a 3-seed comparison can resolve.
+- **Vectors: mixed.** CSUI (news) gains +1.2 LAS and +1.4 sentence F, and both LLM-annotated NER sets gain (+1.1 test, +1.4 dev). But the human-annotated NER tests mostly drop (NERGRIT −1.8, NER UI −0.7, UGM −0.7), and GSD LAS is −0.2. Every NER change is under the ~2 F points a 3-seed comparison can resolve.
 - Neither is adopted; the release keeps pass 1.
 
 **UD only, 5 seeds (not adopted either).** To check the CSUI gain, `weasel run seeds-pretrain-ud` trains UD from the vectors weights and keeps NER on pass 1 (`pipe-callf-pvud`), against the current recipe, with seeds 0-4 for both ([`metrics/seeds/summary-pretrain-ud.md`](../metrics/seeds/summary-pretrain-ud.md)):

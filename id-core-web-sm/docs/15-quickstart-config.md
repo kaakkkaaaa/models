@@ -9,7 +9,7 @@ Would spaCy's own quickstart config (efficiency, CPU, no vectors) do as well as 
 - **the tagger is removed**: the UD data has no XPOS (the treebanks' tagsets differ), so it would have no labels;
 - one pipeline with one shared tok2vec: morphologizer, trainable lemmatizer, parser, NER;
 - trained on the 0.6.1 training data, UD and NER together (`corpus/quickstart/`). UD docs carry no entity annotation and NER docs no POS, lemma or trees; spaCy treats both as missing, not as negative;
-- the dev set is GSD dev plus the Claude NER dev set, with score weights split between UD and NER;
+- the dev set is GSD dev plus the LLM-annotated NER dev set, with score weights split between UD and NER;
 - seeds 0–2, `weasel run seeds-quickstart` (about 45 minutes on the Mac). Training stopped early (patience) at 8,200–9,600 steps.
 
 **Three pipelines compared:**
@@ -30,7 +30,7 @@ What differs between `pipe-sm061` and `pipe-qsw` is therefore only the training:
 | GSD dev lemma | **96.58** | 93.09 | 95.13 |
 | GSD dev LAS | **74.59** | 68.97 | 71.51 |
 | GSD dev sentence F | **88.94** | 83.68 | 83.18 |
-| NER, Claude dev set | **73.74** | 69.07 | 69.64 |
+| NER, LLM-annotated dev set | **73.74** | 69.07 | 69.64 |
 | NER, human dev: NERGRIT / NER UI / NER UGM / NERP | **70.87 / 86.11 / 74.65 / 74.11** | 69.17 / 83.93 / 73.66 / 72.99 | 68.51 / 83.80 / 73.59 / 72.06 |
 | NER, human dev average | **76.43** | 74.94 | 74.49 |
 
@@ -48,8 +48,8 @@ Full tables, with standard deviations and per-label NER-18 scores: [`metrics/see
 | PUD UPOS / LAS | **93.07 / 67.06** | 90.93 / 61.74 | 92.25 / 64.34 |
 | PUD sentence F | 90.23 | **91.02** | **91.02** |
 | PUD lemma (case-insensitive) | 92.10 | 91.72 | **93.29** |
-| NER-18 batches 1–2, 18 labels (Claude-annotated) | **76.81** | 73.45 | 74.82 |
-| NER-18 PUD, translated (Claude-annotated) | **71.31** | 68.86 | 69.77 |
+| NER-18 batches 1–2, 18 labels (LLM-annotated) | **76.81** | 73.45 | 74.82 |
+| NER-18 PUD, translated (LLM-annotated) | **71.31** | 68.86 | 69.77 |
 | NERGRIT / NER UI / NER UGM | **67.43 / 84.64 / 77.12** | 64.24 / 84.21 / 76.37 | 64.15 / 84.23 / 76.21 |
 | Luthfi / NERP | **72.34 / 73.00** | 71.42 / 70.73 | 72.32 / 69.96 |
 | Average of the five human sets | **74.91** | 73.39 | 73.38 |

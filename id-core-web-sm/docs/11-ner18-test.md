@@ -1,8 +1,8 @@
-# 11 · The NER-18 test set, annotated by Claude
+# 11 · The NER-18 test set, annotated by an LLM
 
-The 18-label NER test set planned in [04](04-test-sets.md) is now annotated: UD GSD test and CSUI test (batches 1 and 2), **931 sentences and 2,675 entities**. The user chose not to wait for human annotators. Instead, Claude annotated it, following the protocol in [04](04-test-sets.md): independent first passes, a blind second pass for agreement, and a reviewer who checks every sentence.
+The 18-label NER test set planned in [04](04-test-sets.md) is now annotated: UD GSD test and CSUI test (batches 1 and 2), **931 sentences and 2,675 entities**. The user chose not to wait for human annotators. Instead, an LLM annotated it, following the protocol in [04](04-test-sets.md): independent first passes, a blind second pass for agreement, and a reviewer who checks every sentence.
 
-**It is not human-verified.** Every score on it is reported as "NER-18 test (Claude-annotated)". It is a frozen test set like the others: it is never used for training, model selection or rule writing. If humans review it later, everything is re-scored.
+**It is not human-verified.** Every score on it is reported as "NER-18 test (LLM-annotated)". It is a frozen test set like the others: it is never used for training, model selection or rule writing. If humans review it later, everything is re-scored.
 
 Batch 3 (PUD, 1,000 translated sentences) was annotated later and is kept as a separate test file ([13](13-pud-rules-human-check.md)).
 
@@ -10,7 +10,7 @@ Batch 3 (PUD, 1,000 translated sentences) was annotated later and is kept as a s
 
 | Step | What | Output |
 |---|---|---|
-| 1. First pass | 7 independent Claude subagents, one per chunk of 124–140 sentences. Each had only the guideline (v0.1) and the sentence text: no model, rule or LLM pre-annotation, and no access to training data, the rules or each other's files. | `work/*.raw.jsonl` |
+| 1. First pass | 7 independent LLM subagents, one per chunk of 124–140 sentences. Each had only the guideline (v0.1) and the sentence text: no model, rule or LLM pre-annotation, and no access to training data, the rules or each other's files. | `work/*.raw.jsonl` |
 | 2. Second pass | 2 more subagents annotated the 200 sentences in `double-annotation-ids.txt` blind. | `work/double.part*.raw.jsonl` |
 | 3. Agreement | `ner_annotations.py agreement`: exact span + label match. | below |
 | 4. Guideline v0.2 | The disagreements were mostly open conventions, not misreadings. They were settled as decisions D1–D22 in [03](03-ner-guideline.md#decisions-from-the-first-annotation-round-v02), following OntoNotes where it has a convention. | [03](03-ner-guideline.md) |
@@ -101,8 +101,8 @@ Raw text, all 18 labels, exact span + label match.
 
 ## 4. Caveats
 
-- **Same model family as some training labels' authors.** The training data for the new labels comes from a local LLM (via Ollama), not Claude. But Claude wrote this project's guideline, rules and merge scripts in earlier sessions. Annotator and rules may therefore share conventions, which could make the rule-backed labels (dates, numbers) look better than they would against human gold.
-- **No human has checked it.** A human review of a sample, for example the 200 double-annotation sentences, would show how far Claude's labels are from human labels.
+- **Same model family as some training labels' authors.** The training data for the new labels comes from a local LLM (via Ollama), not the LLM that annotated the test set. But that same LLM wrote this project's guideline, rules and merge scripts in earlier sessions. Annotator and rules may therefore share conventions, which could make the rule-backed labels (dates, numbers) look better than they would against human gold.
+- **No human has checked it.** A human review of a sample, for example the 200 double-annotation sentences, would show how far the LLM's labels are from human labels.
 - **Batch 3 (PUD) is not annotated.**
 
 ## Files

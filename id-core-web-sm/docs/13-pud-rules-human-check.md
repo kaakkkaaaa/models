@@ -3,11 +3,11 @@
 Three follow-ups to [12](12-ner18-claude-data.md):
 1. The remaining NER-18 test batch is annotated.
 2. The rule component's date and number spans now follow guideline v0.2.
-3. A sample is prepared so a human can check the Claude-annotated test set.
+3. A sample is prepared so a human can check the LLM-annotated test set.
 
 ## 1. NER-18 test, batch 3: UD Indonesian-PUD
 
-**1,000 sentences and 1,976 entities**, annotated by Claude and not human-verified (`annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl`). The protocol was that of batches 1–2 ([11](11-ner18-test.md)), minus the agreement round, which was already measured at 0.963:
+**1,000 sentences and 1,976 entities**, annotated by an LLM and not human-verified (`annotation/ner-test/annotated/batch-3-pud-test.claude.final.jsonl`). The protocol was that of batches 1–2 ([11](11-ner18-test.md)), minus the agreement round, which was already measured at 0.963:
 - 7 independent first passes with guideline v0.2;
 - 7 reviewers who checked every sentence.
 
@@ -23,7 +23,7 @@ It is kept as a separate test file (`corpus/ner/ner18-test-pud.spacy`, `weasel r
 | 0.5.0 recipe | 73.13 | 65.47 |
 | 0.6.0 recipe | 75.89 | **70.37** |
 
-The gains from the Claude-annotated training data carry over to translated text: +9.2 from 0.4.1 to 0.6.0 on PUD. PUD scores lower overall, as the UD parsing scores do. The text is a different domain, and it has more foreign names and fewer number and date expressions.
+The gains from the LLM-annotated training data carry over to translated text: +9.2 from 0.4.1 to 0.6.0 on PUD. PUD scores lower overall, as the UD parsing scores do. The text is a different domain, and it has more foreign names and fewer number and date expressions.
 
 ## 2. Rules aligned with guideline v0.2
 
@@ -38,8 +38,8 @@ The rules never override names or longer model spans, so these changes only affe
 
 | | Seeds 0 / 1 / 2 | Mean |
 |---|---|---:|
-| Claude dev, rules v0.1 | 72.55 / 72.35 / 73.36 | 72.75 |
-| Claude dev, **rules v0.2** | 73.60 / 73.57 / 74.07 | **73.75** |
+| LLM-annotated dev, rules v0.1 | 72.55 / 72.35 / 73.36 | 72.75 |
+| LLM-annotated dev, **rules v0.2** | 73.60 / 73.57 / 74.07 | **73.75** |
 | Human NER dev splits (PERSON/ORG/PLACE) | identical for v0.1 and v0.2 | |
 
 The human dev splits are unchanged because they score names only. **Frozen tests** were scored once, after the choice:
@@ -56,18 +56,18 @@ About +1 F on both, from aligning span conventions alone, with every seed improv
 **Released as 0.6.1** (`weasel run assemble-0.6.1`, `package`, `push-hf`): the 0.6.0 models with rules v0.2. Its scores match the seed-0 run exactly ([`metrics/v0.6.1/`](../metrics/v0.6.1/)):
 - NER-18 batches 1–2: 76.67 (0.6.0: 75.50);
 - NER-18 PUD: 70.56 (0.6.0: 69.69);
-- Claude dev: 73.60 (0.6.0: 72.55).
+- LLM-annotated dev: 73.60 (0.6.0: 72.55).
 
 The human-annotated 3-label test sets and the UD scores are identical to 0.6.0.
 
 ## 3. Human-check packet
 
-The Claude-annotated test sets have not been checked by a human, and [12 §6](12-ner18-claude-data.md#6-second-batch-and-release-060) showed how a Claude-only evaluation can mislead. `annotation/ner-test/human-check/` holds a 100-sentence sample (277 Claude entities) from the 200 double-annotation sentences of batches 1–2:
+The LLM-annotated test sets have not been checked by a human, and [12 §6](12-ner18-claude-data.md#6-second-batch-and-release-060) showed how an LLM-only evaluation can mislead. `annotation/ner-test/human-check/` holds a 100-sentence sample (277 LLM-annotated entities) from the 200 double-annotation sentences of batches 1–2:
 - an empty file for blind annotation in Doccano or Label Studio;
 - a pre-filled file for a faster review;
-- Claude's labels, for the comparison.
+- The LLM's labels, for the comparison.
 
-The README there explains both options and the `ner_annotations.py agreement` command. Blind annotation takes about 20–30 minutes. The check is optional. Claude annotation is acceptable for this research model, as long as the 18-label scores keep the "Claude-annotated, not human-verified" label. The packet is there for anyone who wants to cite those scores as human-level accuracy.
+The README there explains both options and the `ner_annotations.py agreement` command. Blind annotation takes about 20–30 minutes. The check is optional. LLM annotation is acceptable for this research model, as long as the 18-label scores keep the "LLM-annotated, not human-verified" label. The packet is there for anyone who wants to cite those scores as human-level accuracy.
 
 ## 4. Retraining on v0.2 rule labels (not released)
 
@@ -75,11 +75,11 @@ The older NER training sets (NERGRIT, NER UI, NER UGM, NERP) get their date and 
 
 The 0.6.x NER recipe was retrained on this data (3 seeds) and assembled with rules v0.2 (`seeds-ner18-v02`):
 
-| 3-seed means | Claude dev | Human dev splits: NERGRIT / NER UI / NER UGM / NERP (average) |
+| 3-seed means | LLM-annotated dev | Human dev splits: NERGRIT / NER UI / NER UGM / NERP (average) |
 |---|---:|---|
 | 0.6.1 recipe (v0.1 rule labels in training, v0.2 rules at runtime) | 73.74 | 70.87 / 86.11 / 74.65 / 74.11 (76.43) |
 | v0.2 rule labels in training | 73.83 | 71.44 / 85.77 / 75.01 / 74.47 (76.67) |
 
-- **No meaningful gain:** +0.09 on the Claude dev set and +0.24 on the human average, well within the seed spread.
-- **Why:** the NER model alone did learn the new boundaries (+0.6 on the Claude dev set). But in the full pipeline the v0.2 rules already fix the same date and number spans at runtime.
+- **No meaningful gain:** +0.09 on the LLM-annotated dev set and +0.24 on the human average, well within the seed spread.
+- **Why:** the NER model alone did learn the new boundaries (+0.6 on the LLM-annotated dev set). But in the full pipeline the v0.2 rules already fix the same date and number spans at runtime.
 - **Decision:** no new release, so the test sets were not scored for this. Future NER training uses `corpus/ner18-v02` by default, so that training labels and runtime rules follow the same conventions. `corpus/ner18` stays as it is, so 0.3.0–0.6.1 remain reproducible.

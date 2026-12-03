@@ -48,38 +48,38 @@ NERGRIT is the lowest of the five human-annotated NER test sets: 68.0 F for 0.6.
 
 The 0.6.x NER recipe on the v0.2 old data (`build-ner18-v02`) was retrained with NERGRIT train normalised: 134 lowercase heads removed from place spans. 3 seeds, full pipeline with rules v0.2. The run names in `metrics/ner18-dev/` are `pipe-callf02nn`.
 
-| 3-seed means | Claude dev | Human dev: NERGRIT / NER UI / NER UGM / NERP (average) |
+| 3-seed means | LLM-annotated dev | Human dev: NERGRIT / NER UI / NER UGM / NERP (average) |
 |---|---:|---|
 | v0.2 old data | 73.83 | 71.44 / 85.77 / 75.01 / 74.47 (76.67) |
 | v0.2 old data, NERGRIT normalised | 73.89 | 69.39 / 86.24 / 75.22 / 73.99 (76.21) |
 
-No gain on the Claude dev set, and a loss on the human average, mostly on NERGRIT dev itself. That loss is partly by construction: NERGRIT dev still keeps the lowercase heads. **Not adopted**: NERGRIT train stays as it is. [`normalize_nergrit.py`](../scripts/normalize_nergrit.py) is kept for reference.
+No gain on the LLM-annotated dev set, and a loss on the human average, mostly on NERGRIT dev itself. That loss is partly by construction: NERGRIT dev still keeps the lowercase heads. **Not adopted**: NERGRIT train stays as it is. [`normalize_nergrit.py`](../scripts/normalize_nergrit.py) is kept for reference.
 
-## 6. A third Claude batch aimed at the real errors (not released)
+## 6. A third LLM-annotated batch aimed at the real errors (not released)
 
 **Data** (`weasel run export-ner18-claude-batch3`): 2,000 Wikipedia sentences picked by cue words. They are weighted towards PRODUCT (600) and towards music, entertainment and company text (400), where the check above found real ORG/PERSON/WORK_OF_ART errors, plus WORK_OF_ART (400), EVENT (300) and LAW (300).
 - Filtered against every frozen test set and every earlier batch.
-- Annotated by Claude in one pass with a self-review, like the other training batches.
+- Annotated by an LLM in one pass with a self-review, like the other training batches.
 - Result: 8,698 entities (PRODUCT 862, ORG 1,454, WORK_OF_ART 1,043, EVENT 498, LAW 266), in `annotation/ner-claude/train3/wiki-targeted2.claude.jsonl`. One `Insya Allah` was set to O, as in the test sets.
 
-With it there are 8,675 Claude-annotated training sentences.
+With it there are 8,675 LLM-annotated training sentences.
 
-**Dev sets** (3 seeds, NER trained on `build-ner18-v02` old data plus all Claude batches, rules v0.2):
+**Dev sets** (3 seeds, NER trained on `build-ner18-v02` old data plus all LLM-annotated batches, rules v0.2):
 
-| 3-seed means | Claude dev | Human dev average (per seed) |
+| 3-seed means | LLM-annotated dev | Human dev average (per seed) |
 |---|---:|---|
 | 0.6.1 recipe | 73.74 | 76.43 (76.79 / 76.59 / 75.91) |
 | v0.2 old data | 73.83 | 76.67 (76.99 / 76.46 / 76.57) |
 | v0.2 old data + batch 3 | **74.48** | 76.06 (76.51 / 75.61 / 76.07) |
 
-On the Claude dev set, the gain came from the targeted labels: PRODUCT 35.8 → 49.3, WORK_OF_ART 38.8 → 42.5, FAC 43.3 → 46.4. The human average was about one standard deviation lower. It was adopted on these numbers.
+On the LLM-annotated dev set, the gain came from the targeted labels: PRODUCT 35.8 → 49.3, WORK_OF_ART 38.8 → 42.5, FAC 43.3 → 46.4. The human average was about one standard deviation lower. It was adopted on these numbers.
 
 **Frozen tests** (3 seeds; [`metrics/seeds/summary-ner18c-batch3.md`](../metrics/seeds/summary-ner18c-batch3.md), `metrics/ner18-test-pud/`):
 
 | Test set | 0.6.1 recipe | With batch 3 |
 |---|---:|---:|
-| NER-18 batches 1–2 (Claude-annotated) | 76.81 ± 0.12 | 76.69 ± 0.57 |
-| NER-18 PUD (Claude-annotated) | 71.31 ± 0.67 | 72.30 ± 0.28 |
+| NER-18 batches 1–2 (LLM-annotated) | 76.81 ± 0.12 | 76.69 ± 0.57 |
+| NER-18 PUD (LLM-annotated) | 71.31 ± 0.67 | 72.30 ± 0.28 |
 | NERGRIT / NER UI / NER UGM / Luthfi / NERP (human) | 67.43 / 84.64 / 77.12 / 72.34 / 73.00 | 67.25 / 84.82 / 75.84 / 72.81 / 72.30 |
 
 NER-18 by label:
@@ -93,15 +93,15 @@ The data is kept for later rounds. A likely next step is to combine it with more
 
 ## 7. More weight on the older human-annotated data (not adopted)
 
-Batch 3 lost a little on the human sets, so the four older training sets (`build-ner18-v02`) were repeated 2× or 3× next to all 8,675 Claude sentences. 3 seeds, full pipeline with rules v0.2:
+Batch 3 lost a little on the human sets, so the four older training sets (`build-ner18-v02`) were repeated 2× or 3× next to all 8,675 LLM-annotated sentences. 3 seeds, full pipeline with rules v0.2:
 
-| 3-seed means | Claude dev | Human dev average | Human dev: NERGRIT / NER UI / NER UGM / NERP |
+| 3-seed means | LLM-annotated dev | Human dev average | Human dev: NERGRIT / NER UI / NER UGM / NERP |
 |---|---:|---:|---|
 | 0.6.1 recipe | 73.74 | 76.43 | 70.87 / 86.11 / 74.65 / 74.11 |
-| Old data ×1 + all Claude | **74.48** | 76.06 | 70.66 / 85.79 / 73.95 / 73.85 |
-| Old data ×2 + all Claude | 72.82 | **77.23** | 71.86 / 86.28 / 75.29 / 75.49 |
-| Old data ×3 + all Claude | 71.49 | 76.46 | 69.68 / 86.19 / 75.02 / 74.96 |
+| Old data ×1 + all LLM-annotated | **74.48** | 76.06 | 70.66 / 85.79 / 73.95 / 73.85 |
+| Old data ×2 + all LLM-annotated | 72.82 | **77.23** | 71.86 / 86.28 / 75.29 / 75.49 |
+| Old data ×3 + all LLM-annotated | 71.49 | 76.46 | 69.68 / 86.19 / 75.02 / 74.96 |
 
-**The two dev sets pull in opposite directions.** More old data improves the human-convention scores (×2: every human split up, +0.8 on average) and costs the Claude dev set (×2: −0.9, mainly PRODUCT 49.3 → 38.1). ×3 is worse on both than ×2. Interpolating, a weight near ×1.3 would land roughly level with 0.6.1 on both.
+**The two dev sets pull in opposite directions.** More old data improves the human-convention scores (×2: every human split up, +0.8 on average) and costs the LLM-annotated dev set (×2: −0.9, mainly PRODUCT 49.3 → 38.1). ×3 is worse on both than ×2. Interpolating, a weight near ×1.3 would land roughly level with 0.6.1 on both.
 
 No variant beats 0.6.1 on both dev sets, so none was adopted and the test sets were not scored. With this data, NER has reached a plateau where each change trades one annotation style against the other. The next lever is model capacity (word vectors) rather than the data mix.

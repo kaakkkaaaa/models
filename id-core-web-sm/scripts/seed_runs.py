@@ -46,7 +46,7 @@ UD_TESTS = {"gsd": "corpus/ud/gsd-test.spacy", "csui": "corpus/ud/csui-test.spac
 NER_TESTS = ["corpus/ner/nergrit-test.spacy", "corpus/ner/nerui-test.spacy", "corpus/ner/nerugm-test.spacy",
              "corpus/ner/singgalang-gold-test.spacy", "corpus/ner/nerp-test.truecased.spacy"]
 SILVER_DEV = "corpus/ner18/silverdev.spacy"
-NER18_TEST = "corpus/ner/ner18-test.spacy"  # Claude-annotated, not human-verified (docs/11)
+NER18_TEST = "corpus/ner/ner18-test.spacy"  # LLM-annotated, not human-verified (docs/11)
 UD_KEYS = {"pos_acc": "UPOS", "morph_acc": "Feats", "lemma_acc": "Lemma", "lemma_acc_ci": "Lemma (case-insensitive)",
            "dep_uas": "UAS", "dep_las": "LAS", "sents_f": "Sent F"}
 NER_NAMES = {"nergrit-test": "NERGRIT", "nerui-test": "NER UI", "nerugm-test": "NER UGM",
@@ -189,7 +189,7 @@ def summarize(a) -> None:
     lines.append("\n### NER frozen tests (scored as PERSON/ORG/PLACE)\n\n" + head)
     for k, label in NER_NAMES.items():
         lines.append(f"| {label} | " + " | ".join(cell([r['ner'].get(k) for r in data[n]]) for n in a.names) + " |\n")
-    lines.append("\n### NER-18 test (18 labels; Claude-annotated, not human-verified)\n\n" + head)
+    lines.append("\n### NER-18 test (18 labels; LLM-annotated, not human-verified)\n\n" + head)
     for k in ["ALL", *SILVER_LABELS]:
         lines.append(f"| {k} | " + " | ".join(cell([r.get('ner18', {}).get(k) for r in data[n]]) for n in a.names) + " |\n")
     lines.append("\n### Silver dev (a development guide, not a result)\n\n" + head)

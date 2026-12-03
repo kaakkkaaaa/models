@@ -1,4 +1,4 @@
-"""Export UD sentences for 18-label NER annotation by Claude: a dev set and
+"""Export UD sentences for 18-label NER annotation by an LLM: a dev set and
 extra training text (docs/12-ner18-claude-data.md).
 
 Usage: python scripts/export_ner_claude_batches.py ASSETS_UD_DIR OUT_DIR [--train-n 2000]
