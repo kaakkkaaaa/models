@@ -392,3 +392,14 @@ package-lg:
   outs:
     - path: packages/id_core_news_lg-0.1.0
       md5: c04188f1cade54dc83c43976feaec1cf
+push-hf-lg:
+  cmd: python -m weasel run push-hf-lg
+  script:
+    - python scripts/package_hf.py push training/id_core_news_lg-0.1.0 0.1.0 firqaaa/id_core_news_lg
+      model-card-lg/README.md --name core_news_lg
+  deps:
+    - path: packages/id_core_news_lg-0.1.0
+      md5: c04188f1cade54dc83c43976feaec1cf
+    - path: model-card-lg/README.md
+      md5: fec31e4c60778f7a44bb246416b13a41
+  outs: []
