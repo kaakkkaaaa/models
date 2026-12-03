@@ -8,6 +8,12 @@ A medium-size Indonesian spaCy pipeline, built the way `en_core_web_md` relates 
 pip install https://huggingface.co/firqaaa/id_core_news_md/resolve/main/id_core_news_md-0.2.0-py3-none-any.whl
 ```
 
+This folder also builds **`id_core_news_lg`**, the same recipe with a vector for each of the 500,000 most frequent words instead of 20,000 shared ones, like `en_core_web_lg` ([below](#id_core_news_lg-010-the-full-vector-table)). **Version 0.1.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_lg)** (324 MB wheel, same speed). Install:
+
+```bash
+pip install https://huggingface.co/firqaaa/id_core_news_lg/resolve/main/id_core_news_lg-0.1.0-py3-none-any.whl
+```
+
 ## How it is built
 
 - **Word vectors:** Indonesian fastText vectors (`cc.id.300`, trained on Common Crawl and Wikipedia by Facebook AI; CC BY-SA 3.0), pruned like `en_core_web_md`. The 500,000 most frequent words map onto 20,000 vector rows (`spacy init vectors --truncate 500000 --prune 20000`; 39 MB).
@@ -80,6 +86,34 @@ It won on LAS and the Claude dev set and tied on the human dev splits, but lost 
 - `pipe-hybp` has the same NER scores and the old UD scores, so it loses to `pipe-mdp`.
 - **Released as 0.2.0:** `pipe-mdp`, seed 0 (`weasel run assemble-0.2.0`, `package`, `push-hf`). Its scores match the seed-0 run exactly ([`metrics/v0.2.0/`](metrics/v0.2.0/)); same speed as 0.1.0. Release against release: GSD / CSUI / PUD LAS 76.15 / 69.82 / 66.84 (0.1.0: 75.40 / 68.89 / 66.82), sentence F 86.17 / 84.15 / 90.57 (88.42 / 85.44 / 90.79), NER-18 test 79.16 (78.32), PUD 75.35 (73.84), NERGRIT / NER UI / NER UGM / Luthfi / NERP 67.96 / 87.51 / 78.23 / 75.46 / 74.00 (69.34 / 88.10 / 76.98 / 74.49 / 73.35). The released seed is below the 3-seed mean on GSD and CSUI sentence F.
 
+## id_core_news_lg 0.1.0: the full vector table
+
+0.2.0's vectors are pruned: the 500,000 most frequent words share 20,000 rows. Two larger tables were tried with the same recipe (`vectors-lg`), each with its own pretrained tok2vec (one pass, on a Colab T4 and on the Mac): 100,000 rows (pruned the same way) and 500,000 rows (one vector per word, like `en_core_web_lg`). Dev sets, 3 seeds (`seeds-lg-p100k`, `seeds-lg-t500k`):
+
+| | 0.2.0 (20k rows) | 100k rows | **500k rows** |
+|---|---:|---:|---:|
+| Pipeline size on disk | 54 MB | 146 MB | 605 MB |
+| GSD dev UPOS / LAS | 93.03 / 75.12 | 93.13 / 75.28 | 93.10 / 74.88 |
+| GSD dev sentence F | 87.43 | 87.31 | **89.48** |
+| NER, Claude dev set | 75.02 | 76.80 | **77.22** |
+| NER, human dev splits (average) | 77.75 | 79.16 | **79.87** |
+
+Both were then scored once on the frozen tests (`test-lg`, [`metrics/seeds/summary-lg.md`](metrics/seeds/summary-lg.md)), 3 seeds:
+
+| Test set | 0.2.0 | 100k rows | **500k rows** |
+|---|---:|---:|---:|
+| GSD LAS / sentence F | 76.21 / 87.03 | 76.01 / 86.73 | 75.86 / 88.16 |
+| CSUI LAS / sentence F | 70.44 / 86.07 | 70.64 / 87.40 | 71.54 / 85.59 |
+| PUD LAS / sentence F | 67.59 / 91.63 | 67.37 / 91.73 | 66.99 / 90.00 |
+| NER-18, batches 1–2 / PUD (Claude-annotated) | 79.37 / 75.96 | 80.35 / 76.66 | **81.09 / 76.80** |
+| NERGRIT / NER UI / NER UGM | 68.32 / 87.46 / 77.55 | 70.00 / 87.24 / 76.78 | 70.53 / 87.90 / 77.51 |
+| Luthfi / NERP | 76.13 / 73.31 | 76.97 / 75.62 | 77.56 / 76.88 |
+| Average of the five human NER sets | 76.55 | 77.32 | **78.08** |
+
+- **NER improves with the number of vector rows**, on the dev sets and on the tests. The test gains are about two-thirds of the dev gains. With 500k rows every human-annotated test set holds or improves, and NERGRIT recovers what 0.2.0 lost.
+- **Tagging and parsing don't change**: UPOS +0.1 to +0.3, LAS and sentence F move both ways within the seed spread.
+- **Decision:** 100k rows gives about half the NER gain for a pipeline 3 times larger, so `id_core_news_md` stays at 0.2.0. 500k rows is released as a separate package, **`id_core_news_lg` 0.1.0**: seed 0 (`weasel run assemble-lg-0.1.0`, `package-lg`, `push-hf-lg`; model card in `model-card-lg/README.md`). Its scores match the seed-0 run exactly ([`metrics/lg-v0.1.0/`](metrics/lg-v0.1.0/)); same speed as md. Release against md 0.2.0: GSD / CSUI / PUD LAS 76.11 / 71.21 / 66.68 (76.15 / 69.82 / 66.84), NER-18 test 81.23 (79.16), PUD 76.64 (75.35), NERGRIT / NER UI / NER UGM / Luthfi / NERP 67.84 / 87.76 / 77.75 / 77.16 / 77.44 (67.96 / 87.51 / 78.23 / 75.46 / 74.00). The released seed is the lowest of the three on NERGRIT (3-seed mean 70.53).
+
 ## Commands
 
 See `project.yml`:
@@ -88,4 +122,8 @@ See `project.yml`:
 - `hybrid-md`: assemble the hybrid with the small model's UD models and score the dev sets;
 - `seeds-md-pretrain`: UD and NER from the tok2vec pretrained with the vectors, 3 seeds, scored on the dev sets;
 - `test-md-pretrain`: frozen tests for that recipe and for the hybrid with its NER only;
+- `vectors-lg`: the 100,000- and 500,000-row vector tables;
+- `seeds-lg-p100k`, `seeds-lg-t500k`: the 0.2.0 recipe with each table and its own pretrained tok2vec, 3 seeds, scored on the dev sets;
+- `test-lg`: frozen tests for both, against 0.2.0;
 - `assemble-0.1.0`, `assemble-0.2.0`, `package`, `push-hf`: build and publish a release (`package` and `push-hf` build `vars.version`). The model card is in `model-card/README.md`.
+- `assemble-lg-0.1.0`, `package-lg`, `push-hf-lg`: the same for `id_core_news_lg` (`vars.lg_version`; model card in `model-card-lg/README.md`).
