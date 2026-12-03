@@ -801,3 +801,65 @@ commands:
     script:
       - "python scripts/package_hf.py push training/id_core_news_sm-0.6.1 0.6.1 firqaaa/id_core_news_sm model-card/README.md"
     deps: ["packages/id_core_news_sm-0.6.1", "model-card/README.md"]
+
+  - name: seeds-quickstart
+    help: "MANUAL, ~45 min: spaCy's quickstart config (configs/quickstart.cfg: one pipeline, no pretraining, default tokenizer) on the 0.6.1 training data (UD + NER together), seeds 0-2; scored on the dev sets as trained (pipe-qs) and inside this project's tokenizer, lemma fallback and rules (pipe-qsw), against the 0.6.1 recipe (pipe-sm061, rules v0.2); docs/15"
+    script:
+      - "python scripts/seed_runs.py train qs configs/quickstart.cfg corpus/quickstart/train corpus/quickstart/dev --jobs 3"
+      - "ln -sfn qs-s0/model-best training/seeds/pipe-qs-s0"
+      - "ln -sfn qs-s1/model-best training/seeds/pipe-qs-s1"
+      - "ln -sfn qs-s2/model-best training/seeds/pipe-qs-s2"
+      - "python scripts/wrap_quickstart.py training/seeds/qs-s0/model-best training/seeds/ud-lem-s0/model-best training/seeds/pipe-qsw-s0 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/wrap_quickstart.py training/seeds/qs-s1/model-best training/seeds/ud-lem-s1/model-best training/seeds/pipe-qsw-s1 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/wrap_quickstart.py training/seeds/qs-s2/model-best training/seeds/ud-lem-s2/model-best training/seeds/pipe-qsw-s2 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s0/model-best training/seeds/ner18c-allf-s0/model-best training/seeds/pipe-sm061-s0 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s1/model-best training/seeds/ner18c-allf-s1/model-best training/seeds/pipe-sm061-s1 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-lem-s2/model-best training/seeds/ner18c-allf-s2/model-best training/seeds/pipe-sm061-s2 --with-idn --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python -m spacy evaluate training/seeds/pipe-qs-s0 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qs-s0.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s0 metrics/quickstart/ner-claude-dev-qs-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s0 metrics/quickstart/ner-human-dev-qs-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-qs-s1 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qs-s1.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s1 metrics/quickstart/ner-claude-dev-qs-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s1 metrics/quickstart/ner-human-dev-qs-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-qs-s2 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qs-s2.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s2 metrics/quickstart/ner-claude-dev-qs-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s2 metrics/quickstart/ner-human-dev-qs-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-qsw-s0 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qsw-s0.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s0 metrics/quickstart/ner-claude-dev-qsw-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s0 metrics/quickstart/ner-human-dev-qsw-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-qsw-s1 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qsw-s1.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s1 metrics/quickstart/ner-claude-dev-qsw-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s1 metrics/quickstart/ner-human-dev-qsw-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-qsw-s2 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-qsw-s2.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s2 metrics/quickstart/ner-claude-dev-qsw-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s2 metrics/quickstart/ner-human-dev-qsw-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-sm061-s0 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-sm061-s0.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s0 metrics/quickstart/ner-claude-dev-sm061-s0.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s0 metrics/quickstart/ner-human-dev-sm061-s0.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-sm061-s1 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-sm061-s1.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s1 metrics/quickstart/ner-claude-dev-sm061-s1.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s1 metrics/quickstart/ner-human-dev-sm061-s1.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/seeds/pipe-sm061-s2 corpus/ud/gsd-dev.udcase.spacy --code scripts/assemble.py --output metrics/quickstart/ud-gsd-dev-sm061-s2.json"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s2 metrics/quickstart/ner-claude-dev-sm061-s2.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s2 metrics/quickstart/ner-human-dev-sm061-s2.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+    deps: ["configs/quickstart.cfg", "scripts/wrap_quickstart.py"]
+    outputs: ["metrics/quickstart/ner-claude-dev-qs-s0.json", "metrics/quickstart/ud-gsd-dev-qsw-s0.json"]
+
+  - name: test-quickstart
+    help: "Frozen tests for seeds-quickstart (seeds 0-2): pipe-qs, pipe-qsw and pipe-sm061; metrics/seeds/summary-quickstart.md"
+    script:
+      - "python scripts/seed_runs.py evaluate pipe-qs"
+      - "python scripts/seed_runs.py evaluate pipe-qsw"
+      - "python scripts/seed_runs.py evaluate pipe-sm061"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s0 metrics/quickstart/ner18-test-pud-qs-s0.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s1 metrics/quickstart/ner18-test-pud-qs-s1.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qs-s2 metrics/quickstart/ner18-test-pud-qs-s2.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s0 metrics/quickstart/ner18-test-pud-qsw-s0.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s1 metrics/quickstart/ner18-test-pud-qsw-s1.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-qsw-s2 metrics/quickstart/ner18-test-pud-qsw-s2.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s0 metrics/quickstart/ner18-test-pud-sm061-s0.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s1 metrics/quickstart/ner18-test-pud-sm061-s1.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/seeds/pipe-sm061-s2 metrics/quickstart/ner18-test-pud-sm061-s2.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/seed_runs.py summarize metrics/seeds/summary-quickstart.md pipe-sm061 pipe-qs pipe-qsw"
+    deps: ["training/seeds/pipe-qs-s0", "training/seeds/pipe-qsw-s0", "training/seeds/pipe-sm061-s0"]
+    outputs: ["metrics/seeds/summary-quickstart.md"]
