@@ -93,6 +93,35 @@ Known lemma problems: some affixed verbs stay unlemmatized (`meresmikan`; the sm
 
 Cased input helps tagging (+1.7 UPOS) but not lemmas (−0.4) or parsing, and NER on the human dev splits is worse (−1.1, NERGRIT −3.4). Not better overall, so it was not released and its frozen tests were not scored. The remaining gap to the small model in lemmas and parsing is more likely from the recipe than from casing: `id_core_web_sm` trains its UD components separately, on its own tokenizer's segmentation, from a pretrained tok2vec.
 
+## A POS-tuned Indonesian RoBERTa (not adopted)
+
+[`w11wo/indonesian-roberta-base-posp-tagger`](https://huggingface.co/w11wo/indonesian-roberta-base-posp-tagger) is `flax-community/indonesian-roberta-base` (cased, MIT) fine-tuned for POS tagging on IndoNLU's POSP ([`configs/trf-posp.cfg`](configs/trf-posp.cfg): only the transformer name changes). Seed 0, best checkpoint step 9,800 of 11,400, about 3.4 h on a Colab T4.
+
+**Overlap with our evaluation data.** POSP and NERP come from the same news corpus (IndoNLU ships the same `vocab.txt` for both). Matching lowercased word sequences, the POSP train and valid splits, which the tagger was tuned on, contain:
+
+| Our set | Sentences also in POSP train/valid |
+|---|---:|
+| NERP dev split | 806 / 806 (all) |
+| NER UGM test | 148 / 469 (32%) |
+| NERP test | 76 / 840 (9%); all 840 are in some POSP split |
+| NER UGM dev | 63 / 178 (35%) |
+| UD GSD/CSUI/PUD test, GSD dev; NERGRIT, NER UI, Luthfi, NER-18 test and dev | 0 |
+
+The tagger saw this text with POS tags only, not entity labels, but it breaks the rule that test text stays out of all training data. So the dev comparison leaves out the NERP dev split; frozen-test scores for NERP and NER UGM would have to be reported separately (they were not scored, see below).
+
+| Dev set, wrapped | POSP tagger | IndoLEM (0.1.0) |
+|---|---:|---:|
+| GSD dev UPOS / Morph / Lemma | **91.60 / 92.79 / 92.58** | 89.89 / 91.76 / 91.81 |
+| UAS / LAS | 80.81 / 70.59 | **82.36 / 71.62** |
+| Sentence F | 81.60 | **86.21** |
+| NER, LLM-annotated dev set | **84.41** | 83.86 |
+| NER, human dev splits: NERGRIT / NER UI / NER UGM | 79.52 / **92.88** / 76.92 | **81.99** / 91.95 / **78.73** |
+| NER, human dev average without NERP | 83.11 | **84.22** |
+| NERP dev (overlapping text, for reference only) | 82.57 | 83.83 |
+| Model size | 484 MB | **427 MB** |
+
+The best of the three bases for tagging and lemmas (+1.7 UPOS, +0.8 lemma over IndoLEM), but worse at parsing (−1.0 LAS), sentence segmentation (−4.6) and NER on human-annotated data (−1.1). Seeing the NERP text did not help on NERP dev. Not better overall, so not released; frozen tests not scored. Scores: [`metrics/dev-posp-step9800/`](metrics/dev-posp-step9800/).
+
 ## Files
 
 | Path | What |
@@ -100,6 +129,7 @@ Cased input helps tagging (+1.7 UPOS) but not lemmas (−0.4) or parsing, and NE
 | `configs/trf-base.cfg` | spaCy's quickstart config as generated (partial) |
 | `configs/trf.cfg` | Filled, tagger removed: the 0.1.0 config |
 | `configs/trf-xlmr.cfg` | The same with `xlm-roberta-base` |
+| `configs/trf-posp.cfg` | The same with `w11wo/indonesian-roberta-base-posp-tagger` |
 | `colab/setup_trf.sh` | On the VM: installs spaCy 3.8.18 / Thinc 8.3.14 / spacy-transformers 2.0.3 and starts `spacy train` detached. It always trains `trf.cfg`, so a different config is uploaded under that name. |
 | `colab/rx.sh` | Runs a shell command on a Colab session through `colab exec`, with a hard time limit |
 | `colab/fetch_trf.sh` | On the Mac: copies the log every 5 min and model-best at most every 30 min; at the end copies model-best and model-last |
