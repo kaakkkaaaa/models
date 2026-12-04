@@ -2,10 +2,10 @@
 
 A large Indonesian spaCy pipeline, built the way `en_core_web_lg` relates to `en_core_web_md`: the recipe of [`id-core-web-md`](../id-core-web-md/) 0.2.0 with **a vector for each of the 500,000 most frequent words**, instead of 500,000 words sharing 20,000 rows. It sits next to the small and medium models and doesn't replace them.
 
-**Version 0.1.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_lg)** (324 MB wheel, about the same speed as the small and medium models). Install:
+**Version 0.1.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_lg)** (324 MB wheel, about the same speed as the small and medium models). Install:
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_lg/resolve/main/id_core_news_lg-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
 ```
 
 ## How it is built
@@ -21,7 +21,7 @@ The run names (`ud-mdt500k`, `ner-mdt500k`, `pipe-mdt500k`, and `mdp100k` for th
 
 ## Choosing the vector table (dev sets, then frozen tests)
 
-`id_core_news_md` 0.2.0's vectors are pruned: the 500,000 most frequent words share 20,000 rows. Two larger tables were tried with the same recipe (`vectors`), each with its own pretrained tok2vec (one pass, on a Colab T4 and on the Mac): 100,000 rows (pruned the same way) and 500,000 rows (one vector per word, like `en_core_web_lg`). Dev sets, 3 seeds (`seeds-lg-p100k`, `seeds-lg-t500k`):
+`id_core_web_md` 0.2.0's vectors are pruned: the 500,000 most frequent words share 20,000 rows. Two larger tables were tried with the same recipe (`vectors`), each with its own pretrained tok2vec (one pass, on a Colab T4 and on the Mac): 100,000 rows (pruned the same way) and 500,000 rows (one vector per word, like `en_core_web_lg`). Dev sets, 3 seeds (`seeds-lg-p100k`, `seeds-lg-t500k`):
 
 | | 0.2.0 (20k rows) | 100k rows | **500k rows** |
 |---|---:|---:|---:|
@@ -45,7 +45,7 @@ Both were then scored once on the frozen tests (`test-lg`, [`metrics/seeds/summa
 
 - **NER improves with the number of vector rows**, on the dev sets and on the tests. The test gains are about two-thirds of the dev gains. With 500k rows every human-annotated test set holds or improves, and NERGRIT recovers what 0.2.0 lost.
 - **Tagging and parsing don't change**: UPOS +0.1 to +0.3, LAS and sentence F move both ways within the seed spread.
-- **Decision:** 100k rows gives about half the NER gain for a pipeline 3 times larger, so `id_core_news_md` stays at 0.2.0. 500k rows is released as a separate package, **`id_core_news_lg` 0.1.0**: seed 0 (`weasel run assemble-0.1.0`, `package`, `push-hf`; model card in `model-card/README.md`). Its scores match the seed-0 run exactly ([`metrics/v0.1.0/`](metrics/v0.1.0/)); same speed as md. Release against md 0.2.0: GSD / CSUI / PUD LAS 76.11 / 71.21 / 66.68 (76.15 / 69.82 / 66.84), NER-18 test 81.23 (79.16), PUD 76.64 (75.35), NERGRIT / NER UI / NER UGM / Luthfi / NERP 67.84 / 87.76 / 77.75 / 77.16 / 77.44 (67.96 / 87.51 / 78.23 / 75.46 / 74.00). The released seed is the lowest of the three on NERGRIT (3-seed mean 70.53).
+- **Decision:** 100k rows gives about half the NER gain for a pipeline 3 times larger, so `id_core_web_md` stays at 0.2.0. 500k rows is released as a separate package, **`id_core_web_lg` 0.1.0**: seed 0 (`weasel run assemble-0.1.0`, `package`, `push-hf`; model card in `model-card/README.md`). Its scores match the seed-0 run exactly ([`metrics/v0.1.0/`](metrics/v0.1.0/)); same speed as md. Release against md 0.2.0: GSD / CSUI / PUD LAS 76.11 / 71.21 / 66.68 (76.15 / 69.82 / 66.84), NER-18 test 81.23 (79.16), PUD 76.64 (75.35), NERGRIT / NER UI / NER UGM / Luthfi / NERP 67.84 / 87.76 / 77.75 / 77.16 / 77.44 (67.96 / 87.51 / 78.23 / 75.46 / 74.00). The released seed is the lowest of the three on NERGRIT (3-seed mean 70.53).
 
 ## Commands
 

@@ -8,7 +8,7 @@ logs/
 .venv/
 __pycache__/
 project.lock
-# Built wheels and Hugging Face upload staging (published to firqaaa/id_core_news_sm).
+# Built wheels and Hugging Face upload staging (published to firqaaa/id_core_web_sm).
 packages/
 # Pixi environment (Colab CLI).
 .pixi/

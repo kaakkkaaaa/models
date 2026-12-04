@@ -1,6 +1,6 @@
 # 06 · Phase 2 report
 
-Phase 2 added POS data, tried silver parse trees, extended NER to all 18 OntoNotes labels, and published the pipeline as [`firqaaa/id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm) 0.2.0.
+Phase 2 added POS data, tried silver parse trees, extended NER to all 18 OntoNotes labels, and published the pipeline as [`firqaaa/id_core_web_sm`](https://huggingface.co/firqaaa/id_core_web_sm) 0.2.0.
 
 Decisions recorded with the user:
 - **The model is research-only**, so the non-commercial IDN Tagged Corpus may be used. The published model is CC BY-NC-SA 4.0.
@@ -100,10 +100,10 @@ When the 18-label data was built, the rules ran on each NER source's original to
 
 ## Published model
 
-[`firqaaa/id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm) 0.2.0 replaces 0.0.4; the older version stays in the Hub repo's history.
-- Install: `pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.2.0-py3-none-any.whl`. Tested in a clean environment.
+[`firqaaa/id_core_web_sm`](https://huggingface.co/firqaaa/id_core_web_sm) 0.2.0 replaces 0.0.4; the older version stays in the Hub repo's history.
+- Install: `pip install https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.2.0-py3-none-any.whl`. Tested in a clean environment.
 - The wheel bundles the custom tokenizer and rule component.
-- The old-style filename `id_core_news_sm-any-py3-none-any.whl` is kept for old links, but current pip rejects it, as it would have for 0.0.4.
+- The old-style filename `id_core_web_sm-any-py3-none-any.whl` is kept for old links, but current pip rejects it, as it would have for 0.0.4.
 
 ## Next
 

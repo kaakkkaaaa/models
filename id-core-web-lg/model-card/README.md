@@ -12,7 +12,7 @@ tags:
 - lemmatization
 - ner
 model-index:
-- name: id_core_news_lg
+- name: id_core_web_lg
   results:
   - task:
       type: token-classification
@@ -504,9 +504,9 @@ model-index:
       name: CARDINAL F1 (silver)
 ---
 
-# id_core_news_lg
+# id_core_web_lg
 
-A large Indonesian spaCy pipeline, built the way `en_core_web_lg` relates to `en_core_web_md`: the same components and training data as [`id_core_news_md`](https://huggingface.co/firqaaa/id_core_news_md) 0.2.0, but with **a word vector for each of the 500,000 most frequent words** instead of 20,000 shared vectors. Over the md model, NER improves on both 18-label test sets and on the human-annotated test sets on average (+1.5 F over 3 seeds); tagging and parsing are about the same. Its wheel is 9 times larger. CPU-only, about 16k words/s.
+A large Indonesian spaCy pipeline, built the way `en_core_web_lg` relates to `en_core_web_md`: the same components and training data as [`id_core_web_md`](https://huggingface.co/firqaaa/id_core_web_md) 0.2.0, but with **a word vector for each of the 500,000 most frequent words** instead of 20,000 shared vectors. Over the md model, NER improves on both 18-label test sets and on the human-annotated test sets on average (+1.5 F over 3 seeds); tagging and parsing are about the same. Its wheel is 9 times larger. CPU-only, about 16k words/s.
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -521,21 +521,23 @@ Components:
 |---|---|
 | Version | 0.1.0 |
 | spaCy | ≥ 3.8, < 3.9 |
-| Size | 324 MB wheel, 605 MB installed (`id_core_news_md`: 35.0 MB; `id_core_news_sm`: 14.0 MB) |
+| Size | 324 MB wheel, 605 MB installed (`id_core_web_md`: 35.0 MB; `id_core_web_sm`: 14.0 MB) |
 | Speed | ~16k words/s on an Apple M3 Pro CPU, about the same as the md and small models |
 
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_lg/resolve/main/id_core_news_lg-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
 ```
 
-The smaller models are [`id_core_news_md`](https://huggingface.co/firqaaa/id_core_news_md) (20,000 vectors) and [`id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm) (no vectors). Their tokenizer, lemma fallback and rules are the same; this model's components are trained with its own vectors, from a tok2vec pretrained with them.
+**Renamed on 2026-12-04** from `id_core_news_lg` to `id_core_web_lg`, to match the `en_core_web_*` models it follows. The models are unchanged. The old wheels (`id_core_news_lg-*-py3-none-any.whl`) are still in this repo, and the old repo address redirects here, so existing install links and `spacy.load("id_core_news_lg")` keep working.
+
+The smaller models are [`id_core_web_md`](https://huggingface.co/firqaaa/id_core_web_md) (20,000 vectors) and [`id_core_web_sm`](https://huggingface.co/firqaaa/id_core_web_sm) (no vectors). Their tokenizer, lemma fallback and rules are the same; this model's components are trained with its own vectors, from a tok2vec pretrained with them.
 
 ```python
 import spacy
 
-nlp = spacy.load("id_core_news_lg")
+nlp = spacy.load("id_core_web_lg")
 doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo "
           "pada 28 Agustus 2020 dengan biaya Rp 11 triliun. Bukunya dibaca warga Tionghoa.")
 
@@ -574,13 +576,13 @@ All scores are in % on frozen test sets that were never used for training or mod
 | CSUI | 98.99 | 94.41 | 94.56 | 92.80 | 97.10 | 80.65 | 71.21 | 87.60 |
 | PUD | 99.43 | 93.51 | 91.33 | 90.74 | 92.33 | 81.83 | 66.68 | 91.96 |
 
-These are the released pipeline's scores. **Lemma casing differs between treebanks.** GSD lowercases every lemma; CSUI and PUD keep the case of proper nouns, as this pipeline does, so GSD's case-sensitive lemma score is low for reasons of convention only. Over 3 seeds against `id_core_news_md` 0.2.0's recipe: UPOS +0.1 to +0.3, LAS −0.35 (GSD), +1.10 (CSUI) and −0.60 (PUD), sentence F +1.1 (GSD), −0.5 (CSUI) and −1.6 (PUD). These differences are about the size of the seed-to-seed spread, so read parsing as unchanged.
+These are the released pipeline's scores. **Lemma casing differs between treebanks.** GSD lowercases every lemma; CSUI and PUD keep the case of proper nouns, as this pipeline does, so GSD's case-sensitive lemma score is low for reasons of convention only. Over 3 seeds against `id_core_web_md` 0.2.0's recipe: UPOS +0.1 to +0.3, LAS −0.35 (GSD), +1.10 (CSUI) and −0.60 (PUD), sentence F +1.1 (GSD), −0.5 (CSUI) and −1.6 (PUD). These differences are about the size of the seed-to-seed spread, so read parsing as unchanged.
 
 For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about 13 times more training data than the ~116k words of UD Indonesian.
 
 **NER on existing Indonesian test sets.** These annotate only persons, organisations and places, so GPE, LOC and FAC are scored together as PLACE, and other labels are ignored:
 
-| Test set | F1 | 3 seeds | `id_core_news_md` 0.2.0, 3 seeds |
+| Test set | F1 | 3 seeds | `id_core_web_md` 0.2.0, 3 seeds |
 |---|---:|---:|---:|
 | NER UI (IndoLEM, fold 01) | 87.76 | 87.90 | 87.46 |
 | NER UGM (IndoLEM, fold 01) | 77.75 | 77.51 | 77.55 |
@@ -594,13 +596,13 @@ Single-run NER scores vary by about ±1–2 F; NERGRIT varies most (±2.4 over 3
 
 | | F1 |
 |---|---:|
-| **All labels** | **81.23** (precision 83.30, recall 79.25; 3 seeds of this recipe: 81.09 ± 0.26; `id_core_news_md` 0.2.0: 79.37; `id_core_news_sm` 0.6.1: 76.67) |
+| **All labels** | **81.23** (precision 83.30, recall 79.25; 3 seeds of this recipe: 81.09 ± 0.26; `id_core_web_md` 0.2.0: 79.37; `id_core_web_sm` 0.6.1: 76.67) |
 | PERCENT, MONEY, ORDINAL, DATE, CARDINAL | 98.5, 93.9, 94.0, 86.0, 86.6 |
 | GPE, PERSON, LANGUAGE, QUANTITY, ORG, TIME | 86.0, 85.4, 76.5, 85.4, 72.8, 66.7 |
 | LOC, NORP, FAC | 64.5, 60.0, 62.3 |
 | LAW, EVENT, WORK_OF_ART, PRODUCT | 37.0, 48.4, 44.9, 41.8: **unreliable** |
 
-**Batch 3, translated text** (UD Indonesian-PUD test, 1,000 sentences, 1,976 entities, annotated the same way): **76.64** F (3 seeds of this recipe: 76.80; `id_core_news_md` 0.2.0: 75.96).
+**Batch 3, translated text** (UD Indonesian-PUD test, 1,000 sentences, 1,976 entities, annotated the same way): **76.64** F (3 seeds of this recipe: 76.80; `id_core_web_md` 0.2.0: 75.96).
 
 LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 
@@ -626,7 +628,7 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Limitations
 
-- **Size.** A 324 MB wheel (605 MB installed), 9 times `id_core_news_md`'s, for +1.5 F on the human-annotated NER tests and +1.7 on the 18-label test (3-seed means). Parsing is no better. If NER matters less than size, use `id_core_news_md`.
+- **Size.** A 324 MB wheel (605 MB installed), 9 times `id_core_web_md`'s, for +1.5 F on the human-annotated NER tests and +1.7 on the 18-label test (3-seed means). Parsing is no better. If NER matters less than size, use `id_core_web_md`.
 - **PRODUCT, WORK_OF_ART, LAW and EVENT are unreliable** (37.0–48.4 F on the NER-18 test), and NORP, FAC and LOC are weak (60.0, 62.3, 64.5). ORG (72.8) is the weakest of the frequent labels.
 - The NER-18 test and dev sets, and 6,675 training sentences, were annotated by an LLM, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
@@ -635,8 +637,8 @@ Test sentences from every frozen test set were removed from all training data, i
 
 ## Changes in 0.1.0
 
-First release. It is `id_core_news_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): LLM-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
+First release. It is `id_core_web_md` 0.2.0's recipe with the full vector table: the 500,000 most frequent fastText words each keep their own vector (`spacy init vectors --truncate 500000`, no `--prune`). The tok2vec was pretrained again with these vectors (same objective and text), then the UD and NER components trained from it on the same data. Chosen on the dev sets against 0.2.0's recipe and a 100,000-row table (3 seeds): LLM-annotated NER dev 75.02 → 77.22 (100k: 76.80), human NER dev splits 77.75 → 79.87 (100k: 79.16), GSD dev LAS 75.12 → 74.88 (100k: 75.28). Then scored once on the frozen tests (results above).
 
 ## Source
 
-The full code, data pipeline and reports are in the project repository under `id-core-web-lg/` (this model), `id-core-web-md/` (`id_core_news_md`, whose configs this model shares) and `id-core-web-sm/` (shared code, data and reports): the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07), the pretraining report (docs/08) and the lemmatizer report (docs/09).
+The full code, data pipeline and reports are in the project repository under `id-core-web-lg/` (this model), `id-core-web-md/` (`id_core_web_md`, whose configs this model shares) and `id-core-web-sm/` (shared code, data and reports): the data inventory, conventions, NER guideline, phase reports, the 3-seed noise study (docs/07), the pretraining report (docs/08) and the lemmatizer report (docs/09).
