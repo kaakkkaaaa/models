@@ -12,7 +12,7 @@ tags:
 - lemmatization
 - ner
 model-index:
-- name: id_core_news_md
+- name: id_core_web_md
   results:
   - task:
       type: token-classification
@@ -504,9 +504,9 @@ model-index:
       name: CARDINAL F1 (silver)
 ---
 
-# id_core_news_md
+# id_core_web_md
 
-A medium-size Indonesian spaCy pipeline, built the way `en_core_web_md` relates to `en_core_web_sm`: the components of [`id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm) 0.6.1 plus **static word vectors**. These are 20,000 fastText vectors covering 500,000 words, used by every component. Over the small model, NER improves on both 18-label test sets and on all five human-annotated ones (3-seed means), and since 0.2.0 parsing improves too (LAS +0.5 to +0.7 over 3 seeds). CPU-only, about 16k words/s.
+A medium-size Indonesian spaCy pipeline, built the way `en_core_web_md` relates to `en_core_web_sm`: the components of [`id_core_web_sm`](https://huggingface.co/firqaaa/id_core_web_sm) 0.6.1 plus **static word vectors**. These are 20,000 fastText vectors covering 500,000 words, used by every component. Over the small model, NER improves on both 18-label test sets and on all five human-annotated ones (3-seed means), and since 0.2.0 parsing improves too (LAS +0.5 to +0.7 over 3 seeds). CPU-only, about 16k words/s.
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -527,15 +527,17 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_md/resolve/main/id_core_news_md-0.2.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.0-py3-none-any.whl
 ```
 
-The small model without vectors is [`id_core_news_sm`](https://huggingface.co/firqaaa/id_core_news_sm). Its tokenizer, lemma fallback and rules are the same; this model's components are trained with the word vectors, from a tok2vec pretrained with them.
+**Renamed on 2026-12-04** from `id_core_news_md` to `id_core_web_md`, to match the `en_core_web_*` models it follows. The models are unchanged. The old wheels (`id_core_news_md-*-py3-none-any.whl`) are still in this repo, and the old repo address redirects here, so existing install links and `spacy.load("id_core_news_md")` keep working.
+
+The small model without vectors is [`id_core_web_sm`](https://huggingface.co/firqaaa/id_core_web_sm). Its tokenizer, lemma fallback and rules are the same; this model's components are trained with the word vectors, from a tok2vec pretrained with them.
 
 ```python
 import spacy
 
-nlp = spacy.load("id_core_news_md")
+nlp = spacy.load("id_core_web_md")
 doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo "
           "pada 28 Agustus 2020 dengan biaya Rp 11 triliun. Bukunya dibaca warga Tionghoa.")
 
@@ -588,19 +590,19 @@ For comparison, `en_core_web_sm` 3.8 reports LAS 89.9 on OntoNotes. It has about
 | Luthfi et al. (2014) Wikipedia gold | 75.46 |
 | NERP (IndoNLU), truecased | 74.00 |
 
-Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 87.46, NER UGM 77.55, NERGRIT 68.32, Luthfi 76.13 and NERP 73.31 (0.1.0's recipe: 87.12, 75.98, 69.48, 74.43, 73.45; `id_core_news_sm` 0.6.1's: 84.64, 77.12, 67.43, 72.34, 73.00).
+Single-run NER scores vary by about ±1–2 F. Over 3 seeds the recipe averages NER UI 87.46, NER UGM 77.55, NERGRIT 68.32, Luthfi 76.13 and NERP 73.31 (0.1.0's recipe: 87.12, 75.98, 69.48, 74.43, 73.45; `id_core_web_sm` 0.6.1's: 84.64, 77.12, 67.43, 72.34, 73.00).
 
 **All 18 labels: the NER-18 test set.** 931 sentences from the UD Indonesian-GSD and -CSUI test sets, 2,675 entities. **It was annotated by an LLM, not by humans**: independent first passes, a blind second pass on 200 sentences (exact-match agreement 0.963), and a review of every sentence against the guideline. No human has verified it yet, so read these as provisional.
 
 | | F1 |
 |---|---:|
-| **All labels** | **79.16** (precision 80.78, recall 77.61; 3 seeds of this recipe: 79.37 ± 0.34; 0.1.0: 78.32; `id_core_news_sm` 0.6.1: 76.67) |
+| **All labels** | **79.16** (precision 80.78, recall 77.61; 3 seeds of this recipe: 79.37 ± 0.34; 0.1.0: 78.32; `id_core_web_sm` 0.6.1: 76.67) |
 | PERCENT, MONEY, ORDINAL, DATE, CARDINAL | 98.2, 94.0, 90.9, 86.6, 88.1 |
 | GPE, PERSON, LANGUAGE, QUANTITY, ORG, TIME | 83.3, 82.5, 77.4, 80.8, 70.3, 52.6 |
 | LOC, NORP, FAC | 58.3, 56.6, 57.7 |
 | LAW, EVENT, WORK_OF_ART, PRODUCT | 51.9, 44.4, 45.0, 38.3: **unreliable** |
 
-**Batch 3, translated text** (UD Indonesian-PUD test, 1,000 sentences, 1,976 entities, annotated the same way): **75.35** F (3 seeds of this recipe: 75.96; 0.1.0: 73.84; `id_core_news_sm` 0.6.1: 70.56).
+**Batch 3, translated text** (UD Indonesian-PUD test, 1,000 sentences, 1,976 entities, annotated the same way): **75.35** F (3 seeds of this recipe: 75.96; 0.1.0: 73.84; `id_core_web_sm` 0.6.1: 70.56).
 
 LANGUAGE, LAW and TIME have fewer than 20 mentions each.
 
@@ -627,7 +629,7 @@ Test sentences from every frozen test set were removed from all training data, i
 ## Limitations
 
 - **PRODUCT, WORK_OF_ART, LAW and EVENT are unreliable** (38.3–51.9 F on the NER-18 test), and NORP, FAC and LOC are weak (56.6, 57.7, 58.3). ORG (70.3) is the weakest of the frequent labels.
-- **NERGRIT is lower than in 0.1.0** (3-seed means 68.32 vs 69.48), though still above `id_core_news_sm` (67.43). The other four human-annotated test sets hold or improve.
+- **NERGRIT is lower than in 0.1.0** (3-seed means 68.32 vs 69.48), though still above `id_core_web_sm` (67.43). The other four human-annotated test sets hold or improve.
 - **Sentence segmentation on GSD-style text is weaker than in 0.1.0** (3-seed sentence F 87.0 vs 88.0); CSUI and PUD improve.
 - The NER-18 test and dev sets, and 6,675 training sentences, were annotated by an LLM, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
@@ -640,7 +642,7 @@ The UD components (tagging, lemmas, parsing) and the NER component are now all t
 
 ## Changes in 0.1.0
 
-First release. It is `id_core_news_sm` 0.6.1 with a NER component retrained with the word vectors, on the same data. The NER data is the older NER datasets plus 6,675 LLM-annotated sentences. The model was chosen on the LLM-annotated dev set (73.74 → 74.10 over 3 seeds) and on the human-annotated NER dev splits (76.43 → 77.63). Training the UD components with the vectors instead of the pretrained tok2vec cost 0.6 LAS, so they are kept from `id_core_news_sm` 0.6.1. For the small model's version history, see its model card.
+First release. It is `id_core_web_sm` 0.6.1 with a NER component retrained with the word vectors, on the same data. The NER data is the older NER datasets plus 6,675 LLM-annotated sentences. The model was chosen on the LLM-annotated dev set (73.74 → 74.10 over 3 seeds) and on the human-annotated NER dev splits (76.43 → 77.63). Training the UD components with the vectors instead of the pretrained tok2vec cost 0.6 LAS, so they are kept from `id_core_web_sm` 0.6.1. For the small model's version history, see its model card.
 
 ## Source
 

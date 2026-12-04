@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_sm). A medium variant with word vectors, better NER and better parsing, `id_core_news_md`, is in [`../id-core-web-md`](../id-core-web-md/), and a large one with more vectors and better NER again, `id_core_news_lg`, in [`../id-core-web-lg`](../id-core-web-lg/).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_sm). A medium variant with word vectors, better NER and better parsing, `id_core_web_md`, is in [`../id-core-web-md`](../id-core-web-md/), and a large one with more vectors and better NER again, `id_core_web_lg`, in [`../id-core-web-lg`](../id-core-web-lg/).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -35,7 +35,7 @@ Components:
 | – | NER-18 test batch 3 (PUD, 1,000 sentences) annotated by an LLM: 0.6.0 recipe 70.4 F (0.4.1: 61.2). Rules aligned with guideline v0.2 (`conventions="v0.2"`): +1.0 on the LLM-annotated dev set, about +1 on both NER-18 tests; released as 0.6.1. Optional human-check packet prepared | [13](docs/13-pud-rules-human-check.md) |
 | – | Lemma rule for reduplications seen in training (`toko-toko` → `toko`): case-insensitive lemma +0.3 GSD, +0.1 CSUI, +0.3 PUD; nothing else changes; released as 0.4.1 | [09-lemmatizer.md §5](docs/09-lemmatizer.md#5-follow-up-reduplication-of-seen-words) · [3-seed scores](metrics/seeds/summary-redup.md) |
 
-## Current results (id_core_news_sm 0.6.1)
+## Current results (id_core_web_sm 0.6.1)
 
 Frozen test sets, raw text, all scores in %. The released pipeline: a single run (seed 0). Over 3 seeds, scores move by about 0.5 for UPOS/LAS, 3–4 for sentence F and about 2 for NER F ([07](docs/07-noise-and-rule-fix.md#1-run-to-run-noise)).
 
@@ -71,7 +71,7 @@ The silver dev set had put 0.4.1 at 80.8: it was labelled by the same LLM + rule
 
 ## Use it
 
-Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.1-py3-none-any.whl):
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.1-py3-none-any.whl):
 
 ```bash
 pip install <wheel URL>
@@ -80,7 +80,7 @@ pip install <wheel URL>
 ```python
 import spacy
 
-nlp = spacy.load("id_core_news_sm")
+nlp = spacy.load("id_core_web_sm")
 doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo pada 28 Agustus 2020.")
 print([(e.text, e.label_) for e in doc.ents])
 # [('Joko Widodo', 'PERSON'), ('Bandara Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'), ('28 Agustus 2020', 'DATE')]

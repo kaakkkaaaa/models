@@ -2,20 +2,20 @@
 
 A medium-size Indonesian spaCy pipeline, built the way `en_core_web_md` relates to `en_core_web_sm`: the same components as [`id-core-web-sm`](../id-core-web-sm/), plus **static word vectors**. It sits next to the small model and doesn't replace it.
 
-**Version 0.2.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_news_md)** (35.0 MB wheel, about the same speed as the small model). Install:
+**Version 0.2.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_md)** (35.0 MB wheel, about the same speed as the small model). Install:
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_md/resolve/main/id_core_news_md-0.2.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.0-py3-none-any.whl
 ```
 
-The large variant with a full vector table, `id_core_news_lg`, is in [`../id-core-web-lg`](../id-core-web-lg/).
+The large variant with a full vector table, `id_core_web_lg`, is in [`../id-core-web-lg`](../id-core-web-lg/).
 
 ## How it is built
 
 - **Word vectors:** Indonesian fastText vectors (`cc.id.300`, trained on Common Crawl and Wikipedia by Facebook AI; CC BY-SA 3.0), pruned like `en_core_web_md`. The 500,000 most frequent words map onto 20,000 vector rows (`spacy init vectors --truncate 500000 --prune 20000`; 39 MB).
 - **Pretrained tok2vec with the vectors (since 0.2.0):** `spacy pretrain` with the small model's objective and text (one pass over Wikipedia + truecased Indo4B), but with the vectors as an extra input (`configs/pretrain-md.cfg`). Run on a Colab T4, about 2.5 h and 2.2 compute units.
-- **NER:** trained with the vectors (`configs/ner-udtok-md.cfg`, `include_static_vectors = true`) from that tok2vec, on the data of `id_core_news_sm` 0.6.1: the older NER sets plus 6,675 LLM-annotated sentences.
-- **Tagging, lemmas, parsing:** trained the same way (`configs/ud-udtok-md.cfg`) on the UD data of `id_core_news_sm` 0.6.1. In 0.1.0 these were the small model's UD model: with the vectors but without pretraining, parsing was worse (below).
+- **NER:** trained with the vectors (`configs/ner-udtok-md.cfg`, `include_static_vectors = true`) from that tok2vec, on the data of `id_core_web_sm` 0.6.1: the older NER sets plus 6,675 LLM-annotated sentences.
+- **Tagging, lemmas, parsing:** trained the same way (`configs/ud-udtok-md.cfg`) on the UD data of `id_core_web_sm` 0.6.1. In 0.1.0 these were the small model's UD model: with the vectors but without pretraining, parsing was worse (below).
 - **The rest is shared with the small model:** tokenizer, lemma fallback and rules (v0.2 conventions).
 
 `scripts/` and `corpus/` are symlinks into `../id-core-web-sm`. The code, the training data and the frozen test sets are shared, while this folder keeps its own `training/`, `metrics/` and `assets/`. Run the scripts from this folder with the small model's environment: `uv run --project ../id-core-web-sm python ...`.
@@ -30,7 +30,7 @@ The large variant with a full vector table, `id_core_news_lg`, is in [`../id-cor
 
 - **NER improves on both dev sets.** Every human split goes up: NERGRIT 70.9 → 72.6, NER UI 86.1 → 87.6, NER UGM 74.7 → 75.4, NERP 74.1 → 75.0. This is the first change to do that. Data-mix changes ([../id-core-web-sm/docs/14](../id-core-web-sm/docs/14-nergrit-check.md)) only traded one dev set against the other.
 - **For parsing, the vectors don't replace the pretrained tok2vec** (−0.6 LAS). That's why the hybrid keeps the small model's UD model.
-- **Released as 0.1.0:** the hybrid, seed 0 (`weasel run assemble-0.1.0`, `package`, `push-hf`). Its scores match the seed-0 run exactly, and its UD scores equal `id_core_news_sm` 0.6.1's ([`metrics/v0.1.0/`](metrics/v0.1.0/)). Release against release: NER-18 test 78.32 (sm 0.6.1: 76.67), PUD 73.84 (70.56), NERGRIT / NER UI / NER UGM / Luthfi / NERP 69.34 / 88.10 / 76.98 / 74.49 / 73.35 (68.00 / 84.24 / 76.34 / 72.57 / 73.97).
+- **Released as 0.1.0:** the hybrid, seed 0 (`weasel run assemble-0.1.0`, `package`, `push-hf`). Its scores match the seed-0 run exactly, and its UD scores equal `id_core_web_sm` 0.6.1's ([`metrics/v0.1.0/`](metrics/v0.1.0/)). Release against release: NER-18 test 78.32 (sm 0.6.1: 76.67), PUD 73.84 (70.56), NERGRIT / NER UI / NER UGM / Luthfi / NERP 69.34 / 88.10 / 76.98 / 74.49 / 73.35 (68.00 / 84.24 / 76.34 / 72.57 / 73.97).
 - **Next:** done in 0.2.0; see below.
 
 ## Frozen test sets (3 seeds, scored once after the dev-set choice)
@@ -82,7 +82,7 @@ It won on LAS and the LLM-annotated dev set and tied on the human dev splits, bu
 - `pipe-hybp` has the same NER scores and the old UD scores, so it loses to `pipe-mdp`.
 - **Released as 0.2.0:** `pipe-mdp`, seed 0 (`weasel run assemble-0.2.0`, `package`, `push-hf`). Its scores match the seed-0 run exactly ([`metrics/v0.2.0/`](metrics/v0.2.0/)); same speed as 0.1.0. Release against release: GSD / CSUI / PUD LAS 76.15 / 69.82 / 66.84 (0.1.0: 75.40 / 68.89 / 66.82), sentence F 86.17 / 84.15 / 90.57 (88.42 / 85.44 / 90.79), NER-18 test 79.16 (78.32), PUD 75.35 (73.84), NERGRIT / NER UI / NER UGM / Luthfi / NERP 67.96 / 87.51 / 78.23 / 75.46 / 74.00 (69.34 / 88.10 / 76.98 / 74.49 / 73.35). The released seed is below the 3-seed mean on GSD and CSUI sentence F.
 
-**Larger vector tables** (100,000 and 500,000 rows) were compared with 0.2.0 later. 100,000 rows wasn't worth its size, so md stays at 0.2.0; 500,000 rows became `id_core_news_lg` ([`../id-core-web-lg`](../id-core-web-lg/)).
+**Larger vector tables** (100,000 and 500,000 rows) were compared with 0.2.0 later. 100,000 rows wasn't worth its size, so md stays at 0.2.0; 500,000 rows became `id_core_web_lg` ([`../id-core-web-lg`](../id-core-web-lg/)).
 
 ## Commands
 

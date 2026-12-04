@@ -17,9 +17,11 @@ A language is low-resource here when the size of its training or evaluation set 
 
 | Directory | Language | Model | Status |
 | --- | --- | --- | --- |
-| [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | 0.6.1 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_news_sm)) |
-| [id-core-web-md](id-core-web-md/) | Indonesian | spaCy `en_core_web_md`-style pipeline (the small model plus word vectors) | 0.2.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_news_md)) |
-| [id-core-web-lg](id-core-web-lg/) | Indonesian | spaCy `en_core_web_lg`-style pipeline (the md recipe with 500,000 word vectors) | 0.1.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_news_lg)) |
+| [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | 0.6.1 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_sm)) |
+| [id-core-web-md](id-core-web-md/) | Indonesian | spaCy `en_core_web_md`-style pipeline (the small model plus word vectors) | 0.2.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_md)) |
+| [id-core-web-lg](id-core-web-lg/) | Indonesian | spaCy `en_core_web_lg`-style pipeline (the md recipe with 500,000 word vectors) | 0.1.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_lg)) |
+
+The pipelines are called `id_core_web_sm`, `id_core_web_md` and `id_core_web_lg`, after the `en_core_web_*` models they follow. Until 2026-12-04 they were published as `id_core_news_*`; those names still install.
 
 Each experiment lives in its own directory, with a README that states:
 

@@ -12,7 +12,7 @@ tags:
 - lemmatization
 - ner
 model-index:
-- name: id_core_news_sm
+- name: id_core_web_sm
   results:
   - task:
       type: token-classification
@@ -504,7 +504,7 @@ model-index:
       name: CARDINAL F1 (silver)
 ---
 
-# id_core_news_sm
+# id_core_web_sm
 
 A small Indonesian spaCy pipeline built the way `en_core_web_sm` is: CPU-only, no word vectors, about 17k words/s. Since 0.3.0, its tok2vec layers start from weights pretrained on about 200M words of raw Indonesian text.
 
@@ -527,15 +527,17 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_news_sm/resolve/main/id_core_news_sm-0.6.1-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.1-py3-none-any.whl
 ```
 
-Earlier wheels are still in this repo: `id_core_news_sm-0.6.0-py3-none-any.whl`, `id_core_news_sm-0.5.0-py3-none-any.whl`, `id_core_news_sm-0.4.1-py3-none-any.whl`, `id_core_news_sm-0.4.0-py3-none-any.whl`, `id_core_news_sm-0.3.0-py3-none-any.whl` and `id_core_news_sm-0.2.0-py3-none-any.whl`.
+**Renamed on 2026-12-04** from `id_core_news_sm` to `id_core_web_sm`, to match the `en_core_web_*` models it follows. The models are unchanged. The old wheels (`id_core_news_sm-*-py3-none-any.whl`) are still in this repo, and the old repo address redirects here, so existing install links and `spacy.load("id_core_news_sm")` keep working.
+
+Earlier wheels are still in this repo: `id_core_web_sm-0.6.0-py3-none-any.whl`, `id_core_web_sm-0.5.0-py3-none-any.whl`, `id_core_web_sm-0.4.1-py3-none-any.whl`, `id_core_web_sm-0.4.0-py3-none-any.whl`, `id_core_web_sm-0.3.0-py3-none-any.whl` and `id_core_web_sm-0.2.0-py3-none-any.whl`.
 
 ```python
 import spacy
 
-nlp = spacy.load("id_core_news_sm")
+nlp = spacy.load("id_core_web_sm")
 doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo "
           "pada 28 Agustus 2020 dengan biaya Rp 11 triliun. Bukunya dibaca warga Tionghoa.")
 

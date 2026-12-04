@@ -2,30 +2,30 @@ assemble-0.1.0:
   cmd: python -m weasel run assemble-0.1.0
   script:
     - python scripts/assemble.py training/seeds/ud-mdt500k-s0/model-best training/seeds/ner-mdt500k-s0/model-best
-      training/id_core_news_lg-0.1.0 --with-idn --pretrained --claude-ner-wiki --version
+      training/id_core_web_lg-0.1.0 --with-idn --pretrained --claude-ner-wiki --version
       0.1.0 --lemma-data corpus/lemma/lemma_data.json --rules-conventions v0.2
     - mkdir -p metrics/v0.1.0
-    - python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/gsd-test.spacy
+    - python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/gsd-test.spacy
       --code scripts/assemble.py --output metrics/v0.1.0/pipeline-gsd-test.json
-    - python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/csui-test.spacy
+    - python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/csui-test.spacy
       --code scripts/assemble.py --output metrics/v0.1.0/pipeline-csui-test.json
-    - python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/pud-test.spacy
+    - python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/pud-test.spacy
       --code scripts/assemble.py --output metrics/v0.1.0/pipeline-pud-test.json
-    - python scripts/evaluate_lemma.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-lemma.json
+    - python scripts/evaluate_lemma.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-lemma.json
       corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner-collapsed.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner-collapsed.json
       corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy
       corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse
       GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test.json
       corpus/ner/ner18-test.spacy
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test-pud.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test-pud.json
       corpus/ner/ner18-test-pud.spacy
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-dev.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-dev.json
       corpus/ner18-exp2/dev/ner18-dev.spacy
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-silverdev.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-silverdev.json
       corpus/ner18/silverdev.spacy
-    - python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-human-dev.json
+    - python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-human-dev.json
       corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy
       corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE
       --keep PERSON,ORG,PLACE
@@ -37,28 +37,28 @@ assemble-0.1.0:
     - path: corpus/lemma/lemma_data.json
       md5: 6a988e29b3352e783175ef4917aae84a
   outs:
-    - path: training/id_core_news_lg-0.1.0
+    - path: training/id_core_web_lg-0.1.0
       md5: 54fcf840c493ae4fa8801e3f5fa17614
     - path: metrics/v0.1.0/pipeline-gsd-test.json
       md5: 3b01c6ddafbd5a26b811d5f07fdef3f8
 package:
   cmd: python -m weasel run package
   script:
-    - python scripts/package_hf.py build training/id_core_news_lg-0.1.0 0.1.0 metrics/v0.1.0/pipeline-gsd-test.json
-      --name core_news_lg
+    - python scripts/package_hf.py build training/id_core_web_lg-0.1.0 0.1.0 metrics/v0.1.0/pipeline-gsd-test.json
+      --name core_web_lg
   deps:
-    - path: training/id_core_news_lg-0.1.0
+    - path: training/id_core_web_lg-0.1.0
       md5: cd93f9fe5795a83c563d1a8271251b65
   outs:
-    - path: packages/id_core_news_lg-0.1.0
+    - path: packages/id_core_web_lg-0.1.0
       md5: c04188f1cade54dc83c43976feaec1cf
 push-hf:
   cmd: python -m weasel run push-hf
   script:
-    - python scripts/package_hf.py push training/id_core_news_lg-0.1.0 0.1.0 firqaaa/id_core_news_lg
-      model-card/README.md --name core_news_lg
+    - python scripts/package_hf.py push training/id_core_web_lg-0.1.0 0.1.0 firqaaa/id_core_web_lg
+      model-card/README.md --name core_web_lg
   deps:
-    - path: packages/id_core_news_lg-0.1.0
+    - path: packages/id_core_web_lg-0.1.0
       md5: c04188f1cade54dc83c43976feaec1cf
     - path: model-card/README.md
       md5: fec31e4c60778f7a44bb246416b13a41

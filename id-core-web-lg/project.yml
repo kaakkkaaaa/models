@@ -1,6 +1,6 @@
 title: "id-core-web-lg: Indonesian spaCy pipeline with a full word-vector table"
 description: >
-  The large variant: id_core_news_md's recipe with a vector for each of the
+  The large variant: id_core_web_md's recipe with a vector for each of the
   500,000 most frequent fastText words instead of 20,000 shared rows. scripts/
   and corpus/ are symlinks into ../id-core-web-sm, configs/ into
   ../id-core-web-md/configs (shared code, data, configs and frozen test sets).
@@ -22,7 +22,7 @@ assets:
 
 commands:
   - name: vectors
-    help: "The vector tables compared, from the same 500,000 words as id_core_news_md: 100,000 rows (pruned like md) and all 500,000 rows (no pruning, like en_core_web_lg; used by the release)"
+    help: "The vector tables compared, from the same 500,000 words as id_core_web_md: 100,000 rows (pruned like md) and all 500,000 rows (no pruning, like en_core_web_lg; used by the release)"
     script:
       - "python -m spacy init vectors id assets/cc.id.300.vec.gz assets/id-cc300-p100k --truncate 500000 --prune 100000 --name id_cc300_p100k"
       - "python -m spacy init vectors id assets/cc.id.300.vec.gz assets/id-cc300-t500k --truncate 500000 --name id_cc300_t500k"
@@ -70,7 +70,7 @@ commands:
     outputs: ["metrics/dev/ner-claude-dev-pipe-mdp100k-s0.json", "metrics/dev/ud-gsd-dev-mdp100k-s0.json"]
 
   - name: test-lg
-    help: "Frozen tests, scored once after the dev-set choice (seeds 0-2): pipe-mdp100k and pipe-mdt500k (100,000- and 500,000-row vector tables) against id_core_news_md 0.2.0 (pipe-mdp; its metrics are linked from ../id-core-web-md); metrics/seeds/summary-lg.md"
+    help: "Frozen tests, scored once after the dev-set choice (seeds 0-2): pipe-mdp100k and pipe-mdt500k (100,000- and 500,000-row vector tables) against id_core_web_md 0.2.0 (pipe-mdp; its metrics are linked from ../id-core-web-md); metrics/seeds/summary-lg.md"
     script:
       - "python scripts/seed_runs.py evaluate pipe-mdp100k"
       - "python scripts/seed_runs.py evaluate pipe-mdt500k"
@@ -85,32 +85,32 @@ commands:
     outputs: ["metrics/seeds/summary-lg.md"]
 
   - name: assemble-0.1.0
-    help: "id_core_news_lg 0.1.0: id_core_news_md 0.2.0's recipe with all 500,000 vectors (${vars.vectors}, no pruning) and the tok2vec pretrained with them (${vars.init_tok2vec}); seed 0, + lemma fallback + rules v0.2, scored on the frozen tests"
+    help: "id_core_web_lg 0.1.0: id_core_web_md 0.2.0's recipe with all 500,000 vectors (${vars.vectors}, no pruning) and the tok2vec pretrained with them (${vars.init_tok2vec}); seed 0, + lemma fallback + rules v0.2, scored on the frozen tests"
     script:
-      - "python scripts/assemble.py training/seeds/ud-mdt500k-s0/model-best training/seeds/ner-mdt500k-s0/model-best training/id_core_news_lg-0.1.0 --with-idn --pretrained --claude-ner-wiki --version 0.1.0 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
+      - "python scripts/assemble.py training/seeds/ud-mdt500k-s0/model-best training/seeds/ner-mdt500k-s0/model-best training/id_core_web_lg-0.1.0 --with-idn --pretrained --claude-ner-wiki --version 0.1.0 --lemma-data ${vars.lemma_data} --rules-conventions v0.2"
       - "mkdir -p metrics/v0.1.0"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-gsd-test.json"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-csui-test.json"
-      - "python -m spacy evaluate training/id_core_news_lg-0.1.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-pud-test.json"
-      - "python scripts/evaluate_lemma.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test-pud.json corpus/ner/ner18-test-pud.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-dev.json corpus/ner18-exp2/dev/ner18-dev.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
-      - "python scripts/evaluate_ner.py training/id_core_news_lg-0.1.0 metrics/v0.1.0/pipeline-human-dev.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/gsd-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-gsd-test.json"
+      - "python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/csui-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-csui-test.json"
+      - "python -m spacy evaluate training/id_core_web_lg-0.1.0 corpus/ud/pud-test.spacy --code scripts/assemble.py --output metrics/v0.1.0/pipeline-pud-test.json"
+      - "python scripts/evaluate_lemma.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-lemma.json corpus/ud/gsd-test.spacy corpus/ud/csui-test.spacy corpus/ud/pud-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner-collapsed.json corpus/ner/nergrit-test.spacy corpus/ner/nerui-test.spacy corpus/ner/nerugm-test.spacy corpus/ner/singgalang-gold-test.spacy corpus/ner/nerp-test.truecased.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test.json corpus/ner/ner18-test.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-test-pud.json corpus/ner/ner18-test-pud.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-ner18-dev.json corpus/ner18-exp2/dev/ner18-dev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-silverdev.json corpus/ner18/silverdev.spacy"
+      - "python scripts/evaluate_ner.py training/id_core_web_lg-0.1.0 metrics/v0.1.0/pipeline-human-dev.json corpus/ner/nergrit-dev.spacy corpus/ner/nerui-dev.spacy corpus/ner/nerugm-dev.spacy corpus/ner/nerp-dev.prepared.spacy --collapse GPE=PLACE,LOC=PLACE,FAC=PLACE --keep PERSON,ORG,PLACE"
     deps: ["training/seeds/ud-mdt500k-s0/model-best", "training/seeds/ner-mdt500k-s0/model-best", "corpus/lemma/lemma_data.json"]
-    outputs: ["training/id_core_news_lg-0.1.0", "metrics/v0.1.0/pipeline-gsd-test.json"]
+    outputs: ["training/id_core_web_lg-0.1.0", "metrics/v0.1.0/pipeline-gsd-test.json"]
 
   - name: package
-    help: "Build the id_core_news_lg ${vars.version} wheel (custom tokenizer, rules and lemma fallback bundled)"
+    help: "Build the id_core_web_lg ${vars.version} wheel (custom tokenizer, rules and lemma fallback bundled)"
     script:
-      - "python scripts/package_hf.py build training/id_core_news_lg-${vars.version} ${vars.version} metrics/v${vars.version}/pipeline-gsd-test.json --name core_news_lg"
-    deps: ["training/id_core_news_lg-${vars.version}"]
-    outputs: ["packages/id_core_news_lg-${vars.version}"]
+      - "python scripts/package_hf.py build training/id_core_web_lg-${vars.version} ${vars.version} metrics/v${vars.version}/pipeline-gsd-test.json --name core_web_lg"
+    deps: ["training/id_core_web_lg-${vars.version}"]
+    outputs: ["packages/id_core_web_lg-${vars.version}"]
 
   - name: push-hf
-    help: "MANUAL, needs `hf auth login`: release to firqaaa/id_core_news_lg (created if missing, same visibility as id_core_news_sm)"
+    help: "MANUAL, needs `hf auth login`: release to firqaaa/id_core_web_lg (created if missing, same visibility as id_core_web_sm)"
     script:
-      - "python scripts/package_hf.py push training/id_core_news_lg-${vars.version} ${vars.version} firqaaa/id_core_news_lg model-card/README.md --name core_news_lg"
-    deps: ["packages/id_core_news_lg-${vars.version}", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_web_lg-${vars.version} ${vars.version} firqaaa/id_core_web_lg model-card/README.md --name core_web_lg"
+    deps: ["packages/id_core_web_lg-${vars.version}", "model-card/README.md"]
