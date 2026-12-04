@@ -20,8 +20,9 @@ A language is low-resource here when the size of its training or evaluation set 
 | [id-core-web-sm](id-core-web-sm/) | Indonesian | spaCy `en_core_web_sm`-style pipeline | 0.6.1 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_sm)) |
 | [id-core-web-md](id-core-web-md/) | Indonesian | spaCy `en_core_web_md`-style pipeline (the small model plus word vectors) | 0.2.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_md)) |
 | [id-core-web-lg](id-core-web-lg/) | Indonesian | spaCy `en_core_web_lg`-style pipeline (the md recipe with 500,000 word vectors) | 0.1.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_lg)) |
+| [id-core-web-trf](id-core-web-trf/) | Indonesian | spaCy `en_core_web_trf`-style pipeline (IndoBERT transformer; much better NER, weaker tagging and parsing than sm) | 0.1.0 published on Hugging Face ([this link](https://huggingface.co/firqaaa/id_core_web_trf)) |
 
-The pipelines are called `id_core_web_sm`, `id_core_web_md` and `id_core_web_lg`, after the `en_core_web_*` models they follow. Until 2026-12-04 they were published as `id_core_news_*`; those names still install.
+The pipelines are called `id_core_web_sm`, `id_core_web_md`, `id_core_web_lg` and `id_core_web_trf`, after the `en_core_web_*` models they follow. Until 2026-12-04 sm, md and lg were published as `id_core_news_*`; those names still install. (`id_core_news_trf` is an older, unrelated 2024 model; its wheel is kept in the `id_core_web_trf` repo.)
 
 Each experiment lives in its own directory, with a README that states:
 
