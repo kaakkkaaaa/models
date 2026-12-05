@@ -491,12 +491,20 @@ Components:
 
 > **Research use only.** Training data includes the IDN Tagged Corpus (CC BY-NC-SA 4.0). This model is licensed CC BY-NC-SA 4.0 and must not be used commercially. Several of the NER training sets have no stated licence ([details](#training-data-and-licences)).
 
-| | |
+| Feature | Description |
 |---|---|
-| Version | 0.1.0 |
-| spaCy | ≥ 3.8.18, < 3.9; spacy-transformers ≥ 2.0.3, < 2.1 |
-| Size | 414 MB wheel (`id_core_web_sm`: 14.0 MB) |
-| Speed | ~2.7k words/s on an Apple M3 Pro CPU (`id_core_web_sm`: ~17k). Much faster on a GPU (`spacy.prefer_gpu()`). |
+| **Name** | `id_core_web_trf` |
+| **Version** | `0.1.0` |
+| **spaCy** | `>=3.8.18,<3.9.0` |
+| **spacy-transformers** | `>=2.0.3,<2.1.0` |
+| **Default Pipeline** | `transformer`, `morphologizer`, `trainable_lemmatizer`, `id_lemma_fallback`, `parser`, `ner`, `id_rule_ner` |
+| **Components** | `transformer`, `morphologizer`, `trainable_lemmatizer`, `id_lemma_fallback`, `parser`, `ner`, `id_rule_ner` |
+| **Vectors** | 0 keys, 0 unique vectors (0 dimensions) |
+| **Sources** | [UD Indonesian-GSD r2.19](https://github.com/UniversalDependencies/UD_Indonesian-GSD): CC BY-SA 4.0<br>[UD Indonesian-CSUI r2.19](https://github.com/UniversalDependencies/UD_Indonesian-CSUI): CC BY-SA 4.0<br>[NERGRIT (IndoNLU)](https://github.com/IndoNLP/indonlu): not stated<br>[NERP (IndoNLU), truecased](https://github.com/IndoNLP/indonlu): not stated<br>[NER UI / NER UGM (IndoLEM)](https://github.com/indolem/indolem): not stated<br>[Wikidata place names](https://www.wikidata.org): CC0<br>[spacy-lookups-data id lemma table](https://github.com/explosion/spacy-lookups-data): MIT<br>[IDN Tagged Corpus (Dinakaramani et al. 2014), POS only](https://github.com/famrashel/idn-tagged-corpus): CC BY-NC-SA 4.0<br>UD Indonesian-GSD and -CSUI train sentences, 18-label NER annotated by an LLM, not human-verified (0.5.0: 2,000; 0.6.0: 4,675): CC BY-SA 4.0<br>Indonesian Wikipedia sentences (2,000) picked for rare labels, 18-label NER annotated by an LLM, not human-verified: CC BY-SA 3.0 / 4.0<br>[indolem/indobert-base-uncased (IndoLEM, Koto et al. 2020)](https://huggingface.co/indolem/indobert-base-uncased): MIT |
+| **License** | CC BY-NC-SA 4.0: research only (IDN Tagged Corpus is non-commercial); NER data licences unconfirmed |
+| **Author** | [firqaaa](https://huggingface.co/firqaaa) |
+| **Size** | 414 MB wheel (`id_core_web_sm`: 14.0 MB) |
+| **Speed** | ~2.7k words/s on an Apple M3 Pro CPU (`id_core_web_sm`: ~17k). Much faster on a GPU (`spacy.prefer_gpu()`). |
 
 ## Install and use
 
