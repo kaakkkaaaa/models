@@ -46,7 +46,7 @@ CASES = [
     ("Kasus itu terkait UU ITE.", [("UU ITE", "LAW")]),
     ("Hal itu diatur dalam UUD 1945 dan KUHP.", [("UUD 1945", "LAW"), ("KUHP", "LAW")]),
     ("Aturan tercantum dalam Perpres No. 54/2018.", [("Perpres No. 54/2018", "LAW")]),
-    ("Joko Widodo meresmikan jalan tol.", []),
+    ("Susi Susanti meraih medali emas.", []),
     # Phase 2 labels
     ("Ia fasih berbahasa Inggris dan bahasa Jawa.", [("Inggris", "LANGUAGE"), ("Jawa", "LANGUAGE")]),
     ("Pelajaran bahasa Indonesia dimulai pukul 07.00 WIB.", [("Indonesia", "LANGUAGE"), ("pukul 07.00 WIB", "TIME")]),
