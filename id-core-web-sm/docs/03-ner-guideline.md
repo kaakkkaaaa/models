@@ -4,7 +4,7 @@
 
 ## General rules
 
-1. **Annotate names and specific expressions, not generic mentions.** `pemilu` (an election) → O; `Pemilu 2024` → EVENT. `presiden` → O; `Presiden Joko Widodo` → `Joko Widodo` PERSON.
+1. **Annotate names and specific expressions, not generic mentions.** `pemilu` (an election) → O; `Pemilu 2024` → EVENT. `atlet` → O; `atlet Susi Susanti` → `Susi Susanti` PERSON.
 2. **No nesting. Take the longest span with a single meaning.** `Universitas Indonesia` → ORG (not ORG containing GPE). `Bandara Soekarno-Hatta` → FAC.
 3. **Boundaries:**
    - Include internal punctuation (`Soekarno-Hatta`, `S.A.`).
@@ -14,7 +14,7 @@
 5. **Classifier-like heads are excluded for NORP and LANGUAGE:** `suku [Jawa]NORP`, `umat [Muslim]NORP`, `warga [Indonesia]NORP`, `bahasa [Inggris]LANGUAGE`. Acronyms that are the whole expression stay whole: `[WNI]NORP`.
 6. **Generic heads that are part of an official name are included:** `[Jalan Sudirman]FAC`, `[Gunung Merapi]LOC`, `[Kabupaten Bogor]GPE`, `[Kementerian Keuangan]ORG`.
 7. **Annotate what the text means in context.** `Jakarta menolak usulan itu` (the city government) → still GPE (OntoNotes tags GPEs as GPE even when they act as organisations). `Pemprov DKI Jakarta` → ORG.
-8. **Annotate lowercased or informal mentions too:** `jokowi`, `jkt`, `indomie`.
+8. **Annotate lowercased or informal mentions too:** `iwan fals`, `jkt`, `indomie`.
 9. **When unsure, annotate your best guess and add a comment.** Don't leave the span unlabelled. Unsure cases go to adjudication.
 
 ## Labels
@@ -23,7 +23,7 @@
 
 | Label | Definition | Indonesian examples (annotated part in **bold**) | Not this label |
 |---|---|---|---|
-| **PERSON** | People, including fictional characters, and families | **Joko Widodo**, **Jokowi**, **Ibu Kartini** → **Kartini**, **keluarga Cendana** → **Cendana** | Titles (rule 4); groups of people → NORP |
+| **PERSON** | People, including fictional characters, and families | **Susi Susanti**, **Iwan Fals**, **Ibu Kartini** → **Kartini**, **keluarga Cendana** → **Cendana** | Titles (rule 4); groups of people → NORP |
 | **NORP** | Nationalities, ethnic groups, religious and political groups (not parties) | suku **Batak**, orang **Tionghoa**, umat **Kristen**, kaum **Nahdliyin**, **WNI**, **Muslim** | Political parties → ORG (**PDI-P**, **Golkar**) |
 | **FAC** | Built structures: buildings, airports, stations, ports, roads, bridges, stadiums, monuments | **Bandara Soekarno-Hatta**, **Jalan Sudirman**, **Tol Cipularang**, **Monas**, **Stadion Gelora Bung Karno**, **Istana Negara**, **Gedung DPR** | Organisations housed in them → ORG (**DPR**) |
 | **ORG** | Companies, agencies, institutions, parties, sports teams, media, bands | **Kementerian Keuangan**, **DPR**, **KPK**, **Polda Metro Jaya**, **PT Telkom Indonesia**, **Gojek**, **Persib Bandung**, **Timnas Indonesia**, **Kompas**, **Universitas Gadjah Mada** | A product of a company → PRODUCT |

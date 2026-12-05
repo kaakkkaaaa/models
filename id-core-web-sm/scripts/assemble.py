@@ -114,8 +114,9 @@ def main(ud: str, ner: str, out: str, with_idn: bool = False, pretrained: bool =
         ]
     nlp.to_disk(out)
     print(f"Saved {out}: {nlp.pipe_names} (disabled: {nlp.disabled})")
-    doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo pada 28 Agustus 2020 "
-              "dengan biaya Rp 11 triliun sesuai UU No. 2 Tahun 2012.")
+    doc = nlp("Susi Susanti meraih medali emas Olimpiade Barcelona 1992 untuk Indonesia. Bandara Internasional "
+              "Yogyakarta di Kabupaten Kulon Progo diresmikan pada 28 Agustus 2020 dengan biaya Rp 11 triliun "
+              "sesuai UU No. 2 Tahun 2012.")
     print([(e.text, e.label_) for e in doc.ents])
     print([(t.text, t.pos_, t.lemma_, t.dep_) for t in doc][:8])
 
