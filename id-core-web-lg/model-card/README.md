@@ -545,14 +545,16 @@ The smaller models are [`id_core_web_md`](https://huggingface.co/firqaaa/id_core
 import spacy
 
 nlp = spacy.load("id_core_web_lg")
-doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo "
-          "pada 28 Agustus 2020 dengan biaya Rp 11 triliun. Bukunya dibaca warga Tionghoa.")
+doc = nlp("Susi Susanti meraih medali emas Olimpiade Barcelona 1992 untuk Indonesia. "
+          "Bandara Internasional Yogyakarta di Kabupaten Kulon Progo diresmikan pada 28 Agustus 2020 "
+          "dengan biaya Rp 11 triliun.")
 
 print([(e.text, e.label_) for e in doc.ents])
-# [('Joko Widodo', 'PERSON'), ('Bandara Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'),
-#  ('28 Agustus 2020', 'DATE'), ('Rp 11 triliun', 'MONEY'), ('Tionghoa', 'NORP')]
-print([(t.text, t.pos_, t.lemma_, t.dep_) for t in doc][:4])
-# [('Presiden', 'PROPN', 'Presiden', 'nsubj'), ('Joko', 'PROPN', 'Joko', 'flat:name'), ...]
+# [('Susi Susanti', 'PERSON'), ('Olimpiade Barcelona 1992', 'EVENT'), ('Indonesia', 'GPE'),
+#  ('Bandara Internasional Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'),
+#  ('28 Agustus 2020', 'DATE'), ('Rp 11 triliun', 'MONEY')]
+print([(t.text, t.pos_, t.lemma_, t.dep_) for t in doc][:3])
+# [('Susi', 'PROPN', 'Susi', 'nsubj'), ('Susanti', 'PROPN', 'Susanti', 'flat:name'), ('meraih', 'VERB', 'raih', 'ROOT')]
 ```
 
 The wheel bundles the custom components: the tokenizer (`id_ud_tokenizer.v1`), the lemma fallback (`id_lemma_fallback`) and the rule entity component (`id_rule_ner`). To load the files in this repo directly instead of the wheel, import `id_tokenizer.py`, `id_lemma.py` and `id_rules.py` first.

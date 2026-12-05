@@ -81,9 +81,13 @@ pip install <wheel URL>
 import spacy
 
 nlp = spacy.load("id_core_web_sm")
-doc = nlp("Presiden Joko Widodo meresmikan Bandara Yogyakarta di Kabupaten Kulon Progo pada 28 Agustus 2020.")
+doc = nlp("Susi Susanti meraih medali emas Olimpiade Barcelona 1992 untuk Indonesia. "
+          "Bandara Internasional Yogyakarta di Kabupaten Kulon Progo diresmikan pada 28 Agustus 2020 "
+          "dengan biaya Rp 11 triliun.")
 print([(e.text, e.label_) for e in doc.ents])
-# [('Joko Widodo', 'PERSON'), ('Bandara Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'), ('28 Agustus 2020', 'DATE')]
+# [('Susi Susanti', 'PERSON'), ('Olimpiade Barcelona 1992', 'EVENT'), ('Indonesia', 'GPE'),
+#  ('Bandara Internasional Yogyakarta', 'FAC'), ('Kabupaten Kulon Progo', 'GPE'),
+#  ('28 Agustus 2020', 'DATE'), ('Rp 11 triliun', 'MONEY')]
 ```
 
 About 17k words/s on an M3 Pro CPU; 13.7 MB wheel.
