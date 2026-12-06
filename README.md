@@ -20,6 +20,7 @@ A language is low-resource here when the size of its training or evaluation set 
 | [spacy](spacy/) | Indonesian | Four spaCy pipelines in the style of `en_core_web_sm`, `_md`, `_lg` and `_trf` (`id_core_web_*`) | All four published on Hugging Face; details in [spacy/README.md](spacy/README.md) |
 | [setfit-absa](setfit-absa/) | Indonesian | SetFit aspect-based sentiment analysis (SemEval-2014 restaurants and laptops, machine-translated) | Datasets, 8 models and a demo Space published on Hugging Face; details in [setfit-absa/README.md](setfit-absa/README.md) |
 | [dpr](dpr/) | Indonesian | Dense Passage Retrieval bi-encoders (single: SQuAD v2.0; multiset: SQuAD v2.0 + Natural Questions, machine-translated) | 4 models and 2 NQ datasets on Hugging Face; training script reconstructed; details in [dpr/README.md](dpr/README.md) |
+| [sentence-bert](sentence-bert/) | Indonesian | Sentence-BERT embeddings (`indo-sentence-bert-base`, MultipleNegativesRankingLoss) | Model on Hugging Face since 2022; training script reconstructed, training data unknown; details in [sentence-bert/README.md](sentence-bert/README.md) |
 
 Each experiment lives in its own directory, with a README that states:
 
