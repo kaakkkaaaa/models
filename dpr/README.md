@@ -52,5 +52,4 @@ Each folder has its own README with setup, usage and details. In short:
 ## Known issues
 
 - The published `pytorch_model.bin` files load with random encoder weights in `transformers`. `model.safetensors` was added to fix that, and `from_pretrained` picks it first.
-- Both multiset encoders' `config.json` say `"model_type": "bert"` (the single pair's say `"dpr"`), so `transformers` prints a model-type warning. Loading still works.
 - The SQuAD translation is not published, so the SQuAD results can't be reproduced from this folder.
