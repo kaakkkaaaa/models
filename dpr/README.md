@@ -39,44 +39,15 @@ The NQ-only rows were run on the Hub models with `transformers` 5.26. The single
 
 | Folder | Contents |
 |---|---|
-| [training/](training/) | `train_dpr.py`: Haystack 1.x training (reconstruction) |
-| [evaluation/](evaluation/) | `eval_inbatch.py`: in-batch evaluation; `check_retrieval.py`: a 5-question sanity check |
+| [training/](training/) | `train_dpr.py`: Haystack 1.x training (reconstruction), with the known and assumed settings and a tested environment |
+| [evaluation/](evaluation/) | `eval_inbatch.py`: in-batch evaluation of the Hub models; `check_retrieval.py`: a 5-question sanity check |
 | [hub/](hub/) | `make_safetensors.py`: weight-name fix; `make_dpr_cards.py`, `make_nq_cards.py`: model and dataset cards |
 
-### training/
+Each folder has its own README with setup, usage and details. In short:
 
-`train_dpr.py --train FILE... --dev FILE... --out DIR` trains both encoders from the base model. Several files per split are concatenated, for example SQuAD and NQ for the multiset pair.
-
-What is known, and what is assumed:
-
-| Setting | Value | Basis |
-|---|---|---|
-| Base model | `cahya/bert-base-indonesian-1.5G` | `name_or_path` in the tokenizer config, and an identical vocabulary |
-| Batch size | 16 | Haystack evaluates with the training batch size, and the dev supports fit batches of 16 questions × 2 passages exactly |
-| Passages per question | 1 positive + 1 hard negative | Same supports |
-| Max length, titles | 64 / 256 tokens, `embed_title=True` | Haystack defaults (assumed) |
-| Learning rate, warmup, optimizer | 1e-5, 100 steps, AdamW | Haystack defaults (assumed) |
-| Epochs | 3 | Unknown. The logs were written after 12,000 batches (single) and 27,288 (multiset), which doesn't settle it |
-
-Environment, tested with a short run on 2026-12-06 (32 samples, 8 steps, evaluation and saving included): Python 3.10, `farm-haystack[inference,metrics]==1.26.4`, `transformers==4.46.3`, `torch==2.5.1`, `numpy<2`. Haystack 1.26.4 fails with later `transformers` 4.x, which removed `SequenceSummary`. With torch ≥ 2.1 its DPR loss also breaks outside distributed training, and the script patches that.
-
-Haystack saves `language_model.bin` with plain BERT weight names. Convert it before loading with `transformers`:
-
-```bash
-python hub/make_safetensors.py runs/multiset/query_encoder question_encoder out/question
-python hub/make_safetensors.py runs/multiset/passage_encoder ctx_encoder out/ctx
-```
-
-### evaluation/
-
-- `eval_inbatch.py DEV_JSON --pair {single,multiset}` reproduces Haystack's in-batch metrics for the Hub models. Haystack picks a random hard negative per question, and this script takes the first, so results can differ slightly from a Haystack run.
-- `check_retrieval.py {single,multiset}` scores five questions against four passages (Borobudur, Danau Toba, Komodo, rendang). Every question should pick its own passage.
-
-### hub/
-
-- `make_safetensors.py SRC {question_encoder,ctx_encoder} OUT_DIR` renames the weights to the layout `DPRQuestionEncoder` and `DPRContextEncoder` expect. SRC is a Hub repo or a local Haystack output folder. On the Hub repos it reproduces the published `model.safetensors` exactly (same names, same tensors). It writes only to OUT_DIR.
-- `make_dpr_cards.py {single,multiset} OUT_DIR` writes the two model cards of a pair. The multiset output matches the live cards. The single-pair cards on the Hub come from an earlier draft and differ in four lines of wording.
-- `make_nq_cards.py OUT_DIR` writes the cards of the two NQ datasets, identical to the live ones.
+1. Train with `training/train_dpr.py`. Haystack saves the encoders with plain BERT weight names.
+2. Convert both encoders with `hub/make_safetensors.py`, so `transformers` can load them.
+3. Evaluate the published pairs with `evaluation/eval_inbatch.py` on a dev file, and sanity-check them with `evaluation/check_retrieval.py`. Both scripts load the models from the Hub.
 
 ## Known issues
 
