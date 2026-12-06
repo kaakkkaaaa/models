@@ -1,0 +1,6 @@
+setfit==1.2.0
+sentence-transformers==6.3.0
+transformers==5.26.0
+scikit-learn==1.9.1
+spacy>=3.8.18,<3.9
+id_core_web_lg @ https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
