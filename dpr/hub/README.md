@@ -48,7 +48,7 @@ python make_dpr_cards.py {single,multiset} OUT_DIR
 
 Writes `OUT_DIR/question/README.md` and `OUT_DIR/ctx/README.md`. The scores, data description and dates are fixed in the script's `V` dictionary. Change them there when a card needs to change.
 
-The multiset output is identical to the live cards. The single-pair cards on the Hub were written from an earlier draft of the script and differ in four lines of wording.
+The output is identical to the live cards of both pairs.
 
 ## make_nq_cards.py
 
