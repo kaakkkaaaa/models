@@ -18,3 +18,7 @@ The pipelines are called `id_core_web_sm`, `id_core_web_md`, `id_core_web_lg` an
 ## Layout
 
 `id-core-web-sm` holds the shared code, data and Python environment. md, lg and trf use them through `../id-core-web-sm` (for example `uv run --project ../id-core-web-sm`), so keep the four folders together.
+
+## Demo
+
+[`space/`](space/) holds the Gradio app for the Hugging Face Space [`firqaaa/spacy-indonesian`](https://huggingface.co/spaces/firqaaa/spacy-indonesian), which runs all four pipelines: displaCy entities and dependency trees, and a token table. The four packages register their custom components under the same names, so the app imports one package and loads the other pipelines from their data folders. The code in all four packages is identical, so the results are the same.
