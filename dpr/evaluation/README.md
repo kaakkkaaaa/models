@@ -91,4 +91,4 @@ Expected output for the single pair:
 'Kapan Candi Borobudur dibangun?' -> Candi Borobudur  scores=[57.1, 22.1, 18.4, 0.8]
 ```
 
-The multiset pair also gets all five right, on a smaller scale (11.4 for the first question, against 5.6, 4.0 and 0.6). It prints a model-type warning, because its `config.json` says `"model_type": "bert"`. That warning is harmless.
+The multiset pair also gets all five right, on a smaller scale (11.4 for the first question, against 5.6, 4.0 and 0.6).
