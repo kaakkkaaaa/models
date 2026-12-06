@@ -18,6 +18,7 @@ A language is low-resource here when the size of its training or evaluation set 
 | Directory | Language | Model | Status |
 | --- | --- | --- | --- |
 | [spacy](spacy/) | Indonesian | Four spaCy pipelines in the style of `en_core_web_sm`, `_md`, `_lg` and `_trf` (`id_core_web_*`) | All four published on Hugging Face; details in [spacy/README.md](spacy/README.md) |
+| [setfit-absa](setfit-absa/) | Indonesian | SetFit aspect-based sentiment analysis (SemEval-2014 restaurants and laptops, machine-translated) | Datasets, 8 models and a demo Space published on Hugging Face; details in [setfit-absa/README.md](setfit-absa/README.md) |
 
 Each experiment lives in its own directory, with a README that states:
 
