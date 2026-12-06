@@ -1,10 +1,10 @@
 # evaluation/
 
-Two scripts that test the published encoder pairs, loaded from the Hugging Face Hub:
+Two scripts that test DPR encoder pairs. By default they load the published pairs from the Hugging Face Hub:
 
 | Script | What it does |
 |---|---|
-| `eval_inbatch.py` | Haystack's in-batch metrics on a full dev file |
+| `eval_inbatch.py` | Haystack's in-batch metrics on a full dev file, for a published pair or any other pair, such as one you trained |
 | `check_retrieval.py` | A quick check: 5 questions against 4 passages |
 
 ## Setup
@@ -19,7 +19,31 @@ Tested with `transformers` 5.26 and 4.57. Both scripts use CUDA or Apple MPS whe
 
 ```bash
 python eval_inbatch.py DEV_JSON [--pair multiset|single] [--batch 16] [--limit N] [--max-query 64] [--max-passage 256]
+python eval_inbatch.py DEV_JSON --question QUESTION_ENCODER --ctx CTX_ENCODER
 ```
+
+| Argument | Default | Meaning |
+|---|---|---|
+| `--pair` | `multiset` | One of the published pairs |
+| `--question`, `--ctx` | none | Any other pair: Hub repo ids or local folders. Give both. They replace `--pair` |
+| `--batch` | 16 | Questions per batch, the same as the training batch size in Haystack |
+| `--limit` | all | Only the first N questions |
+| `--max-query`, `--max-passage` | 64, 256 | Truncation lengths in tokens |
+
+To evaluate a model trained with [`../training/train_dpr.py`](../training/), convert both encoders first, then pass the converted folders:
+
+```bash
+python ../hub/make_safetensors.py runs/multiset/query_encoder question_encoder out/question
+python ../hub/make_safetensors.py runs/multiset/passage_encoder ctx_encoder out/ctx
+python eval_inbatch.py nq/dev.json --question out/question --ctx out/ctx
+```
+
+The script stops with an error, and does not evaluate random weights, in three cases:
+- a folder is an unconverted Haystack output folder
+- an encoder is missing weights, for example because the question and context encoders are swapped
+- only one of `--question` and `--ctx` is given
+
+The results JSON names the two encoders it used.
 
 `DEV_JSON` is a dev file in the DPR / Haystack format, for example `dev.json` from [`firqaaa/indo-biencoder-nq-dev`](https://huggingface.co/datasets/firqaaa/indo-biencoder-nq-dev).
 
