@@ -38,7 +38,7 @@ The earlier models [`firqaaa/indo-setfit-bert-base-p1`](https://huggingface.co/f
 
 ## Result
 
-Not run yet. `training/run_all.sh` writes the table to `runs.nosync/results.md`. Copy it here together with the commit and the library versions it was run with.
+Not run yet. The few-shot runs are under way; the 500-per-class runs are postponed (see below). `training/run_all.sh` writes the table to `training/runs.nosync/results.md`. Copy it here together with the commit and the library versions it was run with.
 
 | Task | Fine-tuned IndoBERT-base, full data (paper) | Metric |
 |---|---:|---|
@@ -76,18 +76,56 @@ The few-shot runs are small: 8-shot SmSA is 60 steps, and the largest, 64-shot E
 
 ## Layout
 
-| File | Contents |
-|---|---|
-| [training/train_setfit.py](training/train_setfit.py) | Train and score one run: `--task {smsa,emot,indolem} --shots N --seed S [--base MODEL] --out DIR` |
-| [training/run_all.sh](training/run_all.sh) | Every run, skipping finished ones, then the summary. Configure with `OUT`, `STAGE` (`fewshot`, `500`, `all`), `BODIES`, `TASKS`, `SEEDS`, `SAVE=1`, `EXTRA` |
-| [training/summarize.py](training/summarize.py) | Mean ± std per task, size and body from the `result.json` files, next to the paper score |
+Every script is in [training/](training/):
+
+| File | Where | Contents |
+|---|---|---|
+| [data.py](training/data.py) | Mac or VM | Downloads and checks the three tasks at pinned commits. Run on its own to print split sizes and label counts: `python data.py [smsa emot indolem] [--fold N]` |
+| [train_setfit.py](training/train_setfit.py) | Mac or VM | Trains one run and scores it on dev and test: `--task {smsa,emot,indolem} --shots N --seed S [--base MODEL] --out DIR` |
+| [run_all.sh](training/run_all.sh) | Mac or VM | Every run, skipping finished ones, then the summary. Configure with `OUT`, `STAGE` (`fewshot`, `500`, `all`), `BODIES`, `TASKS`, `SEEDS`, `SAVE=1`, `EXTRA` |
+| [summarize.py](training/summarize.py) | Mac or VM | Mean ± std per task, size and body from the `result.json` files, next to the paper score |
+| [colab_500.sh](training/colab_500.sh) | Mac | Drives the 500-per-class runs on Colab: `up [GPU]`, `upload`, `start`, `log`, `watch`, `models`, `restore`, `down` |
+| [setup_500.sh](training/setup_500.sh) | Colab VM | Installs `setfit` 1.2.0 with the same `sentence-transformers` and `transformers` as the Mac runs (keeping Colab's torch), records versions and GPU in `versions.txt`, and starts `run_all.sh` with `STAGE=500` in the background |
 
 ```bash
 pip install "setfit==1.2.0"
 cd setfit-classification/training
-STAGE=fewshot ./run_all.sh          # 120 small runs
-STAGE=500 SAVE=1 ./run_all.sh       # 14 long runs, keeping the models
+python data.py                       # check the data
+STAGE=fewshot ./run_all.sh           # 120 small runs
 python summarize.py runs.nosync --split dev
 ```
 
-Runs go to `training/runs.nosync/` by default: the `.nosync` name keeps iCloud from syncing or evicting them, as in the spaCy training folders. `train_setfit.py` only writes to `--out`; nothing is pushed to the Hub. The pipeline was tested on 2026-12-06 with Python 3.13, `setfit` 1.2.0, `sentence-transformers` 6.3.0, `transformers` 5.26.0 and `torch` 2.15.0. The test used short runs of every path: both bodies, few-shot and oversampling, an IndoLEM fold, saving and reloading a model, and the summary.
+Runs go to `training/runs.nosync/` by default: the `.nosync` name keeps iCloud from syncing or evicting them, as in the spaCy training folders. Nothing is pushed to the Hub.
+
+The scripts were tested on 2026-12-06 with Python 3.13, `setfit` 1.2.0, `sentence-transformers` 6.3.0, `transformers` 5.26.0 and `torch` 2.15.0. The test used short runs of every path: both bodies, few-shot and oversampling, an IndoLEM fold, saving and reloading a model, and the summary. `colab_500.sh` was tested against a stand-in for the Colab CLI.
+
+### The 500-per-class runs: postponed
+
+A first attempt on a Colab T4 (2026-12-06) showed that the p-models' recipe does not fit there:
+
+- **Memory:** batch 128 means 256 texts per step. That ran out of the T4's 14.5 GB on the second step in full precision, and on the fourth with mixed precision (`--amp`). The texts are short (99% under 90 tokens, the longest 185), so the batch size, not the text length, is the cause.
+- **Speed:** 3.6 seconds per step with `--amp`, so EmoT alone (39,063 steps) would take about 39 hours.
+
+The options, to decide before rerunning:
+
+| Option | GPU | Notes |
+|---|---|---|
+| 20 pairs per example, batch 16 | T4 | The few-shot sampling at 500 per class (the ABSA full runs used 10 pairs). Minutes per run, but not the p-models' recipe |
+| Every pair, batch 128, full precision | A100 | The p-models' recipe. Needs a short speed test first, to price all 14 runs |
+| Every pair, batch 32 | T4 | 562,500 steps over the 14 runs, about 3-6 days by estimate. EmoT alone would outlast a Colab session, and runs can't resume mid-way |
+
+To run on Colab, driven from the Mac with the Colab CLI (`pip install "google-colab-cli==0.8.1"`, Python 3.12+):
+
+```bash
+cd setfit-classification/training
+./colab_500.sh up A100                  # or T4, L4
+./colab_500.sh upload                   # data.py, train_setfit.py, run_all.sh, summarize.py, setup_500.sh
+SAVE=1 ./colab_500.sh start             # EXTRA="--amp", "--num-iterations 20 --batch 16", ... are passed to every run
+caffeinate -is ./colab_500.sh watch     # copies results to training/runs.nosync every 5 minutes
+./colab_500.sh models                   # only with SAVE=1: copy the models (about 500 MB each)
+./colab_500.sh down                     # stop billing
+```
+
+- **Keep the Mac awake.** Colab sessions are reclaimed when the Mac idle-sleeps, which is why `watch` runs under `caffeinate -is`.
+- **Losing a session costs only unfinished runs.** `watch` copies each finished `result.json` to the Mac. After a lost session, run `up`, `upload`, `restore` (sends those results back, so they are skipped) and `start`.
+- **Speed and cost.** Check the speed with `log` after starting: the progress bar shows seconds per step. A T4 costs about 1.24 compute units per hour.
