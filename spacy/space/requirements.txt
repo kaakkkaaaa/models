@@ -1,6 +1,6 @@
 spacy>=3.8.18,<3.9
 spacy-transformers>=2.0.3,<2.1
-id_core_web_sm @ https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.1-py3-none-any.whl
-id_core_web_md @ https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.0-py3-none-any.whl
-id_core_web_lg @ https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
-id_core_web_trf @ https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.0-py3-none-any.whl
+id_core_web_sm @ https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.2-py3-none-any.whl
+id_core_web_md @ https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.1-py3-none-any.whl
+id_core_web_lg @ https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.1-py3-none-any.whl
+id_core_web_trf @ https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.1-py3-none-any.whl

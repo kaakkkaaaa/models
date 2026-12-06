@@ -789,18 +789,26 @@ commands:
     deps: ["training/pretrain/wiki-indo4b-vectors.bin", "corpus/ud-exp/idn-udcase", "corpus/ner18-exp2/allf"]
     outputs: ["metrics/seeds/summary-pretrain-ud.md"]
 
-  - name: package
-    help: "Build the id_core_web_sm 0.6.1 wheel (custom tokenizer, rules and lemma fallback bundled); earlier versions: training/id_core_web_sm-0.2.0 (0.2.0), training/id_core_web_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0, -0.6.0"
+  - name: release-0.6.2
+    help: "id_core_web_sm 0.6.2: the 0.6.1 pipeline unchanged; only the bundled code differs: its custom components are registered once, so several id_core_web_* packages can be imported in one process (spaCy error E004 before). Outputs are identical, so the 0.6.1 scores apply"
     script:
-      - "python scripts/package_hf.py build training/id_core_web_sm-0.6.1 0.6.1 metrics/v0.6.1/pipeline-gsd-test.json"
+      - "rm -rf training/id_core_web_sm-0.6.2"
+      - "cp -R training/id_core_web_sm-0.6.1 training/id_core_web_sm-0.6.2"
     deps: ["training/id_core_web_sm-0.6.1"]
-    outputs: ["packages/id_core_web_sm-0.6.1"]
+    outputs: ["training/id_core_web_sm-0.6.2"]
+
+  - name: package
+    help: "Build the id_core_web_sm 0.6.2 wheel (custom tokenizer, rules and lemma fallback bundled; scores of 0.6.1, same models); earlier versions: training/id_core_web_sm-0.2.0 (0.2.0), training/id_core_web_sm-0.3.0, -0.4.0, -0.4.1, -0.5.0, -0.6.0, -0.6.1"
+    script:
+      - "python scripts/package_hf.py build training/id_core_web_sm-0.6.2 0.6.2 metrics/v0.6.1/pipeline-gsd-test.json"
+    deps: ["training/id_core_web_sm-0.6.2"]
+    outputs: ["packages/id_core_web_sm-0.6.2"]
 
   - name: push-hf
     help: "MANUAL, needs `hf auth login`: release this version to firqaaa/id_core_web_sm (earlier versioned wheels kept; history on the Hub)"
     script:
-      - "python scripts/package_hf.py push training/id_core_web_sm-0.6.1 0.6.1 firqaaa/id_core_web_sm model-card/README.md"
-    deps: ["packages/id_core_web_sm-0.6.1", "model-card/README.md"]
+      - "python scripts/package_hf.py push training/id_core_web_sm-0.6.2 0.6.2 firqaaa/id_core_web_sm model-card/README.md"
+    deps: ["packages/id_core_web_sm-0.6.2", "model-card/README.md"]
 
   - name: seeds-quickstart
     help: "MANUAL, ~45 min: spaCy's quickstart config (configs/quickstart.cfg: one pipeline, no pretraining, default tokenizer) on the 0.6.1 training data (UD + NER together), seeds 0-2; scored on the dev sets as trained (pipe-qs) and inside this project's tokenizer, lemma fallback and rules (pipe-qsw), against the 0.6.1 recipe (pipe-sm061, rules v0.2); docs/15"

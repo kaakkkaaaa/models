@@ -337,6 +337,13 @@ class RuleNER:
         return doc
 
 
-@Language.factory("id_rule_ner", default_config={"overwrite": False, "conventions": "v0.1"})
 def make_rule_ner(nlp: Language, name: str, overwrite: bool, conventions: str):
     return RuleNER(nlp, name, overwrite, conventions)
+
+
+# Every id_core_web_* package bundles this file and registers the factory under the same name, and spaCy
+# refuses a second registration (error E004). Register it only once, so several of the packages can be
+# imported in one process. The first package imported provides the code for all of them, which is fine
+# while their copies of this file are identical (they are, up to sm 0.6.2, md 0.2.1, lg 0.1.1, trf 0.1.1).
+if not Language.has_factory("id_rule_ner"):
+    Language.factory("id_rule_ner", default_config={"overwrite": False, "conventions": "v0.1"}, func=make_rule_ner)

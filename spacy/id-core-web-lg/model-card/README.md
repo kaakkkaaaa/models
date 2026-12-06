@@ -520,7 +520,7 @@ Components:
 | Feature | Description |
 |---|---|
 | **Name** | `id_core_web_lg` |
-| **Version** | `0.1.0` |
+| **Version** | `0.1.1` |
 | **spaCy** | `>=3.8.18,<3.9.0` |
 | **Default Pipeline** | `tok2vec`, `morphologizer`, `trainable_lemmatizer`, `id_lemma_fallback`, `parser`, `ner`, `id_rule_ner` |
 | **Components** | `tok2vec`, `morphologizer`, `trainable_lemmatizer`, `id_lemma_fallback`, `parser`, `ner`, `id_rule_ner`, `senter` |
@@ -534,8 +534,10 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.1-py3-none-any.whl
 ```
+
+Earlier wheels are still in this repo: `id_core_web_lg-0.1.0-py3-none-any.whl`.
 
 **Renamed on 2026-12-04** from `id_core_news_lg` to `id_core_web_lg`, to match the `en_core_web_*` models it follows. The models are unchanged. The old wheels (`id_core_news_lg-*-py3-none-any.whl`) are still in this repo, and the old repo address redirects here, so existing install links and `spacy.load("id_core_news_lg")` keep working.
 
@@ -643,6 +645,11 @@ Test sentences from every frozen test set were removed from all training data, i
 - Merging GPE, LOC and FAC back into one place label costs some place recall compared with a single PLACE label. 15–30% of training place mentions could not be typed, so they were left out of training.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.1.1
+
+- Several `id_core_web_*` packages can now be loaded in one Python process. Every package registers its custom components (`id_rule_ner`, `id_lemma_fallback`) under the same names, and importing a second package failed with spaCy error E004. Each component is now registered only once. To load several packages together, use the fixed versions of all of them: `id_core_web_sm` 0.6.2, `id_core_web_md` 0.2.1, `id_core_web_lg` 0.1.1 and `id_core_web_trf` 0.1.1.
+- The models are those of 0.1.0, and the outputs are identical, so the results above still apply.
 
 ## Changes in 0.1.0
 

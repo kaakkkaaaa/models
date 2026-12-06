@@ -1,6 +1,6 @@
 # id-core-web-sm
 
-An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.1 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_sm). A medium variant with word vectors, better NER and better parsing, `id_core_web_md`, is in [`../id-core-web-md`](../id-core-web-md/), and a large one with more vectors and better NER again, `id_core_web_lg`, in [`../id-core-web-lg`](../id-core-web-lg/).
+An Indonesian pipeline built the way spaCy's `en_core_web_sm` is: a CPU model with no static vectors. Version 0.6.2 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_sm). A medium variant with word vectors, better NER and better parsing, `id_core_web_md`, is in [`../id-core-web-md`](../id-core-web-md/), and a large one with more vectors and better NER again, `id_core_web_lg`, in [`../id-core-web-lg`](../id-core-web-lg/).
 
 Components:
 - a tokenizer that follows Universal Dependencies word segmentation;
@@ -16,7 +16,7 @@ Components:
 | **Source** | `en_core_web_sm` 3.8.0 (Explosion), trained with spaCy 3.8 on OntoNotes 5 + ClearNLP dependency conversion + WordNet 3.0. Reference code: spaCy 3.8.18 (pinned in `uv.lock`). |
 | **Result** | GSD test (raw text): UPOS 92.6, LAS 73.9, UAS 83.0, sentence F 86.3. NER F 65–84 on the existing Indonesian test sets, which cover person, organisation and place only. The English model reports LAS 89.9, UAS 91.8, sentence F 90.7, NER F 84.3 (18 labels). |
 
-## Status: 0.6.1 published
+## Status: 0.6.2 published (the 0.6.1 models; 0.6.2 only lets several `id_core_web_*` packages load in one process)
 
 | Phase | What | Report |
 |---|---|---|
@@ -71,7 +71,7 @@ The silver dev set had put 0.4.1 at 80.8: it was labelled by the same LLM + rule
 
 ## Use it
 
-Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.1-py3-none-any.whl):
+Install the wheel from [this link](https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.2-py3-none-any.whl):
 
 ```bash
 pip install <wheel URL>

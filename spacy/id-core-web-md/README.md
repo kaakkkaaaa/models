@@ -2,10 +2,10 @@
 
 A medium-size Indonesian spaCy pipeline, built the way `en_core_web_md` relates to `en_core_web_sm`: the same components as [`id-core-web-sm`](../id-core-web-sm/), plus **static word vectors**. It sits next to the small model and doesn't replace it.
 
-**Version 0.2.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_md)** (35.0 MB wheel, about the same speed as the small model). Install:
+**Version 0.2.1 is published on Hugging Face (the 0.2.0 models; 0.2.1 only lets several `id_core_web_*` packages load in one process): [this link](https://huggingface.co/firqaaa/id_core_web_md)** (35.0 MB wheel, about the same speed as the small model). Install:
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_md/resolve/main/id_core_web_md-0.2.1-py3-none-any.whl
 ```
 
 The large variant with a full vector table, `id_core_web_lg`, is in [`../id-core-web-lg`](../id-core-web-lg/).
@@ -92,4 +92,4 @@ See `project.yml`:
 - `hybrid-md`: assemble the hybrid with the small model's UD models and score the dev sets;
 - `seeds-md-pretrain`: UD and NER from the tok2vec pretrained with the vectors, 3 seeds, scored on the dev sets;
 - `test-md-pretrain`: frozen tests for that recipe and for the hybrid with its NER only;
-- `assemble-0.1.0`, `assemble-0.2.0`, `package`, `push-hf`: build and publish a release (`package` and `push-hf` build `vars.version`). The model card is in `model-card/README.md`.
+- `assemble-0.1.0`, `assemble-0.2.0`, `release-0.2.1`, `package`, `push-hf`: build and publish a release (`package` and `push-hf` build `vars.version`). The model card is in `model-card/README.md`.

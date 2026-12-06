@@ -1,16 +1,9 @@
 """Gradio demo of the Indonesian spaCy pipelines id_core_web_sm, _md, _lg and _trf."""
 
-import importlib.util
-import os
-
 import spaces  # ZeroGPU; must be imported before torch
 import gradio as gr
 import spacy
 from spacy import displacy
-
-# All four packages ship the same custom code (tokenizer, lemma fallback, rule NER) and register it under the same
-# names, so only one of them can be imported per process. Import it once, then load each pipeline from its data folder.
-import id_core_web_sm  # noqa: F401  (registers id_ud_tokenizer.v1, id_lemma_fallback, id_rule_ner)
 
 PIPELINES = {
     "id_core_web_sm": "smallest and fastest",
@@ -41,12 +34,9 @@ CSS = (
 ENT_OPTIONS = {"colors": {k: f"var(--ent-{k})" for k in ENT_COLORS}}
 
 
-def data_dir(package: str) -> str:
-    root = os.path.dirname(importlib.util.find_spec(package).origin)
-    return next(os.path.join(root, d) for d in sorted(os.listdir(root)) if d.startswith(package + "-"))
-
-
-NLP = {name: spacy.load(data_dir(name)) for name in PIPELINES}
+# sm 0.6.2, md 0.2.1, lg 0.1.1 and trf 0.1.1 register their shared custom components only once, so all four load
+# in one process (earlier releases failed with spaCy error E004 on the second package).
+NLP = {name: spacy.load(name) for name in PIPELINES}
 LABELS = {name: f"{name} {nlp.meta['version']} ({PIPELINES[name]})" for name, nlp in NLP.items()}
 BY_LABEL = {label: name for name, label in LABELS.items()}
 
@@ -92,7 +82,7 @@ LIMITS = """
 **Notes.** The NER test set is LLM-annotated, not hand-checked, so treat the model cards' NER scores as approximate. Input is cut at 2,000 characters. Research use only: the pipelines are licensed CC BY-NC-SA 4.0, because their training data includes non-commercial corpora.
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.1-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_sm/resolve/main/id_core_web_sm-0.6.2-py3-none-any.whl
 ```
 
 ```python
