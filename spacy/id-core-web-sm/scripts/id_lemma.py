@@ -212,6 +212,13 @@ class LemmaFallback:
         return self.from_bytes((ensure_path(path) / "lemma_data.json").read_bytes())
 
 
-@Language.factory("id_lemma_fallback")
 def make_lemma_fallback(nlp: Language, name: str):
     return LemmaFallback(nlp, name)
+
+
+# Every id_core_web_* package bundles this file and registers the factory under the same name, and spaCy
+# refuses a second registration (error E004). Register it only once, so several of the packages can be
+# imported in one process. The first package imported provides the code for all of them, which is fine
+# while their copies of this file are identical (they are, up to sm 0.6.2, md 0.2.1, lg 0.1.1, trf 0.1.1).
+if not Language.has_factory("id_lemma_fallback"):
+    Language.factory("id_lemma_fallback", func=make_lemma_fallback)

@@ -494,7 +494,7 @@ Components:
 | Feature | Description |
 |---|---|
 | **Name** | `id_core_web_trf` |
-| **Version** | `0.1.0` |
+| **Version** | `0.1.1` |
 | **spaCy** | `>=3.8.18,<3.9.0` |
 | **spacy-transformers** | `>=2.0.3,<2.1.0` |
 | **Default Pipeline** | `transformer`, `morphologizer`, `trainable_lemmatizer`, `id_lemma_fallback`, `parser`, `ner`, `id_rule_ner` |
@@ -509,8 +509,10 @@ Components:
 ## Install and use
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.1-py3-none-any.whl
 ```
+
+Earlier wheels are still in this repo: `id_core_web_trf-0.1.0-py3-none-any.whl`.
 
 This installs `spacy-transformers` (and PyTorch) as dependencies.
 
@@ -629,6 +631,11 @@ Test sentences from every frozen test set were removed from all training data.
 - The NER-18 test and dev sets, and 6,675 training sentences, were annotated by an LLM, not by humans. The human-annotated 3-label test sets improved too, but the 18-label scores are provisional.
 - **Mostly formal written Indonesian** (news, Wikipedia). Expect lower accuracy on social media, informal or regional-language text.
 - The two UD treebanks segment some words differently (e.g. hyphenated ranges, `Tbk.`); the tokenizer follows GSD.
+
+## Changes in 0.1.1
+
+- Several `id_core_web_*` packages can now be loaded in one Python process. Every package registers its custom components (`id_rule_ner`, `id_lemma_fallback`) under the same names, and importing a second package failed with spaCy error E004. Each component is now registered only once. To load several packages together, use the fixed versions of all of them: `id_core_web_sm` 0.6.2, `id_core_web_md` 0.2.1, `id_core_web_lg` 0.1.1 and `id_core_web_trf` 0.1.1.
+- The models are those of 0.1.0, and the outputs are identical, so the results above still apply.
 
 ## Source
 

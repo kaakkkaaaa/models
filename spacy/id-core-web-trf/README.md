@@ -2,10 +2,10 @@
 
 An Indonesian transformer spaCy pipeline, built the way `en_core_web_trf` relates to `en_core_web_sm`. All trained components share one transformer and are trained on the data of [`id-core-web-sm`](../id-core-web-sm/) 0.6.1. It sits next to the small model and doesn't replace it: **NER is much better, tagging, lemmas and parsing are worse**, and it is about 6 times slower on CPU.
 
-**Version 0.1.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_trf)** (414 MB wheel, ~2.7k words/s on an Apple M3 Pro CPU). Install:
+**Version 0.1.1 is published on Hugging Face (the 0.1.0 models; 0.1.1 only lets several `id_core_web_*` packages load in one process): [this link](https://huggingface.co/firqaaa/id_core_web_trf)** (414 MB wheel, ~2.7k words/s on an Apple M3 Pro CPU). Install:
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_trf/resolve/main/id_core_web_trf-0.1.1-py3-none-any.whl
 ```
 
 The Hugging Face repo was `firqaaa/id_core_news_trf`, which held an older, unrelated model from 2024 (0.0.4, spaCy 3.7). It was renamed on 2026-12-04. Its wheel is still in the repo, and the old address redirects.
@@ -36,6 +36,12 @@ pixi run colab stop -s trf
 uv run --project ../id-core-web-sm --with "spacy-transformers==2.0.3" python scripts/package_hf.py build training/id_core_web_trf-0.1.0 0.1.0 metrics/v0.1.0/pipeline-gsd-test.json --name core_web_trf
 python model-card/make_index.py 0.1.0                 # model-index front matter from metrics/v0.1.0
 uv run --project ../id-core-web-sm --with "spacy-transformers==2.0.3" python scripts/package_hf.py push training/id_core_web_trf-0.1.0 0.1.0 firqaaa/id_core_web_trf model-card/README.md --name core_web_trf
+
+# 0.1.1: the 0.1.0 pipeline unchanged, with the fixed bundled code (components registered once,
+# so several id_core_web_* packages can be imported in one process); scores of 0.1.0
+cp -R training/id_core_web_trf-0.1.0 training/id_core_web_trf-0.1.1
+uv run --project ../id-core-web-sm --with "spacy-transformers==2.0.3" python scripts/package_hf.py build training/id_core_web_trf-0.1.1 0.1.1 metrics/v0.1.0/pipeline-gsd-test.json --name core_web_trf
+uv run --project ../id-core-web-sm --with "spacy-transformers==2.0.3" python scripts/package_hf.py push training/id_core_web_trf-0.1.1 0.1.1 firqaaa/id_core_web_trf model-card/README.md --name core_web_trf
 ```
 
 ## Dev sets (seed 0)

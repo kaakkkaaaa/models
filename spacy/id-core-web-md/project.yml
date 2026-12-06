@@ -8,7 +8,8 @@ description: >
 vars:
   vectors: "assets/id-cc300-p20k"
   lemma_data: "corpus/lemma/lemma_data.json"
-  version: "0.2.0"   # the release that package and push-hf build
+  version: "0.2.1"   # the release that package and push-hf build
+  scores_version: "0.2.0"   # whose frozen-test scores go into meta.json (0.2.1 has the same models as 0.2.0)
   init_tok2vec: "training/pretrain/wiki-indo4b-md.bin"   # PretrainCharacters with static vectors, 1 pass over variant B (configs/pretrain-md.cfg)
 
 directories: ["assets", "configs", "metrics", "training"]
@@ -124,10 +125,18 @@ commands:
     deps: ["training/seeds/ud-mdp-s0/model-best", "training/seeds/ner-mdp-s0/model-best", "${vars.lemma_data}"]
     outputs: ["training/id_core_web_md-0.2.0", "metrics/v0.2.0/pipeline-gsd-test.json"]
 
+  - name: release-0.2.1
+    help: "id_core_web_md 0.2.1: the 0.2.0 pipeline unchanged; only the bundled code differs: its custom components are registered once, so several id_core_web_* packages can be imported in one process (spaCy error E004 before). Outputs are identical, so the 0.2.0 scores apply"
+    script:
+      - "rm -rf training/id_core_web_md-0.2.1"
+      - "cp -R training/id_core_web_md-0.2.0 training/id_core_web_md-0.2.1"
+    deps: ["training/id_core_web_md-0.2.0"]
+    outputs: ["training/id_core_web_md-0.2.1"]
+
   - name: package
     help: "Build the id_core_web_md ${vars.version} wheel (custom tokenizer, rules and lemma fallback bundled)"
     script:
-      - "python scripts/package_hf.py build training/id_core_web_md-${vars.version} ${vars.version} metrics/v${vars.version}/pipeline-gsd-test.json --name core_web_md"
+      - "python scripts/package_hf.py build training/id_core_web_md-${vars.version} ${vars.version} metrics/v${vars.scores_version}/pipeline-gsd-test.json --name core_web_md"
     deps: ["training/id_core_web_md-${vars.version}"]
     outputs: ["packages/id_core_web_md-${vars.version}"]
 

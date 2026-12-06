@@ -2,10 +2,10 @@
 
 A large Indonesian spaCy pipeline, built the way `en_core_web_lg` relates to `en_core_web_md`: the recipe of [`id-core-web-md`](../id-core-web-md/) 0.2.0 with **a vector for each of the 500,000 most frequent words**, instead of 500,000 words sharing 20,000 rows. It sits next to the small and medium models and doesn't replace them.
 
-**Version 0.1.0 is published on Hugging Face: [this link](https://huggingface.co/firqaaa/id_core_web_lg)** (324 MB wheel, about the same speed as the small and medium models). Install:
+**Version 0.1.1 is published on Hugging Face (the 0.1.0 models; 0.1.1 only lets several `id_core_web_*` packages load in one process): [this link](https://huggingface.co/firqaaa/id_core_web_lg)** (324 MB wheel, about the same speed as the small and medium models). Install:
 
 ```bash
-pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.0-py3-none-any.whl
+pip install https://huggingface.co/firqaaa/id_core_web_lg/resolve/main/id_core_web_lg-0.1.1-py3-none-any.whl
 ```
 
 ## How it is built
@@ -53,4 +53,4 @@ See `project.yml`:
 - `vectors`: the 100,000- and 500,000-row vector tables (the pretraining runs themselves were started by hand, on Colab and the Mac);
 - `seeds-lg-p100k`, `seeds-lg-t500k`: md 0.2.0's recipe with each table and its own pretrained tok2vec, 3 seeds, scored on the dev sets;
 - `test-lg`: frozen tests for both, against md 0.2.0;
-- `assemble-0.1.0`, `package`, `push-hf`: build and publish a release (`vars.version`). The model card is in `model-card/README.md`.
+- `assemble-0.1.0`, `release-0.1.1`, `package`, `push-hf`: build and publish a release (`vars.version`). The model card is in `model-card/README.md`.
