@@ -1,6 +1,6 @@
 """Train and evaluate one SetFit text classifier on an Indonesian benchmark task.
 
-Tasks (native Indonesian data, downloaded from the benchmarks' GitHub repos at pinned commits):
+Tasks (native Indonesian data, downloaded by data.py from the benchmarks' GitHub repos at pinned commits):
   smsa     IndoNLU SmSA: document sentiment, 3 classes (positive, negative, neutral); 11,000 / 1,260 / 500
   emot     IndoNLU EmoT: tweet emotion, 5 classes (anger, fear, happy, love, sadness); 3,521 / 440 / 440
   indolem  IndoLEM sentiment: tweets and hotel reviews, 2 classes (0 negative, 1 positive), 5 folds of
@@ -33,61 +33,19 @@ Usage:
     python train_setfit.py --task emot --shots 500 --base indobenchmark/indobert-base-p1 --save --out runs/indobert/emot/500-shot/seed42
 """
 import argparse
-import csv
-import io
 import json
 import os
 import time
-import urllib.request
 
 import numpy as np
 from datasets import Dataset
 from setfit import SetFitModel, Trainer, TrainingArguments, sample_dataset
 from sklearn.metrics import accuracy_score, f1_score
 
-INDONLU = "https://raw.githubusercontent.com/IndoNLP/indonlu/ce728f6926a36174b9923dfe49d6a6839b6e9bb7/dataset"
-INDOLEM = "https://raw.githubusercontent.com/indolem/indolem/777fdc680cfa85243f08e60045e3d34ca49756ed/sentiment/data"
-SIZES = {  # rows per split, from the IndoNLU paper (Table 1)
-    "smsa": {"train": 11000, "dev": 1260, "test": 500},
-    "emot": {"train": 3521, "dev": 440, "test": 440},  # the paper says 442; the released file has 440
-}
+from data import load_task  # data.py, next to this script
+
 FEWSHOT = dict(batch=16, epochs=1, num_iterations=20, max_length=256)
 P_MODELS = dict(batch=128, epochs=1, num_iterations=None, max_length=512)
-
-
-def fetch(url):
-    with urllib.request.urlopen(url) as r:
-        return r.read().decode("utf-8")
-
-
-def load_task(task, fold):
-    """Return {"train", "dev", "test"} lists of (text, label) with string labels."""
-    splits = {}
-    if task == "smsa":
-        # TSV without a header: text <tab> label. Texts contain quote characters, so no quoting.
-        for name, file in [("train", "train_preprocess"), ("dev", "valid_preprocess"), ("test", "test_preprocess")]:
-            rows = csv.reader(io.StringIO(fetch(f"{INDONLU}/smsa_doc-sentiment-prosa/{file}.tsv")),
-                              delimiter="\t", quoting=csv.QUOTE_NONE)
-            splits[name] = [(r[0], r[1]) for r in rows if r]
-    elif task == "emot":
-        # CSV with a header: label,tweet
-        for name, file in [("train", "train_preprocess"), ("dev", "valid_preprocess"), ("test", "test_preprocess")]:
-            rows = list(csv.reader(io.StringIO(fetch(f"{INDONLU}/emot_emotion-twitter/{file}.csv"))))
-            assert rows[0] == ["label", "tweet"], rows[0]
-            splits[name] = [(r[1], r[0]) for r in rows[1:]]
-    elif task == "indolem":
-        # CSV with a header: sentence,sentiment; 0 = negative, 1 = positive
-        names = {"0": "negative", "1": "positive"}
-        for name in ["train", "dev", "test"]:
-            rows = list(csv.reader(io.StringIO(fetch(f"{INDOLEM}/{name}{fold}.csv"))))
-            assert rows[0] == ["sentence", "sentiment"], rows[0]
-            splits[name] = [(r[0], names[r[1]]) for r in rows[1:]]
-    else:
-        raise ValueError(task)
-    if task in SIZES:
-        for name, n in SIZES[task].items():
-            assert len(splits[name]) == n, f"{task} {name}: {len(splits[name])} rows, expected {n}"
-    return splits
 
 
 def to_dataset(rows):
