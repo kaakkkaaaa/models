@@ -40,14 +40,14 @@ The NQ-only rows were run on the Hub models with `transformers` 5.26. The single
 | Folder | Contents |
 |---|---|
 | [training/](training/) | `train_dpr.py`: Haystack 1.x training (reconstruction), with the known and assumed settings and a tested environment |
-| [evaluation/](evaluation/) | `eval_inbatch.py`: in-batch evaluation of the Hub models; `check_retrieval.py`: a 5-question sanity check |
+| [evaluation/](evaluation/) | `eval_inbatch.py`: in-batch evaluation of a published or local encoder pair; `check_retrieval.py`: a 5-question sanity check |
 | [hub/](hub/) | `make_safetensors.py`: weight-name fix; `make_dpr_cards.py`, `make_nq_cards.py`: model and dataset cards |
 
 Each folder has its own README with setup, usage and details. In short:
 
 1. Train with `training/train_dpr.py`. Haystack saves the encoders with plain BERT weight names.
 2. Convert both encoders with `hub/make_safetensors.py`, so `transformers` can load them.
-3. Evaluate the published pairs with `evaluation/eval_inbatch.py` on a dev file, and sanity-check them with `evaluation/check_retrieval.py`. Both scripts load the models from the Hub.
+3. Evaluate with `evaluation/eval_inbatch.py` on a dev file: a published pair with `--pair`, or your converted encoders with `--question` and `--ctx`. `evaluation/check_retrieval.py` sanity-checks the published pairs.
 
 ## Known issues
 

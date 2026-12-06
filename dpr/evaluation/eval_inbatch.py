@@ -18,11 +18,19 @@ negative per question, while this script takes the first, so the numbers can dif
 The dev file must be in the DPR / Haystack format (a JSON list of {question, positive_ctxs, hard_negative_ctxs}),
 for example dev.json from firqaaa/indo-biencoder-nq-dev.
 
+The encoders are one of the published pairs (--pair), or any other pair given with --question and --ctx: Hub repo
+ids or local folders that DPRQuestionEncoder / DPRContextEncoder can load. A model trained with
+../training/train_dpr.py must be converted with ../hub/make_safetensors.py first. The script stops if any encoder
+weight fails to load, because the missing weights would be random.
+
 Usage:
     python eval_inbatch.py DEV_JSON [--pair multiset|single] [--batch 16] [--limit N]
+    python eval_inbatch.py DEV_JSON --question out/question --ctx out/ctx
 """
 import argparse
 import json
+import os
+import sys
 
 import torch
 from transformers import DPRContextEncoder, DPRContextEncoderTokenizer, DPRQuestionEncoder, DPRQuestionEncoderTokenizer
@@ -33,22 +41,38 @@ PAIRS = {
 }
 
 
+def load(enc_cls, tok_cls, name, device):
+    if os.path.isdir(name) and os.path.exists(os.path.join(name, "language_model.bin")) and not any(
+            os.path.exists(os.path.join(name, f)) for f in ("model.safetensors", "pytorch_model.bin")):
+        sys.exit(f"{name} is a Haystack output folder. Convert it first: "
+                 f"python ../hub/make_safetensors.py {name} <question_encoder|ctx_encoder> OUT_DIR")
+    model, info = enc_cls.from_pretrained(name, output_loading_info=True)
+    if info["missing_keys"]:
+        sys.exit(f"{name}: {len(info['missing_keys'])} weights missing for {enc_cls.__name__} "
+                 f"(e.g. {sorted(info['missing_keys'])[0]}); they would be random. Is this the right encoder, "
+                 f"converted with ../hub/make_safetensors.py?")
+    return tok_cls.from_pretrained(name), model.to(device).eval()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("dev_json")
     ap.add_argument("--pair", choices=PAIRS, default="multiset")
+    ap.add_argument("--question", help="question encoder (Hub repo id or local folder); replaces --pair, needs --ctx")
+    ap.add_argument("--ctx", help="context encoder (Hub repo id or local folder); replaces --pair, needs --question")
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--limit", type=int, default=None, help="only the first N questions")
     ap.add_argument("--max-query", type=int, default=64)
     ap.add_argument("--max-passage", type=int, default=256)
     a = ap.parse_args()
+    if bool(a.question) != bool(a.ctx):
+        ap.error("--question and --ctx must be given together")
 
     dev = json.load(open(a.dev_json))[: a.limit]
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
-    q_name, c_name = PAIRS[a.pair]
-    q_tok, c_tok = DPRQuestionEncoderTokenizer.from_pretrained(q_name), DPRContextEncoderTokenizer.from_pretrained(c_name)
-    q_enc = DPRQuestionEncoder.from_pretrained(q_name).to(device).eval()
-    c_enc = DPRContextEncoder.from_pretrained(c_name).to(device).eval()
+    q_name, c_name = (a.question, a.ctx) if a.question else PAIRS[a.pair]
+    q_tok, q_enc = load(DPRQuestionEncoder, DPRQuestionEncoderTokenizer, q_name, device)
+    c_tok, c_enc = load(DPRContextEncoder, DPRContextEncoderTokenizer, c_name, device)
 
     n = hits = pairs = 0
     rank_sum = 0
@@ -80,7 +104,7 @@ def main():
     f1_neg = 2 * tn / (2 * tn + fp + fn)
     acc = (tp + tn) / pairs
     res = {
-        "pair": a.pair, "dev_file": a.dev_json, "questions": n, "positive_pairs": n, "negative_pairs": pairs - n,
+        "question_encoder": q_name, "ctx_encoder": c_name, "dev_file": a.dev_json, "questions": n, "positive_pairs": n, "negative_pairs": pairs - n,
         "positive_f1": round(f1_pos, 4), "accuracy": round(acc, 4), "f1_macro": round((f1_pos + f1_neg) / 2, 4),
         "f1_weighted": round((f1_pos * n + f1_neg * (pairs - n)) / pairs, 4),
         "acc_and_f1": round((acc + f1_pos) / 2, 4), "average_rank": round(rank_sum / n, 4),

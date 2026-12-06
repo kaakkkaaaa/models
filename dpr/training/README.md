@@ -92,3 +92,9 @@ Haystack saves `language_model.bin` with plain BERT weight names, and its config
 python ../hub/make_safetensors.py runs/multiset/query_encoder question_encoder out/question
 python ../hub/make_safetensors.py runs/multiset/passage_encoder ctx_encoder out/ctx
 ```
+
+Then evaluate the converted pair with [`../evaluation/eval_inbatch.py`](../evaluation/):
+
+```bash
+python ../evaluation/eval_inbatch.py nq/dev.json --question out/question --ctx out/ctx
+```
