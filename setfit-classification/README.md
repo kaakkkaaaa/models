@@ -38,15 +38,50 @@ The earlier models [`firqaaa/indo-setfit-bert-base-p1`](https://huggingface.co/f
 
 ## Result
 
-Not run yet. The few-shot runs are under way; the 500-per-class runs are postponed (see below). `training/run_all.sh` writes the table to `training/runs.nosync/results.md`. Copy it here together with the commit and the library versions it was run with.
+The few-shot runs are done: 120 runs on 2026-12-06/07, on an Apple M3 Pro (MPS). The 500-per-class runs are postponed (see below).
 
-| Task | Fine-tuned IndoBERT-base, full data (paper) | Metric |
-|---|---:|---|
-| SmSA | 87.73 | macro F1 |
-| EmoT | 75.48 | macro F1 |
-| IndoLEM sentiment | 84.13 | F1 of the positive class, mean of 5 folds |
+- **Code:** commit [`a5ba60c`](https://github.com/kaakkkaaaa/models/tree/a5ba60cefefe78e826293bf25f5c401c021cb183/setfit-classification/training). Commit `505cd16` later moved the data loading into `data.py` without changing it.
+- **Libraries:** Python 3.13.7, `setfit` 1.2.0, `sentence-transformers` 6.3.0, `transformers` 5.26.0, `torch` 2.15.0, `datasets` 5.2.0, `scikit-learn` 1.9.1.
+- **Training time:** 4.6 hours in total.
 
-The paper scores use every training example and full fine-tuning. SetFit sees 8, 64 or 500 per class, so the comparison shows how much of that score a small labelled sample recovers. It is not a like-for-like contest.
+Test F1 × 100, mean ± standard deviation over 10 seeds. F1 is each benchmark's own metric: macro F1 for SmSA and EmoT, and F1 of the positive class for IndoLEM.
+
+| Task | Per class | Sentence-BERT body | IndoBERT baseline | Fine-tuned IndoBERT-base, full data (paper) |
+|---|---:|---:|---:|---:|
+| SmSA | 8 | 61.5 ± 8.1 | 58.7 ± 7.9 | 87.73 |
+| SmSA | 64 | 79.5 ± 2.4 | 80.2 ± 2.5 | 87.73 |
+| EmoT | 8 | 49.3 ± 2.8 | 48.7 ± 4.0 | 75.48 |
+| EmoT | 64 | 63.2 ± 1.9 | 64.7 ± 1.7 | 75.48 |
+| IndoLEM sentiment | 8 | 58.7 ± 4.1 | 58.3 ± 4.0 | 84.13 |
+| IndoLEM sentiment | 64 | 71.1 ± 2.7 | 72.7 ± 1.9 | 84.13 |
+
+- **Sentence-BERT body vs baseline:** the Sentence-BERT body is [`firqaaa/indo-sentence-bert-base`](https://huggingface.co/firqaaa/indo-sentence-bert-base). The baseline is [`indobenchmark/indobert-base-p1`](https://huggingface.co/indobenchmark/indobert-base-p1) with mean pooling. The two bodies train on the same examples for each seed, so the runs can be compared seed by seed:
+
+  | Task | Per class | Sentence-BERT minus baseline | Seeds where Sentence-BERT is ahead |
+  |---|---:|---:|---:|
+  | SmSA | 8 | +2.8 ± 6.4 | 5 of 10 |
+  | SmSA | 64 | -0.6 ± 2.5 | 4 of 10 |
+  | EmoT | 8 | +0.6 ± 4.1 | 7 of 10 |
+  | EmoT | 64 | -1.5 ± 2.2 | 2 of 10 |
+  | IndoLEM sentiment | 8 | +0.4 ± 2.7 | 4 of 10 |
+  | IndoLEM sentiment | 64 | -1.7 ± 2.1 | 2 of 10 |
+
+  The Sentence-BERT training does not help here. At 8 per class it is slightly ahead on average, but by less than the seed-to-seed spread. At 64 per class the baseline is level or ahead on every task, and ahead in 8 of 10 seeds on EmoT and IndoLEM.
+- **Against the paper:** the paper scores come from fine-tuning on every training example; SetFit sees 8 or 64 per class, which is 0.2-9% of the data. The best few-shot score reaches about 91% of the paper's score on SmSA, 86% on EmoT and 86% on IndoLEM. The comparison shows how much of the full-data score a small labelled sample recovers; it is not a like-for-like contest.
+- **SmSA dev and test:** SmSA scores higher on dev than on test (8 per class: 74.5 vs 61.5 with the Sentence-BERT body). On EmoT dev is about 2 points higher, and on IndoLEM it is 1-4 points lower. No run is selected on dev, so the gap is not overfitting to dev.
+
+Dev scores, from `python summarize.py runs.nosync --split dev`:
+
+| Task | Per class | Sentence-BERT body | IndoBERT baseline |
+|---|---:|---:|---:|
+| SmSA | 8 | 74.5 ± 3.7 | 75.9 ± 4.6 |
+| SmSA | 64 | 84.1 ± 0.8 | 85.0 ± 1.1 |
+| EmoT | 8 | 51.3 ± 3.4 | 48.3 ± 4.1 |
+| EmoT | 64 | 65.5 ± 1.3 | 65.3 ± 1.8 |
+| IndoLEM sentiment | 8 | 57.5 ± 3.6 | 56.7 ± 2.6 |
+| IndoLEM sentiment | 64 | 67.4 ± 4.2 | 69.7 ± 4.6 |
+
+`training/run_all.sh` writes the full table, with macro F1 and accuracy, to `training/runs.nosync/results.md`.
 
 ## Settings
 
